@@ -3,9 +3,9 @@ import type { Ref } from "react";
 import type { NumberFieldProps as AriaNumberFieldProps } from "react-aria-components";
 import { NumberField as AriaNumberField } from "react-aria-components";
 
-import { fieldBaseCSS } from "@phoenix/components/core/field/styles";
-import type { SizingProps } from "@phoenix/components/core/types";
-import { classNames } from "@phoenix/utils/classNames";
+import { fieldBaseCSS } from "@tracer/components/core/field/styles";
+import type { SizingProps } from "@tracer/components/core/types";
+import { classNames } from "@tracer/utils/classNames";
 
 import { textFieldCSS } from "./styles";
 

@@ -2,9 +2,9 @@ import { css } from "@emotion/react";
 import type { Meta, StoryObj } from "@storybook/react";
 import type { ReactNode } from "react";
 
-import type { AnnotationOptimizationConfig } from "@phoenix/components/annotation/optimizationUtils";
-import { useExperimentColors } from "@phoenix/components/experiment";
-import { AnnotationValueItem } from "@phoenix/pages/experiment/ExperimentCompareListPage";
+import type { AnnotationOptimizationConfig } from "@tracer/components/annotation/optimizationUtils";
+import { useExperimentColors } from "@tracer/components/experiment";
+import { AnnotationValueItem } from "@tracer/pages/experiment/ExperimentCompareListPage";
 
 import { annotationConfigsByName } from "../../constants/annotationFixtures";
 import { OptionGrid } from "../../utils/OptionGrid";

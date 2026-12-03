@@ -29,7 +29,7 @@ from pydantic_ai.ui.vercel_ai.response_types import (
     ToolOutputDeniedChunk,
 )
 
-from phoenix.db.types.data_stream_protocol import (
+from tracer.db.types.data_stream_protocol import (
     DataUIPart,
     FileUIPart,
     ReasoningUIPart,
@@ -42,18 +42,18 @@ from phoenix.db.types.data_stream_protocol import (
     ToolOutputDeniedPart,
     UIMessage,
 )
-from phoenix.server.agents.data_stream_protocol import (
+from tracer.server.agents.data_stream_protocol import (
     build_stream_error_chunk,
     format_stream_error_text,
     is_api_key_error,
 )
-from phoenix.server.agents.exceptions import (
+from tracer.server.agents.exceptions import (
     ProviderConfigError,
     ProviderCredentialsError,
     SummarizationError,
 )
-from phoenix.server.agents.ui_message_stream import iter_chunks_with_error_parts
-from phoenix.server.agents.vercel_ui_message_stream import read_ui_message_stream
+from tracer.server.agents.ui_message_stream import iter_chunks_with_error_parts
+from tracer.server.agents.vercel_ui_message_stream import read_ui_message_stream
 
 
 async def _iter_chunks(chunks: Sequence[BaseChunk]) -> AsyncIterator[BaseChunk]:

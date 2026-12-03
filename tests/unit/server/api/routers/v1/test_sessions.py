@@ -10,15 +10,15 @@ import pytest
 from sqlalchemy import select
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.server.api.routers.v1.sessions import _parse_session_global_id
-from phoenix.server.api.types.node import from_global_id_with_expected_type
-from phoenix.server.api.types.Project import Project as ProjectNodeType
-from phoenix.server.api.types.ProjectSession import ProjectSession as ProjectSessionNodeType
-from phoenix.server.api.types.Trace import Trace as TraceNodeType
-from phoenix.server.dml_event import ProjectSessionAnnotationInsertEvent
-from phoenix.server.dml_event_handler import DmlEventHandler
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.api.routers.v1.sessions import _parse_session_global_id
+from tracer.server.api.types.node import from_global_id_with_expected_type
+from tracer.server.api.types.Project import Project as ProjectNodeType
+from tracer.server.api.types.ProjectSession import ProjectSession as ProjectSessionNodeType
+from tracer.server.api.types.Trace import Trace as TraceNodeType
+from tracer.server.dml_event import ProjectSessionAnnotationInsertEvent
+from tracer.server.dml_event_handler import DmlEventHandler
+from tracer.server.types import DbSessionFactory
 
 
 class TestParseSessionGlobalId:

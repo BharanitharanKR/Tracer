@@ -5,7 +5,7 @@ import {
   COMPARE_TRACE_ID_PARAM,
   SELECTED_SPAN_NODE_ID_PARAM,
   SELECTED_TRACE_ID_PARAM,
-} from "@phoenix/constants/searchParams";
+} from "@tracer/constants/searchParams";
 
 import { deriveRouteContexts } from "../deriveRouteContexts";
 

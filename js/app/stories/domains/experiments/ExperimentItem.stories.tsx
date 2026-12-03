@@ -1,10 +1,10 @@
 import type { Meta, StoryFn } from "@storybook/react";
 import type { ComponentType } from "react";
 
-import { View } from "@phoenix/components";
-import type { ExperimentCompareDetailsQuery$data } from "@phoenix/components/experiment/__generated__/ExperimentCompareDetailsQuery.graphql";
-import { ExperimentItem } from "@phoenix/components/experiment/ExperimentCompareDetails";
-import { ExperimentCompareDetailsProvider } from "@phoenix/contexts/ExperimentCompareContext";
+import { View } from "@tracer/components";
+import type { ExperimentCompareDetailsQuery$data } from "@tracer/components/experiment/__generated__/ExperimentCompareDetailsQuery.graphql";
+import { ExperimentItem } from "@tracer/components/experiment/ExperimentCompareDetails";
+import { ExperimentCompareDetailsProvider } from "@tracer/contexts/ExperimentCompareContext";
 
 import { experimentAnnotationConfigs } from "../../constants/experimentEvaluatorFixtures";
 

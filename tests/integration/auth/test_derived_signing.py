@@ -1,4 +1,4 @@
-"""Tokens signed with the deployment seed are accepted only when Phoenix issued them."""
+"""Tokens signed with the deployment seed are accepted only when Tracer issued them."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from joserfc import jwt
 from joserfc.jwk import OctKey
 from pydantic import SecretStr
 
-from phoenix.server.deployment_secret import TOKEN_SIGNING_KEY_PURPOSE, derive_deployment_key
+from tracer.server.deployment_secret import TOKEN_SIGNING_KEY_PURPOSE, derive_deployment_key
 
 from .._helpers import _ApiKey, _AppInfo, _deployment_seed_for_app, _httpx_client
 from .conftest import _assert_issued_token_verifies_with_secret_configuration

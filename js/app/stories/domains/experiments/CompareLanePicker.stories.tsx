@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 
-import type { ExperimentCompareLanePickerOption } from "@phoenix/pages/experiment/compareSlideover/ExperimentCompareLanePicker";
-import { ExperimentCompareLanePicker } from "@phoenix/pages/experiment/compareSlideover/ExperimentCompareLanePicker";
+import type { ExperimentCompareLanePickerOption } from "@tracer/pages/experiment/compareSlideover/ExperimentCompareLanePicker";
+import { ExperimentCompareLanePicker } from "@tracer/pages/experiment/compareSlideover/ExperimentCompareLanePicker";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

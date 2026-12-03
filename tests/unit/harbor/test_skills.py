@@ -26,47 +26,47 @@ def _trajectory(*tool_calls: tuple[str, dict[str, Any]]) -> dict[str, Any]:
 @pytest.mark.parametrize(
     "tool_call, expected",
     [
-        pytest.param(("Skill", {"skill": "phoenix-cli"}), ["phoenix-cli"], id="claude-code"),
+        pytest.param(("Skill", {"skill": "tracer-cli"}), ["tracer-cli"], id="claude-code"),
         pytest.param(
-            ("Skill", {"skill": "arize-phoenix:phoenix-cli"}),
-            ["phoenix-cli"],
+            ("Skill", {"skill": "tracer:tracer-cli"}),
+            ["tracer-cli"],
             id="claude-code-plugin",
         ),
         pytest.param(
-            ("mcp__phoenix__load_skill", {"skill_name": "phoenix-error-analysis"}),
-            ["phoenix-error-analysis"],
+            ("mcp__tracer__load_skill", {"skill_name": "tracer-error-analysis"}),
+            ["tracer-error-analysis"],
             id="claude-code-mcp",
         ),
         pytest.param(
-            ("load_skill", {"skill_name": "phoenix-graphql"}), ["phoenix-graphql"], id="pxi"
+            ("load_skill", {"skill_name": "tracer-graphql"}), ["tracer-graphql"], id="pxi"
         ),
         pytest.param(
-            ("load_skill", {"skill_name": "phoenix-error-analysis"}),
-            ["phoenix-error-analysis"],
+            ("load_skill", {"skill_name": "tracer-error-analysis"}),
+            ["tracer-error-analysis"],
             id="codex-mcp",
         ),
         pytest.param(
-            ("exec_command", {"cmd": "cat /home/agent/.agents/skills/phoenix-cli/SKILL.md"}),
-            ["phoenix-cli"],
+            ("exec_command", {"cmd": "cat /home/agent/.agents/skills/tracer-cli/SKILL.md"}),
+            ["tracer-cli"],
             id="codex-cli",
         ),
         pytest.param(
             (
                 "exec_command",
-                {"cmd": "sed -n 1,200p skills/{phoenix-cli,phoenix-evals}/SKILL.md"},
+                {"cmd": "sed -n 1,200p skills/{tracer-cli,tracer-evals}/SKILL.md"},
             ),
-            ["phoenix-cli", "phoenix-evals"],
+            ["tracer-cli", "tracer-evals"],
             id="codex-brace-expansion",
         ),
         pytest.param(
-            ("exec_command", {"cmd": "cat skills/phoenix-{cli,error-analysis}/SKILL.md"}),
-            ["phoenix-cli", "phoenix-error-analysis"],
+            ("exec_command", {"cmd": "cat skills/tracer-{cli,error-analysis}/SKILL.md"}),
+            ["tracer-cli", "tracer-error-analysis"],
             id="codex-brace-suffix",
         ),
         pytest.param(
             (
                 "load_skill_reference",
-                {"skill_name": "phoenix-graphql", "reference_name": "references/sessions.md"},
+                {"skill_name": "tracer-graphql", "reference_name": "references/sessions.md"},
             ),
             [],
             id="reference-is-not-a-load",
@@ -118,13 +118,13 @@ def test_loaded_skills_ignores_copied_context() -> None:
             id="any-other-none",
         ),
         pytest.param(
-            ["phoenix-cli", "phoenix-graphql"],
+            ["tracer-cli", "tracer-graphql"],
             {"skills_unexpected": "any_other"},
             {"no_unexpected_skills": 1.0},
             id="any-other-allows-interface-skills",
         ),
         pytest.param(
-            ["phoenix-cli", "phoenix-error-analysis"],
+            ["tracer-cli", "tracer-error-analysis"],
             {"skills_unexpected": "any_other"},
             {"no_unexpected_skills": 0.0},
             id="any-other-forbids-workflow-skills",
@@ -150,7 +150,7 @@ def test_skill_scores(
 
 
 def test_verify_writes_skill_scores_and_loaded_skills(tmp_path: Path) -> None:
-    trajectory = _trajectory(("load_skill", {"skill_name": "phoenix-error-analysis"}))
+    trajectory = _trajectory(("load_skill", {"skill_name": "tracer-error-analysis"}))
     (tmp_path / "trajectory.json").write_text(json.dumps(trajectory))
     (tmp_path / "expected.json").write_text(
         json.dumps({"exact": "ok", "skills_unexpected": "any_other"})
@@ -170,4 +170,4 @@ def test_verify_writes_skill_scores_and_loaded_skills(tmp_path: Path) -> None:
     assert scores["no_unexpected_skills"] == 0.0
     assert "expected_skills_loaded" not in scores
     details = json.loads((tmp_path / "details.json").read_text())
-    assert details == {"loaded_skills": ["phoenix-error-analysis"]}
+    assert details == {"loaded_skills": ["tracer-error-analysis"]}

@@ -11,8 +11,8 @@ import {
   TextField,
   Tooltip,
   TooltipTrigger,
-} from "@phoenix/components";
-import { useNotifyError, usePreferencesContext } from "@phoenix/contexts";
+} from "@tracer/components";
+import { useNotifyError, usePreferencesContext } from "@tracer/contexts";
 
 import type { SpanNoteBarAddNoteMutation } from "./__generated__/SpanNoteBarAddNoteMutation.graphql";
 import { useSpanNoteBarOpenRequest } from "./SpanNoteBarContext";

@@ -1,5 +1,5 @@
 /**
- * Storybook tag vocabulary for the Phoenix story set.
+ * Storybook tag vocabulary for the Tracer story set.
  *
  * Three independent axes, plus one flag (`unused`). Every story declares exactly one value from each
  * required axis; both sides are tagged explicitly so that "nobody set this"
@@ -78,7 +78,7 @@ export type ProvenanceTag = (typeof provenance)[keyof typeof provenance];
 export type CompletenessTag = (typeof completeness)[keyof typeof completeness];
 export type ReviewTag = (typeof review)[keyof typeof review];
 export type UsageTag = (typeof usage)[keyof typeof usage];
-export type PhoenixStoryTag =
+export type TracerStoryTag =
   | ProvenanceTag
   | CompletenessTag
   | ReviewTag
@@ -91,7 +91,7 @@ export const TAG_AXES = [
   { name: "review", values: review, required: "always" },
 ] as const;
 
-export const ALL_PHOENIX_TAGS: readonly PhoenixStoryTag[] = [
+export const ALL_TRACER_TAGS: readonly TracerStoryTag[] = [
   ...Object.values(provenance),
   ...Object.values(completeness),
   ...Object.values(review),
@@ -99,7 +99,7 @@ export const ALL_PHOENIX_TAGS: readonly PhoenixStoryTag[] = [
 ];
 
 /**
- * Tags Storybook itself defines. A Phoenix tag must never collide with one,
+ * Tags Storybook itself defines. A Tracer tag must never collide with one,
  * and a story may legitimately carry these alongside its axis tags.
  *
  * @see https://storybook.js.org/docs/writing-stories/tags

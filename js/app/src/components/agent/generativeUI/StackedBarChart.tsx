@@ -3,7 +3,7 @@ import { css } from "@emotion/react";
 import {
   GRAYSCALE_CATEGORICAL_COLORS,
   useGrayscaleCategoricalColors,
-} from "@phoenix/components/chart";
+} from "@tracer/components/chart";
 
 import { ChartFrame } from "./ChartFrame";
 import type { StackedBarDatum } from "./types";

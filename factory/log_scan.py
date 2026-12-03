@@ -35,7 +35,7 @@ TRIAGE_AGENT_LOCK_KEY = "./agents/railway-triage.md"
 TRIAGE_RUBRIC_PATH = FACTORY_DIR / "rubrics" / "railway-triage.md"
 LOKI_QUERY_LIMIT = 5000
 TRIAGE_OUTCOME = (
-    "Every Phoenix server error in the window that a maintainer should fix has exactly one "
+    "Every Tracer server error in the window that a maintainer should fix has exactly one "
     "open issue in {repo}: a comment on the existing issue when one covers it, otherwise a "
     "new issue labeled bug and railway-dev whose title says what the user experiences."
 )
@@ -110,7 +110,7 @@ def start_triage_session(
     # Only maintainer-set values go in the prompt; the agent reads the untrusted log lines
     # itself through the Grafana MCP server.
     kickoff_text = (
-        f"Triage the Phoenix server errors logged between {format_timestamp(window_start)} and "
+        f"Triage the Tracer server errors logged between {format_timestamp(window_start)} and "
         f"{format_timestamp(window_end)} into issues in {repo}. The Loki datasource UID is "
         f"{datasource_uid}. The LogQL that selects server errors is:\n\n{logql}\n\n"
         f"It matched {line_count} lines in the window."

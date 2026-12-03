@@ -193,7 +193,7 @@ const subtextCSS = css`
 `;
 
 const DEFAULT_SUBTEXT =
-  "Ask questions about Phoenix, get help with \n tracing, datasets, evaluations, and more.";
+  "Ask questions about Tracer, get help with \n tracing, datasets, evaluations, and more.";
 
 export function ChatEmptyShaderHero({
   subtext = DEFAULT_SUBTEXT,
@@ -273,7 +273,7 @@ export function ChatEmptyShaderHero({
       </div>
       <div css={copyCSS} className="chat__empty-copy">
         <h2 css={titleCSS} className="chat__empty-title">
-          Meet PXI, your Phoenix assistant
+          Meet PXI, your Tracer assistant
         </h2>
         <p css={subtextCSS} className="chat__empty-subtext">
           {subtext}

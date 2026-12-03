@@ -6,23 +6,23 @@ import {
   useSearchParams,
 } from "react-router";
 
-import { Dialog, Drawer, Flex, TitleWithID } from "@phoenix/components";
+import { Dialog, Drawer, Flex, TitleWithID } from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
+} from "@tracer/components/core/dialog";
 import {
   DRAWER_DEFAULT_MIN_SIZE,
   useDefaultDrawerSize,
-} from "@phoenix/components/core/overlay";
-import { ShareLinkButton } from "@phoenix/components/ShareLinkButton";
-import { SELECTED_SPAN_NODE_ID_PARAM } from "@phoenix/constants/searchParams";
-import { useProjectRootPath } from "@phoenix/hooks/useProjectRootPath";
-import { TraceDetailsPaginator } from "@phoenix/pages/trace/TraceDetailsPaginator";
-import { withSearchParams } from "@phoenix/utils/urlUtils";
+} from "@tracer/components/core/overlay";
+import { ShareLinkButton } from "@tracer/components/ShareLinkButton";
+import { SELECTED_SPAN_NODE_ID_PARAM } from "@tracer/constants/searchParams";
+import { useProjectRootPath } from "@tracer/hooks/useProjectRootPath";
+import { TraceDetailsPaginator } from "@tracer/pages/trace/TraceDetailsPaginator";
+import { withSearchParams } from "@tracer/utils/urlUtils";
 
 import { TraceDetails, TraceDetailsSkeleton } from "./TraceDetails";
 

@@ -1,6 +1,6 @@
 import { css, keyframes } from "@emotion/react";
 
-import { APP_NOTIFICATION_Z_INDEX } from "@phoenix/components/core/zIndex";
+import { APP_NOTIFICATION_Z_INDEX } from "@tracer/components/core/zIndex";
 
 /**
  * How far (in px) each stacked toast peeks out from behind the front toast

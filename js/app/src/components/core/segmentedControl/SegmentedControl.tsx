@@ -4,7 +4,7 @@ import { Children, Fragment, isValidElement, useState } from "react";
 import type { Key } from "react-aria-components";
 import { ToggleButtonGroup as AriaToggleButtonGroup } from "react-aria-components";
 
-import { classNames } from "@phoenix/utils/classNames";
+import { classNames } from "@tracer/utils/classNames";
 
 import { segmentedControlCSS } from "./styles";
 import type { SegmentedControlItemProps, SegmentedControlProps } from "./types";

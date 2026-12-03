@@ -41,7 +41,7 @@ jobs:
               # dependency set, the lockfile and the interpreter pin.
               # packages/* are uv workspace members that get installed
               # from source, but the server never imports them (they are
-              # a re-export bridge for `pip install arize-phoenix`), and
+              # a re-export bridge for `pip install tracer`), and
               # any dependency change they cause shows up in uv.lock.
               - "src/**"
               - "pyproject.toml"
@@ -49,25 +49,25 @@ jobs:
               - ".python-version"
               # The app under test.
               - "js/app/**"
-              # phoenix-client and phoenix-testing regenerate their API
+              # tracer-client and tracer-testing regenerate their API
               # types from this schema in `prebuild`, so it feeds the
               # app's dependency build even though it lives outside js/.
               - "schemas/openapi.json"
               # Only the workspace packages the app actually builds
               # against, i.e. the closure of
-              # `pnpm --filter 'phoenix-ui^...' run build` (see the
+              # `pnpm --filter 'tracer-ui^...' run build` (see the
               # `pretest:e2e` script in js/app/package.json):
-              # phoenix-client and phoenix-evals, plus their transitive
-              # workspace deps phoenix-config, phoenix-otel and
-              # phoenix-testing. phoenix-cli is a downstream consumer of
+              # tracer-client and tracer-evals, plus their transitive
+              # workspace deps tracer-config, tracer-otel and
+              # tracer-testing. tracer-cli is a downstream consumer of
               # the workspace, not an input to the app build, so changes
               # there must not trigger e2e. Add a package here if the app
               # ever starts depending on it.
-              - "js/packages/phoenix-client/**"
-              - "js/packages/phoenix-config/**"
-              - "js/packages/phoenix-evals/**"
-              - "js/packages/phoenix-otel/**"
-              - "js/packages/phoenix-testing/**"
+              - "js/packages/tracer-client/**"
+              - "js/packages/tracer-config/**"
+              - "js/packages/tracer-evals/**"
+              - "js/packages/tracer-otel/**"
+              - "js/packages/tracer-testing/**"
               # Workspace-level config that changes how the app's
               # dependencies are resolved, installed or compiled.
               # .pnpmfile.cjs rewrites resolution via a readPackage hook,
@@ -119,7 +119,7 @@ jobs:
       fail-fast: true
       matrix:
         py: [3.15]
-        # large runners have more disk space, which we need for our in-runner phoenix db
+        # large runners have more disk space, which we need for our in-runner tracer db
         os: [oss-4-core-runner] # re-add macos-latest-large once billing is set
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -169,7 +169,7 @@ jobs:
         if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
         run: uv sync --upgrade --extra container
       # Sandbox providers used by the Playwright suite (Deno for TypeScript
-      # code evaluators, CPython WASM for Python). The Phoenix container image
+      # code evaluators, CPython WASM for Python). The Tracer container image
       # bundles these (see Dockerfile); the e2e runner is bare so we pin the
       # same versions and surface them via the same env-var contract that
       # ensure_wasm_binary() / DenoAdapter consume.
@@ -180,7 +180,7 @@ jobs:
       - name: Pre-download CPython WASM binary
         working-directory: ${{ github.workspace }}
         # URL/filename/sha256 MUST stay in sync with
-        # src/phoenix/server/sandbox/_download.py (_WASM_URL /
+        # src/tracer/server/sandbox/_download.py (_WASM_URL /
         # _WASM_FILENAME / _WASM_SHA256). The sha256 assertion guards
         # against upstream release-asset tampering.
         run: |
@@ -192,7 +192,7 @@ jobs:
           urllib.request.urlretrieve(url, dest); \
           actual = hashlib.sha256(open(dest, 'rb').read()).hexdigest(); \
           (actual == expected) or sys.exit(f'SHA-256 mismatch for {dest}: expected {expected}, got {actual}')"
-          echo "PHOENIX_WASM_BINARY_PATH=${{ github.workspace }}/.cache/wasm/python-3.12.0.wasm" >> "$GITHUB_ENV"
+          echo "TRACER_WASM_BINARY_PATH=${{ github.workspace }}/.cache/wasm/python-3.12.0.wasm" >> "$GITHUB_ENV"
       - name: Run Playwright tests
         run: pnpm test:e2e
       - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0

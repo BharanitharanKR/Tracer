@@ -1,20 +1,20 @@
 import { useCallback, useEffect, useRef } from "react";
 import { Controller, useForm, type ValidateResult } from "react-hook-form";
 
-import { FieldError, Input, Label, Text } from "@phoenix/components";
-import { TextField, type TextFieldProps } from "@phoenix/components/core/field";
-import { IDENTIFIER_DESCRIPTION } from "@phoenix/constants";
+import { FieldError, Input, Label, Text } from "@tracer/components";
+import { TextField, type TextFieldProps } from "@tracer/components/core/field";
+import { IDENTIFIER_DESCRIPTION } from "@tracer/constants";
 import {
   useEvaluatorStore,
   useEvaluatorStoreInstance,
-} from "@phoenix/contexts/EvaluatorContext";
-import { TransformingInputController } from "@phoenix/hooks/useTransformingInput";
-import type { EvaluatorStoreProps } from "@phoenix/store/evaluatorStore";
+} from "@tracer/contexts/EvaluatorContext";
+import { TransformingInputController } from "@tracer/hooks/useTransformingInput";
+import type { EvaluatorStoreProps } from "@tracer/store/evaluatorStore";
 import {
   transformIdentifierInput,
   trimIdentifierSeparators,
   validateIdentifier,
-} from "@phoenix/utils/identifierUtils";
+} from "@tracer/utils/identifierUtils";
 
 /**
  * The field name used by react-hook-form and as the error key in the validation registry.

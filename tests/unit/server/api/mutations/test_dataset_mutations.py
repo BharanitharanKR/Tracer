@@ -11,12 +11,12 @@ from sqlalchemy import func, insert, select
 from starlette.types import ASGIApp
 from strawberry.relay import GlobalID
 
-from phoenix.config import DEFAULT_PROJECT_NAME
-from phoenix.db import models
-from phoenix.server.api import utils as api_utils
-from phoenix.server.api.mutations import dataset_mutations
-from phoenix.server.api.types.DatasetExample import DatasetExample
-from phoenix.server.types import DbSessionFactory
+from tracer.config import DEFAULT_PROJECT_NAME
+from tracer.db import models
+from tracer.server.api import utils as api_utils
+from tracer.server.api.mutations import dataset_mutations
+from tracer.server.api.types.DatasetExample import DatasetExample
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 
@@ -931,7 +931,7 @@ class TestDeleteDatasetExamplesScope:
         # timestamps shifted by that offset, making the assertions fail.
         fake_tz = timezone(timedelta(hours=5))
         before = datetime.now(timezone.utc).replace(microsecond=0)
-        with patch("phoenix.datetime_utils._LOCAL_TIMEZONE", fake_tz):
+        with patch("tracer.datetime_utils._LOCAL_TIMEZONE", fake_tz):
             response = await gql_client.execute(
                 query=self._MUTATION,
                 variables={
@@ -1282,7 +1282,7 @@ async def test_delete_dataset_logs_cleanup_error(
         }
       }
     """
-    with caplog.at_level(logging.ERROR, logger="phoenix.server.api.mutations.dataset_mutations"):
+    with caplog.at_level(logging.ERROR, logger="tracer.server.api.mutations.dataset_mutations"):
         response = await gql_client.execute(
             query=mutation, variables={"datasetId": str(dataset_id)}
         )

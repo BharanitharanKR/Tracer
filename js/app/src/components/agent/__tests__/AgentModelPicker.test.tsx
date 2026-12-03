@@ -3,18 +3,18 @@ import { createRoot, type Root } from "react-dom/client";
 import { userEvent } from "storybook/test";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { installTestMatchMedia } from "@phoenix/__tests__/installTestMatchMedia";
-import { ViewlessKeyboardEvent } from "@phoenix/__tests__/ViewlessKeyboardEvent";
-import type { ModelMenuValue } from "@phoenix/components/generative/ModelMenu";
-import { AgentContext } from "@phoenix/contexts/AgentContext";
-import { PreferencesProvider } from "@phoenix/contexts/PreferencesContext";
-import { ThemeProvider } from "@phoenix/contexts/ThemeContext";
+import { installTestMatchMedia } from "@tracer/__tests__/installTestMatchMedia";
+import { ViewlessKeyboardEvent } from "@tracer/__tests__/ViewlessKeyboardEvent";
+import type { ModelMenuValue } from "@tracer/components/generative/ModelMenu";
+import { AgentContext } from "@tracer/contexts/AgentContext";
+import { PreferencesProvider } from "@tracer/contexts/PreferencesContext";
+import { ThemeProvider } from "@tracer/contexts/ThemeContext";
 import {
   type AgentProps,
   type AgentStore,
   createAgentStore,
-} from "@phoenix/store/agentStore";
-import type { AwsBedrockModelPrefix } from "@phoenix/store/preferencesStore";
+} from "@tracer/store/agentStore";
+import type { AwsBedrockModelPrefix } from "@tracer/store/preferencesStore";
 
 import { AgentModelPicker } from "../AgentModelPicker";
 
@@ -84,9 +84,9 @@ const MODEL_MENU_DATA = {
   },
 };
 
-vi.mock("@phoenix/components/generative/useModelMenuData", async () => ({
+vi.mock("@tracer/components/generative/useModelMenuData", async () => ({
   ...(await vi.importActual<object>(
-    "@phoenix/components/generative/useModelMenuData"
+    "@tracer/components/generative/useModelMenuData"
   )),
   useModelMenuData: () => MODEL_MENU_DATA,
 }));

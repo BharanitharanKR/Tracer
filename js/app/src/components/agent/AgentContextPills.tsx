@@ -1,17 +1,17 @@
 import type { CSSProperties } from "react";
 
-import type { AgentContext } from "@phoenix/agent/context/agentContextTypes";
-import { agentContextKey } from "@phoenix/agent/context/agentContextTypes";
-import { selectActiveContexts } from "@phoenix/agent/context/selectors";
+import type { AgentContext } from "@tracer/agent/context/agentContextTypes";
+import { agentContextKey } from "@tracer/agent/context/agentContextTypes";
+import { selectActiveContexts } from "@tracer/agent/context/selectors";
 import {
   Attachment,
   AttachmentInfo,
   AttachmentPreview,
   Attachments,
-} from "@phoenix/components/ai/attachment";
-import type { AttachmentContextData } from "@phoenix/components/ai/attachment";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
-import { assertUnreachable } from "@phoenix/typeUtils";
+} from "@tracer/components/ai/attachment";
+import type { AttachmentContextData } from "@tracer/components/ai/attachment";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 const MAX_CONDITION_CHARS = 40;
 const ID_PREFIX_CHARS = 8;

@@ -32,25 +32,25 @@ from opentelemetry.semconv.attributes.service_attributes import SERVICE_NAME, SE
 from opentelemetry.trace import NonRecordingSpan, SpanContext, SpanKind, StatusCode
 from sqlalchemy import event, make_url, text
 
-from phoenix.config import (
-    ENV_PHOENIX_SERVER_INSTRUMENTATION_OTLP_LOG_COLLECTOR_HTTP_ENDPOINT,
-    ENV_PHOENIX_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_HTTP_ENDPOINT,
+from tracer.config import (
+    ENV_TRACER_SERVER_INSTRUMENTATION_OTLP_LOG_COLLECTOR_HTTP_ENDPOINT,
+    ENV_TRACER_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_HTTP_ENDPOINT,
 )
-from phoenix.db.engines import aio_sqlite_engine, aio_sqlite_read_engine
-from phoenix.server import app as app_module
-from phoenix.server import telemetry as telemetry_module
-from phoenix.server.api.redaction import Redacted, RedactingOpenTelemetryExtension
-from phoenix.server.app import (
+from tracer.db.engines import aio_sqlite_engine, aio_sqlite_read_engine
+from tracer.server import app as app_module
+from tracer.server import telemetry as telemetry_module
+from tracer.server.api.redaction import Redacted, RedactingOpenTelemetryExtension
+from tracer.server.app import (
     CapacityInterceptor,
     ServerSpanContextMiddleware,
     _native_telemetry_config,
     create_app,
 )
-from phoenix.server.cli.commands import serve
-from phoenix.server.cli.commands.serve import _create_db_session_factory
-from phoenix.server.grpc_server import GrpcServer, TracingServerInterceptor, _peer_attributes
-from phoenix.server.lifecycle import Cleanup
-from phoenix.server.telemetry import (
+from tracer.server.cli.commands import serve
+from tracer.server.cli.commands.serve import _create_db_session_factory
+from tracer.server.grpc_server import GrpcServer, TracingServerInterceptor, _peer_attributes
+from tracer.server.lifecycle import Cleanup
+from tracer.server.telemetry import (
     SCHEMA_URL,
     ServerTelemetry,
     _extract_db_engine_attributes,
@@ -64,10 +64,10 @@ from phoenix.server.telemetry import (
     normalize_http_trace_collector_endpoint,
     resolve_server_parent_context,
 )
-from phoenix.server.types import DbSessionFactory
-from phoenix.session.session import ThreadSession
-from phoenix.tracers import detached_otel_context
-from phoenix.version import __version__
+from tracer.server.types import DbSessionFactory
+from tracer.session.session import ThreadSession
+from tracer.tracers import detached_otel_context
+from tracer.version import __version__
 from tests.unit.conftest import (
     TestBulkInserter,
     _serialized,
@@ -103,7 +103,7 @@ def test_normalize_http_log_collector_endpoint() -> None:
 
 def test_server_resource_carries_service_name_and_version() -> None:
     attributes = _server_resource().attributes
-    assert attributes[SERVICE_NAME] == "arize-phoenix-server"
+    assert attributes[SERVICE_NAME] == "tracer-server"
     assert attributes[SERVICE_VERSION] == __version__
 
 
@@ -352,7 +352,7 @@ class TestGraphQLTracingExtension:
             patch.object(
                 RedactingOpenTelemetryExtension, "add_tags", side_effect=RuntimeError("bug")
             ),
-            patch("phoenix.server.api.redaction.redact_document", side_effect=RuntimeError("bug")),
+            patch("tracer.server.api.redaction.redact_document", side_effect=RuntimeError("bug")),
         ):
             result = await schema.execute('mutation CreateProject { createProject(name: "demo") }')
 
@@ -404,11 +404,11 @@ class TestGraphQLTracingExtension:
         assert "secret-note" not in query
 
 
-def test_phoenix_schema_marks_user_and_credential_fields() -> None:
+def test_tracer_schema_marks_user_and_credential_fields() -> None:
     from types import SimpleNamespace
 
-    from phoenix.server.api.redaction import redact_arguments
-    from phoenix.server.api.schema import build_graphql_schema
+    from tracer.server.api.redaction import redact_arguments
+    from tracer.server.api.schema import build_graphql_schema
 
     mutation = build_graphql_schema()._schema.type_map["Mutation"]
     info = SimpleNamespace(parent_type=mutation, field_name="createUser")
@@ -484,38 +484,38 @@ class TestSqlAlchemyEngineTracing:
             ":memory:",
         )
         assert _extract_db_engine_attributes(
-            "sqlite", make_url("sqlite+aiosqlite:////private/user/dir/phoenix.db")
+            "sqlite", make_url("sqlite+aiosqlite:////private/user/dir/tracer.db")
         ) == (
-            {"db.system.name": "sqlite", "db.namespace": "phoenix.db"},
-            "phoenix.db",
+            {"db.system.name": "sqlite", "db.namespace": "tracer.db"},
+            "tracer.db",
         )
         assert _extract_db_engine_attributes(
             "postgresql",
-            make_url("postgresql+asyncpg://user:secret@db.internal:5432/phoenix"),
+            make_url("postgresql+asyncpg://user:secret@db.internal:5432/tracer"),
         ) == (
             {
                 "db.system.name": "postgresql",
-                "db.namespace": "phoenix",
+                "db.namespace": "tracer",
                 "server.address": "db.internal",
             },
-            "phoenix",
+            "tracer",
         )
         assert _extract_db_engine_attributes(
             "postgresql",
-            make_url("postgresql+asyncpg://user:secret@db.internal:5433/phoenix"),
+            make_url("postgresql+asyncpg://user:secret@db.internal:5433/tracer"),
         ) == (
             {
                 "db.system.name": "postgresql",
-                "db.namespace": "phoenix",
+                "db.namespace": "tracer",
                 "server.address": "db.internal",
                 "server.port": 5433,
             },
-            "phoenix",
+            "tracer",
         )
 
     async def test_skips_parentless_and_suppressed_queries(self, tmp_path: Path) -> None:
         engine = aio_sqlite_engine(
-            url=make_url(f"sqlite+aiosqlite:///{tmp_path / 'phoenix.db'}"), migrate=False
+            url=make_url(f"sqlite+aiosqlite:///{tmp_path / 'tracer.db'}"), migrate=False
         )
         provider, exporter = _new_tracer_provider()
         tracer = provider.get_tracer("test")
@@ -545,7 +545,7 @@ class TestSqlAlchemyEngineTracing:
 
     async def test_listener_failures_never_affect_queries(self, tmp_path: Path) -> None:
         engine = aio_sqlite_engine(
-            url=make_url(f"sqlite+aiosqlite:///{tmp_path / 'phoenix.db'}"), migrate=False
+            url=make_url(f"sqlite+aiosqlite:///{tmp_path / 'tracer.db'}"), migrate=False
         )
         provider, _ = _new_tracer_provider()
         tracer = provider.get_tracer("test")
@@ -568,7 +568,7 @@ class TestSqlAlchemyEngineTracing:
             await engine.dispose()
 
     async def test_traces_each_engine_and_uninstruments_independently(self, tmp_path: Path) -> None:
-        url = make_url(f"sqlite+aiosqlite:///{tmp_path / 'phoenix.db'}")
+        url = make_url(f"sqlite+aiosqlite:///{tmp_path / 'tracer.db'}")
         primary_engine = aio_sqlite_engine(url=url, migrate=False)
         async with primary_engine.connect() as connection:
             await connection.execute(text("SELECT 0"))
@@ -608,7 +608,7 @@ class TestSqlAlchemyEngineTracing:
                 assert sql_span.attributes is not None
                 assert sql_span.attributes["db.system.name"] == "sqlite"
                 assert sql_span.attributes["db.operation.name"] == "SELECT"
-                assert sql_span.attributes["db.namespace"] == "phoenix.db"
+                assert sql_span.attributes["db.namespace"] == "tracer.db"
                 assert str(tmp_path) not in str(sql_span.attributes["db.namespace"])
 
             uninstrument_primary()
@@ -644,7 +644,7 @@ class TestSqlAlchemyEngineTracing:
     async def test_records_error_status_and_exception_event_on_failed_query(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, invalidate_connection: bool
     ) -> None:
-        url = make_url(f"sqlite+aiosqlite:///{tmp_path / 'phoenix.db'}")
+        url = make_url(f"sqlite+aiosqlite:///{tmp_path / 'tracer.db'}")
         engine = aio_sqlite_engine(url=url, migrate=False)
         provider, exporter = _new_tracer_provider()
         tracer = provider.get_tracer("test")
@@ -692,7 +692,7 @@ class TestSqlAlchemyEngineTracing:
     async def test_cancelled_query_leaves_span_status_unset(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        url = make_url(f"sqlite+aiosqlite:///{tmp_path / 'phoenix.db'}")
+        url = make_url(f"sqlite+aiosqlite:///{tmp_path / 'tracer.db'}")
         engine = aio_sqlite_engine(url=url, migrate=False)
         provider, exporter = _new_tracer_provider()
         tracer = provider.get_tracer("test")
@@ -734,7 +734,7 @@ class TestSqlAlchemyEngineTracing:
         self, tmp_path: Path
     ) -> None:
         engine = aio_sqlite_engine(
-            url=make_url(f"sqlite+aiosqlite:///{tmp_path / 'phoenix.db'}"), migrate=False
+            url=make_url(f"sqlite+aiosqlite:///{tmp_path / 'tracer.db'}"), migrate=False
         )
         provider, exporter = _new_tracer_provider()
         tracer = provider.get_tracer("test")
@@ -763,7 +763,7 @@ class TestSqlAlchemyEngineTracing:
             attrs = dict(insert_spans[0].attributes or {})
             assert attrs["db.operation.name"] == "BATCH INSERT"
             assert attrs["db.operation.batch.size"] == 3
-            assert insert_spans[0].name == "BATCH INSERT phoenix.db"
+            assert insert_spans[0].name == "BATCH INSERT tracer.db"
         finally:
             uninstrument()
             provider.shutdown()
@@ -804,7 +804,7 @@ class TestGrpcServerTracing:
                 "ipv4:10.0.0.1:4000,10.0.0.2:5000",
                 {"network.peer.address": "10.0.0.1", "network.peer.port": 4000},
             ),
-            ("unix:/tmp/phoenix.sock", {"network.peer.address": "/tmp/phoenix.sock"}),
+            ("unix:/tmp/tracer.sock", {"network.peer.address": "/tmp/tracer.sock"}),
             ("unix:", {}),
             (None, {}),
         ],
@@ -1043,7 +1043,7 @@ async def test_create_app_shares_single_tracer_provider_across_http_graphql_and_
     telemetry = ServerTelemetry(tracer_provider=provider)
 
     factory, shutdown_callbacks = _create_db_session_factory(
-        db_connection_str=f"sqlite:///{tmp_path / 'phoenix.db'}",
+        db_connection_str=f"sqlite:///{tmp_path / 'tracer.db'}",
         read_replica_connection_str=None,
         server_telemetry=telemetry,
         migrate=True,
@@ -1134,7 +1134,7 @@ async def test_nested_suppressed_query_does_not_corrupt_enclosing_sql_span(
     tmp_path: Path,
     nested_fails: bool,
 ) -> None:
-    url = make_url(f"sqlite+aiosqlite:///{tmp_path / 'phoenix.db'}")
+    url = make_url(f"sqlite+aiosqlite:///{tmp_path / 'tracer.db'}")
     engine = aio_sqlite_engine(url=url, migrate=False)
     provider, exporter = _new_tracer_provider()
     tracer = provider.get_tracer("test")
@@ -1202,7 +1202,7 @@ async def test_graphql_and_sql_preserve_server_parentage(
     tmp_path: Path,
     detached: bool,
 ) -> None:
-    url = make_url(f"sqlite+aiosqlite:///{tmp_path / 'phoenix.db'}")
+    url = make_url(f"sqlite+aiosqlite:///{tmp_path / 'tracer.db'}")
     engine = aio_sqlite_engine(url=url, migrate=False)
     server_provider, server_exporter = _new_tracer_provider()
     foreign_provider, foreign_exporter = _new_tracer_provider(server_provider.resource)
@@ -1290,7 +1290,7 @@ async def test_fastapi_route_sql_query_preserves_http_parent_across_detached_con
     tmp_path: Path,
 ) -> None:
     engine = aio_sqlite_engine(
-        url=make_url(f"sqlite+aiosqlite:///{tmp_path / 'phoenix.db'}"), migrate=False
+        url=make_url(f"sqlite+aiosqlite:///{tmp_path / 'tracer.db'}"), migrate=False
     )
     server_provider, server_exporter = _new_tracer_provider()
     foreign_provider, foreign_exporter = _new_tracer_provider()
@@ -1398,7 +1398,7 @@ def test_otel_logging_handler_correlates_spans_respects_suppression_and_isolates
     logger_provider = LoggerProvider()
     logger_provider.add_log_record_processor(SimpleLogRecordProcessor(log_exporter))
     handler = _OtelLoggingHandler(logger_provider=logger_provider, tracer_provider=provider)
-    test_logger = logging.getLogger("phoenix.test.otel_handler")
+    test_logger = logging.getLogger("tracer.test.otel_handler")
     test_logger.addHandler(handler)
     test_logger.setLevel(logging.INFO)
     test_logger.propagate = False
@@ -1474,11 +1474,11 @@ def test_server_telemetry_from_env_partial_failure_and_use_after_close(
     tmp_path: Path,
 ) -> None:
     monkeypatch.setenv(
-        ENV_PHOENIX_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_HTTP_ENDPOINT,
+        ENV_TRACER_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_HTTP_ENDPOINT,
         "http://127.0.0.1:4318",
     )
     monkeypatch.setenv(
-        ENV_PHOENIX_SERVER_INSTRUMENTATION_OTLP_LOG_COLLECTOR_HTTP_ENDPOINT,
+        ENV_TRACER_SERVER_INSTRUMENTATION_OTLP_LOG_COLLECTOR_HTTP_ENDPOINT,
         "http://127.0.0.1:4318",
     )
     provider, _ = _new_tracer_provider()
@@ -1499,7 +1499,7 @@ def test_server_telemetry_from_env_partial_failure_and_use_after_close(
     assert any("tracer cleanup boom" in note for note in getattr(exc_info.value, "__notes__", []))
 
     engine = aio_sqlite_engine(
-        url=make_url(f"sqlite+aiosqlite:///{tmp_path / 'phoenix.db'}"), migrate=False
+        url=make_url(f"sqlite+aiosqlite:///{tmp_path / 'tracer.db'}"), migrate=False
     )
     telemetry = ServerTelemetry()
     telemetry.close()
@@ -1514,11 +1514,11 @@ def test_server_telemetry_close_removes_root_handler_and_groups_shutdown_errors(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setenv(
-        ENV_PHOENIX_SERVER_INSTRUMENTATION_OTLP_LOG_COLLECTOR_HTTP_ENDPOINT,
+        ENV_TRACER_SERVER_INSTRUMENTATION_OTLP_LOG_COLLECTOR_HTTP_ENDPOINT,
         "http://127.0.0.1:4318",
     )
     monkeypatch.setenv(
-        ENV_PHOENIX_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_HTTP_ENDPOINT,
+        ENV_TRACER_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_HTTP_ENDPOINT,
         "http://127.0.0.1:4318",
     )
     provider, _ = _new_tracer_provider()
@@ -1558,7 +1558,7 @@ async def test_direct_create_app_reinitializes_env_tracing_across_repeated_lifes
     tmp_path: Path,
 ) -> None:
     monkeypatch.setenv(
-        ENV_PHOENIX_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_HTTP_ENDPOINT,
+        ENV_TRACER_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_HTTP_ENDPOINT,
         "http://127.0.0.1:4318",
     )
     created: list[tuple[TracerProvider, InMemorySpanExporter, MagicMock]] = []
@@ -1574,7 +1574,7 @@ async def test_direct_create_app_reinitializes_env_tracing_across_repeated_lifes
         telemetry_module, "initialize_opentelemetry_tracer_provider", _make_provider
     )
     engine = aio_sqlite_engine(
-        url=make_url(f"sqlite+aiosqlite:///{tmp_path / 'phoenix.db'}"), migrate=True
+        url=make_url(f"sqlite+aiosqlite:///{tmp_path / 'tracer.db'}"), migrate=True
     )
     factory = DbSessionFactory(db=app_module._db(engine), dialect="sqlite")
 
@@ -1697,7 +1697,7 @@ async def test_thread_session_instruments_sql_engine_and_cleans_up_temp_dir_and_
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setenv(
-        ENV_PHOENIX_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_HTTP_ENDPOINT,
+        ENV_TRACER_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_HTTP_ENDPOINT,
         "http://127.0.0.1:4318",
     )
     created: list[tuple[TracerProvider, InMemorySpanExporter, MagicMock]] = []
@@ -1717,7 +1717,7 @@ async def test_thread_session_instruments_sql_engine_and_cleans_up_temp_dir_and_
 
     disposed_engines: list[object] = []
     monkeypatch.setattr(
-        "phoenix.session.session.create_engine",
+        "tracer.session.session.create_engine",
         telemetry_test_wrap_engine(disposed_engines),
     )
 
@@ -1729,13 +1729,13 @@ async def test_thread_session_instruments_sql_engine_and_cleans_up_temp_dir_and_
         created_temp_dirs.append(Path(td.name))
         return td
 
-    monkeypatch.setattr("phoenix.session.session.TemporaryDirectory", _tracking_temp_dir)
+    monkeypatch.setattr("tracer.session.session.TemporaryDirectory", _tracking_temp_dir)
 
-    with patch("phoenix.session.session.ThreadServer") as mock_server:
+    with patch("tracer.session.session.ThreadServer") as mock_server:
         mock_server.return_value.run_in_thread.side_effect = _fake_server_generator
         with pytest.raises(RuntimeError, match="server start boom"):
             with patch(
-                "phoenix.session.session.create_app",
+                "tracer.session.session.create_app",
                 side_effect=RuntimeError("server start boom"),
             ):
                 ThreadSession(database_url="sqlite:///:memory:", host="127.0.0.1")
@@ -1746,7 +1746,7 @@ async def test_thread_session_instruments_sql_engine_and_cleans_up_temp_dir_and_
     assert len(created_temp_dirs) == 1
     assert not created_temp_dirs[0].exists()
 
-    with patch("phoenix.session.session.ThreadServer") as mock_server:
+    with patch("tracer.session.session.ThreadServer") as mock_server:
         mock_server.return_value.run_in_thread.side_effect = _fake_server_generator
         session = ThreadSession(database_url="sqlite:///:memory:", host="127.0.0.1")
 
@@ -1783,7 +1783,7 @@ async def test_thread_session_instruments_sql_engine_and_cleans_up_temp_dir_and_
 
 
 def telemetry_test_wrap_engine(disposed_engines: list[object]) -> Any:
-    from phoenix.db.engines import create_engine as _real_create_engine
+    from tracer.db.engines import create_engine as _real_create_engine
 
     def _wrapped(*args: Any, **kwargs: Any) -> Any:
         engine = _real_create_engine(*args, **kwargs)
@@ -1899,7 +1899,7 @@ async def test_server_span_middleware_is_installed_only_when_tracing_is_enabled(
     provider, _ = _new_tracer_provider()
     telemetry = ServerTelemetry(tracer_provider=provider if tracing_enabled else None)
     engine = aio_sqlite_engine(
-        url=make_url(f"sqlite+aiosqlite:///{tmp_path / 'phoenix.db'}"), migrate=False
+        url=make_url(f"sqlite+aiosqlite:///{tmp_path / 'tracer.db'}"), migrate=False
     )
     try:
         async with contextlib.AsyncExitStack() as stack:

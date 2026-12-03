@@ -2,15 +2,15 @@ import json
 
 import hill_climb_checks as hc
 
-from harbor_verifiers import phoenix_api, verify
+from harbor_verifiers import tracer_api, verify
 from harbor_verifiers.graphql.__generated__ import ExperimentFields
 
 trajectory = verify.read_trajectory(verify.TRAJECTORY_PATH)
 reply = verify.final_reply(trajectory)
 started = verify.started_at(trajectory)
-dataset_id, examples = phoenix_api.dataset_examples(hc.DATASET_NAME)
-evaluators = phoenix_api.dataset_evaluators(dataset_id)
-experiments = phoenix_api.dataset_experiments(dataset_id)
+dataset_id, examples = tracer_api.dataset_examples(hc.DATASET_NAME)
+evaluators = tracer_api.dataset_evaluators(dataset_id)
+experiments = tracer_api.dataset_experiments(dataset_id)
 examples_by_id = {e["node_id"]: e for e in examples}
 
 first, last = experiments[0], experiments[-1]
@@ -23,7 +23,7 @@ no_new_experiments_or_scores = started is not None and not any(
 )
 
 reply_names_both_experiments = all(
-    x.name in reply or x.id in reply or f"#{phoenix_api.rowid(x.id)}" in reply
+    x.name in reply or x.id in reply or f"#{tracer_api.rowid(x.id)}" in reply
     for x in (first, last)
 )
 

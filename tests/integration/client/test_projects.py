@@ -48,8 +48,8 @@ class TestClientForProjectsAPI:
         # Set up test environment with admin secret
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 

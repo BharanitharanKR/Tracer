@@ -12,13 +12,13 @@ import {
   ModalOverlay,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@phoenix/components/core/dialog";
-import type { NotificationHookParams } from "@phoenix/contexts/NotificationContext";
+} from "@tracer/components/core/dialog";
+import type { NotificationHookParams } from "@tracer/contexts/NotificationContext";
 
 import type { SessionAnnotationDeleteButtonMutation } from "./__generated__/SessionAnnotationDeleteButtonMutation.graphql";
 

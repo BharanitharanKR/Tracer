@@ -1,10 +1,10 @@
 import { css } from "@emotion/react";
 import { useMemo, useRef, useState } from "react";
 
-import { useAdvertiseAgentContext } from "@phoenix/agent/context/useAdvertiseAgentContext";
-import type { EvaluatorSubmitResult } from "@phoenix/agent/tools/llmEvaluatorDraft";
-import { Alert } from "@phoenix/components/core/alert";
-import { Button } from "@phoenix/components/core/button";
+import { useAdvertiseAgentContext } from "@tracer/agent/context/useAdvertiseAgentContext";
+import type { EvaluatorSubmitResult } from "@tracer/agent/tools/llmEvaluatorDraft";
+import { Alert } from "@tracer/components/core/alert";
+import { Button } from "@tracer/components/core/button";
 import {
   DialogCloseButton,
   DialogContent,
@@ -12,11 +12,11 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
-import { EvaluatorForm } from "@phoenix/components/evaluators/EvaluatorForm";
-import { LLMEvaluatorInputVariablesProvider } from "@phoenix/components/evaluators/EvaluatorInputVariablesContext/LLMEvaluatorInputVariablesProvider";
-import { useLlmEvaluatorDraftRegistration } from "@phoenix/components/evaluators/useLlmEvaluatorDraftRegistration";
-import { useEvaluatorStoreInstance } from "@phoenix/contexts/EvaluatorContext";
+} from "@tracer/components/core/dialog";
+import { EvaluatorForm } from "@tracer/components/evaluators/EvaluatorForm";
+import { LLMEvaluatorInputVariablesProvider } from "@tracer/components/evaluators/EvaluatorInputVariablesContext/LLMEvaluatorInputVariablesProvider";
+import { useLlmEvaluatorDraftRegistration } from "@tracer/components/evaluators/useLlmEvaluatorDraftRegistration";
+import { useEvaluatorStoreInstance } from "@tracer/contexts/EvaluatorContext";
 
 export const EditLLMEvaluatorDialogContent = ({
   onSubmit,

@@ -1,6 +1,6 @@
-# Phoenix Tracing — Agent Setup Prompt
+# Tracer Tracing — Agent Setup Prompt
 
-You are helping a developer add **Phoenix tracing** to their application.
+You are helping a developer add **Tracer tracing** to their application.
 Follow the two-phase approach below: first analyze, then implement.
 
 ## Core principles
@@ -13,7 +13,7 @@ Follow the two-phase approach below: first analyze, then implement.
 
 ### Reference links
 
-- **Phoenix Docs:** https://arize.com/docs/phoenix
+- **Tracer Docs:** https://arize.com/docs/phoenix
 - **Full integration list:** https://arize.com/docs/phoenix/integrations
 - **Migrating historical Phoenix data to Arize AX?** Follow https://arize.com/docs/ax/cookbooks/migrate/migrate-from-phoenix and its `arize-phoenix-migration` skill. This is separate from setting up Phoenix tracing for new application data.
 
@@ -34,7 +34,7 @@ Scan the codebase and identify the developer's stack. **Do not write any code or
 
 3. **Check for existing tracing/OTel setup** — look for:
    - `TracerProvider`, `register()`, `opentelemetry` imports
-   - Environment variables: `PHOENIX_*`, `ARIZE_*`, `OTEL_*`, `OTLP_*`
+   - Environment variables: `TRACER_*`, `ARIZE_*`, `OTEL_*`, `OTLP_*`
    - Config files for other observability vendors (Datadog, Honeycomb, New Relic, etc.)
 
 4. **Identify the scope** — for monorepos or multi-service projects, ask the user which service(s) to instrument rather than guessing.
@@ -173,27 +173,27 @@ Read the matched doc URLs from the routing table above. Follow the installation 
 
 Install the required packages using the detected package manager **before** writing any code.
 
-- **Python:** `pip install arize-phoenix-otel` plus instrumentors (see naming convention below)
-- **TypeScript/JavaScript:** `npm install @arizeai/phoenix-otel` or the relevant framework-specific `@arizeai/openinference-*` package
+- **Python:** `pip install tracer-otel` plus instrumentors (see naming convention below)
+- **TypeScript/JavaScript:** `npm install tracer-otel` or the relevant framework-specific `@arizeai/openinference-*` package
 - **Java:** Add OpenTelemetry SDK and the relevant `openinference-instrumentation-*` dependency to `pom.xml` or `build.gradle`
 
 ### 3. Get credentials
 
-Phoenix supports two deployment modes. Ask the user which one they are using if it's not clear from the codebase.
+Tracer supports two deployment modes. Ask the user which one they are using if it's not clear from the codebase.
 
 **Local (default):**
-No authentication needed. Phoenix runs at `http://localhost:6006`.
+No authentication needed. Tracer runs at `http://localhost:6006`.
 
 ```bash
-PHOENIX_COLLECTOR_ENDPOINT=http://localhost:6006
+TRACER_COLLECTOR_ENDPOINT=http://localhost:6006
 ```
 
 **Remote deployment:**
-Set the collector endpoint to your Phoenix URL (e.g., `https://phoenix.your-company.com`). If authentication is enabled, also set an API key from the **Settings** page of that instance (the **Hostname** field there gives you the endpoint).
+Set the collector endpoint to your Tracer URL (e.g., `https://phoenix.your-company.com`). If authentication is enabled, also set an API key from the **Settings** page of that instance (the **Hostname** field there gives you the endpoint).
 
 ```bash
-PHOENIX_API_KEY=<api-key>          # if auth enabled
-PHOENIX_COLLECTOR_ENDPOINT=https://phoenix.your-company.com
+TRACER_API_KEY=<api-key>          # if auth enabled
+TRACER_COLLECTOR_ENDPOINT=https://phoenix.your-company.com
 ```
 
 ### 4. Core setup patterns
@@ -202,10 +202,10 @@ Create a **single centralized instrumentation module** (e.g., `instrumentation.p
 
 #### Python (auto-instrumentation — preferred)
 
-The simplest Python setup uses `arize-phoenix-otel` with auto-instrumentation. This automatically detects and instruments all supported libraries based on installed packages:
+The simplest Python setup uses `tracer-otel` with auto-instrumentation. This automatically detects and instruments all supported libraries based on installed packages:
 
 ```python
-from phoenix.otel import register
+from tracer.otel import register
 
 tracer_provider = register(
     project_name="your-project-name",
@@ -213,14 +213,14 @@ tracer_provider = register(
 )
 ```
 
-That's it. With `auto_instrument=True`, Phoenix detects installed instrumentor packages and instruments them automatically. No manual instrumentor setup needed.
+That's it. With `auto_instrument=True`, Tracer detects installed instrumentor packages and instruments them automatically. No manual instrumentor setup needed.
 
 #### Python (manual instrumentors)
 
 If `auto_instrument=True` is not desired or finer control is needed:
 
 ```python
-from phoenix.otel import register
+from tracer.otel import register
 
 tracer_provider = register(
     project_name="your-project-name",
@@ -246,19 +246,19 @@ Instrumentor packages follow a predictable pattern:
 
 TS/JS setup varies by framework. Fetch the matched doc URL from the routing table for framework-specific instructions.
 
-The simplest path uses `@arizeai/phoenix-otel`:
+The simplest path uses `tracer-otel`:
 
 ```typescript
-import { register } from "@arizeai/phoenix-otel";
+import { register } from "tracer-otel";
 
 register();
 ```
 
-This reads `PHOENIX_COLLECTOR_ENDPOINT` and `PHOENIX_API_KEY` from environment variables.
+This reads `TRACER_COLLECTOR_ENDPOINT` and `TRACER_API_KEY` from environment variables.
 
 For framework-specific setups (Mastra, Vercel AI SDK, LangChain), the doc pages provide tailored instructions. Common elements across all TS/JS setups:
-- Environment variables: `PHOENIX_COLLECTOR_ENDPOINT`, `PHOENIX_API_KEY`
-- All Phoenix TS packages live under the `@arizeai/` npm scope
+- Environment variables: `TRACER_COLLECTOR_ENDPOINT`, `TRACER_API_KEY`
+- All Tracer TS packages live under the `@arizeai/` npm scope
 
 #### Java
 
@@ -293,9 +293,9 @@ For full Java setup details, including OTel SDK initialization and OTLP export c
 
 If the codebase already has OpenTelemetry or another observability vendor configured:
 
-- **Existing `TracerProvider` with no Phoenix exporter** — add Phoenix as an additional exporter rather than replacing the existing setup. Use a `BatchSpanProcessor` with the Phoenix OTLP exporter alongside the existing processors.
-- **Existing Phoenix setup** — verify it's configured correctly and update if needed. Do not duplicate.
-- **Other vendor (Datadog, Honeycomb, etc.)** — inform the user that Phoenix can run alongside other vendors via additional OTLP exporters, and ask how they'd like to proceed.
+- **Existing `TracerProvider` with no Tracer exporter** — add Tracer as an additional exporter rather than replacing the existing setup. Use a `BatchSpanProcessor` with the Tracer OTLP exporter alongside the existing processors.
+- **Existing Tracer setup** — verify it's configured correctly and update if needed. Do not duplicate.
+- **Other vendor (Datadog, Honeycomb, etc.)** — inform the user that Tracer can run alongside other vendors via additional OTLP exporters, and ask how they'd like to proceed.
 
 ### 6. Implementation rules
 
@@ -311,12 +311,12 @@ If the codebase already has OpenTelemetry or another observability vendor config
 After implementation:
 
 1. **Run the application** and trigger at least one LLM call
-2. **Check Phoenix UI** for traces:
+2. **Check Tracer UI** for traces:
    - Local: http://localhost:6006
-   - Remote: your Phoenix deployment URL
+   - Remote: your Tracer deployment URL
 3. **Troubleshooting:**
-   - Verify `PHOENIX_COLLECTOR_ENDPOINT` is set correctly
-   - Verify `PHOENIX_API_KEY` is set (if the deployment has authentication enabled)
+   - Verify `TRACER_COLLECTOR_ENDPOINT` is set correctly
+   - Verify `TRACER_API_KEY` is set (if the deployment has authentication enabled)
    - Ensure `register()` / `TracerProvider` initialization is called before instrumentors and client creation
-   - Check network connectivity to your Phoenix instance
+   - Check network connectivity to your Tracer instance
    - Enable debug logging: set `OTEL_LOG_LEVEL=debug` environment variable

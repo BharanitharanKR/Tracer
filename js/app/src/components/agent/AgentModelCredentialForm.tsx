@@ -2,11 +2,11 @@ import { css } from "@emotion/react";
 import { useId, useState } from "react";
 import { graphql, useLazyLoadQuery } from "react-relay";
 
-import { Button, Flex, Icon, Icons, Text } from "@phoenix/components";
-import type { ModelMenuValue } from "@phoenix/components/generative";
-import { ProviderServerCredentialsPanel } from "@phoenix/components/generative";
-import { getDefaultCredentialChainSource } from "@phoenix/components/generative/modelProviderUtils";
-import { useIsAdminOrAuthDisabled } from "@phoenix/contexts/ViewerContext";
+import { Button, Flex, Icon, Icons, Text } from "@tracer/components";
+import type { ModelMenuValue } from "@tracer/components/generative";
+import { ProviderServerCredentialsPanel } from "@tracer/components/generative";
+import { getDefaultCredentialChainSource } from "@tracer/components/generative/modelProviderUtils";
+import { useIsAdminOrAuthDisabled } from "@tracer/contexts/ViewerContext";
 
 import type { AgentModelCredentialFormQuery } from "./__generated__/AgentModelCredentialFormQuery.graphql";
 import {
@@ -153,7 +153,7 @@ export function AgentModelCredentialForm({
 
 /**
  * A non-blocking note for a provider that may authenticate without
- * credentials in Phoenix, with the credential form collapsed for admins.
+ * credentials in Tracer, with the credential form collapsed for admins.
  */
 function AgentModelAmbientCredentialNote({
   isAdmin,
@@ -182,7 +182,7 @@ function AgentModelAmbientCredentialNote({
           <Icon color="info" svg={<Icons.Info />} />
           <Flex direction="column" gap="size-50">
             <Text weight="heavy">
-              {provider.name} credentials aren&apos;t configured in Phoenix
+              {provider.name} credentials aren&apos;t configured in Tracer
             </Text>
             <Text size="XS" color="text-700">
               {modelName} will only work if the server environment supplies

@@ -6,7 +6,7 @@ import {
   usePreferencesContext,
 } from "../PreferencesContext";
 
-const PREFERENCES_STORAGE_KEY = "arize-phoenix-preferences";
+const PREFERENCES_STORAGE_KEY = "tracer-preferences";
 
 let container: HTMLDivElement;
 let root: Root;

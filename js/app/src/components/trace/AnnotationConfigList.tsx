@@ -19,17 +19,17 @@ import {
   Text,
   Token,
   useFilter,
-} from "@phoenix/components";
-import { AnnotationColorSwatch } from "@phoenix/components/annotation";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
-import { SearchIcon } from "@phoenix/components/core/field";
-import type { AnnotationConfigListAddAnnotationConfigToProjectMutation } from "@phoenix/components/trace/__generated__/AnnotationConfigListAddAnnotationConfigToProjectMutation.graphql";
-import type { AnnotationConfigListAssociateAnnotationConfigWithProjectMutation } from "@phoenix/components/trace/__generated__/AnnotationConfigListAssociateAnnotationConfigWithProjectMutation.graphql";
-import type { AnnotationConfigListProjectAnnotationConfigFragment$key } from "@phoenix/components/trace/__generated__/AnnotationConfigListProjectAnnotationConfigFragment.graphql";
-import type { AnnotationConfigListQuery } from "@phoenix/components/trace/__generated__/AnnotationConfigListQuery.graphql";
-import type { AnnotationConfigListRemoveAnnotationConfigFromProjectMutation } from "@phoenix/components/trace/__generated__/AnnotationConfigListRemoveAnnotationConfigFromProjectMutation.graphql";
-import type { AnnotationConfigListRemoveAnnotationConfigFromProjectOnlyMutation } from "@phoenix/components/trace/__generated__/AnnotationConfigListRemoveAnnotationConfigFromProjectOnlyMutation.graphql";
-import { useViewer } from "@phoenix/contexts/ViewerContext";
+} from "@tracer/components";
+import { AnnotationColorSwatch } from "@tracer/components/annotation";
+import { CompactEmptyState } from "@tracer/components/core/empty";
+import { SearchIcon } from "@tracer/components/core/field";
+import type { AnnotationConfigListAddAnnotationConfigToProjectMutation } from "@tracer/components/trace/__generated__/AnnotationConfigListAddAnnotationConfigToProjectMutation.graphql";
+import type { AnnotationConfigListAssociateAnnotationConfigWithProjectMutation } from "@tracer/components/trace/__generated__/AnnotationConfigListAssociateAnnotationConfigWithProjectMutation.graphql";
+import type { AnnotationConfigListProjectAnnotationConfigFragment$key } from "@tracer/components/trace/__generated__/AnnotationConfigListProjectAnnotationConfigFragment.graphql";
+import type { AnnotationConfigListQuery } from "@tracer/components/trace/__generated__/AnnotationConfigListQuery.graphql";
+import type { AnnotationConfigListRemoveAnnotationConfigFromProjectMutation } from "@tracer/components/trace/__generated__/AnnotationConfigListRemoveAnnotationConfigFromProjectMutation.graphql";
+import type { AnnotationConfigListRemoveAnnotationConfigFromProjectOnlyMutation } from "@tracer/components/trace/__generated__/AnnotationConfigListRemoveAnnotationConfigFromProjectOnlyMutation.graphql";
+import { useViewer } from "@tracer/contexts/ViewerContext";
 
 export function AnnotationConfigList(props: {
   projectId: string;

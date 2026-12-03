@@ -1,5 +1,5 @@
-import type { AnnotationConfig } from "@phoenix/components/annotation";
-import { costFormatter } from "@phoenix/utils/numberFormatUtils";
+import type { AnnotationConfig } from "@tracer/components/annotation";
+import { costFormatter } from "@tracer/utils/numberFormatUtils";
 
 import type { ExperimentRunMetricsSource } from "../experimentDeltaUtils";
 import {

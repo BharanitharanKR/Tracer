@@ -8,7 +8,7 @@ import {
 
 const metadata = {
   label: "Settings",
-  description: "Configure Phoenix settings.",
+  description: "Configure Tracer settings.",
 };
 
 const appRouteObjects: RouteObject[] = [
@@ -39,7 +39,7 @@ const appRouteObjects: RouteObject[] = [
           agentRoute: {
             label: "Projects",
             description:
-              "Browse Phoenix projects and open project-specific observability views.",
+              "Browse Tracer projects and open project-specific observability views.",
           },
         },
         children: [

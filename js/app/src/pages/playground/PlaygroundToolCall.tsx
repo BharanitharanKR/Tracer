@@ -1,11 +1,11 @@
 import { css } from "@emotion/react";
 import { useMemo } from "react";
 
-import { Text } from "@phoenix/components";
-import type { LlmProviderToolCall } from "@phoenix/schemas/toolCallSchemas";
-import { detectToolCallProvider } from "@phoenix/schemas/toolCallSchemas";
-import { assertUnreachable, isStringKeyedObject } from "@phoenix/typeUtils";
-import { safelyParseJSON } from "@phoenix/utils/jsonUtils";
+import { Text } from "@tracer/components";
+import type { LlmProviderToolCall } from "@tracer/schemas/toolCallSchemas";
+import { detectToolCallProvider } from "@tracer/schemas/toolCallSchemas";
+import { assertUnreachable, isStringKeyedObject } from "@tracer/typeUtils";
+import { safelyParseJSON } from "@tracer/utils/jsonUtils";
 
 /**
  * A partial tool call, the result of streaming a tool call back to the client

@@ -9,24 +9,24 @@ import {
   Loading,
   MenuContainer,
   MenuTrigger,
-} from "@phoenix/components";
-import { MetricsChartSelector } from "@phoenix/components/chart";
-import { useDatasetContext } from "@phoenix/contexts/DatasetContext";
+} from "@tracer/components";
+import { MetricsChartSelector } from "@tracer/components/chart";
+import { useDatasetContext } from "@tracer/contexts/DatasetContext";
 import {
   type ExperimentMetricChartKey,
   getExperimentAnnotationMetricChartKey,
   getExperimentAnnotationName,
-} from "@phoenix/pages/dataset/constants";
+} from "@tracer/pages/dataset/constants";
 import {
   EXPERIMENT_METRIC_CHARTS,
   getExperimentMetricChartDescription,
   getExperimentMetricCharts,
-} from "@phoenix/pages/dataset/metrics/chartCatalog";
+} from "@tracer/pages/dataset/metrics/chartCatalog";
 import {
   type ExperimentSelection,
   RECENT_EXPERIMENT_SELECTION,
-} from "@phoenix/pages/dataset/metrics/types";
-import { useExperimentAnnotationMetricNames } from "@phoenix/pages/dataset/metrics/useExperimentAnnotationMetricNames";
+} from "@tracer/pages/dataset/metrics/types";
+import { useExperimentAnnotationMetricNames } from "@tracer/pages/dataset/metrics/useExperimentAnnotationMetricNames";
 
 /**
  * The "Charts" button that opens an experiment metric chart selector menu.

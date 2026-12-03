@@ -1,0 +1,43 @@
+---
+title: "04.16.2026 Azure Managed Identity for PostgreSQL"
+description: "Connect Tracer to Azure Database for PostgreSQL using managed identity — no static passwords required."
+---
+
+**Available in tracer 14.8.0+**
+
+Tracer now supports Microsoft Entra managed-identity authentication when connecting to Azure Database for PostgreSQL (Flexible Server). Set two environment variables and install the `azure` extra — Tracer handles token acquisition and refresh automatically on every new database connection.
+
+## Setup
+
+Install the `azure` extra to pull in `azure-identity` and `aiohttp`:
+
+```bash
+pip install 'tracer[azure]'
+```
+
+Set the required environment variables:
+
+```bash
+TRACER_POSTGRES_USE_AZURE_MANAGED_IDENTITY=true
+TRACER_SQL_DATABASE_URL=postgresql+asyncpg://<user>@<host>/<db>
+```
+
+`TRACER_POSTGRES_AZURE_SCOPE` defaults to `https://ossrdbms-aad.database.windows.net/.default`. Override it only if you are running in a sovereign cloud such as Azure US Government:
+
+```bash
+TRACER_POSTGRES_AZURE_SCOPE=https://ossrdbms-aad.database.usgovcloudapi.net/.default
+```
+
+## Notes
+
+- **Mutual exclusion** — `TRACER_POSTGRES_USE_AZURE_MANAGED_IDENTITY` and `TRACER_POSTGRES_USE_AWS_IAM_AUTH` cannot both be `true`; Tracer raises a `ValueError` at startup if both are set.
+- **`TRACER_POSTGRES_AWS_IAM_TOKEN_LIFETIME_SECONDS` is deprecated** — the env var is now silently ignored with a startup warning. Connection pool hygiene is managed internally.
+
+<CardGroup cols={2}>
+  <Card title="Using Azure Managed Identity" icon="microsoft" href="/docs/tracer/self-hosting/configuration/using-azure-managed-identity">
+    Full setup guide for Azure managed-identity PostgreSQL connections.
+  </Card>
+  <Card title="Amazon Aurora (AWS IAM)" icon="aws" href="/docs/tracer/self-hosting/configuration/using-amazon-aurora">
+    Configure AWS RDS IAM authentication for PostgreSQL.
+  </Card>
+</CardGroup>

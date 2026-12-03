@@ -1,5 +1,5 @@
 name: 🐛 Bug Report
-description: Help us improve Phoenix by reporting a bug
+description: Help us improve Tracer by reporting a bug
 title: "[BUG]: "
 labels: ["bug", "triage"]
 projects: ["Arize-ai/42"]
@@ -7,17 +7,17 @@ body:
   - type: dropdown
     id: hosting
     attributes:
-      label: Where do you use Phoenix
+      label: Where do you use Tracer
       options:
         - Self-hosted
-        - Phoenix Cloud
+        - Tracer Cloud
       default: 0
   - type: input
     id: version
     attributes:
-      label: What version of Phoenix are you using?
+      label: What version of Tracer are you using?
       placeholder: e.g. 11.1.0
-      description: The version is visible by hovering over the Phoenix logo in the top left
+      description: The version is visible by hovering over the Tracer logo in the top left
     validations:
       required: false
   - type: textarea

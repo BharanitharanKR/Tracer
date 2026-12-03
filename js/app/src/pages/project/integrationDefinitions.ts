@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { ProgrammingLanguage } from "@phoenix/types/code";
+import type { ProgrammingLanguage } from "@tracer/types/code";
 
 export type EnvVar = { name: string; value: string };
 

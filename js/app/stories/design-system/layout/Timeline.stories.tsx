@@ -1,6 +1,6 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 
-import { Text, Timeline, TimelineItem } from "@phoenix/components";
+import { Text, Timeline, TimelineItem } from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

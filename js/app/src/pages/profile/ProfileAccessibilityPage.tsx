@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 
-import { Card, Switch, Text, View } from "@phoenix/components";
-import { usePreferencesContext } from "@phoenix/contexts/PreferencesContext";
+import { Card, Switch, Text, View } from "@tracer/components";
+import { usePreferencesContext } from "@tracer/contexts/PreferencesContext";
 
 const settingRowCSS = css`
   border: 1px solid var(--global-border-color-default);
@@ -49,7 +49,7 @@ export function ProfileAccessibilityPage() {
               <Text weight="heavy">Native scrollbars</Text>
               <Text color="text-500" size="S">
                 Use your browser and operating system&apos;s default scrollbar
-                appearance instead of Phoenix&apos;s minimal style.
+                appearance instead of Tracer&apos;s minimal style.
               </Text>
             </span>
           </Switch>

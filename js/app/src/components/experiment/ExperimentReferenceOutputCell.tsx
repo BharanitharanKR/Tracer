@@ -1,10 +1,10 @@
 import { css } from "@emotion/react";
 
-import { ExpandableContent, Flex, Text } from "@phoenix/components";
-import { DynamicContent } from "@phoenix/components/DynamicContent";
-import { MarkdownBlock } from "@phoenix/components/markdown";
-import { CellTop } from "@phoenix/components/table";
-import { useExtractedOutputContent } from "@phoenix/hooks/useExtractedOutputContent";
+import { ExpandableContent, Flex, Text } from "@tracer/components";
+import { DynamicContent } from "@tracer/components/DynamicContent";
+import { MarkdownBlock } from "@tracer/components/markdown";
+import { CellTop } from "@tracer/components/table";
+import { useExtractedOutputContent } from "@tracer/hooks/useExtractedOutputContent";
 
 const contentCSS = css`
   flex: none;

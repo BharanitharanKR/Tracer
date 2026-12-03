@@ -1,9 +1,9 @@
 import { z } from "zod";
 
-import type { ModelMenuValue } from "@phoenix/components/generative/ModelMenu";
-import { AGENT_MODEL_CONFIG_STORAGE_BASE_KEY } from "@phoenix/constants/storageConstants";
-import { modelProviderSchema } from "@phoenix/utils/generativeUtils";
-import { scopeStorageKeyToBasename } from "@phoenix/utils/storageUtils";
+import type { ModelMenuValue } from "@tracer/components/generative/ModelMenu";
+import { AGENT_MODEL_CONFIG_STORAGE_BASE_KEY } from "@tracer/constants/storageConstants";
+import { modelProviderSchema } from "@tracer/utils/generativeUtils";
+import { scopeStorageKeyToBasename } from "@tracer/utils/storageUtils";
 
 /**
  * Resolves the agent model-config key, scoped to the deployment's root path

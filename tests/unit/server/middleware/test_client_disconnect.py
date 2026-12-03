@@ -3,7 +3,7 @@ from starlette.requests import Request
 from starlette.responses import PlainTextResponse, Response
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from phoenix.server.middleware.client_disconnect import ClientDisconnectMiddleware
+from tracer.server.middleware.client_disconnect import ClientDisconnectMiddleware
 
 
 class _PassThrough(BaseHTTPMiddleware):

@@ -2,7 +2,7 @@
     <a target="_blank" href="https://phoenix.arize.com" style="background:none">
         <picture>
             <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arize-ai/phoenix/main/assets/brand/arize-phoenix-banner-dark.svg">
-            <img alt="phoenix banner" src="https://raw.githubusercontent.com/Arize-ai/phoenix/main/assets/brand/arize-phoenix-banner-light.svg" width="100%">
+            <img alt="tracer banner" src="https://raw.githubusercontent.com/Arize-ai/phoenix/main/assets/brand/arize-phoenix-banner-light.svg" width="100%">
         </picture>
     </a>
     <br/>
@@ -40,13 +40,13 @@
     <a target="_blank" href="https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server">
         <img src="https://badge.mcpx.dev?status=on" title="MCP Enabled"/>
     </a>
-    <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=phoenix&config=eyJ1cmwiOiJodHRwOi8vbG9jYWxob3N0OjYwMDYvbWNwIn0%3D"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Arize Phoenix MCP server to Cursor" height=20 /></a>
+    <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=tracer&config=eyJ1cmwiOiJodHRwOi8vbG9jYWxob3N0OjYwMDYvbWNwIn0%3D"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Tracer MCP server to Cursor" height=20 /></a>
     <img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=8e8e8b34-7900-43fa-a38f-1f070bd48c64&page=README.he.md" />
 </p>
 
 <p align="center">
     <a target="_blank" href="https://github.com/Arize-ai/phoenix/stargazers">
-        <img alt="Star Arize Phoenix on GitHub" src="https://img.shields.io/github/stars/Arize-ai/phoenix?style=social&label=Star%20on%20GitHub" />
+        <img alt="Star Tracer on GitHub" src="https://img.shields.io/github/stars/Arize-ai/phoenix?style=social&label=Star%20on%20GitHub" />
     </a>
 </p>
 
@@ -64,16 +64,16 @@ Arize Phoenix היא פלטפורמת ה-AI observability בקוד פתוח של
 - [**_ניסויים (Experiments)_**](https://arize.com/docs/phoenix/datasets-and-experiments/overview-datasets#experiments) - מעקב אחר שינויים ב-prompts, במודלי LLM ובאחזור, והערכתם.
 - [**_Playground_**](https://arize.com/docs/phoenix/prompt-engineering/overview-prompts)- אופטימיזציה של prompts, השוואת מודלים, כוונון פרמטרים והרצה חוזרת של קריאות LLM שתועדו ב-trace.
 - [**_ניהול Prompts_**](https://arize.com/docs/phoenix/prompt-engineering/overview-prompts/prompt-management)- ניהול ובדיקה של שינויים ב-prompts באופן שיטתי באמצעות בקרת גרסאות, תיוג וניסויים.
-- [**_PXI (Phoenix Intelligence)_**](https://arize.com/docs/phoenix/pxi) - סוכן הנדסת AI המובנה ב-Phoenix לניפוי באגים ב-traces, לשיפור איטרטיבי של prompts ולניווט במוצר.
-- [**_שרת MCP מרוחק_**](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server) - חברו את Claude Code, Cursor ולקוחות MCP אחרים ישירות לנקודת הקצה `/mcp` של מופע ה-Phoenix שלכם כדי לשאול על traces, מערכי נתונים, ניסויים ועוד.
+- [**_PXI (Tracer Intelligence)_**](https://arize.com/docs/phoenix/pxi) - סוכן הנדסת AI המובנה ב-Tracer לניפוי באגים ב-traces, לשיפור איטרטיבי של prompts ולניווט במוצר.
+- [**_שרת MCP מרוחק_**](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server) - חברו את Claude Code, Cursor ולקוחות MCP אחרים ישירות לנקודת הקצה `/mcp` של מופע ה-Tracer שלכם כדי לשאול על traces, מערכי נתונים, ניסויים ועוד.
 
 <p align="center">
     <video src="https://storage.googleapis.com/arize-phoenix-assets/assets/videos/tracing_realtime.mp4" controls muted loop playsinline width="800"></video>
 </p>
 
-Phoenix אינה תלויה בספק או בשפה, ומציעה תמיכה מובנית ב-frameworks פופולריים ([OpenAI Agents SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai-agents-sdk), [Claude Agent SDK](https://arize.com/docs/phoenix/integrations/python/claude-agent-sdk), [LangGraph](https://arize.com/docs/phoenix/tracing/integrations-tracing/langchain), [Vercel AI SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/vercel-ai-sdk), [Mastra](https://arize.com/docs/phoenix/integrations/typescript/mastra), [CrewAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/crewai), [LlamaIndex](https://arize.com/docs/phoenix/tracing/integrations-tracing/llamaindex), [DSPy](https://arize.com/docs/phoenix/tracing/integrations-tracing/dspy)) ובספקי LLM ([OpenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai), [Anthropic](https://arize.com/docs/phoenix/tracing/integrations-tracing/anthropic), [Google GenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/google-genai), [Google ADK](https://arize.com/docs/phoenix/integrations/llm-providers/google-gen-ai/google-adk-tracing), [AWS Bedrock](https://arize.com/docs/phoenix/tracing/integrations-tracing/bedrock), [OpenRouter](https://arize.com/docs/phoenix/integrations/python/openrouter), [LiteLLM](https://arize.com/docs/phoenix/tracing/integrations-tracing/litellm) ועוד). לפרטים על אינסטרומנטציה אוטומטית, עיינו בפרויקט [OpenInference](https://github.com/Arize-ai/openinference).
+Tracer אינה תלויה בספק או בשפה, ומציעה תמיכה מובנית ב-frameworks פופולריים ([OpenAI Agents SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai-agents-sdk), [Claude Agent SDK](https://arize.com/docs/phoenix/integrations/python/claude-agent-sdk), [LangGraph](https://arize.com/docs/phoenix/tracing/integrations-tracing/langchain), [Vercel AI SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/vercel-ai-sdk), [Mastra](https://arize.com/docs/phoenix/integrations/typescript/mastra), [CrewAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/crewai), [LlamaIndex](https://arize.com/docs/phoenix/tracing/integrations-tracing/llamaindex), [DSPy](https://arize.com/docs/phoenix/tracing/integrations-tracing/dspy)) ובספקי LLM ([OpenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai), [Anthropic](https://arize.com/docs/phoenix/tracing/integrations-tracing/anthropic), [Google GenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/google-genai), [Google ADK](https://arize.com/docs/phoenix/integrations/llm-providers/google-gen-ai/google-adk-tracing), [AWS Bedrock](https://arize.com/docs/phoenix/tracing/integrations-tracing/bedrock), [OpenRouter](https://arize.com/docs/phoenix/integrations/python/openrouter), [LiteLLM](https://arize.com/docs/phoenix/tracing/integrations-tracing/litellm) ועוד). לפרטים על אינסטרומנטציה אוטומטית, עיינו בפרויקט [OpenInference](https://github.com/Arize-ai/openinference).
 
-Phoenix רצה כמעט בכל מקום, כולל המחשב המקומי שלכם, פריסה בקונטיינר או בענן. ראו [סביבות](https://arize.com/docs/phoenix/self-hosting) להסבר מפורט על כל אפשרות, או קפצו ישירות אל [המדריך המהיר ל-Tracing](https://arize.com/docs/phoenix/get-started/get-started-tracing).
+Tracer רצה כמעט בכל מקום, כולל המחשב המקומי שלכם, פריסה בקונטיינר או בענן. ראו [סביבות](https://arize.com/docs/phoenix/self-hosting) להסבר מפורט על כל אפשרות, או קפצו ישירות אל [המדריך המהיר ל-Tracing](https://arize.com/docs/phoenix/get-started/get-started-tracing).
 
 > [!NOTE]
 > Phoenix היא בקוד פתוח ובאירוח עצמי. עבור פלטפורמה מנוהלת, Arize מציעה את [Arize AX](https://arize.com/products/ax/?utm_source=github&utm_medium=community&utm_campaign=px-to-ax&utm_content=readme-he) — אותה אינסטרומנטציה של OpenTelemetry/OpenInference עובדת עם שתיהן. ראו את [ההשוואה המלאה](https://arize.com/docs/phoenix/resources/frequently-asked-questions/what-is-the-difference-between-phoenix-and-arize).
@@ -92,17 +92,17 @@ Phoenix רצה כמעט בכל מקום, כולל המחשב המקומי שלכ
 
 ## הרצה מקומית
 
-התקינו את Phoenix באמצעות `pip` או `conda` וקבלו Phoenix עם פונקציונליות מלאה. לכל אפשרויות ההתקנה והאירוח, ראו את [מדריך ההתקנה](https://arize.com/docs/phoenix).
+התקינו את Tracer באמצעות `pip` או `conda` וקבלו Tracer עם פונקציונליות מלאה. לכל אפשרויות ההתקנה והאירוח, ראו את [מדריך ההתקנה](https://arize.com/docs/phoenix).
 
 ```shell
-pip install arize-phoenix
-phoenix serve
+pip install tracer
+tracer serve
 ```
 
 או הריצו אותה ללא התקנה באמצעות [`uvx`](https://docs.astral.sh/uv/):
 
 ```shell
-uvx arize-phoenix serve
+uvx tracer serve
 ```
 
 ## Tracing לאפליקציה שלכם
@@ -110,15 +110,15 @@ uvx arize-phoenix serve
 הדרך המהירה ביותר לשלוח traces היא לתת ל[סוכן הקוד](https://arize.com/docs/phoenix/integrations/developer-tools/coding-agents) שלכם (Claude Code, Codex, Cursor ואחרים) לבצע אינסטרומנטציה לאפליקציה. מתיקיית הפרויקט שלכם, הריצו:
 
 ```shell
-npx @arizeai/phoenix-cli setup
-# או, כאשר Phoenix מותקנת: px setup
+npx tracer-cli setup
+# או, כאשר Tracer מותקנת: px setup
 ```
 
 ההגדרה מזהה את ה-framework ואת ספק ה-LLM שלכם, מתקינה את האינסטרומנטציה המתאימה של [OpenInference](https://github.com/Arize-ai/openinference) ומחברת את ייצוא ה-traces. מעדיפים לחבר זאת בקוד? ראו את [תיעוד ה-Tracing](https://arize.com/docs/phoenix/tracing/llm-traces).
 
 ## פריסה
 
-תמונות הקונטיינר של Phoenix זמינות דרך [Docker Hub](https://hub.docker.com/r/arizephoenix/phoenix) וניתן לפרוס אותן באמצעות Docker או Kubernetes דרך [Helm chart](https://github.com/Arize-ai/phoenix/tree/main/helm).
+תמונות הקונטיינר של Tracer זמינות דרך [Docker Hub](https://hub.docker.com/r/arizephoenix/phoenix) וניתן לפרוס אותן באמצעות Docker או Kubernetes דרך [Helm chart](https://github.com/Arize-ai/phoenix/tree/main/helm).
 
 עבור Docker Compose, Kubernetes/Helm ואפשרויות פריסה נוספות, ראו את [תיעוד האירוח העצמי](https://arize.com/docs/phoenix/self-hosting).
 
@@ -135,32 +135,32 @@ npx @arizeai/phoenix-cli setup
 </p>
 
 > [!NOTE]
-> הכפתור של Google Cloud בונה את Phoenix מקוד המקור ב-Cloud Shell במקום לפרוס את תמונת ה-Docker Hub הבנויה מראש. התבנית של Azure מגישה HTTP רגיל (Azure Container Instances אינו מסיים TLS) — הציבו לפניה TLS proxy כגון Application Gateway לפני שימוש בסביבת ייצור.
+> הכפתור של Google Cloud בונה את Tracer מקוד המקור ב-Cloud Shell במקום לפרוס את תמונת ה-Docker Hub הבנויה מראש. התבנית של Azure מגישה HTTP רגיל (Azure Container Instances אינו מסיים TLS) — הציבו לפניה TLS proxy כגון Application Gateway לפני שימוש בסביבת ייצור.
 
 ## חבילות
 
-החבילה `arize-phoenix` כוללת את כל פלטפורמת Phoenix. עם זאת, אם כבר פרסתם את פלטפורמת Phoenix, קיימות תת-חבילות Python וחבילות TypeScript קלות משקל שניתן להשתמש בהן יחד עם הפלטפורמה.
+החבילה `tracer` כוללת את כל פלטפורמת Tracer. עם זאת, אם כבר פרסתם את פלטפורמת Tracer, קיימות תת-חבילות Python וחבילות TypeScript קלות משקל שניתן להשתמש בהן יחד עם הפלטפורמה.
 
 ### תת-חבילות Python
 
 | חבילה | גרסה ותיעוד | תיאור |
 | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| [arize-phoenix-otel](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-otel) | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-otel)](https://pypi.org/project/arize-phoenix-otel/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/otel/en/latest/index.html) | מספקת מעטפת קלת משקל סביב הפרימיטיבים של OpenTelemetry עם ברירות מחדל המותאמות ל-Phoenix |
-| [arize-phoenix-client](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-client) | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-client)](https://pypi.org/project/arize-phoenix-client/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/client/en/latest/index.html) | לקוח קל משקל לעבודה מול שרת Phoenix דרך ממשק ה-REST מסוג OpenAPI שלו |
-| [arize-phoenix-evals](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-evals) | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-evals)](https://pypi.org/project/arize-phoenix-evals/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/evals/en/latest/index.html) | כלים להערכת אפליקציות LLM, כולל רלוונטיות של RAG, רלוונטיות של תשובות ועוד |
+| [tracer-otel](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-otel) | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-otel)](https://pypi.org/project/arize-phoenix-otel/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/otel/en/latest/index.html) | מספקת מעטפת קלת משקל סביב הפרימיטיבים של OpenTelemetry עם ברירות מחדל המותאמות ל-Tracer |
+| [tracer-client](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-client) | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-client)](https://pypi.org/project/arize-phoenix-client/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/client/en/latest/index.html) | לקוח קל משקל לעבודה מול שרת Tracer דרך ממשק ה-REST מסוג OpenAPI שלו |
+| [tracer-evals](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-evals) | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-evals)](https://pypi.org/project/arize-phoenix-evals/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/evals/en/latest/index.html) | כלים להערכת אפליקציות LLM, כולל רלוונטיות של RAG, רלוונטיות של תשובות ועוד |
 
 ### תת-חבילות TypeScript
 
 | חבילה | גרסה ותיעוד | תיאור |
 | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| [@arizeai/phoenix-otel](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-otel) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-otel)](https://www.npmjs.com/package/@arizeai/phoenix-otel) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/) | מספקת מעטפת קלת משקל סביב הפרימיטיבים של OpenTelemetry עם ברירות מחדל המותאמות ל-Phoenix |
-| [@arizeai/phoenix-client](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-client) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-client)](https://www.npmjs.com/package/@arizeai/phoenix-client) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/) | לקוח עבור ה-API של Arize Phoenix |
-| [@arizeai/phoenix-evals](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-evals) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-evals)](https://www.npmjs.com/package/@arizeai/phoenix-evals) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/) | ספריית הערכה ב-TypeScript לאפליקציות LLM (גרסת אלפא) |
-| [@arizeai/phoenix-cli](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-cli) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-cli)](https://www.npmjs.com/package/@arizeai/phoenix-cli) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli) | CLI לאחזור traces, מערכי נתונים וניסויים לשימוש עם Claude Code, Cursor וסוכני קוד אחרים |
+| [tracer-otel](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-otel) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-otel)](https://www.npmjs.com/package/@arizeai/phoenix-otel) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/) | מספקת מעטפת קלת משקל סביב הפרימיטיבים של OpenTelemetry עם ברירות מחדל המותאמות ל-Tracer |
+| [tracer-client](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-client) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-client)](https://www.npmjs.com/package/@arizeai/phoenix-client) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/) | לקוח עבור ה-API של Tracer |
+| [tracer-evals](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-evals) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-evals)](https://www.npmjs.com/package/@arizeai/phoenix-evals) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/) | ספריית הערכה ב-TypeScript לאפליקציות LLM (גרסת אלפא) |
+| [tracer-cli](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-cli) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-cli)](https://www.npmjs.com/package/@arizeai/phoenix-cli) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli) | CLI לאחזור traces, מערכי נתונים וניסויים לשימוש עם Claude Code, Cursor וסוכני קוד אחרים |
 
 ## אינטגרציות Tracing
 
-Phoenix בנויה על גבי OpenTelemetry ואינה תלויה בספק, בשפה או ב-framework. לפרטים על אינטגרציות tracing ואפליקציות לדוגמה, ראו את פרויקט [OpenInference](https://github.com/Arize-ai/openinference) ואת [תיעוד האינטגרציות](https://arize.com/docs/phoenix/integrations).
+Tracer בנויה על גבי OpenTelemetry ואינה תלויה בספק, בשפה או ב-framework. לפרטים על אינטגרציות tracing ואפליקציות לדוגמה, ראו את פרויקט [OpenInference](https://github.com/Arize-ai/openinference) ואת [תיעוד האינטגרציות](https://arize.com/docs/phoenix/integrations).
 
 **אינטגרציות Python**
 | | אינטגרציה | חבילה | גרסה |
@@ -264,7 +264,7 @@ Phoenix בנויה על גבי OpenTelemetry ואינה תלויה בספק, ב�
 
 ## ארגזי חול (Sandboxes)
 
-הריצו את [מעריכי הקוד](https://arize.com/docs/phoenix/evaluation/server-evals/code-evaluators) של Phoenix אצל ספקי sandbox מתארחים לבידוד ברמת הקרנל ולהתקנת תלויות בזמן ריצה.
+הריצו את [מעריכי הקוד](https://arize.com/docs/phoenix/evaluation/server-evals/code-evaluators) של Tracer אצל ספקי sandbox מתארחים לבידוד ברמת הקרנל ולהתקנת תלויות בזמן ריצה.
 
 | אינטגרציה | תיאור | תיעוד |
 | --------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -276,19 +276,19 @@ Phoenix בנויה על גבי OpenTelemetry ואינה תלויה בספק, ב�
 
 ## לבני אדם ולסוכני קוד
 
-Phoenix נבנתה כדי שגם אנשים וגם סוכני קוד מבוססי AI יוכלו להפעיל אותה. שלושה ממשקים מאפשרים לסוכנים (Claude Code, Codex, Cursor ואחרים) לעבוד עם ה-traces, מערכי הנתונים והניסויים שלכם:
+Tracer נבנתה כדי שגם אנשים וגם סוכני קוד מבוססי AI יוכלו להפעיל אותה. שלושה ממשקים מאפשרים לסוכנים (Claude Code, Codex, Cursor ואחרים) לעבוד עם ה-traces, מערכי הנתונים והניסויים שלכם:
 
-- **[CLI](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli)** — `npx @arizeai/phoenix-cli` מאחזר traces, מערכי נתונים וניסויים ומבצע אינסטרומנטציה לאפליקציה שלכם (`setup`), כך שסוכן יכול לשלוף הקשר ולפעול לפיו מהטרמינל.
-- **[Skills](https://docs.anthropic.com/en/docs/claude-code/skills)** — [`skills/`](../../skills/) אורז תהליכי עבודה שמלמדים סוכנים כיצד לנפות באגים, להעריך ולבצע tracing עם Phoenix.
-- **[שרת MCP מרוחק](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server)** — חברו כל לקוח MCP לנקודת הקצה `/mcp` של המופע שלכם כדי לשאול את Phoenix ישירות.
+- **[CLI](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli)** — `npx tracer-cli` מאחזר traces, מערכי נתונים וניסויים ומבצע אינסטרומנטציה לאפליקציה שלכם (`setup`), כך שסוכן יכול לשלוף הקשר ולפעול לפיו מהטרמינל.
+- **[Skills](https://docs.anthropic.com/en/docs/claude-code/skills)** — [`skills/`](../../skills/) אורז תהליכי עבודה שמלמדים סוכנים כיצד לנפות באגים, להעריך ולבצע tracing עם Tracer.
+- **[שרת MCP מרוחק](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server)** — חברו כל לקוח MCP לנקודת הקצה `/mcp` של המופע שלכם כדי לשאול את Tracer ישירות.
 
 ראו את [התיעוד לסוכני קוד](https://arize.com/docs/phoenix/integrations/developer-tools/coding-agents) להגדרה ולשימוש.
 
 | Skill | תיאור |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| [phoenix-cli](../../skills/phoenix-cli/) | ניפוי באגים באפליקציות LLM באמצעות Phoenix CLI — אחזור traces, ניתוח שגיאות, סקירת ניסויים ושאילתות מול ה-GraphQL API |
-| [phoenix-evals](../../skills/phoenix-evals/) | בנייה והרצה של מעריכים לאפליקציות AI/LLM באמצעות Phoenix |
-| [phoenix-tracing](../../skills/phoenix-tracing/) | מוסכמות סמנטיות ואינסטרומנטציה של OpenInference לביצוע tracing לאפליקציות LLM |
+| [tracer-cli](../../skills/tracer-cli/) | ניפוי באגים באפליקציות LLM באמצעות Tracer CLI — אחזור traces, ניתוח שגיאות, סקירת ניסויים ושאילתות מול ה-GraphQL API |
+| [tracer-evals](../../skills/tracer-evals/) | בנייה והרצה של מעריכים לאפליקציות AI/LLM באמצעות Tracer |
+| [tracer-tracing](../../skills/tracer-tracing/) | מוסכמות סמנטיות ואינסטרומנטציה של OpenInference לביצוע tracing לאפליקציות LLM |
 
 ## אבטחה ופרטיות
 
@@ -296,9 +296,9 @@ Phoenix נבנתה כדי שגם אנשים וגם סוכני קוד מבוסס�
 
 ### טלמטריה
 
-כברירת מחדל, Phoenix אוספת נתוני אנליטיקה בסיסיים של שימוש באתר (למשל, צפיות בדפים ואינטראקציות בממשק) כדי לעזור לנו להבין כיצד נעשה שימוש ב-Phoenix ולשפר את המוצר. **אף פעם לא נאספים נתוני ה-traces שלכם, תוצאות הערכה או מידע רגיש כלשהו.**
+כברירת מחדל, Tracer אוספת נתוני אנליטיקה בסיסיים של שימוש באתר (למשל, צפיות בדפים ואינטראקציות בממשק) כדי לעזור לנו להבין כיצד נעשה שימוש ב-Tracer ולשפר את המוצר. **אף פעם לא נאספים נתוני ה-traces שלכם, תוצאות הערכה או מידע רגיש כלשהו.**
 
-ניתן לבטל את הטלמטריה על ידי הגדרת משתנה הסביבה: `PHOENIX_TELEMETRY_ENABLED=false`
+ניתן לבטל את הטלמטריה על ידי הגדרת משתנה הסביבה: `TRACER_TELEMETRY_ENABLED=false`
 
 ## קהילה
 
@@ -326,7 +326,7 @@ Copyright 2025 Arize AI, Inc. כל הזכויות שמורות.
 
 ## Star History
 
-Phoenix is fully open source and built in the open. If it helps you, please [⭐ star the repo](https://github.com/Arize-ai/phoenix) to support the project.
+Tracer is fully open source and built in the open. If it helps you, please [⭐ star the repo](https://github.com/Arize-ai/phoenix) to support the project.
 
 <a href="https://www.star-history.com/?repos=arize-ai%2Fphoenix&type=date&legend=top-left">
  <picture>

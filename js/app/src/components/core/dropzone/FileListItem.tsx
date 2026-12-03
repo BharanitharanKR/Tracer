@@ -1,8 +1,8 @@
-import { IconButton } from "@phoenix/components/core/button";
-import { Icon } from "@phoenix/components/core/icon";
-import { Close, File } from "@phoenix/components/core/icon/Icons";
-import { ProgressBar } from "@phoenix/components/core/progress";
-import { storageSizeFormatter } from "@phoenix/utils/storageSizeFormatUtils";
+import { IconButton } from "@tracer/components/core/button";
+import { Icon } from "@tracer/components/core/icon";
+import { Close, File } from "@tracer/components/core/icon/Icons";
+import { ProgressBar } from "@tracer/components/core/progress";
+import { storageSizeFormatter } from "@tracer/utils/storageSizeFormatUtils";
 
 import type { FileListItemProps, FileWithProgress } from "./types";
 

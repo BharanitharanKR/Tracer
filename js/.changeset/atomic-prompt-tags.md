@@ -1,5 +1,5 @@
 ---
-"@arizeai/phoenix-client": patch
+"tracer-client": patch
 ---
 
 Add the optional `tags` field to the generated prompt creation API types.

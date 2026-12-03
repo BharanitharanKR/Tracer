@@ -1,11 +1,11 @@
 import { LangChainInstrumentation } from "@arizeai/openinference-instrumentation-langchain";
-import { register } from "@arizeai/phoenix-otel";
+import { register } from "tracer-otel";
 import * as CallbackManagerModule from "@langchain/core/callbacks/manager";
 
 import "dotenv/config";
 
 const provider = register({
-  projectName: process.env.PHOENIX_PROJECT_NAME ?? "langchain-travel-agent",
+  projectName: process.env.TRACER_PROJECT_NAME ?? "langchain-travel-agent",
 });
 
 const lcInstrumentation = new LangChainInstrumentation();

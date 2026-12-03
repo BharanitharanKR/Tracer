@@ -11,10 +11,10 @@ from tools import initialize_tool_llm
 SYSTEM_MESSAGE_FOR_AGENT_WORKFLOW = "You are an AI Python coding assistant specializing in code generation, execution, and analysis. Your expertise lies in generating Python code snippets tailored to user requests, ensuring the generated code meets the user's needs effectively. You will only execute code after receiving explicit approval from the user to ensure safety and compliance. Additionally, you are skilled at validating outputs for accuracy and debugging errors when necessary. You also analyze code for readability, focusing on PEP-8 compliance, structure, and documentation"
 
 
-def initialize_agent(phoenix_key, project_name, openai_key, user_session_id, phoenix_endpoint_v1):
-    os.environ["PHOENIX_API_KEY"] = phoenix_key
+def initialize_agent(tracer_key, project_name, openai_key, user_session_id, tracer_endpoint_v1):
+    os.environ["TRACER_API_KEY"] = tracer_key
     os.environ["OPENAI_API_KEY"] = openai_key
-    endpoint = phoenix_endpoint_v1 or "http://localhost:6006"
+    endpoint = tracer_endpoint_v1 or "http://localhost:6006"
     if endpoint and not endpoint.endswith("/v1/traces"):
         endpoint = endpoint.rstrip("/") + "/v1/traces"
     agent_tracer = initialize_instrumentor(project_name, endpoint)
@@ -89,17 +89,17 @@ with gr.Blocks() as demo:
             output_message = gr.Markdown(
                 "### Status: <span style='color: red;'> Not Connected</span>"
             )
-            phoenix_input = gr.Textbox(
-                label="Phoenix API Key (Only required for Phoenix Cloud)", type="password"
+            tracer_input = gr.Textbox(
+                label="Tracer API Key (Only required for Tracer Cloud)", type="password"
             )
             project_input = gr.Textbox(label="Project Name", value="Copilot Agent")
             openai_input = gr.Textbox(label="OpenAI API Key", type="password")
-            phoenix_endpoint = gr.Textbox(label="Phoenix Endpoint")
+            tracer_endpoint = gr.Textbox(label="Tracer Endpoint")
             set_button = gr.Button("Set API Keys & Initialize")
 
             set_button.click(
                 fn=initialize_agent,
-                inputs=[phoenix_input, project_input, openai_input, session_id, phoenix_endpoint],
+                inputs=[tracer_input, project_input, openai_input, session_id, tracer_endpoint],
                 outputs=[agent, agent_llm, tracer, openai_tool_model, session_id, output_message],
             )
 

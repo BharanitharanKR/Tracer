@@ -3,7 +3,7 @@ import { Suspense, useRef } from "react";
 import { Group, Panel, useDefaultLayout } from "react-resizable-panels";
 import { Outlet, useLoaderData } from "react-router";
 
-import { Counter, Flex, Icon, Icons, Loading } from "@phoenix/components";
+import { Counter, Flex, Icon, Icons, Loading } from "@tracer/components";
 import {
   AgentChatPanel,
   AgentChatTopNavButton,
@@ -11,7 +11,7 @@ import {
   ASSISTANT_RAIL_PANEL_ID,
   FloatingAgentChatPanel,
   useAssistantAgentEnabled,
-} from "@phoenix/components/agent";
+} from "@tracer/components/agent";
 import {
   DrawerPlane,
   OverlayFrameProvider,
@@ -19,9 +19,9 @@ import {
   ViewportModalPlane,
   viewportModalInteractionExemptProps,
   ViewportPortal,
-} from "@phoenix/components/core/overlay";
-import { ToastRegion } from "@phoenix/components/core/toast/ToastRegion";
-import { APP_FLOATING_Z_INDEX } from "@phoenix/components/core/zIndex";
+} from "@tracer/components/core/overlay";
+import { ToastRegion } from "@tracer/components/core/toast/ToastRegion";
+import { APP_FLOATING_Z_INDEX } from "@tracer/components/core/zIndex";
 import {
   AccountMenu,
   Brand,
@@ -37,10 +37,10 @@ import {
   TopNavbar,
   useResponsiveSideNav,
   VersionUpdateNotice,
-} from "@phoenix/components/nav";
-import { GlobalSearch } from "@phoenix/components/search";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
-import { useOwnedPreloadedQuery } from "@phoenix/hooks";
+} from "@tracer/components/nav";
+import { GlobalSearch } from "@tracer/components/search";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
+import { useOwnedPreloadedQuery } from "@tracer/hooks";
 
 import type { layoutLoaderQuery } from "./__generated__/layoutLoaderQuery.graphql";
 import type { LayoutLoaderData } from "./layoutLoader";

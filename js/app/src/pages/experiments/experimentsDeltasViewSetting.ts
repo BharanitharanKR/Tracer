@@ -1,5 +1,5 @@
-import type { TableViewSetting } from "@phoenix/components/table";
-import { useDatasetContext } from "@phoenix/contexts/DatasetContext";
+import type { TableViewSetting } from "@tracer/components/table";
+import { useDatasetContext } from "@tracer/contexts/DatasetContext";
 
 /**
  * The experiments table's view setting that shows or hides the deltas against

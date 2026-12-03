@@ -1,7 +1,7 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 
-import type { CheckboxProps } from "@phoenix/components";
-import { Checkbox, Flex } from "@phoenix/components";
+import type { CheckboxProps } from "@tracer/components";
+import { Checkbox, Flex } from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

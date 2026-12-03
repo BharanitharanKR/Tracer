@@ -10,11 +10,11 @@ import {
   MenuTrigger,
   Popover,
   Text,
-} from "@phoenix/components";
-import { EditBuiltInDatasetEvaluatorSlideover } from "@phoenix/components/dataset/EditBuiltInDatasetEvaluatorSlideover";
-import { EditCodeDatasetEvaluatorSlideover } from "@phoenix/components/dataset/EditCodeDatasetEvaluatorSlideover";
-import { EditLLMDatasetEvaluatorSlideover } from "@phoenix/components/dataset/EditLLMDatasetEvaluatorSlideover";
-import { StopPropagation } from "@phoenix/components/StopPropagation";
+} from "@tracer/components";
+import { EditBuiltInDatasetEvaluatorSlideover } from "@tracer/components/dataset/EditBuiltInDatasetEvaluatorSlideover";
+import { EditCodeDatasetEvaluatorSlideover } from "@tracer/components/dataset/EditCodeDatasetEvaluatorSlideover";
+import { EditLLMDatasetEvaluatorSlideover } from "@tracer/components/dataset/EditLLMDatasetEvaluatorSlideover";
+import { StopPropagation } from "@tracer/components/StopPropagation";
 
 import { DeleteDatasetEvaluatorDialog } from "./DeleteDatasetEvaluatorDialog";
 

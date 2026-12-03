@@ -1,9 +1,9 @@
 services:
-  phoenix:
+  tracer:
     environment:
-      - PHOENIX_DISABLE_BASIC_AUTH=false
+      - TRACER_DISABLE_BASIC_AUTH=false
     labels:
-      - "phoenix.auth.mode=basic-auth"
-      - "phoenix.auth.basic=enabled"
-      - "phoenix.auth.client_type=basic"
+      - "tracer.auth.mode=basic-auth"
+      - "tracer.auth.basic=enabled"
+      - "tracer.auth.client_type=basic"
 

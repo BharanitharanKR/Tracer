@@ -1,11 +1,11 @@
-import { getBrowserBuiltInModel } from "@phoenix/components/generative/browserAI";
+import { getBrowserBuiltInModel } from "@tracer/components/generative/browserAI";
 import {
   DEFAULT_MODEL_NAME,
   DEFAULT_MODEL_PROVIDER,
-} from "@phoenix/constants/generativeConstants";
+} from "@tracer/constants/generativeConstants";
 
 /**
- * A model served through the Phoenix server's OpenAI-compatible
+ * A model served through the Tracer server's OpenAI-compatible
  * `/v1/chat/completions` proxy, which resolves provider credentials on the
  * server (secret store first, environment second) — no keys in the browser.
  * Either a built-in provider or a stored custom provider record.
@@ -32,7 +32,7 @@ export type AIQueryServerModelConfig =
  * - `browser` runs entirely on-device via Browser AI — the browser's
  *   built-in model (Chrome / Edge Prompt API). No credentials and no
  *   network round trip.
- * - `server` calls the chosen provider through the Phoenix server's
+ * - `server` calls the chosen provider through the Tracer server's
  *   OpenAI-compatible proxy using credentials configured on the server.
  */
 export type AIQueryModelConfig = { kind: "browser" } | AIQueryServerModelConfig;

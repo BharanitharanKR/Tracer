@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
 
-import { Flex, Icon, Icons, Token } from "@phoenix/components";
+import { Flex, Icon, Icons, Token } from "@tracer/components";
 
 import {
   type AnnotationFilterDefinition,

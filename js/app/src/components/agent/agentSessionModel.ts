@@ -3,9 +3,9 @@ import { useMemo } from "react";
 import { graphql, readInlineData } from "react-relay";
 import { createOperationDescriptor, getRequest } from "relay-runtime";
 
-import type { AgentModelSelection } from "@phoenix/agent/chat/buildAgentChatRequestBody";
-import { getDefaultInvocationConfig } from "@phoenix/pages/playground/providerAdapters";
-import type { ModelConfig } from "@phoenix/store/playground/types";
+import type { AgentModelSelection } from "@tracer/agent/chat/buildAgentChatRequestBody";
+import { getDefaultInvocationConfig } from "@tracer/pages/playground/providerAdapters";
+import type { ModelConfig } from "@tracer/store/playground/types";
 
 import { getProviderKeyForGenerativeModelSDK } from "../generative/modelProviderUtils";
 import type { CustomProviderInfo } from "../generative/useModelMenuData";

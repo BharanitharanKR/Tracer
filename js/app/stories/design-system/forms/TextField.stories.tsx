@@ -1,11 +1,11 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 
-import type { TextFieldProps } from "@phoenix/components";
-import { FieldError, Input, Label, Text, TextField } from "@phoenix/components";
+import type { TextFieldProps } from "@tracer/components";
+import { FieldError, Input, Label, Text, TextField } from "@tracer/components";
 import {
   FieldDangerIcon,
   FieldSuccessIcon,
-} from "@phoenix/components/core/field";
+} from "@tracer/components/core/field";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

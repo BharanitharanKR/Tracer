@@ -6,16 +6,16 @@ from cryptography.fernet import InvalidToken
 from pydantic import SecretStr
 from sqlalchemy import func, select
 
-from phoenix.db import models
-from phoenix.server.deployment_secret import (
+from tracer.db import models
+from tracer.server.deployment_secret import (
     OAUTH2_LOGIN_CONTEXT_KEY_PURPOSE,
     REDACTION_KEY_PURPOSE,
     TOKEN_SIGNING_KEY_PURPOSE,
     derive_deployment_key,
     load_deployment_seed,
 )
-from phoenix.server.redaction import Redactor
-from phoenix.server.types import DbSessionFactory
+from tracer.server.redaction import Redactor
+from tracer.server.types import DbSessionFactory
 
 
 async def test_load_deployment_seed_skips_insert_when_present(
@@ -26,7 +26,7 @@ async def test_load_deployment_seed_skips_insert_when_present(
     def fail(*args: object, **kwargs: object) -> None:
         raise AssertionError("insert")
 
-    monkeypatch.setattr("phoenix.server.deployment_secret.insert_on_conflict", fail)
+    monkeypatch.setattr("tracer.server.deployment_secret.insert_on_conflict", fail)
     assert len(await load_deployment_seed(db)) == 32
 
 
@@ -75,7 +75,7 @@ def test_derive_deployment_key_separates_inputs() -> None:
     assert len(key) == 32
 
 
-def test_redaction_without_phoenix_secret_requires_the_seed() -> None:
+def test_redaction_without_tracer_secret_requires_the_seed() -> None:
     seed = token_bytes(32)
     secret = SecretStr("")
     seeded = Redactor(

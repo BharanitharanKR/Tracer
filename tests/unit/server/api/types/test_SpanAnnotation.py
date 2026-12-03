@@ -5,9 +5,9 @@ import pytest
 from sqlalchemy import insert, select
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.server.api.types.node import from_global_id_with_expected_type
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.api.types.node import from_global_id_with_expected_type
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 

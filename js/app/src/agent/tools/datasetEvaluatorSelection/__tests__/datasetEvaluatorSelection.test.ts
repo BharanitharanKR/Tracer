@@ -1,4 +1,4 @@
-import type { EvaluatorItem } from "@phoenix/components/evaluators/EvaluatorSelectMenuItem";
+import type { EvaluatorItem } from "@tracer/components/evaluators/EvaluatorSelectMenuItem";
 
 import { createSetDatasetEvaluatorSelectionClientAction } from "../clientActions";
 

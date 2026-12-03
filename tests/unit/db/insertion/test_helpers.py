@@ -5,15 +5,15 @@ import pytest
 from sqlalchemy import insert, select
 from sqlalchemy.exc import DBAPIError, EmulatedDBAPIException
 
-from phoenix.db import models
-from phoenix.db.helpers import SupportedSQLDialect
-from phoenix.db.insertion.helpers import (
+from tracer.db import models
+from tracer.db.helpers import SupportedSQLDialect
+from tracer.db.insertion.helpers import (
     OnConflict,
     get_sqlstate,
     insert_on_conflict,
     should_calculate_span_cost,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 
 
 class TestGetSqlstate:

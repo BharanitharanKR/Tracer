@@ -4,11 +4,11 @@ import { RelayEnvironmentProvider } from "react-relay";
 import { Environment, Network, RecordSource, Store } from "relay-runtime";
 import { userEvent, within } from "storybook/test";
 
-import type { CodeEvaluatorTestSectionMutation } from "@phoenix/components/evaluators/__generated__/CodeEvaluatorTestSectionMutation.graphql";
-import { CodeEvaluatorTestSection } from "@phoenix/components/evaluators/CodeEvaluatorTestSection";
-import { AgentProvider } from "@phoenix/contexts/AgentContext";
-import { EvaluatorStoreProvider } from "@phoenix/contexts/EvaluatorContext";
-import type { AnnotationConfig } from "@phoenix/store/evaluatorStore";
+import type { CodeEvaluatorTestSectionMutation } from "@tracer/components/evaluators/__generated__/CodeEvaluatorTestSectionMutation.graphql";
+import { CodeEvaluatorTestSection } from "@tracer/components/evaluators/CodeEvaluatorTestSection";
+import { AgentProvider } from "@tracer/contexts/AgentContext";
+import { EvaluatorStoreProvider } from "@tracer/contexts/EvaluatorContext";
+import type { AnnotationConfig } from "@tracer/store/evaluatorStore";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

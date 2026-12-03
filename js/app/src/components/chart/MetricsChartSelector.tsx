@@ -21,14 +21,14 @@ import {
   Separator,
   Text,
   useFilter,
-} from "@phoenix/components";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
-import { SearchIcon } from "@phoenix/components/core/field";
+} from "@tracer/components";
+import { CompactEmptyState } from "@tracer/components/core/empty";
+import { SearchIcon } from "@tracer/components/core/field";
 import {
   dndDragFeedbackCSS,
   dndRowHandleCSS,
   ReorderProvider,
-} from "@phoenix/components/dnd";
+} from "@tracer/components/dnd";
 
 import type { ChartTypeIconType } from "./ChartTypeIcon";
 import { ChartTypeIcon } from "./ChartTypeIcon";

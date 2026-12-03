@@ -5,8 +5,8 @@ import {
   EmptyStateGraphic,
   EMPTY_STATE_GRAPHIC_SIZES,
   EMPTY_STATE_GRAPHIC_VARIANTS,
-} from "@phoenix/components/core/empty";
-import type { EmptyStateGraphicVariant } from "@phoenix/components/core/empty";
+} from "@tracer/components/core/empty";
+import type { EmptyStateGraphicVariant } from "@tracer/components/core/empty";
 
 const meta: Meta<typeof EmptyStateGraphic> = {
   title: "Design System/Feedback/Empty states/Empty State Graphic",

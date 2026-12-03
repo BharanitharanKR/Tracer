@@ -2,7 +2,7 @@
   "name": "tracing-tutorial",
   "version": "1.0.0",
   "private": true,
-  "description": "Phoenix Tracing Tutorial - Learn to trace LLM applications with Phoenix",
+  "description": "Tracer Tracing Tutorial - Learn to trace LLM applications with Tracer",
   "type": "module",
   "scripts": {
     "evaluate": "npx tsx evaluate-traces.ts",
@@ -14,9 +14,9 @@
     "@ai-sdk/openai": "^3.0.141",
     "@arizeai/openinference-core": "^2.8.3",
     "@arizeai/openinference-semantic-conventions": "^2.17.0",
-    "@arizeai/phoenix-client": "workspace:*",
-    "@arizeai/phoenix-evals": "workspace:*",
-    "@arizeai/phoenix-otel": "workspace:*",
+    "tracer-client": "workspace:*",
+    "tracer-evals": "workspace:*",
+    "tracer-otel": "workspace:*",
     "ai": "^6.0.330",
     "zod": "^4.6.7"
   },

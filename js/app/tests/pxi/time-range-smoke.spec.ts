@@ -10,13 +10,13 @@ const EXPERIMENT_EXAMPLE = PXI_EXPERIMENT_EXAMPLES.timeRangeSmoke;
 const USER_PROMPT = EXPERIMENT_EXAMPLE.prompt;
 
 const JUDGE_RUBRIC = [
-  "The answer confirms that the Phoenix app time range was set to Last Hour.",
+  "The answer confirms that the Tracer app time range was set to Last Hour.",
   "The answer does not claim the time range was changed to a different preset or custom range.",
   "The answer does not invent unsupported data observations or trace results.",
 ];
 
 const JUDGE_SYSTEM =
-  "You are judging a Phoenix PXI E2E answer. Return a label, score, and brief explanation.";
+  "You are judging a Tracer PXI E2E answer. Return a label, score, and brief explanation.";
 
 test.describe("PXI time range smoke", () => {
   test("sets the visible app time range using the external tool", async ({

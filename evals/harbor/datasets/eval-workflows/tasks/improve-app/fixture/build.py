@@ -447,7 +447,7 @@ def main() -> None:
             }
         ],
     }
-    write_json(HERE / "phoenix_seed.json", spec)
+    write_json(HERE / "tracer_seed.json", spec)
 
     for name, cases in (("dev", DEV), ("hidden", HIDDEN)):
         print(

@@ -7,9 +7,9 @@ from sqlalchemy import select
 from starlette.types import ASGIApp, Receive, Scope, Send
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.server.bearer_auth import PhoenixUser
-from phoenix.server.types import DbSessionFactory, UserClaimSet, UserId, UserTokenAttributes
+from tracer.db import models
+from tracer.server.bearer_auth import TracerUser
+from tracer.server.types import DbSessionFactory, UserClaimSet, UserId, UserTokenAttributes
 
 
 class _Experiments(NamedTuple):
@@ -304,14 +304,14 @@ class TestExperimentTagUserAttribution:
             user_rowid = user.id
 
         user_id = UserId(user_rowid)
-        phoenix_user = PhoenixUser(
+        tracer_user = TracerUser(
             user_id,
             UserClaimSet(subject=user_id, attributes=UserTokenAttributes(user_role="MEMBER")),
         )
 
         async def _authenticated_app(scope: Scope, receive: Receive, send: Send) -> None:
             if scope["type"] == "http":
-                scope["user"] = phoenix_user
+                scope["user"] = tracer_user
             await asgi_app(scope, receive, send)
 
         # The route reads the caller from `request.user` exactly like the other v1 write

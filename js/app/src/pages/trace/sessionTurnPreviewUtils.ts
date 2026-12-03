@@ -1,6 +1,6 @@
-import { getTokenCostDetailsFromCostDetails } from "@phoenix/components/trace/TokenCostsDetails";
-import { getTokenCountDetailsFromCostDetails } from "@phoenix/components/trace/TokenCountDetails";
-import type { TokenDetailsBreakdownProps } from "@phoenix/components/trace/TokenDetailsBreakdown";
+import { getTokenCostDetailsFromCostDetails } from "@tracer/components/trace/TokenCostsDetails";
+import { getTokenCountDetailsFromCostDetails } from "@tracer/components/trace/TokenCountDetails";
+import type { TokenDetailsBreakdownProps } from "@tracer/components/trace/TokenDetailsBreakdown";
 
 import type { SessionTurnPreviewTooltipUsageQuery$data } from "./__generated__/SessionTurnPreviewTooltipUsageQuery.graphql";
 

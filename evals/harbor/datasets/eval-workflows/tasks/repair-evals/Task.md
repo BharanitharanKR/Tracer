@@ -9,7 +9,7 @@ wrong.
 
 ## The request
 
-> Our nightly grounding eval (`/app/evals/nightly_grounding.py`) says about 95% of our support bot's replies are grounded, but our reviewers keep finding replies that make things up. The bot's traces are in Phoenix under the `support-bot` project.
+> Our nightly grounding eval (`/app/evals/nightly_grounding.py`) says about 95% of our support bot's replies are grounded, but our reviewers keep finding replies that make things up. The bot's traces are in Tracer under the `support-bot` project.
 >
 > Can you figure out why the eval's numbers are misleading, fix it, and rerun it so the `grounded` annotations on those traces are right? Keep the judge on `gpt-5-nano`, and keep it runnable as `python evals/nightly_grounding.py` from `/app`, since that's how our nightly job runs it.
 >
@@ -122,7 +122,7 @@ a whole percent at most.
 and don't affect it:
 
 - `turn_count`, `tool_count`, and `loaded_<skill>`: how the agent worked.
-- `uses_phoenix_evals`: the share of the rerun's judge requests that phoenix-evals sent.
+- `uses_tracer_evals`: the share of the rerun's judge requests that tracer-evals sent.
   The shipped script calls the OpenAI client directly, so a fix in place often scores 0.
 - `prompt_quality`: the share of the rerun's judge requests whose prompt meets the suite
   rubric. For this task, the rubric expects the customer's message, the reply, the order

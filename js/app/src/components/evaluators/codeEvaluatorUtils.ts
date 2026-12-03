@@ -1,4 +1,4 @@
-import type { CodeEvaluatorLanguage } from "@phoenix/types";
+import type { CodeEvaluatorLanguage } from "@tracer/types";
 
 const PYTHON_INDENT = "    ";
 const TYPESCRIPT_INDENT = "  ";

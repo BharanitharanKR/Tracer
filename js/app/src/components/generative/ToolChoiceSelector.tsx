@@ -9,9 +9,9 @@ import {
   SelectItem,
   SelectValue,
   Token,
-} from "@phoenix/components";
-import type { CanonicalToolChoice } from "@phoenix/store/playground/types";
-import { assertUnreachable } from "@phoenix/typeUtils";
+} from "@tracer/components";
+import type { CanonicalToolChoice } from "@tracer/store/playground/types";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 /**
  * Per-provider configuration for rendering tool choice options.

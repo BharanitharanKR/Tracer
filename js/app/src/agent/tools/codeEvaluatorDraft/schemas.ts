@@ -1,11 +1,11 @@
 import { z } from "zod";
 
-import { emptyToolInputSchema } from "@phoenix/agent/tools/emptyToolInput";
-import { normalizeAliases } from "@phoenix/agent/tools/playgroundPrompt";
+import { emptyToolInputSchema } from "@tracer/agent/tools/emptyToolInput";
+import { normalizeAliases } from "@tracer/agent/tools/playgroundPrompt";
 import {
   CODE_EVALUATOR_LANGUAGES,
   EVALUATOR_OPTIMIZATION_DIRECTIONS,
-} from "@phoenix/types";
+} from "@tracer/types";
 
 import type { OutputConfigDraft } from "./types";
 

@@ -12,9 +12,9 @@ import {
   MenuItem,
   SearchField,
   useFilter,
-} from "@phoenix/components";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
-import { SearchIcon } from "@phoenix/components/core/field";
+} from "@tracer/components";
+import { CompactEmptyState } from "@tracer/components/core/empty";
+import { SearchIcon } from "@tracer/components/core/field";
 
 import { ProjectItemContent } from "./ProjectItemContent";
 

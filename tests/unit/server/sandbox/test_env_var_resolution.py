@@ -5,9 +5,9 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from phoenix.server.sandbox import SecretsContext
-from phoenix.server.sandbox.e2b_backend import E2BAdapter
-from phoenix.server.sandbox.types import EnvVarValue
+from tracer.server.sandbox import SecretsContext
+from tracer.server.sandbox.e2b_backend import E2BAdapter
+from tracer.server.sandbox.types import EnvVarValue
 
 
 def _make_session(secrets: dict[str, bytes]) -> Any:

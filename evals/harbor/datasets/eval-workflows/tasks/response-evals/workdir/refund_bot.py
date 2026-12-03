@@ -1,6 +1,6 @@
 """Acme Outdoor's refund assistant: drafts a JSON refund reply for each customer request.
 
-Traced with OpenInference to the `refund-bot` project in Phoenix.
+Traced with OpenInference to the `refund-bot` project in Tracer.
 """
 
 from __future__ import annotations

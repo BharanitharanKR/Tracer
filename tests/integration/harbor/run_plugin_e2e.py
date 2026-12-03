@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the Phoenix Harbor plugin end-to-end test matrix."""
+"""Run the Tracer Harbor plugin end-to-end test matrix."""
 
 from __future__ import annotations
 
@@ -18,8 +18,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence, cast
 
-from phoenix.client import Client
-from phoenix.client.__generated__ import v1
+from tracer.client import Client
+from tracer.client.__generated__ import v1
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 MULTI_STEP_TASK = Path(__file__).parent / "fixtures" / "tasks" / "word-count"
@@ -107,13 +107,13 @@ def _free_port() -> int:
         return int(listener.getsockname()[1])
 
 
-def _wait_for_phoenix(endpoint: str, process: subprocess.Popen[str], log_path: Path) -> None:
+def _wait_for_tracer(endpoint: str, process: subprocess.Popen[str], log_path: Path) -> None:
     deadline = time.monotonic() + 120
     health_url = f"{endpoint}/healthz"
     while time.monotonic() < deadline:
         if process.poll() is not None:
             raise RuntimeError(
-                f"Phoenix exited during startup with code {process.returncode}:\n"
+                f"Tracer exited during startup with code {process.returncode}:\n"
                 f"{log_path.read_text()}"
             )
         try:
@@ -123,7 +123,7 @@ def _wait_for_phoenix(endpoint: str, process: subprocess.Popen[str], log_path: P
         except (urllib.error.URLError, TimeoutError):
             pass
         time.sleep(0.25)
-    raise TimeoutError(f"Phoenix did not become healthy at {health_url}:\n{log_path.read_text()}")
+    raise TimeoutError(f"Tracer did not become healthy at {health_url}:\n{log_path.read_text()}")
 
 
 def _find_dataset(client: Client, name: str) -> v1.Dataset:
@@ -196,7 +196,7 @@ def _harbor_command(
         "--jobs-dir",
         str(jobs_dir),
         "--plugin",
-        "arize-phoenix",
+        "tracer",
         "--plugin-kwarg",
         f"endpoint={endpoint}",
         "--plugin-kwarg",
@@ -208,7 +208,7 @@ def _harbor_command(
 def _print_plugin_warnings(harbor_output: str) -> None:
     """Surface plugin warnings, which Harbor otherwise hides inside a passing run."""
     for line in harbor_output.splitlines():
-        if "Harbor ATIF" in line or "phoenix.client.harbor" in line:
+        if "Harbor ATIF" in line or "tracer.client.harbor" in line:
             print(f"      {line.strip()}")
 
 
@@ -728,7 +728,7 @@ def _run_atif_terminus_case(
 
 
 def _assert_equal_time_children_keep_declared_order(spans: Sequence[Mapping[str, Any]]) -> None:
-    """Check that Phoenix returns an LLM before its tools and tools in ATIF array order."""
+    """Check that Tracer returns an LLM before its tools and tools in ATIF array order."""
     leaf_spans = [span for span in spans if span["span_kind"] in {"LLM", "TOOL"}]
     step_ids = {
         span["context"]["span_id"]
@@ -769,56 +769,56 @@ def _run_atif_matrix(root: Path, wheel: Path, endpoint: str) -> None:
 
 
 def main() -> int:
-    root = Path(tempfile.mkdtemp(prefix="phoenix-harbor-plugin-e2e-"))
+    root = Path(tempfile.mkdtemp(prefix="tracer-harbor-plugin-e2e-"))
     keep = os.environ.get("HARBOR_E2E_KEEP") == "1"
-    phoenix_process: subprocess.Popen[str] | None = None
+    tracer_process: subprocess.Popen[str] | None = None
     log_file = None
     succeeded = False
     try:
         print(f"Harbor plugin E2E workspace: {root}")
         _run(
-            ["uv", "build", "--wheel", "packages/phoenix-client"],
-            description="build current Phoenix client wheel",
+            ["uv", "build", "--wheel", "packages/tracer-client"],
+            description="build current Tracer client wheel",
         )
         wheels = sorted(
-            (REPO_ROOT / "dist").glob("arize_phoenix_client-*.whl"),
+            (REPO_ROOT / "dist").glob("tracer_client-*.whl"),
             key=lambda path: path.stat().st_mtime,
         )
-        _check(bool(wheels), "Phoenix client wheel was not created")
+        _check(bool(wheels), "Tracer client wheel was not created")
         wheel = wheels[-1].resolve()
 
         external_endpoint = os.environ.get("HARBOR_E2E_ENDPOINT")
         if external_endpoint:
             endpoint = external_endpoint.rstrip("/")
             with urllib.request.urlopen(f"{endpoint}/healthz", timeout=5) as response:
-                _check(response.status == 200, f"Phoenix at {endpoint} is not healthy")
-            print(f"PASS  external Phoenix is healthy at {endpoint}")
+                _check(response.status == 200, f"Tracer at {endpoint} is not healthy")
+            print(f"PASS  external Tracer is healthy at {endpoint}")
         else:
             port = _free_port()
             grpc_port = _free_port()
             endpoint = f"http://127.0.0.1:{port}"
-            phoenix_dir = root / "phoenix"
-            phoenix_dir.mkdir()
-            log_path = root / "phoenix.log"
+            tracer_dir = root / "tracer"
+            tracer_dir.mkdir()
+            log_path = root / "tracer.log"
             log_file = log_path.open("w")
             env = os.environ.copy()
-            env["PHOENIX_WORKING_DIR"] = str(phoenix_dir)
-            env["PHOENIX_PORT"] = str(port)
-            env["PHOENIX_GRPC_PORT"] = str(grpc_port)
-            phoenix_process = subprocess.Popen(
-                ["uv", "run", "phoenix", "serve"],
+            env["TRACER_WORKING_DIR"] = str(tracer_dir)
+            env["TRACER_PORT"] = str(port)
+            env["TRACER_GRPC_PORT"] = str(grpc_port)
+            tracer_process = subprocess.Popen(
+                ["uv", "run", "tracer", "serve"],
                 cwd=REPO_ROOT,
                 env=env,
                 stdout=log_file,
                 stderr=subprocess.STDOUT,
                 text=True,
             )
-            _wait_for_phoenix(endpoint, phoenix_process, log_path)
-            print(f"PASS  isolated Phoenix is healthy at {endpoint}")
+            _wait_for_tracer(endpoint, tracer_process, log_path)
+            print(f"PASS  isolated Tracer is healthy at {endpoint}")
 
         _run_atif_matrix(root, wheel, endpoint)
         succeeded = True
-        print("PASS  Phoenix Harbor plugin E2E matrix")
+        print("PASS  Tracer Harbor plugin E2E matrix")
         return 0
     except Exception as error:
         traceback.print_exc()
@@ -826,13 +826,13 @@ def main() -> int:
         print(f"Artifacts retained at {root}", file=sys.stderr)
         return 1
     finally:
-        if phoenix_process is not None and phoenix_process.poll() is None:
-            phoenix_process.terminate()
+        if tracer_process is not None and tracer_process.poll() is None:
+            tracer_process.terminate()
             try:
-                phoenix_process.wait(timeout=10)
+                tracer_process.wait(timeout=10)
             except subprocess.TimeoutExpired:
-                phoenix_process.kill()
-                phoenix_process.wait()
+                tracer_process.kill()
+                tracer_process.wait()
         if log_file is not None:
             log_file.close()
         if succeeded and not keep:

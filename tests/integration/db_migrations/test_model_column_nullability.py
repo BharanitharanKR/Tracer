@@ -10,7 +10,7 @@ from alembic.config import Config
 from sqlalchemy import Connection, inspect
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from phoenix.db import models
+from tracer.db import models
 
 from . import _run_async, _up
 

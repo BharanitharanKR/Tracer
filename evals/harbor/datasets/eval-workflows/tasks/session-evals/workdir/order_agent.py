@@ -1,6 +1,6 @@
 """Order agent: answers customers in chat and acts on their orders through four tools.
 
-Each customer message is one turn. The app traces every turn to Phoenix as one trace whose
+Each customer message is one turn. The app traces every turn to Tracer as one trace whose
 root `order-agent` span carries the conversation's `session.id`.
 """
 

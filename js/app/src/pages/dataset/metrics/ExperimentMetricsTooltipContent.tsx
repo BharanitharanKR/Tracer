@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { TooltipContentProps } from "recharts";
 
-import { ChartTooltip, ChartTooltipItem } from "@phoenix/components/chart";
+import { ChartTooltip, ChartTooltipItem } from "@tracer/components/chart";
 
 import type { ExperimentReferenceLabel } from "./ExperimentBaselineReference";
 import { ExperimentMetricsTooltipHeader } from "./ExperimentMetricsTooltipHeader";

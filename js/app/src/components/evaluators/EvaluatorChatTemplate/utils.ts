@@ -1,20 +1,20 @@
-import { DEFAULT_EVALUATOR_TEMPLATE } from "@phoenix/components/evaluators/templates/defaultEvaluatorTemplate";
+import { DEFAULT_EVALUATOR_TEMPLATE } from "@tracer/components/evaluators/templates/defaultEvaluatorTemplate";
 import {
   DEFAULT_MODEL_NAME,
   DEFAULT_MODEL_PROVIDER,
-} from "@phoenix/constants/generativeConstants";
+} from "@tracer/constants/generativeConstants";
 import {
   getDefaultInvocationConfig,
   parseInvocationConfig,
-} from "@phoenix/pages/playground/providerAdapters";
+} from "@tracer/pages/playground/providerAdapters";
 import {
   type InitialPlaygroundState,
   DEFAULT_INSTANCE_PARAMS,
   generateInstanceId,
   generateMessageId,
   type PlaygroundChatTemplate,
-} from "@phoenix/store";
-import type { ModelConfigByProvider } from "@phoenix/store/preferencesStore";
+} from "@tracer/store";
+import type { ModelConfigByProvider } from "@tracer/store/preferencesStore";
 
 const getDefaultMessages: () => PlaygroundChatTemplate["messages"] = () => [
   {

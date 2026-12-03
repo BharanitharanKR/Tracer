@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-import { DRAWER_SIZE_STORAGE_KEY_PREFIX } from "@phoenix/constants/storageConstants";
+import { DRAWER_SIZE_STORAGE_KEY_PREFIX } from "@tracer/constants/storageConstants";
 
 import type { SizeValue } from "./sizing";
 

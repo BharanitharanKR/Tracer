@@ -6,9 +6,9 @@ import {
 } from "@tanstack/react-table";
 import { useMemo } from "react";
 
-import { borderedTableCSS, tableCSS } from "@phoenix/components/table/styles";
-import type { AppTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
+import { borderedTableCSS, tableCSS } from "@tracer/components/table/styles";
+import type { AppTableFeatures } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
 
 const containerCSS = css`
   min-height: 0;

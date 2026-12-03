@@ -20,10 +20,10 @@ Follow the repo's issue forms, which are the house shape:
 **Bug** — `.github/ISSUE_TEMPLATE/bug.yml`
 
 ```markdown
-### Where do you use Phoenix
-<!-- Self-hosted | Phoenix Cloud -->
+### Where do you use Tracer
+<!-- Self-hosted | Tracer Cloud -->
 
-### What version of Phoenix are you using?
+### What version of Tracer are you using?
 
 ### What happened?
 

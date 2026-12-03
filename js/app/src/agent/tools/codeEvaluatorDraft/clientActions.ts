@@ -1,8 +1,8 @@
-import { createEvaluatorSubmitClientAction } from "@phoenix/agent/tools/approval";
-import { parseEmptyToolInput } from "@phoenix/agent/tools/emptyToolInput";
-import { isOperationCallApprovalGranted } from "@phoenix/agent/uiOperations/scriptApprovalGrant";
-import { parseUIOperationCallContext } from "@phoenix/agent/uiOperations/types";
-import type { AgentClientActionResult } from "@phoenix/store/agentStore";
+import { createEvaluatorSubmitClientAction } from "@tracer/agent/tools/approval";
+import { parseEmptyToolInput } from "@tracer/agent/tools/emptyToolInput";
+import { isOperationCallApprovalGranted } from "@tracer/agent/uiOperations/scriptApprovalGrant";
+import { parseUIOperationCallContext } from "@tracer/agent/uiOperations/types";
+import type { AgentClientActionResult } from "@tracer/store/agentStore";
 
 import { SUBMIT_CODE_EVALUATOR_DRAFT_TOOL_NAME } from "./constants";
 import {

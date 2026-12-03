@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { AnnotationNameAndValue } from "@phoenix/components/annotation/AnnotationNameAndValue";
-import { AnnotationScoreText } from "@phoenix/components/annotation/AnnotationScoreText";
+import { AnnotationNameAndValue } from "@tracer/components/annotation/AnnotationNameAndValue";
+import { AnnotationScoreText } from "@tracer/components/annotation/AnnotationScoreText";
 import {
   type AnnotationOptimizationConfig,
   getOptimizationValueFromConfig,
-} from "@phoenix/components/annotation/optimizationUtils";
-import type { Annotation } from "@phoenix/components/annotation/types";
-import type { TextSize } from "@phoenix/components/core/types";
+} from "@tracer/components/annotation/optimizationUtils";
+import type { Annotation } from "@tracer/components/annotation/types";
+import type { TextSize } from "@tracer/components/core/types";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

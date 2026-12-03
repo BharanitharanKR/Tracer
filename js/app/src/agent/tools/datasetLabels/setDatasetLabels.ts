@@ -3,8 +3,8 @@ import { graphql } from "react-relay";
 import {
   runDatasetMutation,
   type DatasetWriteApplyResult,
-} from "@phoenix/agent/shared/pendingDatasetWrite";
-import { resolveNamesToIds } from "@phoenix/agent/shared/resolveNamesToIds";
+} from "@tracer/agent/shared/pendingDatasetWrite";
+import { resolveNamesToIds } from "@tracer/agent/shared/resolveNamesToIds";
 
 import type { setDatasetLabelsToolMutation } from "./__generated__/setDatasetLabelsToolMutation.graphql";
 import { fetchLabelsByNames } from "./listLabels";

@@ -2,13 +2,13 @@ import { flexRender, useTable } from "@tanstack/react-table";
 import { useMemo } from "react";
 import { graphql, useFragment } from "react-relay";
 
-import { Flex, Token } from "@phoenix/components";
-import { EmptyState, EmptyStateGraphic } from "@phoenix/components/core/empty";
-import { IntCell } from "@phoenix/components/table/IntCell";
-import { tableCSS } from "@phoenix/components/table/styles";
-import { TableEmptyWrap } from "@phoenix/components/table/TableEmptyWrap";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { DeletePromptLabelButton } from "@phoenix/pages/settings/prompts/DeletePromptLabelButton";
+import { Flex, Token } from "@tracer/components";
+import { EmptyState, EmptyStateGraphic } from "@tracer/components/core/empty";
+import { IntCell } from "@tracer/components/table/IntCell";
+import { tableCSS } from "@tracer/components/table/styles";
+import { TableEmptyWrap } from "@tracer/components/table/TableEmptyWrap";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { DeletePromptLabelButton } from "@tracer/pages/settings/prompts/DeletePromptLabelButton";
 
 import type { PromptLabelsTableFragment$key } from "./__generated__/PromptLabelsTableFragment.graphql";
 

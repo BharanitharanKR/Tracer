@@ -64,7 +64,7 @@ The setup includes:
   - The port (5432)
   - The database name (postgres)
   - The username (postgres)
-  - The password (phoenix)
+  - The password (tracer)
   - SSL parameters (certificates and verification mode)
 
 ## Troubleshooting

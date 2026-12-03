@@ -22,10 +22,10 @@ import {
   TextArea,
   TextField,
   View,
-} from "@phoenix/components";
-import { movePromptVersionTag } from "@phoenix/components/prompt/movePromptVersionTag";
-import { IDENTIFIER_DESCRIPTION } from "@phoenix/constants";
-import { TransformingInputController } from "@phoenix/hooks/useTransformingInput";
+} from "@tracer/components";
+import { movePromptVersionTag } from "@tracer/components/prompt/movePromptVersionTag";
+import { IDENTIFIER_DESCRIPTION } from "@tracer/constants";
+import { TransformingInputController } from "@tracer/hooks/useTransformingInput";
 
 import {
   transformIdentifierInput,

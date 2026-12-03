@@ -11,7 +11,7 @@ import {
   TabList,
   TabPanel,
   Tabs,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 import {
   isSettingsAgentsTabId,
@@ -51,7 +51,7 @@ export function SettingsAgentsPage() {
             Assistant settings
           </Heading>
           <DocumentationHelp topic="pxi">
-            Configure Phoenix Intelligence and personal assistant preferences.
+            Configure Tracer Intelligence and personal assistant preferences.
           </DocumentationHelp>
         </Flex>
         <Tabs selectedKey={selectedTab} onSelectionChange={onSelectionChange}>

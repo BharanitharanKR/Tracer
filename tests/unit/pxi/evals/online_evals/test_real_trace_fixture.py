@@ -20,7 +20,7 @@ import json
 from pathlib import Path
 from unittest import mock
 
-from phoenix.client.__generated__ import v1
+from tracer.client.__generated__ import v1
 
 from evals.pxi.online_evals.conversation import segment_turns, transcript
 from evals.pxi.online_evals.evaluators import user_friction

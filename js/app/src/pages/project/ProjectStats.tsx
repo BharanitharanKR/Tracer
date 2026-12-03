@@ -11,11 +11,11 @@ import {
   TooltipArrow,
   TooltipTrigger,
   View,
-} from "@phoenix/components";
-import { LatencyText } from "@phoenix/components/trace/LatencyText";
-import { TokenCostsDetails } from "@phoenix/components/trace/TokenCostsDetails";
-import { useStreamState } from "@phoenix/contexts/StreamStateContext";
-import { costFormatter, intFormatter } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/components";
+import { LatencyText } from "@tracer/components/trace/LatencyText";
+import { TokenCostsDetails } from "@tracer/components/trace/TokenCostsDetails";
+import { useStreamState } from "@tracer/contexts/StreamStateContext";
+import { costFormatter, intFormatter } from "@tracer/utils/numberFormatUtils";
 
 import type {
   ProjectStats_project$data,

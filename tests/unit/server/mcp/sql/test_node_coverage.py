@@ -36,7 +36,7 @@ import inspect
 import pytest
 from sqlglot import exp, parse_one
 
-from phoenix.server.mcp.sql.parse import _REFUSED_NODE_CLASSES
+from tracer.server.mcp.sql.parse import _REFUSED_NODE_CLASSES
 from tests.unit.server.mcp.sql.admission_corpus import CASES
 
 # Structural classes a SELECT legitimately contains: clauses, literals,
@@ -216,7 +216,7 @@ def test_governed_classes_still_exist_and_are_still_governed(name: str, check: s
     """
     assert hasattr(exp, name), f"{name} no longer exists in the parser"
     module, attr = check.split(".")
-    import phoenix.server.mcp.sql.parse as parse_module
+    import tracer.server.mcp.sql.parse as parse_module
 
     assert module == "parse"
     assert hasattr(parse_module, attr), f"{check} no longer exists, so {name} is ungoverned"

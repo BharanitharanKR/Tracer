@@ -50,7 +50,7 @@ from pathlib import Path
 
 # NAMEDATALEN - 1. SQLite has no equivalent cap.
 POSTGRESQL_MAX_IDENTIFIER_LENGTH = 63
-DDL_DIRECTORY = Path(__file__).resolve().parents[2] / "src/phoenix/db/ddl"
+DDL_DIRECTORY = Path(__file__).resolve().parents[2] / "src/tracer/db/ddl"
 
 # A definition starts at exactly four spaces. The PostgreSQL generator wraps
 # long constraints onto continuation lines indented further, and those carry

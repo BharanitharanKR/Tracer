@@ -1,9 +1,9 @@
 import { css } from "@emotion/react";
 import React, { Suspense } from "react";
 
-import type { HeadingProps } from "@phoenix/components";
-import { Heading, Skeleton, Text } from "@phoenix/components";
-import { ErrorBoundary } from "@phoenix/components/exception";
+import type { HeadingProps } from "@tracer/components";
+import { Heading, Skeleton, Text } from "@tracer/components";
+import { ErrorBoundary } from "@tracer/components/exception";
 
 import { ChartSkeleton } from "./ChartSkeleton";
 

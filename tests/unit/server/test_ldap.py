@@ -15,8 +15,8 @@ import pytest
 from ldap3.core.exceptions import LDAPException
 from pytest import LogCaptureFixture
 
-from phoenix.config import LDAPConfig
-from phoenix.server.ldap import (
+from tracer.config import LDAPConfig
+from tracer.server.ldap import (
     LDAPAuthenticator,
     LDAPUserInfo,
     _get_attribute,
@@ -1252,7 +1252,7 @@ class TestGetUserGroups:
         group1 = MagicMock()
         group1.entry_dn = "cn=developers,ou=engineering,dc=example,dc=com"
         group2 = MagicMock()
-        group2.entry_dn = "cn=phoenix,ou=projects,dc=example,dc=com"
+        group2.entry_dn = "cn=tracer,ou=projects,dc=example,dc=com"
 
         call_count = 0
 
@@ -1274,7 +1274,7 @@ class TestGetUserGroups:
         assert conn.search.call_count == 2
         assert len(groups) == 2
         assert "cn=developers,ou=engineering,dc=example,dc=com" in groups
-        assert "cn=phoenix,ou=projects,dc=example,dc=com" in groups
+        assert "cn=tracer,ou=projects,dc=example,dc=com" in groups
 
     def test_posix_mode_partial_failure_returns_successful_results(
         self, caplog: LogCaptureFixture
@@ -1646,7 +1646,7 @@ class TestSocketLeakPrevention:
         mock_conn.bind = MagicMock()
         mock_conn.unbind = MagicMock()
 
-        with patch("phoenix.server.ldap.Connection", return_value=mock_conn):
+        with patch("tracer.server.ldap.Connection", return_value=mock_conn):
             result = authenticator._verify_user_password(
                 mock_server, "uid=test,dc=example,dc=com", "wrong_password"
             )
@@ -1669,7 +1669,7 @@ class TestSocketLeakPrevention:
         mock_conn.start_tls = MagicMock(side_effect=LDAPException("TLS handshake failed"))
         mock_conn.unbind = MagicMock()
 
-        with patch("phoenix.server.ldap.Connection", return_value=mock_conn):
+        with patch("tracer.server.ldap.Connection", return_value=mock_conn):
             with pytest.raises(LDAPException):
                 authenticator._verify_user_password(
                     mock_server, "uid=test,dc=example,dc=com", "password123"
@@ -1688,7 +1688,7 @@ class TestSocketLeakPrevention:
         mock_conn.open = MagicMock(side_effect=LDAPException("Connection refused"))
         mock_conn.unbind = MagicMock()
 
-        with patch("phoenix.server.ldap.Connection", return_value=mock_conn):
+        with patch("tracer.server.ldap.Connection", return_value=mock_conn):
             with pytest.raises(LDAPException):
                 authenticator._verify_user_password(
                     mock_server, "uid=test,dc=example,dc=com", "password123"
@@ -1722,7 +1722,7 @@ class TestSocketLeakPrevention:
         mock_conn.start_tls = MagicMock(side_effect=LDAPException("TLS handshake failed"))
         mock_conn.unbind = MagicMock()
 
-        with patch("phoenix.server.ldap.Connection", return_value=mock_conn):
+        with patch("tracer.server.ldap.Connection", return_value=mock_conn):
             with pytest.raises(LDAPException):
                 authenticator._establish_connection(mock_server)
 

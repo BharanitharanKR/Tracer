@@ -3,12 +3,12 @@ import { graphql, useMutation } from "react-relay";
 import { useLoaderData } from "react-router";
 import invariant from "tiny-invariant";
 
-import { Flex, Input, NumberField, Text } from "@phoenix/components";
-import { useNotifyError } from "@phoenix/contexts";
-import { useAgentContext, useAgentStore } from "@phoenix/contexts/AgentContext";
-import { useIsAdminOrAuthDisabled } from "@phoenix/contexts/ViewerContext";
-import { useOwnedPreloadedQuery } from "@phoenix/hooks";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+import { Flex, Input, NumberField, Text } from "@tracer/components";
+import { useNotifyError } from "@tracer/contexts";
+import { useAgentContext, useAgentStore } from "@tracer/contexts/AgentContext";
+import { useIsAdminOrAuthDisabled } from "@tracer/contexts/ViewerContext";
+import { useOwnedPreloadedQuery } from "@tracer/hooks";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { settingsAgentsChatsLoaderQuery } from "./__generated__/settingsAgentsChatsLoaderQuery.graphql";
 import type { SettingsAgentsChatsTabSetAgentSessionRetentionMutation } from "./__generated__/SettingsAgentsChatsTabSetAgentSessionRetentionMutation.graphql";
@@ -192,7 +192,7 @@ function SettingsAgentsRetentionSection() {
   return (
     <SettingsAgentsSection
       title="Retention"
-      description="Applies to every user's saved chats on this Phoenix instance."
+      description="Applies to every user's saved chats on this Tracer instance."
     >
       <ul css={settingsRowsCSS}>
         <RetentionRuleSetting

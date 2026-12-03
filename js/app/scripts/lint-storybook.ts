@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 /**
- * Lints the Phoenix Storybook story set against the taxonomy.
+ * Lints the Tracer Storybook story set against the taxonomy.
  *
  * Stories have no other automated verification — Chromatic was removed in
  * PR #14321, no workflow builds Storybook, and although `@storybook/addon-vitest`
@@ -20,7 +20,7 @@ import { join, relative } from "node:path";
 import { loadCsf } from "storybook/internal/csf-tools";
 
 import {
-  ALL_PHOENIX_TAGS,
+  ALL_TRACER_TAGS,
   completeness,
   provenance,
   review,
@@ -235,14 +235,14 @@ function checkOverviewName(file: StoryFile) {
 
 function checkTags(file: StoryFile) {
   const known = new Set<string>([
-    ...ALL_PHOENIX_TAGS,
+    ...ALL_TRACER_TAGS,
     ...STORYBOOK_BUILTIN_TAGS,
   ]);
   for (const tag of file.tags) {
     if (!known.has(tag)) {
       fail(
         file.rel,
-        `unknown tag "${tag}". Phoenix tags live in stories/_meta/tags.ts; fixture data belongs in component props, not Storybook tags`
+        `unknown tag "${tag}". Tracer tags live in stories/_meta/tags.ts; fixture data belongs in component props, not Storybook tags`
       );
     }
   }
@@ -336,7 +336,7 @@ function hasProductionCallers(name: string): boolean {
 
 /**
  * `unused` must match the code. For every file whose `meta.component` is a
- * production component imported through `@phoenix/…`, the flag is derived
+ * production component imported through `@tracer/…`, the flag is derived
  * from `src/`: present exactly when nothing in production renders it. Files
  * whose subject is not one resolvable component (palettes, reference pages,
  * story-local compositions) are not checked, and carry the flag by hand.
@@ -350,7 +350,7 @@ function checkUsage(files: StoryFile[]) {
     )?.[1];
     if (!component) continue;
     const imported = new RegExp(
-      `import\\s*\\{[^}]*\\b${component}\\b[^}]*\\}\\s*from\\s*["']@phoenix/`
+      `import\\s*\\{[^}]*\\b${component}\\b[^}]*\\}\\s*from\\s*["']@tracer/`
     ).test(src);
     if (!imported) continue;
     const tagged = file.tags.includes(usage.unused);
@@ -771,7 +771,7 @@ function main() {
     );
     for (const p of problems) process.stderr.write(`  ${p}\n`);
     process.stderr.write(
-      `\nConventions: .agents/skills/phoenix-storybook/SKILL.md (from the repository root)\n\n`
+      `\nConventions: .agents/skills/tracer-storybook/SKILL.md (from the repository root)\n\n`
     );
     process.exit(1);
   }

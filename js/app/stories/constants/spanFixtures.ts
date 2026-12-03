@@ -1,4 +1,4 @@
-import type { ISpanItem } from "@phoenix/components/trace/types";
+import type { ISpanItem } from "@tracer/components/trace/types";
 
 type SpanFixtureOverrides = Partial<ISpanItem> & {
   id: string;

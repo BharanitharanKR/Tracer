@@ -1,6 +1,6 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 
-import type { DialogTriggerProps } from "@phoenix/components";
+import type { DialogTriggerProps } from "@tracer/components";
 import {
   Button,
   Dialog,
@@ -8,7 +8,7 @@ import {
   Popover,
   PopoverArrow,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 const meta: Meta = {
   title: "Design System/Overlays/Popover",

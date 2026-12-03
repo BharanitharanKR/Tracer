@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from "react";
 
-import { EvaluatorInputVariablesContext } from "@phoenix/components/evaluators/EvaluatorInputVariablesContext/evaluatorInputVariablesContext";
+import { EvaluatorInputVariablesContext } from "@tracer/components/evaluators/EvaluatorInputVariablesContext/evaluatorInputVariablesContext";
 
 export const EvaluatorInputVariablesProvider = ({
   children,

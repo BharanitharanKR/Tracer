@@ -27,20 +27,20 @@ import {
   Tabs,
   Text,
   View,
-} from "@phoenix/components";
-import type { StatusCategory } from "@phoenix/components";
+} from "@tracer/components";
+import type { StatusCategory } from "@tracer/components";
 import {
   GenerativeProviderIcon,
   ProviderBrowserCredentialsPanel,
   ProviderServerCredentialsPanel,
-} from "@phoenix/components/generative";
-import { getMissingCredentialsStatus } from "@phoenix/components/generative/modelProviderUtils";
-import { tableCSS } from "@phoenix/components/table/styles";
-import type { ColumnDef } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { useViewer } from "@phoenix/contexts";
-import { useCredentialsContext } from "@phoenix/contexts/CredentialsContext";
-import { isModelProvider } from "@phoenix/utils/generativeUtils";
+} from "@tracer/components/generative";
+import { getMissingCredentialsStatus } from "@tracer/components/generative/modelProviderUtils";
+import { tableCSS } from "@tracer/components/table/styles";
+import type { ColumnDef } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { useViewer } from "@tracer/contexts";
+import { useCredentialsContext } from "@tracer/contexts/CredentialsContext";
+import { isModelProvider } from "@tracer/utils/generativeUtils";
 
 import type {
   GenerativeProvidersCard_data$data,

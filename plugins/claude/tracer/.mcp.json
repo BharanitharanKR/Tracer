@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tracer": {
+      "type": "http",
+      "url": "${user_config.endpoint}/mcp"
+    }
+  }
+}

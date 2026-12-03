@@ -11,11 +11,11 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from phoenix.auth import ClaimSetStatus
-from phoenix.db import models
-from phoenix.server.bearer_auth import PhoenixUser
-from phoenix.server.jwt_store import _fail_closed_subject, _scopes_tuple
-from phoenix.server.types import (
+from tracer.auth import ClaimSetStatus
+from tracer.db import models
+from tracer.server.bearer_auth import TracerUser
+from tracer.server.jwt_store import _fail_closed_subject, _scopes_tuple
+from tracer.server.types import (
     AccessTokenAttributes,
     AccessTokenClaims,
     AccessTokenId,
@@ -48,7 +48,7 @@ def test_fail_closed_subject_grant_linked_null_scopes() -> None:
 
 def test_access_token_from_db_legacy_semantics() -> None:
     """Web-session access tokens hydrate with NULL scopes and no grant_id."""
-    from phoenix.server.jwt_store import _AccessTokenStore
+    from tracer.server.jwt_store import _AccessTokenStore
 
     store = object.__new__(_AccessTokenStore)
     record = models.AccessToken(
@@ -72,7 +72,7 @@ def test_access_token_from_db_legacy_semantics() -> None:
 
 
 def test_access_token_from_db_grant_linked_with_scopes() -> None:
-    from phoenix.server.jwt_store import _AccessTokenStore
+    from tracer.server.jwt_store import _AccessTokenStore
 
     store = object.__new__(_AccessTokenStore)
     record = models.AccessToken(
@@ -93,7 +93,7 @@ def test_access_token_from_db_grant_linked_with_scopes() -> None:
 
 
 def test_access_token_from_db_grant_linked_null_scopes_invalid() -> None:
-    from phoenix.server.jwt_store import _AccessTokenStore
+    from tracer.server.jwt_store import _AccessTokenStore
 
     store = object.__new__(_AccessTokenStore)
     record = models.AccessToken(
@@ -111,7 +111,7 @@ def test_access_token_from_db_grant_linked_null_scopes_invalid() -> None:
 
 
 def test_refresh_token_from_db_grant_linked_null_scopes_invalid() -> None:
-    from phoenix.server.jwt_store import _RefreshTokenStore
+    from tracer.server.jwt_store import _RefreshTokenStore
 
     store = object.__new__(_RefreshTokenStore)
     record = models.RefreshToken(
@@ -129,7 +129,7 @@ def test_refresh_token_from_db_grant_linked_null_scopes_invalid() -> None:
 
 
 def test_refresh_token_from_db_legacy_semantics() -> None:
-    from phoenix.server.jwt_store import _RefreshTokenStore
+    from tracer.server.jwt_store import _RefreshTokenStore
 
     store = object.__new__(_RefreshTokenStore)
     record = models.RefreshToken(
@@ -160,7 +160,7 @@ def test_refresh_token_from_db_legacy_semantics() -> None:
         ("VIEWER", (), False, True),
     ],
 )
-def test_phoenix_user_role_flags(
+def test_tracer_user_role_flags(
     user_role: str,
     scopes: Optional[tuple[str, ...]],
     expect_admin: bool,
@@ -178,7 +178,7 @@ def test_phoenix_user_role_flags(
             scopes=scopes,
         ),
     )
-    user = PhoenixUser(user_id, claims)
+    user = TracerUser(user_id, claims)
     assert user.is_admin is expect_admin
     assert user.is_viewer is expect_viewer
 
@@ -186,7 +186,7 @@ def test_phoenix_user_role_flags(
 def test_create_access_and_refresh_tokens_requires_scopes_with_grant() -> None:
     import asyncio
 
-    from phoenix.server.bearer_auth import create_access_and_refresh_tokens
+    from tracer.server.bearer_auth import create_access_and_refresh_tokens
 
     user = MagicMock()
     user.id = 1
@@ -209,7 +209,7 @@ def test_create_access_and_refresh_tokens_requires_scopes_with_grant() -> None:
 
 def test_access_token_audience_round_trip() -> None:
     """The audience column hydrates onto claims (`aud`) and persists back on mint."""
-    from phoenix.server.jwt_store import _AccessTokenStore
+    from tracer.server.jwt_store import _AccessTokenStore
 
     store = object.__new__(_AccessTokenStore)
     record = models.AccessToken(
@@ -230,7 +230,7 @@ def test_access_token_audience_round_trip() -> None:
 
 def test_access_token_audience_none_round_trip() -> None:
     """Tokens minted without a resource indicator stay unlabeled (audience NULL)."""
-    from phoenix.server.jwt_store import _AccessTokenStore
+    from tracer.server.jwt_store import _AccessTokenStore
 
     store = object.__new__(_AccessTokenStore)
     record = models.AccessToken(
@@ -249,7 +249,7 @@ def test_access_token_audience_none_round_trip() -> None:
 
 
 def test_refresh_token_audience_round_trip() -> None:
-    from phoenix.server.jwt_store import _RefreshTokenStore
+    from tracer.server.jwt_store import _RefreshTokenStore
 
     store = object.__new__(_RefreshTokenStore)
     record = models.RefreshToken(
@@ -272,7 +272,7 @@ def test_create_access_and_refresh_tokens_stamps_audience_on_both_claim_sets() -
     import asyncio
     from unittest.mock import AsyncMock
 
-    from phoenix.server.bearer_auth import create_access_and_refresh_tokens
+    from tracer.server.bearer_auth import create_access_and_refresh_tokens
 
     user = MagicMock()
     user.id = 1

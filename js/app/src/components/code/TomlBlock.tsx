@@ -7,7 +7,7 @@ import type {
 import CodeMirror from "@uiw/react-codemirror";
 import { useMemo } from "react";
 
-import { useTheme } from "@phoenix/contexts";
+import { useTheme } from "@tracer/contexts";
 
 import { pierreDark, pierreLight } from "./pierreCodeMirrorTheme";
 

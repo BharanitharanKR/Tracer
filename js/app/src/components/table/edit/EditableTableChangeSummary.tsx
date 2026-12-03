@@ -1,6 +1,6 @@
-import { Text } from "@phoenix/components";
-import type { ColorValue } from "@phoenix/components/core/types";
-import type { EditableTableChangeCounts } from "@phoenix/types/table";
+import { Text } from "@tracer/components";
+import type { ColorValue } from "@tracer/components/core/types";
+import type { EditableTableChangeCounts } from "@tracer/types/table";
 
 /**
  * Each kind of pending change, with the label and color used wherever the

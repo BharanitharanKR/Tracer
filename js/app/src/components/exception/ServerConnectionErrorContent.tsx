@@ -11,19 +11,19 @@ const COPY: Record<
   timeout: {
     title: "Connection timed out",
     description:
-      "The connection to the Phoenix server timed out before a response was received. This usually means a load balancer or proxy closed the connection while waiting for the server to respond.",
+      "The connection to the Tracer server timed out before a response was received. This usually means a load balancer or proxy closed the connection while waiting for the server to respond.",
     solutions: [
       "Increase your load balancer or proxy timeout settings",
-      "Check whether the Phoenix server is overloaded or slow to respond",
+      "Check whether the Tracer server is overloaded or slow to respond",
       "Verify network connectivity between components",
     ],
   },
   unavailable: {
-    title: "Phoenix is unavailable",
+    title: "Tracer is unavailable",
     description:
-      "Phoenix or an intermediary returned an error instead of a response, so the request could not be completed.",
+      "Tracer or an intermediary returned an error instead of a response, so the request could not be completed.",
     solutions: [
-      "Check whether the Phoenix server is running and healthy",
+      "Check whether the Tracer server is running and healthy",
       "Check the health and upstream configuration of any load balancer or proxy",
       "Retry after the service has recovered",
     ],

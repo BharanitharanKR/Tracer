@@ -5,10 +5,10 @@ from datetime import datetime, timezone
 import pytest
 from sqlalchemy import insert, select
 
-from phoenix.db import models
-from phoenix.server.api import utils as api_utils
-from phoenix.server.api.utils import delete_projects, delete_traces, gather_cleanup_tasks
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.api import utils as api_utils
+from tracer.server.api.utils import delete_projects, delete_traces, gather_cleanup_tasks
+from tracer.server.types import DbSessionFactory
 
 
 async def test_delete_traces_empty_and_duplicates(db: DbSessionFactory) -> None:
@@ -121,7 +121,7 @@ async def test_gather_cleanup_tasks_logs_exceptions_and_reraises_cancellation(
     async def _fail() -> None:
         raise RuntimeError("cleanup boom")
 
-    test_logger = logging.getLogger("phoenix.tests.gather_cleanup_tasks")
+    test_logger = logging.getLogger("tracer.tests.gather_cleanup_tasks")
     with caplog.at_level(logging.ERROR, logger=test_logger.name):
         await gather_cleanup_tasks(
             ("projects", _succeed()),

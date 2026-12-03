@@ -1,13 +1,13 @@
 import pytest
 from strawberry.relay import GlobalID
 
-from phoenix.db.models import SpanAnnotation
-from phoenix.server.api.input_types.AnnotationFilter import (
+from tracer.db.models import SpanAnnotation
+from tracer.server.api.input_types.AnnotationFilter import (
     AnnotationFilter,
     AnnotationFilterCondition,
     satisfies_filter,
 )
-from phoenix.server.api.types.AnnotationSource import AnnotationSource
+from tracer.server.api.types.AnnotationSource import AnnotationSource
 
 
 @pytest.mark.parametrize(

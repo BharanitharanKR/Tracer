@@ -2,8 +2,8 @@ import {
   Card,
   CardCollapsedPreview,
   CopyToClipboardButton,
-} from "@phoenix/components";
-import { toRecordPreview } from "@phoenix/utils/contentPreviewUtils";
+} from "@tracer/components";
+import { toRecordPreview } from "@tracer/utils/contentPreviewUtils";
 
 import { ReadonlyJSONBlock } from "../ReadonlyJSONBlock";
 import { defaultCardProps } from "./constants";

@@ -1,19 +1,19 @@
 import React from "react";
 import { graphql, useFragment } from "react-relay";
 
-import type { TraceAnnotationSummaryGroup$key } from "@phoenix/components/annotation/__generated__/TraceAnnotationSummaryGroup.graphql";
-import { AnnotationSummaryGroupStacksRow } from "@phoenix/components/annotation/AnnotationSummaryGroup";
+import type { TraceAnnotationSummaryGroup$key } from "@tracer/components/annotation/__generated__/TraceAnnotationSummaryGroup.graphql";
+import { AnnotationSummaryGroupStacksRow } from "@tracer/components/annotation/AnnotationSummaryGroup";
 import {
   AnnotationSummaryTokens,
   AnnotationSummaryValueToken,
-} from "@phoenix/components/annotation/AnnotationSummaryTokens";
-import { getTraceAnnotationTooltipFilters } from "@phoenix/pages/project/annotationFilterUtils";
+} from "@tracer/components/annotation/AnnotationSummaryTokens";
+import { getTraceAnnotationTooltipFilters } from "@tracer/pages/project/annotationFilterUtils";
 import {
   Summary,
   SummaryValue,
-} from "@phoenix/pages/project/AnnotationSummary";
-import { AnnotationTooltipFilterActions } from "@phoenix/pages/project/AnnotationTooltipFilterActions";
-import { useTraceFilters } from "@phoenix/pages/project/TraceFiltersContext";
+} from "@tracer/pages/project/AnnotationSummary";
+import { AnnotationTooltipFilterActions } from "@tracer/pages/project/AnnotationTooltipFilterActions";
+import { useTraceFilters } from "@tracer/pages/project/TraceFiltersContext";
 
 import { groupAnnotationsByName, hasAnnotationValue } from "./annotationUtils";
 import type { AnnotationOptimizationConfig } from "./optimizationUtils";

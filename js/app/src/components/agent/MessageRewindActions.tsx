@@ -1,14 +1,14 @@
 import copy from "copy-to-clipboard";
 import type { Key } from "react";
 
-import { MessageAction } from "@phoenix/components/ai/message/MessageAction";
-import { Icon, Icons } from "@phoenix/components/core/icon";
+import { MessageAction } from "@tracer/components/ai/message/MessageAction";
+import { Icon, Icons } from "@tracer/components/core/icon";
 import {
   Menu,
   MenuContainer,
   MenuItem,
   MenuTrigger,
-} from "@phoenix/components/core/menu";
+} from "@tracer/components/core/menu";
 
 import type {
   MessageRewindMode,

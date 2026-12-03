@@ -4,11 +4,11 @@ import pytest
 from pydantic import TypeAdapter, ValidationError
 from strawberry.relay import GlobalID
 
-from phoenix.server.api.types.Dataset import Dataset
-from phoenix.server.api.types.DatasetVersion import DatasetVersion
-from phoenix.server.api.types.Evaluator import CodeEvaluator, DatasetEvaluator, LLMEvaluator
-from phoenix.server.api.types.Experiment import Experiment
-from phoenix.server.api.types.node import (
+from tracer.server.api.types.Dataset import Dataset
+from tracer.server.api.types.DatasetVersion import DatasetVersion
+from tracer.server.api.types.Evaluator import CodeEvaluator, DatasetEvaluator, LLMEvaluator
+from tracer.server.api.types.Experiment import Experiment
+from tracer.server.api.types.node import (
     CodeEvaluatorNodeId,
     DatasetEvaluatorNodeId,
     DatasetNodeId,
@@ -24,11 +24,11 @@ from phoenix.server.api.types.node import (
     from_global_id_with_expected_type,
     is_composite_global_id,
 )
-from phoenix.server.api.types.Project import Project
-from phoenix.server.api.types.ProjectSession import ProjectSession
-from phoenix.server.api.types.Prompt import Prompt
-from phoenix.server.api.types.PromptVersion import PromptVersion
-from phoenix.server.api.types.Span import Span
+from tracer.server.api.types.Project import Project
+from tracer.server.api.types.ProjectSession import ProjectSession
+from tracer.server.api.types.Prompt import Prompt
+from tracer.server.api.types.PromptVersion import PromptVersion
+from tracer.server.api.types.Span import Span
 
 
 def test_from_global_id_returns_type_name_and_node_id() -> None:

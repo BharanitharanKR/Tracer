@@ -1,12 +1,12 @@
 import type { TooltipContentProps } from "recharts";
 
-import { Text, Truncate } from "@phoenix/components";
+import { Text, Truncate } from "@tracer/components";
 import {
   ChartTooltip,
   ChartTooltipDivider,
   ChartTooltipItem,
-} from "@phoenix/components/chart";
-import { percentFormatter } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/components/chart";
+import { percentFormatter } from "@tracer/utils/numberFormatUtils";
 
 type ModelTokenDetailTooltipContentProps = Partial<TooltipContentProps> & {
   /** Label for the total row, e.g. "Total cost". */

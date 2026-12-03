@@ -11,9 +11,9 @@ import {
   Text,
   Tooltip,
   TooltipTrigger,
-} from "@phoenix/components";
-import { navLinkCSS } from "@phoenix/components/nav/Navbar";
-import { useModifierKey } from "@phoenix/hooks/useModifierKey";
+} from "@tracer/components";
+import { navLinkCSS } from "@tracer/components/nav/Navbar";
+import { useModifierKey } from "@tracer/hooks/useModifierKey";
 
 import { GlobalSearchPalette } from "./GlobalSearchPalette";
 import { RecentlyViewedTracker } from "./RecentlyViewedTracker";

@@ -1,29 +1,29 @@
 # type: ignore
 """
-Queries Phoenix for spans within the last minute. Computes and logs evaluations
-back to Phoenix. This script is intended to run once a minute as a cron job.
+Queries Tracer for spans within the last minute. Computes and logs evaluations
+back to Tracer. This script is intended to run once a minute as a cron job.
 """
 
 import json
 from datetime import datetime, timedelta
 
 import pandas as pd
-from phoenix.client import Client
-from phoenix.client.helpers.spans import get_input_output_context, get_retrieved_documents
-from phoenix.evals import bind_evaluator, evaluate_dataframe
-from phoenix.evals.llm import LLM
-from phoenix.evals.metrics import (
+from tracer.client import Client
+from tracer.client.helpers.spans import get_input_output_context, get_retrieved_documents
+from tracer.evals import bind_evaluator, evaluate_dataframe
+from tracer.evals.llm import LLM
+from tracer.evals.metrics import (
     CorrectnessEvaluator,
     FaithfulnessEvaluator,
     RetrievalRelevanceEvaluator,
 )
 
-phoenix_client = Client()
+tracer_client = Client()
 last_eval_run_time = datetime.now() - timedelta(
     minutes=1, seconds=10
 )  # add a few seconds to ensure all spans are captured
-qa_df = get_input_output_context(phoenix_client, start_time=last_eval_run_time)
-retriever_spans_df = get_retrieved_documents(phoenix_client, start_time=last_eval_run_time)
+qa_df = get_input_output_context(tracer_client, start_time=last_eval_run_time)
+retriever_spans_df = get_retrieved_documents(tracer_client, start_time=last_eval_run_time)
 
 eval_model = LLM(provider="openai", model="gpt-4-turbo-preview")
 
@@ -55,12 +55,12 @@ if qa_df is not None:
         dataframe=qa_df,
         evaluators=[faithfulness_evaluator, correctness_evaluator],
     )
-    phoenix_client.spans.log_span_annotations_dataframe(
+    tracer_client.spans.log_span_annotations_dataframe(
         dataframe=_score_dataframe(qa_results_df, score_name="faithfulness"),
         annotation_name="Hallucination",
         annotator_kind="LLM",
     )
-    phoenix_client.spans.log_span_annotations_dataframe(
+    tracer_client.spans.log_span_annotations_dataframe(
         dataframe=_score_dataframe(qa_results_df, score_name="correctness"),
         annotation_name="QA Correctness",
         annotator_kind="LLM",
@@ -71,10 +71,10 @@ if retriever_spans_df is not None:
         dataframe=retriever_spans_df,
         evaluators=[retrieval_relevance_evaluator],
     )
-    phoenix_client.spans.log_document_annotations_dataframe(
+    tracer_client.spans.log_document_annotations_dataframe(
         dataframe=_score_dataframe(relevance_results_df, score_name="retrieval_relevance"),
         annotation_name="Relevance",
         annotator_kind="LLM",
     )
 
-print("Evaluations logged to Phoenix")
+print("Evaluations logged to Tracer")

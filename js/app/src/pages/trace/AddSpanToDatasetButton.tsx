@@ -11,8 +11,8 @@ import {
   TooltipTrigger,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
-import { useNotifySuccess } from "@phoenix/contexts";
+} from "@tracer/components";
+import { useNotifySuccess } from "@tracer/contexts";
 
 import { SpanToDatasetExampleDialog } from "./SpanToDatasetExampleDialog";
 

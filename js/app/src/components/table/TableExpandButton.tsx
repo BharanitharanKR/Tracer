@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
 
-import { DisclosureArrow } from "@phoenix/components";
+import { DisclosureArrow } from "@tracer/components";
 
 type TableExpandButtonProps = {
   onClick: (event: unknown) => void;

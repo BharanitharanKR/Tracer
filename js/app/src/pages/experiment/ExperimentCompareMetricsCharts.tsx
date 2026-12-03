@@ -4,24 +4,24 @@ import {
   ChartPanelStrip,
   ChartPanelStripSkeleton,
   getMetricChartsViewSetting,
-} from "@phoenix/components/chart";
-import type { TableViewSetting } from "@phoenix/components/table";
+} from "@tracer/components/chart";
+import type { TableViewSetting } from "@tracer/components/table";
 import type {
   BuiltInExperimentMetricChartKey,
   ExperimentMetricChartKey,
-} from "@phoenix/pages/dataset/constants";
-import { getExperimentAnnotationMetricChartKey } from "@phoenix/pages/dataset/constants";
+} from "@tracer/pages/dataset/constants";
+import { getExperimentAnnotationMetricChartKey } from "@tracer/pages/dataset/constants";
 import {
   DeferredExperimentMetricPanel,
   getExperimentMetricCharts,
-} from "@phoenix/pages/dataset/metrics/chartCatalog";
-import type { ComparedExperimentSelection } from "@phoenix/pages/dataset/metrics/types";
-import { useExperimentMetricsData } from "@phoenix/pages/dataset/metrics/useExperimentMetricsData";
+} from "@tracer/pages/dataset/metrics/chartCatalog";
+import type { ComparedExperimentSelection } from "@tracer/pages/dataset/metrics/types";
+import { useExperimentMetricsData } from "@tracer/pages/dataset/metrics/useExperimentMetricsData";
 import {
   ExperimentChartSelectorMenu,
   ExperimentMetricsChartSelectorTrigger,
-} from "@phoenix/pages/experiments/ExperimentsMetricsChartSelector";
-import { useExperimentCompareChartsStore } from "@phoenix/store/experimentCompareChartsStore";
+} from "@tracer/pages/experiments/ExperimentsMetricsChartSelector";
+import { useExperimentCompareChartsStore } from "@tracer/store/experimentCompareChartsStore";
 
 /**
  * The built-in charts shown above the compare grid, after one chart per

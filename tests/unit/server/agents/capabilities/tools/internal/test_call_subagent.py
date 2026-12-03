@@ -5,13 +5,13 @@ from pydantic_ai import Agent, DeferredToolRequests, RunContext, RunUsage
 from pydantic_ai.models.test import TestModel
 from pydantic_ai.ui.vercel_ai.response_types import ToolOutputAvailableChunk
 
-from phoenix.db.types.data_stream_protocol import TextUIPart
-from phoenix.server.agents.capabilities.tools.internal.call_subagent import (
+from tracer.db.types.data_stream_protocol import TextUIPart
+from tracer.server.agents.capabilities.tools.internal.call_subagent import (
     CallSubagentOutput,
     CallSubAgentToolset,
 )
-from phoenix.server.agents.context import ResolvedContexts
-from phoenix.server.agents.types import AgentDependencies, AgentOutput
+from tracer.server.agents.context import ResolvedContexts
+from tracer.server.agents.types import AgentDependencies, AgentOutput
 
 
 def _run_context(tool_call_id: str | None) -> RunContext[AgentDependencies]:
@@ -31,7 +31,7 @@ async def _call_subagent_tool(
     tools = await toolset.get_tools(ctx)
     result = await toolset.call_tool(
         "call_subagent",
-        {"name": "Phoenix data", "task": "Summarize latency"},
+        {"name": "Tracer data", "task": "Summarize latency"},
         ctx,
         tools["call_subagent"],
     )

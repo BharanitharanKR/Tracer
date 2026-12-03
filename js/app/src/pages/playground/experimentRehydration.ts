@@ -7,23 +7,23 @@
 
 import { fetchQuery, graphql } from "relay-runtime";
 
-import RelayEnvironment from "@phoenix/RelayEnvironment";
+import RelayEnvironment from "@tracer/RelayEnvironment";
 import {
   DEFAULT_INSTANCE_PARAMS,
   DEFAULT_MAX_CONCURRENCY,
   DEFAULT_TEMPLATE_VARIABLES_PATH,
   generateInstanceId,
-} from "@phoenix/store/playground/playgroundStore";
+} from "@tracer/store/playground/playgroundStore";
 import type {
   ModelConfig,
   PlaygroundInstance,
   PlaygroundProps,
-} from "@phoenix/store/playground/types";
+} from "@tracer/store/playground/types";
 
 import type { experimentRehydrationQuery } from "./__generated__/experimentRehydrationQuery.graphql";
 import { buildPlaygroundInstanceFieldsFromPromptConfig } from "./promptConfigToPlaygroundInstance";
 
-import "@phoenix/pages/playground/PromptInvocationParametersReadableFragment";
+import "@tracer/pages/playground/PromptInvocationParametersReadableFragment";
 
 const EXPERIMENT_REHYDRATION_QUERY = graphql`
   query experimentRehydrationQuery($experimentId: ID!) {

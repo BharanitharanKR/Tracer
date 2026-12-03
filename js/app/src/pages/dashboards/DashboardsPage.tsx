@@ -3,19 +3,19 @@ import { Suspense } from "react";
 import { Outlet, useLoaderData, useNavigate, useParams } from "react-router";
 import invariant from "tiny-invariant";
 
-import { Flex, Loading } from "@phoenix/components";
+import { Flex, Loading } from "@tracer/components";
 import {
   EmptyState,
   EmptyStateArea,
   EmptyStateGraphic,
-} from "@phoenix/components/core/empty";
+} from "@tracer/components/core/empty";
 import {
   ConnectedTimeRangeControls,
   ConnectedTimeRangeSelector,
-} from "@phoenix/components/datetime";
-import { ProjectMenu } from "@phoenix/components/project";
-import { usePreferencesContext } from "@phoenix/contexts";
-import { useOwnedPreloadedQuery } from "@phoenix/hooks";
+} from "@tracer/components/datetime";
+import { ProjectMenu } from "@tracer/components/project";
+import { usePreferencesContext } from "@tracer/contexts";
+import { useOwnedPreloadedQuery } from "@tracer/hooks";
 
 import type { dashboardsLoaderQuery as DashboardsLoaderQuery } from "./__generated__/dashboardsLoaderQuery.graphql";
 import type { DashboardsLoaderData } from "./dashboardsLoader";

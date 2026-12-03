@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { Flex, Heading, View } from "@phoenix/components";
+import { Flex, Heading, View } from "@tracer/components";
 
 const meta: Meta = {
   title: "Design System/Typography/Heading",

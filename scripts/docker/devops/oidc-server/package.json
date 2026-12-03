@@ -1,9 +1,9 @@
 {
-  "name": "phoenix-oidc-dev-server",
+  "name": "tracer-oidc-dev-server",
   "version": "1.0.0",
-  "description": "Lightweight OIDC server for Phoenix development testing",
+  "description": "Lightweight OIDC server for Tracer development testing",
   "license": "MIT",
-  "author": "Phoenix Dev Team",
+  "author": "Tracer Dev Team",
   "type": "module",
   "main": "dist/server.js",
   "scripts": {

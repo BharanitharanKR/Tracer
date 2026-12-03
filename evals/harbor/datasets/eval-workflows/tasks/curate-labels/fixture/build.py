@@ -1,6 +1,6 @@
 """Builds the reviewed support-bot traces for `curate-labels`.
 
-Writes `fixture/phoenix_seed.json`, `tests/expected.json`, and `tests/grading_data.json`.
+Writes `fixture/tracer_seed.json`, `tests/expected.json`, and `tests/grading_data.json`.
 Run from the repository root:
 
     uv run python evals/harbor/datasets/eval-workflows/tasks/curate-labels/fixture/build.py
@@ -1131,7 +1131,7 @@ def main() -> None:
         + rounds[SECOND_REVIEW] + rounds[REVISION] + rounds[LATE_PRELABEL]
     )  # fmt: skip
     write_json(
-        HERE / "phoenix_seed.json", {"projects": {PROJECT: spans}, "span_annotations": ordered}
+        HERE / "tracer_seed.json", {"projects": {PROJECT: spans}, "span_annotations": ordered}
     )
     verdicts = Counter(eligible.values())
     open_, prelabeled, unreviewed = (f"{n} {reason}" for reason, n in left_out.items())

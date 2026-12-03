@@ -14,7 +14,7 @@ from evals.pxi.evaluators.tools import (
 
 # Registry of evaluators by name. The runner uses this to look up the
 # concrete ``@create_evaluator`` objects for the names a dataset declares
-# in its ``evaluators:`` field. Values are ``phoenix.evals.Evaluator``
+# in its ``evaluators:`` field. Values are ``tracer.evals.Evaluator``
 # instances, typed as ``Any`` here to match how the runner forwards them
 # into ``client.experiments.run_experiment``. Keep in sync with the
 # ``@create_evaluator`` decorators in this package.

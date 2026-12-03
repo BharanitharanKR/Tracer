@@ -10,12 +10,12 @@ from mcp_types import TextContent
 from strawberry.extensions import MaxAliasesLimiter
 from strawberry.schema.exceptions import InvalidOperationTypeError
 
-import phoenix.server.app
-import phoenix.server.mcp.graphql.tools
-import phoenix.server.mcp_server
-from phoenix.server.api import graphql_execute
-from phoenix.server.api.context import Context
-from phoenix.server.api.graphql_execute import (
+import tracer.server.app
+import tracer.server.mcp.graphql.tools
+import tracer.server.mcp_server
+from tracer.server.api import graphql_execute
+from tracer.server.api.context import Context
+from tracer.server.api.graphql_execute import (
     MAX_QUERY_BYTES,
     GraphQLRefusal,
     GraphQLRefusalCode,
@@ -23,7 +23,7 @@ from phoenix.server.api.graphql_execute import (
     execute_operation,
     validate_document,
 )
-from phoenix.server.mcp.graphql.tools import register_graphql_tools
+from tracer.server.mcp.graphql.tools import register_graphql_tools
 
 
 @strawberry.type
@@ -198,7 +198,7 @@ async def test_runs_as_the_authenticated_principal(
     seen: list[object] = []
     app.state.build_graphql_context = seen.append
     monkeypatch.setattr(
-        phoenix.server.mcp.graphql.tools, "_current_mcp_principal", lambda: principal
+        tracer.server.mcp.graphql.tools, "_current_mcp_principal", lambda: principal
     )
     mcp = FastMCP("test")
     register_graphql_tools(mcp, app=app, allow_mutations=True)
@@ -288,26 +288,26 @@ def test_admission_classifies_operations(
 class TestRegistration:
     """Which consumer carries these tools.
 
-    PXI reaches GraphQL through the `phoenix-gql` shell builtin, which carries
+    PXI reaches GraphQL through the `tracer-gql` shell builtin, which carries
     the mutation policy and the approval gate. These tools register for PXI
     only where that builtin is off, so PXI never has an ungated second path.
     """
 
     def test_off_by_default(self) -> None:
         """A consumer that does not ask gets no second path to GraphQL."""
-        from phoenix.server.mcp_server import build_phoenix_mcp_server
+        from tracer.server.mcp_server import build_tracer_mcp_server
 
-        parameter = inspect.signature(build_phoenix_mcp_server).parameters["graphql_tools"]
+        parameter = inspect.signature(build_tracer_mcp_server).parameters["graphql_tools"]
         assert parameter.default is False
 
     def test_pxi_registers_them_only_when_its_shell_builtin_is_gone(self) -> None:
-        """The PXI call site is bound to the same switch that removes `phoenix-gql`."""
-        source = Path(phoenix.server.app.__file__).read_text()
-        assert "graphql_tools=get_env_phoenix_agents_disable_bash()," in source
+        """The PXI call site is bound to the same switch that removes `tracer-gql`."""
+        source = Path(tracer.server.app.__file__).read_text()
+        assert "graphql_tools=get_env_tracer_agents_disable_bash()," in source
 
     def test_the_mounted_server_always_registers_them(self) -> None:
         """The mounted server is the surface external clients reach; it has no builtin."""
-        source = Path(phoenix.server.mcp_server.__file__).read_text()
+        source = Path(tracer.server.mcp_server.__file__).read_text()
         assert "graphql_tools=True," in source
 
     async def test_registered_when_asked(self, app: Any) -> None:
@@ -478,18 +478,18 @@ class TestMutationTool:
 
     def test_a_read_only_deployment_never_registers_it(self) -> None:
         """Registering it there would advertise a write the resolvers would refuse."""
-        source = Path(phoenix.server.mcp_server.__file__).read_text()
+        source = Path(tracer.server.mcp_server.__file__).read_text()
         assert "graphql_mutations=not read_only," in source
 
     def test_pxi_never_registers_it(self) -> None:
-        """PXI's writes go through `phoenix-gql`, which asks the user first.
+        """PXI's writes go through `tracer-gql`, which asks the user first.
 
         Its call site leaves the flag at its default, so the default must stay off.
         """
-        source = Path(phoenix.server.app.__file__).read_text()
-        start = source.index("pxi_mcp_server, pxi_mcp_sandbox = build_phoenix_mcp_server(")
+        source = Path(tracer.server.app.__file__).read_text()
+        start = source.index("pxi_mcp_server, pxi_mcp_sandbox = build_tracer_mcp_server(")
         call_site = source[start : source.index("\n        )", start)]
         assert "graphql_tools=" in call_site
         assert "graphql_mutations=" not in call_site
-        signature = inspect.signature(phoenix.server.mcp_server.build_phoenix_mcp_server)
+        signature = inspect.signature(tracer.server.mcp_server.build_tracer_mcp_server)
         assert signature.parameters["graphql_mutations"].default is False

@@ -13,34 +13,34 @@ import {
   Icons,
   Token,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   RichTooltip,
   Tooltip,
   TooltipArrow,
   TooltipTrigger,
-} from "@phoenix/components/core/tooltip";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { GenerativeProviderIcon } from "@phoenix/components/generative/GenerativeProviderIcon";
+} from "@tracer/components/core/tooltip";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { GenerativeProviderIcon } from "@tracer/components/generative/GenerativeProviderIcon";
 import {
   getCommonPinningStyles,
   tableCSS,
-} from "@phoenix/components/table/styles";
-import type { ColumnDef, Row } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { TimestampCell } from "@phoenix/components/table/TimestampCell";
-import { SpanKindToken } from "@phoenix/components/trace/SpanKindToken";
-import type { GenerativeModelType } from "@phoenix/constants/generativeConstants";
+} from "@tracer/components/table/styles";
+import type { ColumnDef, Row } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { TimestampCell } from "@tracer/components/table/TimestampCell";
+import { SpanKindToken } from "@tracer/components/trace/SpanKindToken";
+import type { GenerativeModelType } from "@tracer/constants/generativeConstants";
 import type {
   GenerativeModelKind,
   GenerativeModelType as GraphQLGenerativeModelType,
   ModelsTable_generativeModels$data,
   ModelsTable_generativeModels$key,
-} from "@phoenix/pages/settings/__generated__/ModelsTable_generativeModels.graphql";
-import { EditModelButton } from "@phoenix/pages/settings/EditModelButton";
-import type { Mutable } from "@phoenix/typeUtils";
-import { getProviderName } from "@phoenix/utils/generativeUtils";
-import { costFormatter } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/pages/settings/__generated__/ModelsTable_generativeModels.graphql";
+import { EditModelButton } from "@tracer/pages/settings/EditModelButton";
+import type { Mutable } from "@tracer/typeUtils";
+import { getProviderName } from "@tracer/utils/generativeUtils";
+import { costFormatter } from "@tracer/utils/numberFormatUtils";
 
 import { CloneModelButton } from "./CloneModelButton";
 import { DeleteModelButton } from "./DeleteModelButton";

@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, userEvent, within } from "storybook/test";
 
-import { Button, Text } from "@phoenix/components";
+import { Button, Text } from "@tracer/components";
 import {
   ChatTokenUsage,
   ChatTokenUsageDetails,
-} from "@phoenix/components/ai/token-usage";
+} from "@tracer/components/ai/token-usage";
 
 const meta = {
   title: "Domains/PXI/Chat Token Usage",

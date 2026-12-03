@@ -8,16 +8,16 @@ import {
   SectionHeading,
   Text,
   View,
-} from "@phoenix/components";
-import { ProjectTraceRetentionPolicySelect } from "@phoenix/components/retention/ProjectTraceRetentionPolicySelect";
+} from "@tracer/components";
+import { ProjectTraceRetentionPolicySelect } from "@tracer/components/retention/ProjectTraceRetentionPolicySelect";
 import {
   useNotifySuccess,
   useViewerCanManageRetentionPolicy,
-} from "@phoenix/contexts";
+} from "@tracer/contexts";
 import {
   createPolicyDeletionSummaryText,
   createPolicyScheduleSummaryText,
-} from "@phoenix/utils/retentionPolicyUtils";
+} from "@tracer/utils/retentionPolicyUtils";
 
 import type { ProjectRetentionPolicyCard_policy$key } from "./__generated__/ProjectRetentionPolicyCard_policy.graphql";
 import type { ProjectRetentionPolicyCard_query$key } from "./__generated__/ProjectRetentionPolicyCard_query.graphql";

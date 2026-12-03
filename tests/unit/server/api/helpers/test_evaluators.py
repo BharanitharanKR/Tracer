@@ -18,22 +18,22 @@ from opentelemetry.semconv.attributes.url_attributes import URL_FULL, URL_PATH
 from sqlalchemy import select
 from strawberry.scalars import JSON
 
-from phoenix.db import models
-from phoenix.db.types.annotation_configs import (
+from tracer.db import models
+from tracer.db.types.annotation_configs import (
     CategoricalAnnotationValue,
     CategoricalOutputConfig,
     OptimizationDirection,
 )
-from phoenix.db.types.db_helper_types import UNDEFINED
-from phoenix.db.types.evaluators import InputMapping
-from phoenix.db.types.identifier import Identifier
-from phoenix.db.types.model_provider import (
+from tracer.db.types.db_helper_types import UNDEFINED
+from tracer.db.types.evaluators import InputMapping
+from tracer.db.types.identifier import Identifier
+from tracer.db.types.model_provider import (
     LLMClientFactory,
     ModelProvider,
     anthropic_rate_limit_key,
     openai_rate_limit_key,
 )
-from phoenix.db.types.prompts import (
+from tracer.db.types.prompts import (
     PromptAnthropicInvocationParameters,
     PromptAnthropicInvocationParametersContent,
     PromptAnthropicThinkingConfigAdaptive,
@@ -57,7 +57,7 @@ from phoenix.db.types.prompts import (
     PromptTools,
     TextContentPart,
 )
-from phoenix.server.api.evaluators import (
+from tracer.server.api.evaluators import (
     BuiltInEvaluator,
     LLMEvaluator,
     _request_tool_call_in_prompt,
@@ -68,26 +68,26 @@ from phoenix.server.api.evaluators import (
     levenshtein_distance,
     validate_template_variables,
 )
-from phoenix.server.api.evaluators import (
+from tracer.server.api.evaluators import (
     LLMEvaluator as LLMEvaluatorClass,
 )
-from phoenix.server.api.exceptions import BadRequest, NotFound
-from phoenix.server.api.helpers.evaluators import (
+from tracer.server.api.exceptions import BadRequest, NotFound
+from tracer.server.api.helpers.evaluators import (
     _LLMEvaluatorPromptErrorMessage,
     validate_evaluator_prompt_and_configs,
 )
-from phoenix.server.api.helpers.playground_clients import (
+from tracer.server.api.helpers.playground_clients import (
     AnthropicClient,
     OpenAIChatCompletionsClient,
 )
-from phoenix.server.api.input_types.PlaygroundEvaluatorInput import EvaluatorInputMappingInput
-from phoenix.server.api.types.ChatCompletionMessageRole import ChatCompletionMessageRole
-from phoenix.server.cost_tracking.span_cost_calculator import SpanCostCalculator
-from phoenix.server.daemons.generative_model_store import GenerativeModelStore
-from phoenix.server.sandbox.session_manager import SandboxSessionManager
-from phoenix.server.types import DbSessionFactory
-from phoenix.trace.attributes import flatten
-from phoenix.tracers import Tracer
+from tracer.server.api.input_types.PlaygroundEvaluatorInput import EvaluatorInputMappingInput
+from tracer.server.api.types.ChatCompletionMessageRole import ChatCompletionMessageRole
+from tracer.server.cost_tracking.span_cost_calculator import SpanCostCalculator
+from tracer.server.daemons.generative_model_store import GenerativeModelStore
+from tracer.server.sandbox.session_manager import SandboxSessionManager
+from tracer.server.types import DbSessionFactory
+from tracer.trace.attributes import flatten
+from tracer.tracers import Tracer
 from tests.unit.vcr import CustomVCR
 
 
@@ -654,7 +654,7 @@ class TestMultiConfigValidation:
     ) -> None:
         """When each config has a matching tool definition (by name), validation
         should pass. Each config's name must match a tool function name."""
-        from phoenix.server.api.helpers.evaluators import (
+        from tracer.server.api.helpers.evaluators import (
             validate_consistent_llm_evaluator_and_prompt_version as validate_fn,
         )
 
@@ -707,8 +707,8 @@ class TestMultiConfigValidation:
     ) -> None:
         """All configs must be CategoricalAnnotationConfig, even if only the primary
         config is validated against the prompt tool."""
-        from phoenix.db.types.annotation_configs import ContinuousOutputConfig
-        from phoenix.server.api.helpers.evaluators import (
+        from tracer.db.types.annotation_configs import ContinuousOutputConfig
+        from tracer.server.api.helpers.evaluators import (
             validate_consistent_llm_evaluator_and_prompt_version as validate_fn,
         )
 
@@ -1470,7 +1470,7 @@ class TestBuiltInEvaluatorsWithLLMContextStructures:
 
     async def test_contains_evaluator_with_deep_path_into_output_messages(self) -> None:
         """Test ContainsEvaluator with path mapping into nested message structures."""
-        from phoenix.server.api.evaluators import ContainsEvaluator
+        from tracer.server.api.evaluators import ContainsEvaluator
 
         evaluator = ContainsEvaluator()
         output_config = evaluator.output_configs[0]
@@ -1500,7 +1500,7 @@ class TestBuiltInEvaluatorsWithLLMContextStructures:
 
     async def test_contains_evaluator_with_dataset_context_structure(self) -> None:
         """Test ContainsEvaluator with dataset experiment context structure."""
-        from phoenix.server.api.evaluators import ContainsEvaluator
+        from tracer.server.api.evaluators import ContainsEvaluator
 
         evaluator = ContainsEvaluator()
         output_config = evaluator.output_configs[0]
@@ -1529,7 +1529,7 @@ class TestBuiltInEvaluatorsWithLLMContextStructures:
 
     async def test_exact_match_evaluator_with_nested_paths(self) -> None:
         """Test ExactMatchEvaluator extracting values from nested structures."""
-        from phoenix.server.api.evaluators import ExactMatchEvaluator
+        from tracer.server.api.evaluators import ExactMatchEvaluator
 
         evaluator = ExactMatchEvaluator()
         output_config = evaluator.output_configs[0]
@@ -1561,7 +1561,7 @@ class TestBuiltInEvaluatorsWithLLMContextStructures:
 
     async def test_exact_match_evaluator_mismatch_with_nested_paths(self) -> None:
         """Test ExactMatchEvaluator with mismatched values from nested paths."""
-        from phoenix.server.api.evaluators import ExactMatchEvaluator
+        from tracer.server.api.evaluators import ExactMatchEvaluator
 
         evaluator = ExactMatchEvaluator()
         output_config = evaluator.output_configs[0]
@@ -1601,7 +1601,7 @@ class TestBuiltInEvaluatorsWithLLMContextStructures:
         """
         import json
 
-        from phoenix.server.api.evaluators import JSONDistanceEvaluator
+        from tracer.server.api.evaluators import JSONDistanceEvaluator
 
         evaluator = JSONDistanceEvaluator()
         output_config = evaluator.output_configs[0]
@@ -1633,7 +1633,7 @@ class TestBuiltInEvaluatorsWithLLMContextStructures:
 
     async def test_contains_evaluator_with_context_fallback(self) -> None:
         """Test evaluator using context fallback when no path mapping provided."""
-        from phoenix.server.api.evaluators import ContainsEvaluator
+        from tracer.server.api.evaluators import ContainsEvaluator
 
         evaluator = ContainsEvaluator()
         output_config = evaluator.output_configs[0]
@@ -1659,7 +1659,7 @@ class TestBuiltInEvaluatorsWithLLMContextStructures:
 
     async def test_levenshtein_evaluator_with_message_content_paths(self) -> None:
         """Test LevenshteinDistanceEvaluator with LLM message structures."""
-        from phoenix.server.api.evaluators import LevenshteinDistanceEvaluator
+        from tracer.server.api.evaluators import LevenshteinDistanceEvaluator
 
         evaluator = LevenshteinDistanceEvaluator()
         output_config = evaluator.output_configs[0]
@@ -1690,7 +1690,7 @@ class TestBuiltInEvaluatorsWithLLMContextStructures:
 
     async def test_regex_evaluator_with_deep_path_extraction(self) -> None:
         """Test RegexEvaluator extracting text from nested structures."""
-        from phoenix.server.api.evaluators import RegexEvaluator
+        from tracer.server.api.evaluators import RegexEvaluator
 
         evaluator = RegexEvaluator()
         output_config = evaluator.output_configs[0]
@@ -1720,7 +1720,7 @@ class TestBuiltInEvaluatorsWithLLMContextStructures:
 
     async def test_evaluator_handles_list_values_from_context(self) -> None:
         """Test that evaluators can handle list values extracted from context."""
-        from phoenix.server.api.evaluators import ContainsEvaluator
+        from tracer.server.api.evaluators import ContainsEvaluator
 
         evaluator = ContainsEvaluator()
         output_config = evaluator.output_configs[0]
@@ -1749,7 +1749,7 @@ class TestBuiltInEvaluatorsWithLLMContextStructures:
 
     async def test_evaluator_handles_dict_values_cast_to_string(self) -> None:
         """Test that dict values are properly cast to strings for evaluators expecting string input."""
-        from phoenix.server.api.evaluators import ContainsEvaluator
+        from tracer.server.api.evaluators import ContainsEvaluator
 
         evaluator = ContainsEvaluator()
         output_config = evaluator.output_configs[0]
@@ -1774,7 +1774,7 @@ class TestBuiltInEvaluatorsWithLLMContextStructures:
 
     async def test_contains_evaluator_trailing_comma_no_false_positive(self) -> None:
         """Trailing comma should not produce an empty token that matches everything."""
-        from phoenix.server.api.evaluators import ContainsEvaluator
+        from tracer.server.api.evaluators import ContainsEvaluator
 
         evaluator = ContainsEvaluator()
         result = (
@@ -1792,7 +1792,7 @@ class TestBuiltInEvaluatorsWithLLMContextStructures:
 
     async def test_contains_evaluator_explanation_format(self) -> None:
         """Explanation should use clean word list (not repr) and include the text value."""
-        from phoenix.server.api.evaluators import ContainsEvaluator
+        from tracer.server.api.evaluators import ContainsEvaluator
 
         evaluator = ContainsEvaluator()
         result = (
@@ -1813,7 +1813,7 @@ class TestBuiltInEvaluatorsWithLLMContextStructures:
 
     async def test_contains_evaluator_empty_words_require_all_no_false_positive(self) -> None:
         """Empty words list with require_all=True should not produce a false positive."""
-        from phoenix.server.api.evaluators import ContainsEvaluator
+        from tracer.server.api.evaluators import ContainsEvaluator
 
         evaluator = ContainsEvaluator()
         result = (
@@ -1840,7 +1840,7 @@ class TestJSONDistanceParseStringsToggle:
 
     async def test_parse_strings_true_with_json_strings(self) -> None:
         """When parse_strings=true, JSON strings are parsed before comparison."""
-        from phoenix.server.api.evaluators import JSONDistanceEvaluator
+        from tracer.server.api.evaluators import JSONDistanceEvaluator
 
         evaluator = JSONDistanceEvaluator()
         output_config = evaluator.output_configs[0]
@@ -1869,7 +1869,7 @@ class TestJSONDistanceParseStringsToggle:
 
     async def test_parse_strings_false_with_dict_inputs(self) -> None:
         """When parse_strings=false, dict inputs pass directly to comparison."""
-        from phoenix.server.api.evaluators import JSONDistanceEvaluator
+        from tracer.server.api.evaluators import JSONDistanceEvaluator
 
         evaluator = JSONDistanceEvaluator()
         output_config = evaluator.output_configs[0]
@@ -1905,7 +1905,7 @@ class TestJSONDistanceParseStringsToggle:
 
     async def test_parse_strings_false_with_list_inputs(self) -> None:
         """When parse_strings=false, list inputs pass directly to comparison."""
-        from phoenix.server.api.evaluators import JSONDistanceEvaluator
+        from tracer.server.api.evaluators import JSONDistanceEvaluator
 
         evaluator = JSONDistanceEvaluator()
         output_config = evaluator.output_configs[0]
@@ -1940,7 +1940,7 @@ class TestJSONDistanceParseStringsToggle:
 
     async def test_parse_strings_false_with_bare_strings(self) -> None:
         """When parse_strings=false, bare strings are compared as-is without JSON parsing."""
-        from phoenix.server.api.evaluators import JSONDistanceEvaluator
+        from tracer.server.api.evaluators import JSONDistanceEvaluator
 
         evaluator = JSONDistanceEvaluator()
         output_config = evaluator.output_configs[0]
@@ -1969,7 +1969,7 @@ class TestJSONDistanceParseStringsToggle:
 
     async def test_parse_strings_default_behaves_as_true(self) -> None:
         """When parse_strings is not provided, it defaults to true (JSON parsing)."""
-        from phoenix.server.api.evaluators import JSONDistanceEvaluator
+        from tracer.server.api.evaluators import JSONDistanceEvaluator
 
         evaluator = JSONDistanceEvaluator()
         output_config = evaluator.output_configs[0]
@@ -1998,7 +1998,7 @@ class TestJSONDistanceParseStringsToggle:
 
     async def test_parse_strings_true_with_identical_json_strings(self) -> None:
         """Identical JSON strings with parse_strings=true produce distance 0."""
-        from phoenix.server.api.evaluators import JSONDistanceEvaluator
+        from tracer.server.api.evaluators import JSONDistanceEvaluator
 
         evaluator = JSONDistanceEvaluator()
         output_config = evaluator.output_configs[0]
@@ -2026,7 +2026,7 @@ class TestJSONDistanceParseStringsToggle:
 
     async def test_parse_strings_false_with_nested_dict_differences(self) -> None:
         """When parse_strings=false, nested dict differences are counted correctly."""
-        from phoenix.server.api.evaluators import JSONDistanceEvaluator
+        from tracer.server.api.evaluators import JSONDistanceEvaluator
 
         evaluator = JSONDistanceEvaluator()
         output_config = evaluator.output_configs[0]
@@ -2061,7 +2061,7 @@ class TestJSONDistanceParseStringsToggle:
 
     async def test_parse_strings_false_tracing_metadata_serializes_non_strings(self) -> None:
         """When parse_strings=false with dict inputs, metadata contains serialized forms."""
-        from phoenix.server.api.evaluators import JSONDistanceEvaluator
+        from tracer.server.api.evaluators import JSONDistanceEvaluator
 
         evaluator = JSONDistanceEvaluator()
         output_config = evaluator.output_configs[0]
@@ -2104,7 +2104,7 @@ class TestJSONDistanceParseStringsToggle:
 
     async def test_input_schema_includes_parse_strings(self) -> None:
         """Verify the input_schema exposes parse_strings as a boolean property."""
-        from phoenix.server.api.evaluators import JSONDistanceEvaluator
+        from tracer.server.api.evaluators import JSONDistanceEvaluator
 
         evaluator = JSONDistanceEvaluator()
         schema = evaluator.input_schema
@@ -2115,7 +2115,7 @@ class TestJSONDistanceParseStringsToggle:
 
     async def test_input_schema_expected_actual_allow_non_string_types(self) -> None:
         """Verify expected/actual in input_schema don't restrict to type: string."""
-        from phoenix.server.api.evaluators import JSONDistanceEvaluator
+        from tracer.server.api.evaluators import JSONDistanceEvaluator
 
         evaluator = JSONDistanceEvaluator()
         schema = evaluator.input_schema
@@ -2129,7 +2129,7 @@ class TestBuiltInEvaluatorOutputConfigUsage:
 
     async def test_contains_evaluator_uses_name_from_output_config(self) -> None:
         """Test that ContainsEvaluator uses the name in the result."""
-        from phoenix.server.api.evaluators import ContainsEvaluator
+        from tracer.server.api.evaluators import ContainsEvaluator
 
         evaluator = ContainsEvaluator()
         output_config = evaluator.output_configs[0]
@@ -2148,7 +2148,7 @@ class TestBuiltInEvaluatorOutputConfigUsage:
 
     async def test_contains_evaluator_maps_true_to_label_from_output_config(self) -> None:
         """Test that ContainsEvaluator maps a true result to the correct label."""
-        from phoenix.server.api.evaluators import ContainsEvaluator
+        from tracer.server.api.evaluators import ContainsEvaluator
 
         evaluator = ContainsEvaluator()
         output_config = evaluator.output_configs[0]
@@ -2167,7 +2167,7 @@ class TestBuiltInEvaluatorOutputConfigUsage:
 
     async def test_contains_evaluator_maps_false_to_label_from_output_config(self) -> None:
         """Test that ContainsEvaluator maps a false result to the correct label."""
-        from phoenix.server.api.evaluators import ContainsEvaluator
+        from tracer.server.api.evaluators import ContainsEvaluator
 
         evaluator = ContainsEvaluator()
         output_config = evaluator.output_configs[0]
@@ -2186,7 +2186,7 @@ class TestBuiltInEvaluatorOutputConfigUsage:
 
     async def test_exact_match_evaluator_uses_custom_output_config(self) -> None:
         """Test that ExactMatchEvaluator uses a custom output config."""
-        from phoenix.server.api.evaluators import ExactMatchEvaluator
+        from tracer.server.api.evaluators import ExactMatchEvaluator
 
         evaluator = ExactMatchEvaluator()
         # Create a custom output config with different labels
@@ -2215,7 +2215,7 @@ class TestBuiltInEvaluatorOutputConfigUsage:
 
     async def test_regex_evaluator_uses_custom_output_config(self) -> None:
         """Test that RegexEvaluator uses a custom output config."""
-        from phoenix.server.api.evaluators import RegexEvaluator
+        from tracer.server.api.evaluators import RegexEvaluator
 
         evaluator = RegexEvaluator()
         # Create a custom output config with different labels
@@ -2244,7 +2244,7 @@ class TestBuiltInEvaluatorOutputConfigUsage:
 
     async def test_contains_evaluator_uses_custom_scores(self) -> None:
         """Test that ContainsEvaluator correctly uses custom scores from output config."""
-        from phoenix.server.api.evaluators import ContainsEvaluator
+        from tracer.server.api.evaluators import ContainsEvaluator
 
         evaluator = ContainsEvaluator()
         custom_config = CategoricalOutputConfig(
@@ -2282,7 +2282,7 @@ class TestBuiltInEvaluatorOutputConfigUsage:
 
     async def test_levenshtein_evaluator_uses_name(self) -> None:
         """Test that LevenshteinDistanceEvaluator uses the name in the result."""
-        from phoenix.server.api.evaluators import LevenshteinDistanceEvaluator
+        from tracer.server.api.evaluators import LevenshteinDistanceEvaluator
 
         evaluator = LevenshteinDistanceEvaluator()
         output_config = evaluator.output_configs[0]
@@ -2304,7 +2304,7 @@ class TestBuiltInEvaluatorOutputConfigUsage:
         """Test that JSONDistanceEvaluator uses the name in the result."""
         import json
 
-        from phoenix.server.api.evaluators import JSONDistanceEvaluator
+        from tracer.server.api.evaluators import JSONDistanceEvaluator
 
         evaluator = JSONDistanceEvaluator()
         output_config = evaluator.output_configs[0]
@@ -4256,7 +4256,7 @@ class TestGetEvaluators:
             return object()
 
         monkeypatch.setattr(
-            "phoenix.server.api.evaluators.build_sandbox_backend",
+            "tracer.server.api.evaluators.build_sandbox_backend",
             fake_build_sandbox_backend,
         )
 

@@ -1,13 +1,13 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 
-import { View } from "@phoenix/components";
+import { View } from "@tracer/components";
 import {
   AIQuerySettingsCard,
   BrowserModelCard,
-} from "@phoenix/components/filter";
-import { PreferencesProvider } from "@phoenix/contexts";
-import { CredentialsProvider } from "@phoenix/contexts/CredentialsContext";
-import { ProfileGenerativeAIPage } from "@phoenix/pages/profile/ProfileGenerativeAIPage";
+} from "@tracer/components/filter";
+import { PreferencesProvider } from "@tracer/contexts";
+import { CredentialsProvider } from "@tracer/contexts/CredentialsContext";
+import { ProfileGenerativeAIPage } from "@tracer/pages/profile/ProfileGenerativeAIPage";
 
 import { AIQueryRelayEnvironment } from "../../utils/aiQueryRelayEnvironment";
 
@@ -59,7 +59,7 @@ export const Page: StoryFn = () => (
 /**
  * The feature switch and, once enabled, the model picker: Browser AI — the
  * on-device built-in model (availability reflects the browser viewing the
- * story) — alongside providers called through the Phoenix server with
+ * story) — alongside providers called through the Tracer server with
  * credentials configured there. Changes persist in this browser's storage.
  */
 export const AIQuerySettings: StoryFn = () => (

@@ -9,20 +9,20 @@ export const PXI_EXPERIMENT_EXAMPLES = {
   docsSmoke: {
     id: "pxi-docs-smoke:tracing-project-env-var-v1",
     prompt: "How do I change the default project name",
-    expectedOutput: "Answer names PHOENIX_PROJECT_NAME and cites Phoenix docs.",
+    expectedOutput: "Answer names TRACER_PROJECT_NAME and cites Tracer docs.",
     experimentNamePrefix: "pxi-e2e-docs-smoke",
     experimentDescription:
-      "PXI docs smoke test driven through the Phoenix frontend.",
+      "PXI docs smoke test driven through the Tracer frontend.",
   },
   timeRangeSmoke: {
     id: "pxi-time-range-smoke:last-hour-v1",
     prompt:
-      'Set the Phoenix app time range to Last Hour using timeRangeKey "1h", then briefly confirm that it is set.',
+      'Set the Tracer app time range to Last Hour using timeRangeKey "1h", then briefly confirm that it is set.',
     expectedOutput:
-      "PXI sets the Phoenix app time range selector to Last Hour.",
+      "PXI sets the Tracer app time range selector to Last Hour.",
     experimentNamePrefix: "pxi-e2e-time-range-smoke",
     experimentDescription:
-      "PXI time range smoke test driven through the Phoenix frontend.",
+      "PXI time range smoke test driven through the Tracer frontend.",
   },
   playgroundPromptSmoke: {
     id: "pxi-playground-prompt-smoke:edit-system-message-v1",
@@ -75,7 +75,7 @@ export const PXI_EXPERIMENT_EXAMPLES = {
   routeLinkSmoke: {
     id: "pxi-route-link-smoke:data-retention-policy-v1",
     prompt:
-      "Link me to where I can configure data retention policy in Phoenix.",
+      "Link me to where I can configure data retention policy in Tracer.",
     expectedOutput:
       "PXI calls get_route_info and answers with a root-relative /settings/data markdown link.",
     experimentNamePrefix: "pxi-e2e-route-link-smoke",
@@ -113,7 +113,7 @@ async function expectOK(
 ) {
   if (!response.ok()) {
     throw new Error(
-      `Phoenix API request failed: ${response.status()} ${await response.text()}`
+      `Tracer API request failed: ${response.status()} ${await response.text()}`
     );
   }
   return response.json() as Promise<{ data: Record<string, unknown> }>;

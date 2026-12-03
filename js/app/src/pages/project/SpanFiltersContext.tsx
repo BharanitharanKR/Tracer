@@ -11,14 +11,14 @@ import {
 } from "react";
 import { useSearchParams } from "react-router";
 
-import type { SetSpansFilterInput } from "@phoenix/agent/tools/spansFilter";
-import { registerUIOperations } from "@phoenix/agent/uiOperations/catalog";
-import { setSpansFilterOperation } from "@phoenix/agent/uiOperations/operations/spansFilter";
-import { SPAN_FILTER_CONDITION_PARAM } from "@phoenix/constants/searchParams";
-import { useAgentStore } from "@phoenix/contexts/AgentContext";
-import { useTracingContext } from "@phoenix/contexts/TracingContext";
-import type { AgentClientActionResult } from "@phoenix/store/agentStore";
-import { joinFilterConditions } from "@phoenix/utils/filterConditionUtils";
+import type { SetSpansFilterInput } from "@tracer/agent/tools/spansFilter";
+import { registerUIOperations } from "@tracer/agent/uiOperations/catalog";
+import { setSpansFilterOperation } from "@tracer/agent/uiOperations/operations/spansFilter";
+import { SPAN_FILTER_CONDITION_PARAM } from "@tracer/constants/searchParams";
+import { useAgentStore } from "@tracer/contexts/AgentContext";
+import { useTracingContext } from "@tracer/contexts/TracingContext";
+import type { AgentClientActionResult } from "@tracer/store/agentStore";
+import { joinFilterConditions } from "@tracer/utils/filterConditionUtils";
 
 import { validateSpanFilterCondition } from "./spanFilterValidation";
 

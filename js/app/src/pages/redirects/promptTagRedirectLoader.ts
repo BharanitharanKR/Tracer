@@ -3,8 +3,8 @@ import type { LoaderFunctionArgs } from "react-router";
 import { redirect } from "react-router";
 import invariant from "tiny-invariant";
 
-import { ServerResponseError } from "@phoenix/components/exception/serverConnectionError";
-import RelayEnvironment from "@phoenix/RelayEnvironment";
+import { ServerResponseError } from "@tracer/components/exception/serverConnectionError";
+import RelayEnvironment from "@tracer/RelayEnvironment";
 
 import type { promptTagRedirectLoaderQuery } from "./__generated__/promptTagRedirectLoaderQuery.graphql";
 import { notFound } from "./notFound";
@@ -42,7 +42,7 @@ export async function promptTagRedirectLoader(args: LoaderFunctionArgs) {
   )
     .toPromise()
     .catch((error: unknown) => {
-      // A tagged response means Phoenix's GraphQL endpoint did not answer, so
+      // A tagged response means Tracer's GraphQL endpoint did not answer, so
       // it cannot establish whether the prompt or tag exists.
       if (
         error instanceof Error &&

@@ -11,7 +11,7 @@ image without its fixture. Usage::
 
 Use ``--agents-replaced`` when the run passes ``-a``. That option replaces the agents in
 the job file, so the run does not require the px archive used by its CLI agents. Use
-``--client-wheel-dir`` when the run loads the Phoenix plugin from the client wheel that
+``--client-wheel-dir`` when the run loads the Tracer plugin from the client wheel that
 staging builds, so a missing wheel fails here and not inside ``uvx``.
 """
 
@@ -30,19 +30,19 @@ from evals.harbor.scripts.fixture_inputs import (  # noqa: E402
     STAGE_STATUS,
     compute_environment_key,
     compute_fixture_key,
-    hash_phoenix_sources,
+    hash_tracer_sources,
 )
 
 # Globs relative to each task's environment/ directory.
 STAGED = (
     "Dockerfile",
-    "wheels/arize_phoenix-*.whl",
+    "wheels/tracer-*.whl",
     "wheels/harbor_verifiers-*.whl",
     "container_assets",
-    "data/phoenix.db",
+    "data/tracer.db",
 )
-CLI_ARCHIVE = Path("dist/phoenix-cli/phoenix-cli.tar.gz")
-CLIENT_WHEEL = "arize_phoenix_client-*.whl"
+CLI_ARCHIVE = Path("dist/tracer-cli/tracer-cli.tar.gz")
+CLIENT_WHEEL = "tracer_client-*.whl"
 
 
 def select_job_tasks(job: dict[str, Any]) -> list[Path]:
@@ -90,7 +90,7 @@ def main() -> int:
     parser.add_argument("--agents-replaced", action="store_true")
     parser.add_argument("--client-wheel-dir", type=Path)
     parser.add_argument(
-        "--dataset-name", action="store_true", help="Print the Phoenix dataset name"
+        "--dataset-name", action="store_true", help="Print the Tracer dataset name"
     )
     args = parser.parse_args()
     job = yaml.safe_load(args.job.read_text()) or {}
@@ -104,7 +104,7 @@ def main() -> int:
     except (ValueError, OSError) as error:
         print(str(error), file=sys.stderr)
         return 1
-    source_hash = hash_phoenix_sources()
+    source_hash = hash_tracer_sources()
     for task in tasks:
         environment = task / "environment"
         missing = [part for part in STAGED if not any(environment.glob(part))]

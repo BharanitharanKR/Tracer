@@ -1,12 +1,12 @@
 import {
   DEFAULT_MODEL_NAME,
   DEFAULT_MODEL_PROVIDER,
-} from "@phoenix/constants/generativeConstants";
+} from "@tracer/constants/generativeConstants";
 import {
   getDefaultInvocationConfig,
   parseInvocationConfig,
-} from "@phoenix/pages/playground/providerAdapters";
-import type { ModelConfigByProvider } from "@phoenix/store/preferencesStore";
+} from "@tracer/pages/playground/providerAdapters";
+import type { ModelConfigByProvider } from "@tracer/store/preferencesStore";
 
 import { makeLLMEvaluatorInstance } from "../utils";
 

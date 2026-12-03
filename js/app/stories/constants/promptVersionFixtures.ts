@@ -1,7 +1,7 @@
 /**
  * Prompt version histories for the prompt version stories, in two shapes:
  * a team that writes a description, tags releases and signs in, and the
- * bare minimum Phoenix accepts — no description, no tags, and no user
+ * bare minimum Tracer accepts — no description, no tags, and no user
  * because authentication is off.
  */
 

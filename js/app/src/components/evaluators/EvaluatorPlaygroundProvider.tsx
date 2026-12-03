@@ -2,18 +2,18 @@ import type { PropsWithChildren } from "react";
 import { useMemo } from "react";
 import { graphql, useLazyLoadQuery } from "react-relay";
 
-import type { EvaluatorPlaygroundProviderQuery } from "@phoenix/components/evaluators/__generated__/EvaluatorPlaygroundProviderQuery.graphql";
-import { makeLLMEvaluatorInstance } from "@phoenix/components/evaluators/EvaluatorChatTemplate/utils";
-import type { TemplateFormat } from "@phoenix/components/templateEditor/types";
-import { usePreferencesContext } from "@phoenix/contexts";
-import { PlaygroundProvider } from "@phoenix/contexts/PlaygroundContext";
-import type { fetchPlaygroundPrompt_promptVersionToInstance_promptVersion$key } from "@phoenix/pages/playground/__generated__/fetchPlaygroundPrompt_promptVersionToInstance_promptVersion.graphql";
-import { promptVersionToInstance } from "@phoenix/pages/playground/fetchPlaygroundPrompt";
-import { NoInstalledProvider } from "@phoenix/pages/playground/NoInstalledProvider";
+import type { EvaluatorPlaygroundProviderQuery } from "@tracer/components/evaluators/__generated__/EvaluatorPlaygroundProviderQuery.graphql";
+import { makeLLMEvaluatorInstance } from "@tracer/components/evaluators/EvaluatorChatTemplate/utils";
+import type { TemplateFormat } from "@tracer/components/templateEditor/types";
+import { usePreferencesContext } from "@tracer/contexts";
+import { PlaygroundProvider } from "@tracer/contexts/PlaygroundContext";
+import type { fetchPlaygroundPrompt_promptVersionToInstance_promptVersion$key } from "@tracer/pages/playground/__generated__/fetchPlaygroundPrompt_promptVersionToInstance_promptVersion.graphql";
+import { promptVersionToInstance } from "@tracer/pages/playground/fetchPlaygroundPrompt";
+import { NoInstalledProvider } from "@tracer/pages/playground/NoInstalledProvider";
 import {
   generateInstanceId,
   type PlaygroundChatTemplate,
-} from "@phoenix/store";
+} from "@tracer/store";
 
 import { TemplateFormats } from "../templateEditor/constants";
 

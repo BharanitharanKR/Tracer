@@ -1,8 +1,8 @@
-import { stageApprovalOperation } from "@phoenix/agent/shared/pendingApproval";
+import { stageApprovalOperation } from "@tracer/agent/shared/pendingApproval";
 import type {
   AgentClientActionResult,
   AgentStore,
-} from "@phoenix/store/agentStore";
+} from "@tracer/store/agentStore";
 
 import type { DatasetWriteApplyResult, DatasetWritePreview } from "./types";
 

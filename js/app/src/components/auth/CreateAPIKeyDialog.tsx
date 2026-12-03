@@ -3,7 +3,7 @@ import { getLocalTimeZone } from "@internationalized/date";
 import { Controller, useForm } from "react-hook-form";
 import { Form } from "react-router";
 
-import type { DateValue } from "@phoenix/components";
+import type { DateValue } from "@tracer/components";
 import {
   Button,
   DateField,
@@ -18,14 +18,14 @@ import {
   TextArea,
   TextField,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
+} from "@tracer/components/core/dialog";
 
 export type APIKeyFormParams = {
   name: string;

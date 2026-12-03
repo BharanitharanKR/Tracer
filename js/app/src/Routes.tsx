@@ -7,47 +7,47 @@ import {
 } from "react-router";
 import { RouterProvider } from "react-router/dom";
 
-import { buildRouteInfoCatalog } from "@phoenix/agent/tools/getRouteInfo/catalog";
-import { registerRouteInfoCatalog } from "@phoenix/agent/tools/getRouteInfo/routeCatalogRegistry";
+import { buildRouteInfoCatalog } from "@tracer/agent/tools/getRouteInfo/catalog";
+import { registerRouteInfoCatalog } from "@tracer/agent/tools/getRouteInfo/routeCatalogRegistry";
 import {
   createDataRouterNavigationStateSource,
   registerRouterNavigationStateSource,
-} from "@phoenix/agent/tools/navigation/routerStateRegistry";
-import type { DatasetEvaluatorDetailsLoaderData } from "@phoenix/pages/dataset/evaluators/datasetEvaluatorDetailsLoader";
-import { datasetEvaluatorDetailsLoader } from "@phoenix/pages/dataset/evaluators/datasetEvaluatorDetailsLoader";
-import { DatasetEvaluatorDetailsPage } from "@phoenix/pages/dataset/evaluators/DatasetEvaluatorDetailsPage";
-import { datasetEvaluatorsLoader } from "@phoenix/pages/dataset/evaluators/datasetEvaluatorsLoader";
-import { DatasetEvaluatorsPage } from "@phoenix/pages/dataset/evaluators/DatasetEvaluatorsPage";
+} from "@tracer/agent/tools/navigation/routerStateRegistry";
+import type { DatasetEvaluatorDetailsLoaderData } from "@tracer/pages/dataset/evaluators/datasetEvaluatorDetailsLoader";
+import { datasetEvaluatorDetailsLoader } from "@tracer/pages/dataset/evaluators/datasetEvaluatorDetailsLoader";
+import { DatasetEvaluatorDetailsPage } from "@tracer/pages/dataset/evaluators/DatasetEvaluatorDetailsPage";
+import { datasetEvaluatorsLoader } from "@tracer/pages/dataset/evaluators/datasetEvaluatorsLoader";
+import { DatasetEvaluatorsPage } from "@tracer/pages/dataset/evaluators/DatasetEvaluatorsPage";
 import {
   EVALUATOR_DETAILS_ROUTE_ID,
   EvaluatorTracePage,
-} from "@phoenix/pages/dataset/evaluators/EvaluatorTracePage";
-import { EvaluatorsPage } from "@phoenix/pages/evaluators/EvaluatorsPage";
-import { evaluatorsPageLoader } from "@phoenix/pages/evaluators/evaluatorsPageLoader";
-import { RootLayout } from "@phoenix/pages/RootLayout";
-import { settingsPromptsPageLoader } from "@phoenix/pages/settings/prompts/settingsPromptsPageLoader";
-import { RetentionPolicyDetailsDrawer } from "@phoenix/pages/settings/RetentionPolicyDetailsDrawer";
-import { SettingsSecretsPage } from "@phoenix/pages/settings/secrets/SettingsSecretsPage";
-import { settingsSecretsPageLoader } from "@phoenix/pages/settings/secrets/settingsSecretsPageLoader";
-import { settingsAgentsChatsLoader } from "@phoenix/pages/settings/settingsAgentsChatsLoader";
-import { SettingsAIProvidersPage } from "@phoenix/pages/settings/SettingsAIProvidersPage";
-import { settingsAIProvidersPageLoader } from "@phoenix/pages/settings/settingsAIProvidersPageLoader";
-import { SettingsAnnotationsPage } from "@phoenix/pages/settings/SettingsAnnotationsPage";
-import { settingsAnnotationsPageLoader } from "@phoenix/pages/settings/settingsAnnotationsPageLoader";
-import { SettingsAPIKeysPage } from "@phoenix/pages/settings/SettingsAPIKeysPage";
-import { SettingsDataPage } from "@phoenix/pages/settings/SettingsDataPage";
-import { SettingsGeneralPage } from "@phoenix/pages/settings/SettingsGeneralPage";
-import { SettingsMCPPage } from "@phoenix/pages/settings/SettingsMCPPage";
-import { settingsModelsLoader } from "@phoenix/pages/settings/settingsModelsLoader";
-import { SettingsModelsPage } from "@phoenix/pages/settings/SettingsModelsPage";
-import { SettingsSandboxesPage } from "@phoenix/pages/settings/SettingsSandboxesPage";
-import { settingsSandboxesPageLoader } from "@phoenix/pages/settings/settingsSandboxesPageLoader";
-import { SettingsUsersPage } from "@phoenix/pages/settings/SettingsUsersPage";
-import { UserDetailsDrawer } from "@phoenix/pages/settings/UserDetailsDrawer";
+} from "@tracer/pages/dataset/evaluators/EvaluatorTracePage";
+import { EvaluatorsPage } from "@tracer/pages/evaluators/EvaluatorsPage";
+import { evaluatorsPageLoader } from "@tracer/pages/evaluators/evaluatorsPageLoader";
+import { RootLayout } from "@tracer/pages/RootLayout";
+import { settingsPromptsPageLoader } from "@tracer/pages/settings/prompts/settingsPromptsPageLoader";
+import { RetentionPolicyDetailsDrawer } from "@tracer/pages/settings/RetentionPolicyDetailsDrawer";
+import { SettingsSecretsPage } from "@tracer/pages/settings/secrets/SettingsSecretsPage";
+import { settingsSecretsPageLoader } from "@tracer/pages/settings/secrets/settingsSecretsPageLoader";
+import { settingsAgentsChatsLoader } from "@tracer/pages/settings/settingsAgentsChatsLoader";
+import { SettingsAIProvidersPage } from "@tracer/pages/settings/SettingsAIProvidersPage";
+import { settingsAIProvidersPageLoader } from "@tracer/pages/settings/settingsAIProvidersPageLoader";
+import { SettingsAnnotationsPage } from "@tracer/pages/settings/SettingsAnnotationsPage";
+import { settingsAnnotationsPageLoader } from "@tracer/pages/settings/settingsAnnotationsPageLoader";
+import { SettingsAPIKeysPage } from "@tracer/pages/settings/SettingsAPIKeysPage";
+import { SettingsDataPage } from "@tracer/pages/settings/SettingsDataPage";
+import { SettingsGeneralPage } from "@tracer/pages/settings/SettingsGeneralPage";
+import { SettingsMCPPage } from "@tracer/pages/settings/SettingsMCPPage";
+import { settingsModelsLoader } from "@tracer/pages/settings/settingsModelsLoader";
+import { SettingsModelsPage } from "@tracer/pages/settings/SettingsModelsPage";
+import { SettingsSandboxesPage } from "@tracer/pages/settings/SettingsSandboxesPage";
+import { settingsSandboxesPageLoader } from "@tracer/pages/settings/settingsSandboxesPageLoader";
+import { SettingsUsersPage } from "@tracer/pages/settings/SettingsUsersPage";
+import { UserDetailsDrawer } from "@tracer/pages/settings/UserDetailsDrawer";
 import {
   buildRouteNavigationCatalog,
   registerRouteNavigationCatalog,
-} from "@phoenix/routing/routeNavigation";
+} from "@tracer/routing/routeNavigation";
 
 import type {
   DatasetLoaderData,
@@ -216,7 +216,7 @@ export const appRouteObjects = createRoutesFromElements(
     {/*
         Using /v1/* below redirects all /v1/* routes that don't have a GET method to the root path.
         In particular, this redirects /v1/traces to the root path (/). This route is for the
-        OpenTelemetry trace collector, but users sometimes accidentally try to access Phoenix
+        OpenTelemetry trace collector, but users sometimes accidentally try to access Tracer
         through this URL in their browser, leading to confusion. This redirect helps prevent
         those issues by sending them to the main application.
       */}
@@ -310,7 +310,7 @@ export const appRouteObjects = createRoutesFromElements(
               agentRoute: {
                 label: "Profile Apps",
                 description:
-                  "Review and revoke OAuth applications connected to your Phoenix account.",
+                  "Review and revoke OAuth applications connected to your Tracer account.",
               },
               navigation: {
                 section: "Profile",
@@ -329,7 +329,7 @@ export const appRouteObjects = createRoutesFromElements(
               agentRoute: {
                 label: "Profile Preferences",
                 description:
-                  "Choose your theme, timezone, code language, and package manager defaults, and see or clear what Phoenix keeps in this browser's local storage.",
+                  "Choose your theme, timezone, code language, and package manager defaults, and see or clear what Tracer keeps in this browser's local storage.",
               },
               navigation: {
                 section: "Profile",
@@ -961,7 +961,7 @@ export const appRouteObjects = createRoutesFromElements(
             agentRoute: {
               label: "REST API",
               description:
-                "Open the Phoenix REST API reference, API docs, and OpenAPI documentation.",
+                "Open the Tracer REST API reference, API docs, and OpenAPI documentation.",
             },
             navigation: {
               section: "Pages",
@@ -979,7 +979,7 @@ export const appRouteObjects = createRoutesFromElements(
             agentRoute: {
               label: "GraphQL",
               description:
-                "Open the Phoenix GraphQL API explorer and GraphQL schema browser.",
+                "Open the Tracer GraphQL API explorer and GraphQL schema browser.",
             },
             navigation: {
               section: "Pages",
@@ -997,7 +997,7 @@ export const appRouteObjects = createRoutesFromElements(
             agentRoute: {
               label: "Support",
               description:
-                "Find Phoenix support resources, help, contact support, and troubleshooting links.",
+                "Find Tracer support resources, help, contact support, and troubleshooting links.",
             },
           }}
         />
@@ -1009,7 +1009,7 @@ export const appRouteObjects = createRoutesFromElements(
             agentRoute: {
               label: "Settings",
               description:
-                "Open Phoenix instance settings, configuration, and admin settings.",
+                "Open Tracer instance settings, configuration, and admin settings.",
             },
           }}
         >
@@ -1022,7 +1022,7 @@ export const appRouteObjects = createRoutesFromElements(
               agentRoute: {
                 label: "General Settings",
                 description:
-                  "Configure general Phoenix instance settings including hostname, platform version, database usage, and the default project retention policy.",
+                  "Configure general Tracer instance settings including hostname, platform version, database usage, and the default project retention policy.",
               },
               navigation: {
                 section: "Pages",
@@ -1079,7 +1079,7 @@ export const appRouteObjects = createRoutesFromElements(
               agentRoute: {
                 label: "Secrets",
                 description:
-                  "Manage write-only secrets used by Phoenix integrations, custom providers, sandboxes, and tools, and review saved credential encryption status.",
+                  "Manage write-only secrets used by Tracer integrations, custom providers, sandboxes, and tools, and review saved credential encryption status.",
               },
             }}
           />

@@ -7,12 +7,12 @@ import {
 import { useLoaderData } from "react-router";
 import invariant from "tiny-invariant";
 
-import { Flex } from "@phoenix/components";
-import { CanViewSandboxes } from "@phoenix/components/auth";
-import { useViewerCanManageSandboxes } from "@phoenix/contexts";
-import type { settingsSandboxesPageLoaderQuery } from "@phoenix/pages/settings/__generated__/settingsSandboxesPageLoaderQuery.graphql";
-import type { SettingsSandboxesPageLoaderType } from "@phoenix/pages/settings/settingsSandboxesPageLoader";
-import { settingsSandboxesPageLoaderGql } from "@phoenix/pages/settings/settingsSandboxesPageLoader";
+import { Flex } from "@tracer/components";
+import { CanViewSandboxes } from "@tracer/components/auth";
+import { useViewerCanManageSandboxes } from "@tracer/contexts";
+import type { settingsSandboxesPageLoaderQuery } from "@tracer/pages/settings/__generated__/settingsSandboxesPageLoaderQuery.graphql";
+import type { SettingsSandboxesPageLoaderType } from "@tracer/pages/settings/settingsSandboxesPageLoader";
+import { settingsSandboxesPageLoaderGql } from "@tracer/pages/settings/settingsSandboxesPageLoader";
 
 import type { SettingsSandboxesPageRefetchQuery } from "./__generated__/SettingsSandboxesPageRefetchQuery.graphql";
 import { SandboxConfigsCard } from "./SandboxConfigsCard";

@@ -20,14 +20,14 @@ import {
   RECENTLY_VIEWED_STORAGE_KEY,
   THEME_STORAGE_KEY,
   TRACING_TABLE_STORAGE_KEY_PREFIX,
-} from "@phoenix/constants/storageConstants";
+} from "@tracer/constants/storageConstants";
 
 import { scopeStorageKeyToBasename } from "./storageUtils";
 
 /**
- * The sub-stores Phoenix keeps in the browser's `localStorage`. Each one
+ * The sub-stores Tracer keeps in the browser's `localStorage`. Each one
  * groups the keys a feature area persists so they can be reported on and
- * cleared independently. `other` catches Phoenix-prefixed keys no sub-store
+ * cleared independently. `other` catches Tracer-prefixed keys no sub-store
  * claims (e.g. a key left behind by an older version).
  */
 export type LocalStorageStoreId =
@@ -71,23 +71,23 @@ const SCOPED_STORAGE_BASE_KEYS: readonly string[] = [
 ];
 
 /**
- * Phoenix keys that are deliberately kept out of the inventory. They are
+ * Tracer keys that are deliberately kept out of the inventory. They are
  * neither reported nor cleared, and never fall through to the `other`
  * bucket. Feature flags are a hidden developer toggle and must stay so.
  */
 const HIDDEN_STORAGE_KEYS: readonly string[] = [FEATURE_FLAGS_STORAGE_KEY];
 
 /**
- * Key prefixes that identify an entry as written by Phoenix.
+ * Key prefixes that identify an entry as written by Tracer.
  *
  * `react-resizable-panels:` is the library's own namespace rather than a
- * Phoenix one and is not scoped by root path, so panel layouts are shared
+ * Tracer one and is not scoped by root path, so panel layouts are shared
  * with (and cleared for) any co-hosted workspace or other app on the same
  * origin that uses the library.
  */
-const PHOENIX_STORAGE_KEY_PREFIXES: readonly string[] = [
-  "arize-phoenix",
-  "__experimental__arize-phoenix",
+const TRACER_STORAGE_KEY_PREFIXES: readonly string[] = [
+  "tracer",
+  "__experimental__tracer",
   EXPERIMENTS_TABLE_STORAGE_KEY_PREFIX,
   PANEL_LAYOUT_STORAGE_KEY_PREFIX,
 ];
@@ -176,7 +176,7 @@ export const LOCAL_STORAGE_STORES: readonly LocalStorageStoreDefinition[] = [
     id: "other",
     label: "Other",
     description:
-      "Phoenix entries not covered above, such as those left by earlier versions.",
+      "Tracer entries not covered above, such as those left by earlier versions.",
   },
 ];
 
@@ -209,8 +209,8 @@ export function getLocalStorageEntrySizeBytes(
   return (key.length + value.length) * 2;
 }
 
-function isPhoenixStorageKey(key: string): boolean {
-  return PHOENIX_STORAGE_KEY_PREFIXES.some((prefix) => key.startsWith(prefix));
+function isTracerStorageKey(key: string): boolean {
+  return TRACER_STORAGE_KEY_PREFIXES.some((prefix) => key.startsWith(prefix));
 }
 
 type StoreIdResolver = (key: string) => LocalStorageStoreId | null;
@@ -220,7 +220,7 @@ type StoreIdResolver = (key: string) => LocalStorageStoreId | null;
  * which depend on `window.Config`) are resolved once here instead of once per
  * key per store while walking storage.
  *
- * The resolver returns `null` when the key is not Phoenix's to manage
+ * The resolver returns `null` when the key is not Tracer's to manage
  * (another app on the same origin, a co-hosted workspace's scoped entry, or a
  * deliberately hidden key).
  */
@@ -242,7 +242,7 @@ function createStoreIdResolver(): StoreIdResolver {
     ownKey: scopeStorageKeyToBasename(baseKey),
   }));
   return (key) => {
-    if (!isPhoenixStorageKey(key) || HIDDEN_STORAGE_KEYS.includes(key)) {
+    if (!isTracerStorageKey(key) || HIDDEN_STORAGE_KEYS.includes(key)) {
       return null;
     }
     if (
@@ -263,7 +263,7 @@ function createStoreIdResolver(): StoreIdResolver {
 
 /**
  * Resolves which sub-store a key belongs to, or `null` when the key is not
- * Phoenix's to manage. Prefer {@link createStoreIdResolver} when resolving
+ * Tracer's to manage. Prefer {@link createStoreIdResolver} when resolving
  * many keys at once.
  */
 export function getLocalStorageStoreIdForKey(
@@ -296,7 +296,7 @@ function listStorageKeys(storage: Storage): string[] {
 }
 
 /**
- * Takes stock of every Phoenix entry in local storage, grouped by sub-store.
+ * Takes stock of every Tracer entry in local storage, grouped by sub-store.
  * Sub-stores with no entries are still reported, with zero usage.
  */
 export function readLocalStorageUsage(storage?: Storage): LocalStorageUsage {
@@ -363,10 +363,10 @@ export function clearLocalStorageStore(
 }
 
 /**
- * Removes every Phoenix entry from local storage. Entries written by other
- * apps on the same origin, or a co-hosted Phoenix workspace's scoped entries,
+ * Removes every Tracer entry from local storage. Entries written by other
+ * apps on the same origin, or a co-hosted Tracer workspace's scoped entries,
  * are left alone (except panel layouts, which are not scoped; see
- * {@link PHOENIX_STORAGE_KEY_PREFIXES}).
+ * {@link TRACER_STORAGE_KEY_PREFIXES}).
  *
  * @returns the number of entries removed
  */

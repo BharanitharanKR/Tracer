@@ -1,16 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import type { AnnotationConfig } from "@phoenix/components/annotation";
+import type { AnnotationConfig } from "@tracer/components/annotation";
 import {
   buildLaneAnnotationRow,
   computeAnnotationRowDelta,
-} from "@phoenix/pages/experiment/compareSlideover/experimentCompareAnnotationRows";
-import type { ExperimentCompareAnnotationsTableRow } from "@phoenix/pages/experiment/compareSlideover/ExperimentCompareAnnotationsTable";
-import { ExperimentCompareAnnotationsTable } from "@phoenix/pages/experiment/compareSlideover/ExperimentCompareAnnotationsTable";
+} from "@tracer/pages/experiment/compareSlideover/experimentCompareAnnotationRows";
+import type { ExperimentCompareAnnotationsTableRow } from "@tracer/pages/experiment/compareSlideover/ExperimentCompareAnnotationsTable";
+import { ExperimentCompareAnnotationsTable } from "@tracer/pages/experiment/compareSlideover/ExperimentCompareAnnotationsTable";
 import type {
   CompareLaneAnnotation,
   CompareLaneRun,
-} from "@phoenix/pages/experiment/compareSlideover/useExperimentCompareLaneRunGroup";
+} from "@tracer/pages/experiment/compareSlideover/useExperimentCompareLaneRunGroup";
 
 import { experimentAnnotationConfigs } from "../../constants/experimentEvaluatorFixtures";
 import { OptionGrid } from "../../utils/OptionGrid";

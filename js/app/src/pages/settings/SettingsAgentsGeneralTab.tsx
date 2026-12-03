@@ -1,11 +1,11 @@
-import { Alert, Flex, Text } from "@phoenix/components";
-import { SystemSettingsWarning } from "@phoenix/components/agent";
-import { isAgentCuratedModelSelection } from "@phoenix/components/agent/agentCuratedModels";
-import { AgentModelPicker } from "@phoenix/components/agent/AgentModelPicker";
-import type { ModelMenuValue } from "@phoenix/components/generative/ModelMenu";
-import { useAgentContext, useAgentStore } from "@phoenix/contexts/AgentContext";
-import { usePreferencesContext } from "@phoenix/contexts/PreferencesContext";
-import { useIsAdminOrAuthDisabled } from "@phoenix/contexts/ViewerContext";
+import { Alert, Flex, Text } from "@tracer/components";
+import { SystemSettingsWarning } from "@tracer/components/agent";
+import { isAgentCuratedModelSelection } from "@tracer/components/agent/agentCuratedModels";
+import { AgentModelPicker } from "@tracer/components/agent/AgentModelPicker";
+import type { ModelMenuValue } from "@tracer/components/generative/ModelMenu";
+import { useAgentContext, useAgentStore } from "@tracer/contexts/AgentContext";
+import { usePreferencesContext } from "@tracer/contexts/PreferencesContext";
+import { useIsAdminOrAuthDisabled } from "@tracer/contexts/ViewerContext";
 
 import { SettingsAgentsOverview } from "./SettingsAgentsOverview";
 import {
@@ -162,7 +162,7 @@ export function SettingsAgentsGeneralTab() {
         {isAdmin ? (
           <>
             {" "}
-            Settings marked <SystemBadge /> apply to everyone using this Phoenix
+            Settings marked <SystemBadge /> apply to everyone using this Tracer
             instance and can be changed only by admins.
           </>
         ) : (

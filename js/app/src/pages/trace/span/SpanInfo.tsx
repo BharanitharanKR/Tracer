@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { Alert, Flex, View } from "@phoenix/components";
+import { Alert, Flex, View } from "@tracer/components";
 
 import { useSpanInfoCardProps } from "../SpanInfoCardsContext";
 import { DecisionSpanInfo } from "./DecisionSpanInfo";

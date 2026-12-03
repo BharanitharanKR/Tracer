@@ -4,21 +4,21 @@ import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { AgentUIMessage } from "@phoenix/agent/chat/types";
-import type { PendingElicitation } from "@phoenix/agent/tools/elicit";
+import type { AgentUIMessage } from "@tracer/agent/chat/types";
+import type { PendingElicitation } from "@tracer/agent/tools/elicit";
 import {
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components/core/overlay";
-import { AgentProvider, useAgentStore } from "@phoenix/contexts/AgentContext";
-import { ThemeProvider } from "@phoenix/contexts/ThemeContext";
+} from "@tracer/components/core/overlay";
+import { AgentProvider, useAgentStore } from "@tracer/contexts/AgentContext";
+import { ThemeProvider } from "@tracer/contexts/ThemeContext";
 
 import { ChatView } from "../Chat";
 
 type ChatViewSendMessage = Parameters<typeof ChatView>[0]["sendMessage"];
 type ChatViewCompactSession = Parameters<typeof ChatView>[0]["compactSession"];
 
-vi.mock("@phoenix/agent/quickActions/quickActions", () => ({
+vi.mock("@tracer/agent/quickActions/quickActions", () => ({
   useAgentQuickActions: () => [],
 }));
 
@@ -505,7 +505,7 @@ describe("ChatView", () => {
       id: "compaction-message",
       role: "user",
       metadata: {
-        phoenix: {
+        tracer: {
           type: "user",
           currentDateTime: "2026-01-01T00:00:00Z",
           timeZone: "UTC",
@@ -562,7 +562,7 @@ describe("ChatView", () => {
           id: `compaction-${index}`,
           role: "user",
           metadata: {
-            phoenix: {
+            tracer: {
               type: "user",
               currentDateTime: "2026-01-01T00:00:00Z",
               timeZone: "UTC",
@@ -595,7 +595,7 @@ describe("ChatView", () => {
       id: "compaction-message",
       role: "user",
       metadata: {
-        phoenix: {
+        tracer: {
           type: "user",
           currentDateTime: "2026-01-01T00:00:00Z",
           timeZone: "UTC",

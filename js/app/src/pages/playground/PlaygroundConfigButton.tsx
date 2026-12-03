@@ -15,11 +15,11 @@ import {
   Switch,
   Text,
   View,
-} from "@phoenix/components";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
-import { usePreferencesContext } from "@phoenix/contexts/PreferencesContext";
-import type { AwsBedrockModelPrefix } from "@phoenix/store/preferencesStore";
-import { awsBedrockModelPrefixes } from "@phoenix/store/preferencesStore";
+} from "@tracer/components";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
+import { usePreferencesContext } from "@tracer/contexts/PreferencesContext";
+import type { AwsBedrockModelPrefix } from "@tracer/store/preferencesStore";
+import { awsBedrockModelPrefixes } from "@tracer/store/preferencesStore";
 
 import {
   NUM_MAX_PLAYGROUND_REPETITIONS,

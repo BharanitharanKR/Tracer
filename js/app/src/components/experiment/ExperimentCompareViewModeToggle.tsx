@@ -4,7 +4,7 @@ import {
   SegmentedControl,
   SegmentedControlItem,
   Text,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 export type ExperimentCompareViewMode = "grid" | "list" | "metrics";
 

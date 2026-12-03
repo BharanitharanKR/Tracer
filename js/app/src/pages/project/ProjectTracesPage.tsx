@@ -3,13 +3,13 @@ import type { PreloadedQuery } from "react-relay";
 import { usePreloadedQuery } from "react-relay";
 import { Outlet } from "react-router";
 
-import { ErrorBoundary } from "@phoenix/components/exception";
-import type { ErrorBoundaryFallbackProps } from "@phoenix/components/exception/types";
-import { TableSkeleton } from "@phoenix/components/table";
-import { TableMetricsChartsPanelGroup } from "@phoenix/pages/project/TableMetricsCharts";
-import { TracesTable } from "@phoenix/pages/project/TracesTable";
-import { TracePaginationProvider } from "@phoenix/pages/trace/TracePaginationContext";
-import { TracingRoot } from "@phoenix/pages/TracingRoot";
+import { ErrorBoundary } from "@tracer/components/exception";
+import type { ErrorBoundaryFallbackProps } from "@tracer/components/exception/types";
+import { TableSkeleton } from "@tracer/components/table";
+import { TableMetricsChartsPanelGroup } from "@tracer/pages/project/TableMetricsCharts";
+import { TracesTable } from "@tracer/pages/project/TracesTable";
+import { TracePaginationProvider } from "@tracer/pages/trace/TracePaginationContext";
+import { TracingRoot } from "@tracer/pages/TracingRoot";
 
 import type { ProjectPageQueriesTracesQuery as ProjectPageTracesQueryType } from "./__generated__/ProjectPageQueriesTracesQuery.graphql";
 import { DSLFilterErrorFallback } from "./DSLFilterErrorFallback";

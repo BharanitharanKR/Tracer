@@ -1,11 +1,11 @@
 # PXI Evals
 
 This tree is the canonical home for PXI-specific eval work. The harness runs
-live-model PXI server-side evals as Phoenix experiments.
+live-model PXI server-side evals as Tracer experiments.
 
 ## Layout
 
-- `harness/` runs live PXI agent experiments against Phoenix datasets.
+- `harness/` runs live PXI agent experiments against Tracer datasets.
 - `datasets/` stores YAML datasets shared by harness and CI workflows.
 - `evaluators/` stores experiment evaluators over `(output, expected)` pairs.
 - `online_evals/` evaluates already-ingested PXI traces and annotates them.
@@ -43,7 +43,7 @@ Sampling is keyed on `trace_id`, so all targets within a turn are sampled
 together.
 
 All LLM evaluators share one judge configuration:
-`PHOENIX_AGENTS_EVALS_PROVIDER` / `PHOENIX_AGENTS_EVALS_MODEL`, defaulting to
+`TRACER_AGENTS_EVALS_PROVIDER` / `TRACER_AGENTS_EVALS_MODEL`, defaulting to
 OpenAI `gpt-5.5`. Supported providers are `openai` (`OPENAI_API_KEY`),
 `anthropic` (`ANTHROPIC_API_KEY`), and `google`
 (`GOOGLE_GENERATIVE_AI_API_KEY`). Unknown provider names and a missing
@@ -51,7 +51,7 @@ matching API key fail once at startup, before trace discovery.
 
 Evaluators consume a trace-shaped input and attach their result as a span
 annotation on their target span. The runner does not create or update project
-annotation configs; configure display or optimization metadata in Phoenix
+annotation configs; configure display or optimization metadata in Tracer
 separately when needed.
 
 ### `suggestion_accepted`
@@ -89,7 +89,7 @@ Accept/reject rates therefore exclude them until
 Preview it without writing anything:
 
 ```bash
-PHOENIX_PROJECT=pxi_dev \
+TRACER_PROJECT=pxi_dev \
 uv run python -m evals.pxi.online_evals.run --eval suggestion_accepted --dry-run
 ```
 
@@ -107,10 +107,10 @@ sample rates select exactly the same traces, and a lower-rate evaluator's
 selection is a strict subset of a higher-rate one's, so sampled traces are
 never partially annotated.
 
-Run them locally against the standard Phoenix client environment variables:
+Run them locally against the standard Tracer client environment variables:
 
 ```bash
-PHOENIX_PROJECT=pxi_dev \
+TRACER_PROJECT=pxi_dev \
 uv run python -m evals.pxi.online_evals.run --dry-run
 ```
 
@@ -130,28 +130,28 @@ started manually. The CLI entrypoint above supports local runs at any time.
 Workflow logs contain aggregate counts, not trace inputs or outputs.
 
 Scheduled judge configuration comes from the
-`PHOENIX_AGENTS_EVALS_PROVIDER` and `PHOENIX_AGENTS_EVALS_MODEL` GitHub
+`TRACER_AGENTS_EVALS_PROVIDER` and `TRACER_AGENTS_EVALS_MODEL` GitHub
 repository variables, defaulting to `openai` and `gpt-5.5`. Store the matching
 provider credential in the correspondingly named Actions secret (the workflow
 currently maps `OPENAI_API_KEY` and `ANTHROPIC_API_KEY`; add the mapping when
-onboarding another provider). Phoenix and provider credentials are exposed
+onboarding another provider). Tracer and provider credentials are exposed
 only to the final evaluation step.
 
-The initial scheduled project is `pxi_dev`. The Phoenix Cloud production PXI
-traces are in `pxi_phoenix_cloud`; add that project only after validating the
+The initial scheduled project is `pxi_dev`. The Tracer Cloud production PXI
+traces are in `pxi_tracer_cloud`; add that project only after validating the
 runner on new-format development traces.
 
 ### Adding an online evaluator
 
 An evaluator is an async function that receives one target span and every
-hydrated span in its trace. It returns a `phoenix.evals` `Score`, or `None`
+hydrated span in its trace. It returns a `tracer.evals` `Score`, or `None`
 when the target is not applicable:
 
 ```python
 from collections.abc import Sequence
 
-from phoenix.client.__generated__ import v1
-from phoenix.evals.evaluators import Score
+from tracer.client.__generated__ import v1
+from tracer.evals.evaluators import Score
 
 
 async def evaluate(target: v1.Span, spans: Sequence[v1.Span]) -> Score | None:
@@ -180,7 +180,7 @@ The harness builds the production read-only MCP catalog, including PXI skills,
 and the server-side bash tool. Skills, references, and catalog discovery execute
 normally. Calls to `bash` and MCP `execute` are deferred, just like browser
 actions: these examples score the next requested action without executing it
-against application data. The harness does not start a Phoenix database or
+against application data. The harness does not start a Tracer database or
 sandbox worker. Missing backend tools or a missing skill catalog fail before the
 model request and are reported as task errors rather than behavioral misses.
 
@@ -192,7 +192,7 @@ There are two ways to run the evals:
   richest local failure output (full per-example report to your terminal). It
   remains the best way to debug one dataset by hand.
 
-To run a single dataset through `run_experiment.py`, start Phoenix, then:
+To run a single dataset through `run_experiment.py`, start Tracer, then:
 
 ```bash
 uv run python evals/pxi/harness/run_experiment.py --dataset set_spans_filter
@@ -212,7 +212,7 @@ uv run python -m evals.pxi.harness.run_experiment --dataset set_spans_filter --s
 ```
 
 `--fail-on-regression` exits nonzero only when an evaluator fails on a
-`regression` example. The runner prints a stdout summary and the Phoenix
+`regression` example. The runner prints a stdout summary and the Tracer
 experiment URL.
 
 ## Failure Reports
@@ -232,7 +232,7 @@ uv run python -m evals.pxi.harness.run_experiment \
 
 This is the recommended way to see full failure details locally: inputs,
 expected outputs, the agent's actual tool calls, per-evaluator
-scores/labels/explanations, and a Phoenix trace link -- all in one place in
+scores/labels/explanations, and a Tracer trace link -- all in one place in
 your terminal without writing any files.
 
 ### `--report-dir DIR` (artifact use)
@@ -271,20 +271,20 @@ that pydantic_ai repeats under `messages[].instructions` (~55 KB per model
 request) is replaced with a placeholder -- it is product prompt, not example
 data, and the full text is always viewable via the trace URL.
 
-The runner checks `/healthz` against whichever Phoenix URL is configured
-(default `http://localhost:6006`, or `PHOENIX_COLLECTOR_ENDPOINT` /
+The runner checks `/healthz` against whichever Tracer URL is configured
+(default `http://localhost:6006`, or `TRACER_COLLECTOR_ENDPOINT` /
 `OTEL_EXPORTER_OTLP_ENDPOINT` if set) before uploading anything. To use a
-shared Phoenix endpoint:
+shared Tracer endpoint:
 
 ```bash
-export PHOENIX_COLLECTOR_ENDPOINT=https://your-phoenix.example.com
-export PHOENIX_API_KEY=...
+export TRACER_COLLECTOR_ENDPOINT=https://your-phoenix.example.com
+export TRACER_API_KEY=...
 uv run python evals/pxi/harness/run_experiment.py --dataset set_spans_filter
 ```
 
 Task errors (exception type plus a truncated message, no stack traces) are
-uploaded to Phoenix as part of the experiment task output. Avoid pasting
-credentials into request URLs while debugging against a shared Phoenix.
+uploaded to Tracer as part of the experiment task output. Avoid pasting
+credentials into request URLs while debugging against a shared Tracer.
 
 The task output stores the serialized Pydantic AI messages from the PXI agent
 run. Tool evaluators read `tool-call` parts from those messages, so tool
@@ -294,7 +294,7 @@ turn.
 ## Pytest Harness and Aggregate Gate
 
 The whole dataset tree also runs as parametrized pytest tests, each example a
-`@pytest.mark.phoenix` item recorded to a Phoenix experiment. The tests never
+`@pytest.mark.tracer` item recorded to a Tracer experiment. The tests never
 assert: they record one datapoint per `(example, evaluator)` to a
 schema-4 JSON artifact, and a standalone gate decides pass/fail against
 `thresholds.yaml`. Raw rows retain the stable pytest node ID and evaluator
@@ -380,9 +380,9 @@ node ID; a gating cell with zero assessable rows; or a gating cell where a code
 **evaluator itself raised** (an `evaluator_error` — a defect in the scoring
 apparatus, which is never retried and never silently excluded into a green
 pass). These outcomes are labeled unmeasurable, not regression. When
-`PHOENIX_API_KEY` is set (i.e. CI), the gate also fails closed if the plugin
+`TRACER_API_KEY` is set (i.e. CI), the gate also fails closed if the plugin
 recorded nothing — bootstrap failure degrades to a warning in the plugin, so
-without this a green gate could mean "recorded nothing to Phoenix". Local runs
+without this a green gate could mean "recorded nothing to Tracer". Local runs
 with no key skip this check, since recording is optional there.
 
 Past `--retry-cap` examples needing a retry (default 15), the gate skips
@@ -416,33 +416,33 @@ is a later corpus/policy step, not part of this measurement-semantics change.
 
 The marker you pass picks the trade-off:
 
-- **`-m regression`** runs only the regression split. The phoenix-client plugin
+- **`-m regression`** runs only the regression split. The tracer-client plugin
   treats a marker-filtered run as a partial collection and **appends** to the
-  Phoenix dataset without pruning removed examples. This is the cheap PR gate.
+  Tracer dataset without pruning removed examples. This is the cheap PR gate.
 - **No marker** (`pytest evals/pxi -c evals/pxi/pytest.ini`) is a full
   collection: the plugin update-syncs the dataset and **prunes** examples that
   no longer exist in the YAML. Run this against `main` after merge to keep the
-  Phoenix dataset authoritative — it runs every split's live-model examples, so
+  Tracer dataset authoritative — it runs every split's live-model examples, so
   it costs more than the regression gate.
 
 ## Model Configuration
 
-The task uses Phoenix agent env vars for model selection:
+The task uses Tracer agent env vars for model selection:
 
 ```bash
-export PHOENIX_AGENTS_ASSISTANT_PROVIDER=OPENAI
-export PHOENIX_AGENTS_ASSISTANT_MODEL=gpt-5.4
+export TRACER_AGENTS_ASSISTANT_PROVIDER=OPENAI
+export TRACER_AGENTS_ASSISTANT_MODEL=gpt-5.4
 ```
 
 Provider credentials are read from the normal provider env vars, such as
 `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`.
 
-The docs MCP toolset follows the same production gates as the Phoenix server:
+The docs MCP toolset follows the same production gates as the Tracer server:
 the agent assistant must not be disabled, and external resources must be
 allowed. The assistant is on by default; external resources must be opted in:
 
 ```bash
-export PHOENIX_ALLOW_EXTERNAL_RESOURCES=true
+export TRACER_ALLOW_EXTERNAL_RESOURCES=true
 ```
 
 If either gate fails, the experiment still runs but the agent does not
@@ -502,11 +502,11 @@ Split meanings:
 | `holdout` | Any size | Reserved as a held-out test set for final comparisons and tests of generalization. |
 
 Each example belongs to exactly one split. The runner passes the YAML `splits`
-list through to the Phoenix client upload payload.
+list through to the Tracer client upload payload.
 
 ## Inputs
 
-New fixtures should use the public `PhoenixUIMessage` transcript returned by
+New fixtures should use the public `TracerUIMessage` transcript returned by
 `GET /v1/agent_sessions/{session_id}/messages`. This is a stored conversation
 artifact. The chat POST now sends a new message or tool outputs into a server-owned
 session, so a fixture is not a literal POST request body.
@@ -520,7 +520,7 @@ input:
         - type: text
           text: Keep the error filter, but only show root spans.
       metadata:
-        phoenix:
+        tracer:
           type: user
           currentDateTime: "2026-04-03T12:00:00-07:00"
           timeZone: America/Los_Angeles
@@ -553,7 +553,7 @@ the corresponding turn and preserves structured tool results.
 
 Existing datasets may retain the compact `role/content/tool_calls` notation.
 The fixture compiler pairs each tool return with its call, validates the result
-as `PhoenixUIMessage`, then uses the same transcript adapter as production.
+as `TracerUIMessage`, then uses the same transcript adapter as production.
 Tool `content` may be an object. In particular, `bash` returns `command`,
 `stdout`, `stderr`, `exitCode`, timing, byte counts, and truncation flags. Raw
 GraphQL JSON belongs inside `stdout`, not at the top level of the tool result.
@@ -650,9 +650,9 @@ camelCase. For `spansFilter.set` that means `condition` -- and only
 ## Evaluators
 
 Code evaluators live in `evals/pxi/evaluators/` and use
-`@create_evaluator(name=..., kind="code")` from `phoenix.evals`. Experiment
+`@create_evaluator(name=..., kind="code")` from `tracer.evals`. Experiment
 evaluators can bind `output`, `input`, `expected`, and `metadata`. Simple
-`bool`, `int`, or `float` returns are converted into Phoenix scores, while dict
+`bool`, `int`, or `float` returns are converted into Tracer scores, while dict
 returns can include labels, explanations, and metadata for debugging.
 
 ## What Belongs Here
@@ -665,8 +665,8 @@ frontend dispatch, page state transitions, or visual/UI assertions.
 ## CI
 
 The `PXI Evals` GitHub Actions workflow runs live regression evals against
-Phoenix Cloud. It runs on PRs that change `evals/**` or
-`src/phoenix/server/agents/**`, and maintainers can also run it manually from
+Tracer Cloud. It runs on PRs that change `evals/**` or
+`src/tracer/server/agents/**`, and maintainers can also run it manually from
 the Actions tab.
 
 On a PR the job runs `pytest evals/pxi -c evals/pxi/pytest.ini -m regression`
@@ -683,7 +683,7 @@ masquerading as agent regression.
 A manual `workflow_dispatch` run takes a `mode` input:
 
 - `regression` (default) — the same regression gate the PR job runs.
-- `full` — a full-collection run (no split filter) that prune-syncs the Phoenix
+- `full` — a full-collection run (no split filter) that prune-syncs the Tracer
   dataset, dropping examples no longer in the YAML. Dispatch this against `main`
   after a dataset change merges; it runs every split's live-model examples, so
   it costs more than the regression gate.
@@ -697,7 +697,7 @@ coding agent) consume it:
    in the log under a collapsed `PXI EVAL REPORT (agent-readable)` group and a
    `::stop-commands::` block. It names every confirmed, flaky, and infrastructure
    example; includes both attempts' evaluator labels, scores, and explanations;
-   preserves the pytest node ID; and links the initial and retry Phoenix
+   preserves the pytest node ID; and links the initial and retry Tracer
    experiments. It also carries the reconciled per-cell denominator and policy.
    Retrieval from a red check is two commands:
 
@@ -706,7 +706,7 @@ coding agent) consume it:
    gh run view <run-id> --log-failed  # the agent-readable report
    ```
 
-   Follow either Phoenix link in the digest for the full input, agent output,
+   Follow either Tracer link in the digest for the full input, agent output,
    tool calls, annotations, and traces. The digest itself is sufficient to hand
    to a coding agent without reconstructing attempt membership from raw logs.
 2. **Step summary (humans).** The run's summary page shows the gate verdict and

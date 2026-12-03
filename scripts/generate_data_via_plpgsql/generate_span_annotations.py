@@ -24,7 +24,7 @@ Options:
     --db-user USER       Database user (default: postgres)
     --db-host HOST       Database host (default: localhost)
     --db-port PORT       Database port (default: 5432)
-    --db-password PASS   Database password (default: phoenix)
+    --db-password PASS   Database password (default: tracer)
     --limit LIMIT        Number of spans to sample (default: 10000)
     --max-annotations-per-span MAX
                         Maximum number of annotations per span (default: 10)
@@ -111,8 +111,8 @@ def parse_arguments():
     parser.add_argument(
         "--db-password",
         type=str,
-        default="phoenix",
-        help="Database password (default: phoenix)",
+        default="tracer",
+        help="Database password (default: tracer)",
     )
     parser.add_argument(
         "--limit",

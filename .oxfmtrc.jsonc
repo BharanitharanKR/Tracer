@@ -32,7 +32,7 @@
       "style",
       "unknown",
     ],
-    "internalPattern": ["@phoenix/"],
+    "internalPattern": ["@tracer/"],
   },
   "experimentalTailwindcss": {
     "attributes": ["class", "className"],

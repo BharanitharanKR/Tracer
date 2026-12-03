@@ -5,7 +5,7 @@ import type {
   DisclosureGroupProps,
   DisclosureProps,
   DisclosureTriggerProps,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   Card,
   Counter,
@@ -17,7 +17,7 @@ import {
   Flex,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 
@@ -29,7 +29,7 @@ import { OptionGrid } from "../../utils/OptionGrid";
  * several items stay open at once unless given
  * `allowsMultipleExpanded={false}`.
  *
- * Every disclosure surface in Phoenix (cards, accordions, table row
+ * Every disclosure surface in Tracer (cards, accordions, table row
  * expanders, trees, collapsible panels) marks its state with the same
  * rotating chevron, `DisclosureArrow`. Surfaces that do not use a
  * `DisclosureTrigger` render it on its own.

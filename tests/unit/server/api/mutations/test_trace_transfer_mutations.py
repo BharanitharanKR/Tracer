@@ -4,10 +4,10 @@ import pytest
 from sqlalchemy import insert, select
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.server.dml_event import DmlEvent, SpanDeleteEvent
-from phoenix.server.dml_event_handler import DmlEventHandler
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.dml_event import DmlEvent, SpanDeleteEvent
+from tracer.server.dml_event_handler import DmlEventHandler
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 

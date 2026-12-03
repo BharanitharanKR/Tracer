@@ -11,7 +11,7 @@ Usage:
     uv run scripts/test_axis_label_clipping.py
 
 Prerequisites:
-    - Phoenix running locally at http://localhost:6006
+    - Tracer running locally at http://localhost:6006
 """
 
 import os
@@ -24,7 +24,7 @@ from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 
 # Configuration
-_collector = (os.environ.get("PHOENIX_COLLECTOR_ENDPOINT") or "http://localhost:6006").rstrip("/")
+_collector = (os.environ.get("TRACER_COLLECTOR_ENDPOINT") or "http://localhost:6006").rstrip("/")
 # The exporter POSTs to exactly this URL, so a base collector value needs the OTLP path.
 TRACES_ENDPOINT = _collector if _collector.endswith("/v1/traces") else f"{_collector}/v1/traces"
 PROJECT_NAME = "axis-label-test"
@@ -108,7 +108,7 @@ def main() -> None:
 
     tracer_provider.force_flush()
     print()
-    print("Done! Open Phoenix and navigate to:")
+    print("Done! Open Tracer and navigate to:")
     print("  http://localhost:6006/projects/axis-label-test/metrics")
     print()
     print("Expected issues to observe:")

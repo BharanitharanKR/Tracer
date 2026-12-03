@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 import { useMemo } from "react";
 
-import { Flex, Text } from "@phoenix/components";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
+import { Flex, Text } from "@tracer/components";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
 
 const metadataLabelCSS = css`
   border-radius: var(--global-dimension-size-50);

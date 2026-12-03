@@ -1,9 +1,9 @@
-// Observe Your Agent: register Phoenix tracing and instrument OpenAI.
+// Observe Your Agent: register Tracer tracing and instrument OpenAI.
 
 // docs:start register
 import OpenAI from "openai";
 import { OpenAIInstrumentation } from "@arizeai/openinference-instrumentation-openai";
-import { register, registerInstrumentations } from "@arizeai/phoenix-otel";
+import { register, registerInstrumentations } from "tracer-otel";
 
 export const provider = register({ projectName: "tracing-quickstart" });
 

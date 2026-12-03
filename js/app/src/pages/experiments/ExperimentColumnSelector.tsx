@@ -5,8 +5,8 @@ import {
   CHECKBOX_COLUMN_ID,
   ColumnSelector,
   mergeColumnOrder,
-} from "@phoenix/components/table";
-import type { Column } from "@phoenix/components/table/tableFeatures";
+} from "@tracer/components/table";
+import type { Column } from "@tracer/components/table/tableFeatures";
 
 import { ACTIONS_COLUMN_ID, ANNOTATION_COLUMN_PREFIX } from "./constants";
 

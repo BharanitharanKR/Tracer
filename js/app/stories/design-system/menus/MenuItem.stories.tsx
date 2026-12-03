@@ -14,12 +14,12 @@ import {
   MenuItem,
   Text,
   Token,
-} from "@phoenix/components";
-import { AnnotationColorSwatch } from "@phoenix/components/annotation";
+} from "@tracer/components";
+import { AnnotationColorSwatch } from "@tracer/components/annotation";
 import {
   ChartTypeIcon,
   type ChartTypeIconType,
-} from "@phoenix/components/chart";
+} from "@tracer/components/chart";
 
 import {
   DATASET_LABELS,

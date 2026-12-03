@@ -1,7 +1,7 @@
 import {
   findPromptCommandTokens,
   parsePromptCommands,
-} from "@phoenix/agent/slashCommands/promptCommands";
+} from "@tracer/agent/slashCommands/promptCommands";
 
 describe("findPromptCommandTokens", () => {
   const available = new Set(["clear", "compact"]);

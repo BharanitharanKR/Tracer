@@ -1,9 +1,9 @@
-import { OverflowRow } from "@phoenix/components";
-import { AnnotationSummaryBadge } from "@phoenix/components/annotation/AnnotationSummaryBadge";
-import { sortAnnotationSummariesForTriage } from "@phoenix/components/annotation/annotationSummaryUtils";
-import type { AnnotationOptimizationConfig } from "@phoenix/components/annotation/optimizationUtils";
-import type { AnnotationSummary } from "@phoenix/components/annotation/types";
-import { classNames } from "@phoenix/utils/classNames";
+import { OverflowRow } from "@tracer/components";
+import { AnnotationSummaryBadge } from "@tracer/components/annotation/AnnotationSummaryBadge";
+import { sortAnnotationSummariesForTriage } from "@tracer/components/annotation/annotationSummaryUtils";
+import type { AnnotationOptimizationConfig } from "@tracer/components/annotation/optimizationUtils";
+import type { AnnotationSummary } from "@tracer/components/annotation/types";
+import { classNames } from "@tracer/utils/classNames";
 
 export type SpanAnnotationBadgesProps = {
   summaries: readonly AnnotationSummary[] | null | undefined;

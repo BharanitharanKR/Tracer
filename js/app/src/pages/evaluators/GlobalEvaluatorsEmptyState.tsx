@@ -9,8 +9,8 @@ import {
   Icons,
   Text,
   View,
-} from "@phoenix/components";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
+} from "@tracer/components";
+import { CompactEmptyState } from "@tracer/components/core/empty";
 
 const evaluatorTypeCardCSS = css`
   display: flex;

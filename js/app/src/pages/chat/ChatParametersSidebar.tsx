@@ -11,7 +11,7 @@ import {
   Text,
   TextArea,
   TextField,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 import type { ChatParameters } from "./chatParameters";
 import { DEFAULT_CHAT_PARAMETERS } from "./chatParameters";

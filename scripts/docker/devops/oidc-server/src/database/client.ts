@@ -8,7 +8,7 @@ export class DatabaseClient {
     email: "testuser@arize.com",
     name: "Test User",
     role: "admin",
-    groups: ["phoenix-admins", "full-access"],
+    groups: ["tracer-admins", "full-access"],
   };
 
   // Polling intervals
@@ -280,14 +280,14 @@ export class DatabaseClient {
     const roleName = (row.role_name?.toUpperCase() ?? "VIEWER") as string;
 
     const roleGroups: Record<string, string[]> = {
-      ADMIN: ["phoenix-admins", "full-access"],
-      MEMBER: ["phoenix-members", "write-access"],
-      VIEWER: ["phoenix-viewers", "read-access"],
+      ADMIN: ["tracer-admins", "full-access"],
+      MEMBER: ["tracer-members", "write-access"],
+      VIEWER: ["tracer-viewers", "read-access"],
     };
 
-    const defaultGroups = ["phoenix-users", "authenticated"];
+    const defaultGroups = ["tracer-users", "authenticated"];
 
-    const roleSpecificGroups = roleGroups[roleName] || ["phoenix-users"];
+    const roleSpecificGroups = roleGroups[roleName] || ["tracer-users"];
 
     return [...defaultGroups, ...roleSpecificGroups];
   }

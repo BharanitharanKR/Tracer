@@ -14,7 +14,7 @@ Options:
     --db-user USER       Database user (default: postgres)
     --db-host HOST       Database host (default: localhost)
     --db-port PORT       Database port (default: 5432)
-    --db-password PASS   Database password (default: phoenix)
+    --db-password PASS   Database password (default: tracer)
 """
 
 import argparse
@@ -67,8 +67,8 @@ def parse_arguments():
     parser.add_argument(
         "--db-password",
         type=str,
-        default="phoenix",
-        help="Database password (default: phoenix)",
+        default="tracer",
+        help="Database password (default: tracer)",
     )
     return parser.parse_args()
 

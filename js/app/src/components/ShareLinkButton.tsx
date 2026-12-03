@@ -6,9 +6,9 @@ import {
   Icons,
   Tooltip,
   TooltipTrigger,
-} from "@phoenix/components";
-import { useNotifySuccess } from "@phoenix/contexts";
-import { prependBasename } from "@phoenix/utils/routingUtils";
+} from "@tracer/components";
+import { useNotifySuccess } from "@tracer/contexts";
+import { prependBasename } from "@tracer/utils/routingUtils";
 
 export const ShareLinkButton = ({
   buttonText,

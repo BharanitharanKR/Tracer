@@ -11,7 +11,7 @@ type ServerSafeUIPart = Exclude<
 /**
  * An {@link AgentUIMessage} without the part kinds introduced in ai SDK v7
  * (`custom` content and reasoning-file parts), matching the message shape the
- * Phoenix server's OpenAPI schema models.
+ * Tracer server's OpenAPI schema models.
  */
 export type ServerSafeUIMessage = Omit<AgentUIMessage, "parts"> & {
   parts: ServerSafeUIPart[];
@@ -19,7 +19,7 @@ export type ServerSafeUIMessage = Omit<AgentUIMessage, "parts"> & {
 
 /**
  * Strip the part kinds introduced in ai SDK v7 (`CustomContentUIPart` and
- * `ReasoningFileUIPart`) from messages before sending them to the Phoenix
+ * `ReasoningFileUIPart`) from messages before sending them to the Tracer
  * server, whose message schema does not model them.
  */
 export function toServerSafeUIMessages(

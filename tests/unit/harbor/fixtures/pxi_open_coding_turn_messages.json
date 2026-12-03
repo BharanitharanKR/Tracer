@@ -13,7 +13,7 @@
   "id": "b5002522-eee7-48d0-b870-4aa27c1847e4",
   "role": "assistant",
   "metadata": {
-   "phoenix": {
+   "tracer": {
     "type": "assistant",
     "sessionId": "harbor-pxi-pr16154:QWdlbnRTZXNzaW9uOjE=:0d6ae92607ada987",
     "turnTraceContext": {
@@ -64,11 +64,11 @@
     "toolCallId": "toolu_01VVx85qcVRQYyLYE367AnXY",
     "state": "output-available",
     "input": {
-     "skill_name": "phoenix-error-analysis"
+     "skill_name": "tracer-error-analysis"
     },
-    "output": "---\nname: phoenix-error-analysis\ndescription: Find out what is going wrong in LLM or agent traffic by reading sampled Phoenix traces, spans, or sessions, writin…",
+    "output": "---\nname: tracer-error-analysis\ndescription: Find out what is going wrong in LLM or agent traffic by reading sampled Tracer traces, spans, or sessions, writin…",
     "callProviderMetadata": {
-     "phoenix": {
+     "tracer": {
       "toolExecutionEnvironment": "server"
      }
     }
@@ -81,11 +81,11 @@
     "toolCallId": "toolu_015rF4V3nMhHCX8SHTwR9sbw",
     "state": "output-available",
     "input": {
-     "skill_name": "phoenix-graphql"
+     "skill_name": "tracer-graphql"
     },
-    "output": "---\nname: phoenix-graphql\ndescription: >\n  Write efficient GraphQL queries against the Phoenix API. Load this skill in two cases:\n  (1) before composing any non…",
+    "output": "---\nname: tracer-graphql\ndescription: >\n  Write efficient GraphQL queries against the Tracer API. Load this skill in two cases:\n  (1) before composing any non…",
     "callProviderMetadata": {
-     "phoenix": {
+     "tracer": {
       "toolExecutionEnvironment": "server"
      }
     }
@@ -98,12 +98,12 @@
     "toolCallId": "toolu_01SEFmnBrgnZHLLNCbzkX8xh",
     "state": "output-available",
     "input": {
-     "skill_name": "phoenix-graphql",
+     "skill_name": "tracer-graphql",
      "reference_name": "references/project-spans-traces.md"
     },
     "output": "# Project, Span, Trace\n\n## Project\n\n- `Project.spans(timeRange, first, after, sort: SpanSort, rootSpansOnly: Boolean, filterCondition: String)` → connection of …",
     "callProviderMetadata": {
-     "phoenix": {
+     "tracer": {
       "toolExecutionEnvironment": "server"
      }
     }
@@ -113,12 +113,12 @@
     "toolCallId": "toolu_016s4DgbTuzDpEEBPVy2BF5Z",
     "state": "output-available",
     "input": {
-     "skill_name": "phoenix-graphql",
+     "skill_name": "tracer-graphql",
      "reference_name": "references/annotations.md"
     },
     "output": "# Annotations\n\nAnnotations are named labels/scores attached to spans, traces, sessions, or experiment runs by humans, code, or LLM judges. A **note** is an anno…",
     "callProviderMetadata": {
-     "phoenix": {
+     "tracer": {
       "toolExecutionEnvironment": "server"
      }
     }
@@ -137,10 +137,10 @@
     "state": "output-available",
     "input": {
      "summary": "Get project overview, existing annotation names, and a sample of recent root spans",
-     "command": "phoenix-gql --data-only --vars '{\"name\":\"mobile-review-queue\"}' 'query($name: String!) {\n  getProjectByName(name: $name) {\n    id\n    traceCount\n    recordCount…"
+     "command": "tracer-gql --data-only --vars '{\"name\":\"mobile-review-queue\"}' 'query($name: String!) {\n  getProjectByName(name: $name) {\n    id\n    traceCount\n    recordCount…"
     },
     "output": {
-     "command": "phoenix-gql --data-only --vars '{\"name\":\"mobile-review-queue\"}' 'query($name: String!) {\n  getProjectByName(name: $name) {\n    id\n    traceCount\n    recordCount…",
+     "command": "tracer-gql --data-only --vars '{\"name\":\"mobile-review-queue\"}' 'query($name: String!) {\n  getProjectByName(name: $name) {\n    id\n    traceCount\n    recordCount…",
      "stdout": "{\n  \"id\": \"UHJvamVjdDoxMjc=\",\n  \"traceCount\": 11,\n  \"recordCount\": 22,\n  \"p50\": 1600.0,\n  \"p99\": 1600.0,\n  \"errorCount\": 2,\n  \"spanAnn\": [],\n  \"traceAnn\": [],\n …",
      "stderr": "",
      "exitCode": 0,
@@ -153,7 +153,7 @@
      "stderrTruncated": false
     },
     "callProviderMetadata": {
-     "phoenix": {
+     "tracer": {
       "toolExecutionEnvironment": "server"
      }
     }
@@ -191,10 +191,10 @@
     "state": "output-available",
     "input": {
      "summary": "Read all 22 spans (full input/output, attributes, events) in the project",
-     "command": "phoenix-gql --data-only --vars '{\"id\":\"UHJvamVjdDoxMjc=\"}' 'query($id: ID!) {\n  node(id: $id) { ... on Project {\n    spans(first: 50, sort: {col: startTime, dir…"
+     "command": "tracer-gql --data-only --vars '{\"id\":\"UHJvamVjdDoxMjc=\"}' 'query($id: ID!) {\n  node(id: $id) { ... on Project {\n    spans(first: 50, sort: {col: startTime, dir…"
     },
     "output": {
-     "command": "phoenix-gql --data-only --vars '{\"id\":\"UHJvamVjdDoxMjc=\"}' 'query($id: ID!) {\n  node(id: $id) { ... on Project {\n    spans(first: 50, sort: {col: startTime, dir…",
+     "command": "tracer-gql --data-only --vars '{\"id\":\"UHJvamVjdDoxMjc=\"}' 'query($id: ID!) {\n  node(id: $id) { ... on Project {\n    spans(first: 50, sort: {col: startTime, dir…",
      "stdout": "{\"spanId\":\"049a7cfc0b438629\",\"traceId\":\"660d6a9fe57e74b3b64d7e075d20ec78\",\"name\":\"handle_user_message\",\"spanKind\":\"chain\",\"statusCode\":\"OK\",\"statusMessage\":\"\",\"…",
      "stderr": "",
      "exitCode": 0,
@@ -207,7 +207,7 @@
      "stderrTruncated": false
     },
     "callProviderMetadata": {
-     "phoenix": {
+     "tracer": {
       "toolExecutionEnvironment": "server"
      }
     }
@@ -251,7 +251,7 @@
      "as_of": "when the user sent their most recent message"
     },
     "callProviderMetadata": {
-     "phoenix": {
+     "tracer": {
       "toolExecutionEnvironment": "server"
      }
     }
@@ -264,12 +264,12 @@
     "toolCallId": "toolu_01JPdqTLf3yFLAcdHRmzxzvn",
     "state": "output-available",
     "input": {
-     "summary": "Set up the local coding sidecar and check phoenix-gql mutation permissions",
+     "summary": "Set up the local coding sidecar and check tracer-gql mutation permissions",
      "command": "cd /home/user/workspace && CODING_ANNOTATION_IDENTIFIER=\"coding-run:mobile-review-queue-2026-09-16\"; SLUG=$(echo -n \"$CODING_ANNOTATION_IDENTIFIER\" | sed 's/[^a…"
     },
     "output": {
      "command": "cd /home/user/workspace && CODING_ANNOTATION_IDENTIFIER=\"coding-run:mobile-review-queue-2026-09-16\"; SLUG=$(echo -n \"$CODING_ANNOTATION_IDENTIFIER\" | sed 's/[^a…",
-     "stdout": "sidecar: .px/coding/coding-run-mobile-review-queue-2026-09-16.jsonl (fresh)\nUsage: phoenix-gql [query] [options] [query-or-file]\n\nExecute GraphQL operations aga…",
+     "stdout": "sidecar: .px/coding/coding-run-mobile-review-queue-2026-09-16.jsonl (fresh)\nUsage: tracer-gql [query] [options] [query-or-file]\n\nExecute GraphQL operations aga…",
      "stderr": "",
      "exitCode": 0,
      "durationMs": 1,
@@ -281,7 +281,7 @@
      "stderrTruncated": false
     },
     "callProviderMetadata": {
-     "phoenix": {
+     "tracer": {
       "toolExecutionEnvironment": "server"
      }
     }
@@ -317,7 +317,7 @@
      "stderrTruncated": false
     },
     "callProviderMetadata": {
-     "phoenix": {
+     "tracer": {
       "toolExecutionEnvironment": "server"
      }
     }
@@ -348,7 +348,7 @@
      "stderrTruncated": false
     },
     "callProviderMetadata": {
-     "phoenix": {
+     "tracer": {
       "toolExecutionEnvironment": "server"
      }
     }
@@ -379,7 +379,7 @@
      "stderrTruncated": false
     },
     "callProviderMetadata": {
-     "phoenix": {
+     "tracer": {
       "toolExecutionEnvironment": "server"
      }
     }
@@ -410,7 +410,7 @@
      "stderrTruncated": false
     },
     "callProviderMetadata": {
-     "phoenix": {
+     "tracer": {
       "toolExecutionEnvironment": "server"
      }
     }
@@ -441,7 +441,7 @@
      "stderrTruncated": false
     },
     "callProviderMetadata": {
-     "phoenix": {
+     "tracer": {
       "toolExecutionEnvironment": "server"
      }
     }
@@ -472,7 +472,7 @@
      "stderrTruncated": false
     },
     "callProviderMetadata": {
-     "phoenix": {
+     "tracer": {
       "toolExecutionEnvironment": "server"
      }
     }
@@ -503,7 +503,7 @@
      "stderrTruncated": false
     },
     "callProviderMetadata": {
-     "phoenix": {
+     "tracer": {
       "toolExecutionEnvironment": "server"
      }
     }
@@ -539,7 +539,7 @@
      "stderrTruncated": false
     },
     "callProviderMetadata": {
-     "phoenix": {
+     "tracer": {
       "toolExecutionEnvironment": "server"
      }
     }

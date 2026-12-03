@@ -91,7 +91,7 @@ export class OIDCServer {
       keys: [
         {
           ...publicJWK,
-          kid: "phoenix-dev-key-1",
+          kid: "tracer-dev-key-1",
           alg: "RS256",
           use: "sig",
         },
@@ -519,24 +519,24 @@ export class OIDCServer {
       return { redirectUrl };
     }
 
-    const isPhoenixClient = client_id === "phoenix-oidc-client-id";
+    const isTracerClient = client_id === "tracer-oidc-client-id";
 
     const multiUserDecision = {
       timestamp: new Date().toISOString(),
       event: "multiple_users_behavior_decision",
       client_id,
-      is_phoenix_client: isPhoenixClient,
+      is_tracer_client: isTracerClient,
       available_users: users.length,
-      behavior: isPhoenixClient
+      behavior: isTracerClient
         ? "show_user_selector"
         : "auto_login_first_user",
     };
     console.log(JSON.stringify(multiUserDecision));
 
-    if (isPhoenixClient) {
-      const phoenixSelector = {
+    if (isTracerClient) {
+      const tracerSelector = {
         timestamp: new Date().toISOString(),
-        event: "phoenix_user_selector_initiated",
+        event: "tracer_user_selector_initiated",
         available_users: users.length,
         users: users.map((user, i) => ({
           index: i + 1,
@@ -545,7 +545,7 @@ export class OIDCServer {
           email: user.email,
         })),
       };
-      console.log(JSON.stringify(phoenixSelector));
+      console.log(JSON.stringify(tracerSelector));
 
       const selectionUrl = `${this.publicBaseUrl}/select-user?${new URLSearchParams(
         {
@@ -560,7 +560,7 @@ export class OIDCServer {
 
       const selectorRedirect = {
         timestamp: new Date().toISOString(),
-        event: "phoenix_selector_redirect",
+        event: "tracer_selector_redirect",
         selection_url: selectionUrl,
       };
       console.log(JSON.stringify(selectorRedirect));
@@ -789,7 +789,7 @@ export class OIDCServer {
     const clientId =
       asStr(b.client_id) || decodedBasicAuth?.parsed_client_id || "";
     const expectedSecrets: Record<string, string> = {
-      "phoenix-oidc-client-id": "phoenix-oidc-client-secret-abc-123",
+      "tracer-oidc-client-id": "tracer-oidc-client-secret-abc-123",
       "grafana-oidc-client-id": "grafana-oidc-client-secret-abc-123",
     };
 
@@ -1269,7 +1269,7 @@ export class OIDCServer {
         },
         state_provided: !!q.state,
         nonce_provided: !!q.nonce,
-        request_from_phoenix_client: q.client_id === "phoenix-oidc-client-id",
+        request_from_tracer_client: q.client_id === "tracer-oidc-client-id",
         request_from_grafana_client: q.client_id === "grafana-oidc-client-id",
       },
       debug_request_metadata: {
@@ -1318,10 +1318,10 @@ export class OIDCServer {
           state: state ? "provided" : "not_provided",
           nonce: nonce ? "provided" : "not_provided",
         },
-        phoenix_debug_hints: [
-          !client_id ? "Phoenix should set client_id in OAuth2 request" : null,
-          !redirect_uri ? "Phoenix should set valid redirect_uri" : null,
-          !response_type ? "Phoenix should set response_type=code" : null,
+        tracer_debug_hints: [
+          !client_id ? "Tracer should set client_id in OAuth2 request" : null,
+          !redirect_uri ? "Tracer should set valid redirect_uri" : null,
+          !response_type ? "Tracer should set response_type=code" : null,
         ].filter(Boolean),
       };
       console.log(JSON.stringify(errorLog));
@@ -1445,9 +1445,9 @@ export class OIDCServer {
       return { redirectUrl };
     }
 
-    const isPhoenixClient = client_id === "phoenix-oidc-client-id";
+    const isTracerClient = client_id === "tracer-oidc-client-id";
 
-    if (isPhoenixClient) {
+    if (isTracerClient) {
       const selectionUrl = `${this.publicBaseUrl}/pkce/select-user?${new URLSearchParams(
         {
           client_id,
@@ -1688,7 +1688,7 @@ export class OIDCServer {
     const clientId =
       asStr(b.client_id) || decodedBasicAuth?.parsed_client_id || "";
     const expectedSecrets: Record<string, string> = {
-      "phoenix-oidc-client-id": "phoenix-oidc-client-secret-abc-123",
+      "tracer-oidc-client-id": "tracer-oidc-client-secret-abc-123",
       "grafana-oidc-client-id": "grafana-oidc-client-secret-abc-123",
     };
 
@@ -1871,7 +1871,7 @@ export class OIDCServer {
         request_id: requestId,
         error: "invalid_grant",
         message: "code_verifier does not match code_challenge",
-        // Comprehensive debug info for troubleshooting Phoenix integration
+        // Comprehensive debug info for troubleshooting Tracer integration
         debug_failure_analysis: {
           client_id: authData.clientId,
           user_id: authData.userId,
@@ -1979,7 +1979,7 @@ export class OIDCServer {
         auth_code_lifetime_ms: Date.now() - authData.createdAt,
         remaining_auth_codes: Object.keys(this.authCodes).length - 1, // -1 because we'll delete this one
       },
-      debug_phoenix_integration: {
+      debug_tracer_integration: {
         using_pkce_endpoints: true,
         client_type: client_secret ? "confidential" : "public",
         client_auth_source: authSource,

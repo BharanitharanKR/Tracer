@@ -28,7 +28,7 @@ _TOKEN_SECRET = SecretStr(_TOKEN_SECRET_RAW)
 _CANONICAL_TOKEN_ID = "MODAL_TOKEN_ID"
 _CANONICAL_TOKEN_SECRET = "MODAL_TOKEN_SECRET"
 
-from phoenix.server.sandbox.types import (  # noqa: E402
+from tracer.server.sandbox.types import (  # noqa: E402
     ModalConfig,
     ModalCredentials,
     ModalDeployment,
@@ -62,7 +62,7 @@ async def test_user_env_reaches_sandbox_create_as_env_kwarg(
 ) -> None:
     modal_mock = _make_modal_mock()
     with patch.dict(sys.modules, {"modal": modal_mock}):
-        from phoenix.server.sandbox.modal_backend import ModalSandboxBackend
+        from tracer.server.sandbox.modal_backend import ModalSandboxBackend
 
         backend = ModalSandboxBackend(
             token_id=_TOKEN_ID, token_secret=_TOKEN_SECRET, user_env=user_env
@@ -84,7 +84,7 @@ def test_pip_install_invoked_only_when_packages_present() -> None:
     slim_image.pip_install.return_value = installed_image
 
     with patch.dict(sys.modules, {"modal": modal_mock}):
-        from phoenix.server.sandbox.modal_backend import ModalAdapter
+        from tracer.server.sandbox.modal_backend import ModalAdapter
 
         adapter = ModalAdapter()
         with_pkgs: Any = adapter.build_backend(
@@ -115,7 +115,7 @@ async def test_block_network_kwarg_forwarding(
 ) -> None:
     modal_mock = _make_modal_mock()
     with patch.dict(sys.modules, {"modal": modal_mock}):
-        from phoenix.server.sandbox.modal_backend import ModalSandboxBackend
+        from tracer.server.sandbox.modal_backend import ModalSandboxBackend
 
         backend = ModalSandboxBackend(
             token_id=_TOKEN_ID, token_secret=_TOKEN_SECRET, block_network=block_network
@@ -162,7 +162,7 @@ def test_build_backend_sets_block_network_from_internet_access(
 ) -> None:
     modal_mock = _make_modal_mock()
     with patch.dict(sys.modules, {"modal": modal_mock}):
-        from phoenix.server.sandbox.modal_backend import ModalAdapter
+        from tracer.server.sandbox.modal_backend import ModalAdapter
 
         adapter = ModalAdapter()
         backend: Any = adapter.build_backend(
@@ -176,7 +176,7 @@ def test_build_backend_sets_block_network_from_internet_access(
 def test_build_backend_requires_both_tokens() -> None:
     modal_mock = _make_modal_mock()
     with patch.dict(sys.modules, {"modal": modal_mock}):
-        from phoenix.server.sandbox.modal_backend import ModalAdapter
+        from tracer.server.sandbox.modal_backend import ModalAdapter
 
         adapter = ModalAdapter()
         missing_id_creds = ModalCredentials(MODAL_TOKEN_ID="", MODAL_TOKEN_SECRET=_TOKEN_SECRET_RAW)
@@ -209,7 +209,7 @@ async def test_credentials_passed_to_sdk_via_explicit_client(
     modal_mock.App.lookup.aio = AsyncMock(return_value=sentinel_app)
 
     with patch.dict(sys.modules, {"modal": modal_mock}):
-        from phoenix.server.sandbox.modal_backend import ModalSandboxBackend
+        from tracer.server.sandbox.modal_backend import ModalSandboxBackend
 
         backend = ModalSandboxBackend(token_id=_TOKEN_ID, token_secret=_TOKEN_SECRET)
         await backend._create_sandbox()
@@ -230,7 +230,7 @@ async def test_credentials_passed_to_sdk_via_explicit_client(
 async def test_client_construction_is_memoized_across_sandbox_creates() -> None:
     modal_mock = _make_modal_mock()
     with patch.dict(sys.modules, {"modal": modal_mock}):
-        from phoenix.server.sandbox.modal_backend import ModalSandboxBackend
+        from tracer.server.sandbox.modal_backend import ModalSandboxBackend
 
         backend = ModalSandboxBackend(token_id=_TOKEN_ID, token_secret=_TOKEN_SECRET)
         await backend._create_sandbox()
@@ -245,7 +245,7 @@ async def test_client_construction_is_memoized_across_sandbox_creates() -> None:
 async def test_exec_code_strips_ansi_from_all_three_fields() -> None:
     modal_mock = _make_modal_mock()
     with patch.dict(sys.modules, {"modal": modal_mock}):
-        from phoenix.server.sandbox.modal_backend import ModalSandboxBackend
+        from tracer.server.sandbox.modal_backend import ModalSandboxBackend
 
         backend = ModalSandboxBackend(token_id=_TOKEN_ID, token_secret=_TOKEN_SECRET)
 
@@ -270,7 +270,7 @@ async def test_execute_strips_ansi_in_raised_exception_path() -> None:
         side_effect=RuntimeError("\x1b[31mprovider error\x1b[0m")
     )
     with patch.dict(sys.modules, {"modal": modal_mock}):
-        from phoenix.server.sandbox.modal_backend import ModalSandboxBackend
+        from tracer.server.sandbox.modal_backend import ModalSandboxBackend
 
         backend = ModalSandboxBackend(token_id=_TOKEN_ID, token_secret=_TOKEN_SECRET)
         result = await backend.execute("noop", session_key="ephemeral")
@@ -294,7 +294,7 @@ def test_is_session_gone_classifies_sandbox_terminated_and_not_found() -> None:
 
     modal_mock = _make_modal_mock()
     with patch.dict(sys.modules, {"modal": modal_mock}):
-        from phoenix.server.sandbox.modal_backend import ModalSandboxBackend
+        from tracer.server.sandbox.modal_backend import ModalSandboxBackend
 
         backend = ModalSandboxBackend(token_id=_TOKEN_ID, token_secret=_TOKEN_SECRET)
 
@@ -317,7 +317,7 @@ async def test_execute_in_session_propagates_session_gone_exception() -> None:
 
     modal_mock = _make_modal_mock()
     with patch.dict(sys.modules, {"modal": modal_mock}):
-        from phoenix.server.sandbox.modal_backend import ModalSandboxBackend
+        from tracer.server.sandbox.modal_backend import ModalSandboxBackend
 
         backend = ModalSandboxBackend(token_id=_TOKEN_ID, token_secret=_TOKEN_SECRET)
         sandbox = MagicMock()
@@ -337,7 +337,7 @@ async def test_execute_in_session_wraps_non_session_gone_exception() -> None:
     """
     modal_mock = _make_modal_mock()
     with patch.dict(sys.modules, {"modal": modal_mock}):
-        from phoenix.server.sandbox.modal_backend import ModalSandboxBackend
+        from tracer.server.sandbox.modal_backend import ModalSandboxBackend
 
         backend = ModalSandboxBackend(token_id=_TOKEN_ID, token_secret=_TOKEN_SECRET)
         sandbox = MagicMock()
@@ -364,7 +364,7 @@ async def test_exec_code_does_not_pass_timeout_to_sdk_exec() -> None:
     """
     modal_mock = _make_modal_mock()
     with patch.dict(sys.modules, {"modal": modal_mock}):
-        from phoenix.server.sandbox.modal_backend import ModalSandboxBackend
+        from tracer.server.sandbox.modal_backend import ModalSandboxBackend
 
         backend = ModalSandboxBackend(token_id=_TOKEN_ID, token_secret=_TOKEN_SECRET)
         sandbox = MagicMock()
@@ -378,7 +378,7 @@ async def test_exec_code_does_not_pass_timeout_to_sdk_exec() -> None:
 
     call_args = sandbox.exec.aio.call_args
     assert "timeout" not in call_args.kwargs, (
-        "Modal exec must NOT receive a timeout kwarg from Phoenix — "
+        "Modal exec must NOT receive a timeout kwarg from Tracer — "
         "ContainerProcess has no per-process kill, so a timeout here is "
         "a no-op for cleanup and suppresses the outer wait_for path. "
         f"Got kwargs: {call_args.kwargs}"
@@ -386,14 +386,14 @@ async def test_exec_code_does_not_pass_timeout_to_sdk_exec() -> None:
 
 
 def test_adapter_build_backend_wires_packages_to_image() -> None:
-    from phoenix.server.sandbox.types import ModalConfig, ModalCredentials, ModalDeployment
+    from tracer.server.sandbox.types import ModalConfig, ModalCredentials, ModalDeployment
 
     modal_mock = _make_modal_mock()
     pip_image = MagicMock()
     modal_mock.Image.debian_slim.return_value.pip_install.return_value = pip_image
     packages = ["pandas", "scikit-learn"]
     with patch.dict(sys.modules, {"modal": modal_mock}):
-        from phoenix.server.sandbox.modal_backend import ModalAdapter
+        from tracer.server.sandbox.modal_backend import ModalAdapter
 
         adapter = ModalAdapter()
         config = ModalConfig.model_validate(

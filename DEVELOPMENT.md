@@ -10,7 +10,7 @@
     - [Getting Started](#getting-started)
     - [Making Changes](#making-changes)
   - [Building the Package](#building-the-package)
-  - [Installing a Phoenix Build](#installing-a-phoenix-build)
+  - [Installing a Tracer Build](#installing-a-tracer-build)
   - [Installing a `git` Branch on Colab](#installing-a-git-branch-on-colab)
   - [Best Practices](#best-practices)
     - [REST API](#rest-api)
@@ -25,7 +25,7 @@
 
 ## Quickstart
 
-The fastest path from a fresh clone to a running Phoenix dev server. See the sections below for details on any step.
+The fastest path from a fresh clone to a running Tracer dev server. See the sections below for details on any step.
 
 **Prerequisites**
 
@@ -33,7 +33,7 @@ The fastest path from a fresh clone to a running Phoenix dev server. See the sec
 - [nvm](https://github.com/nvm-sh/nvm) (Node version management)
 
 ```bash
-# 1. Install Python dependencies (installs Phoenix and all sub-packages in editable mode)
+# 1. Install Python dependencies (installs Tracer and all sub-packages in editable mode)
 uv sync --all-extras --all-packages
 
 # 2. Install the pinned Node.js and pnpm versions
@@ -48,41 +48,41 @@ cd js
 pnpm install
 pnpm build
 cp app/.env.example app/.env
-# Set PHOENIX_ENABLE_AUTH=False in app/.env to disable authentication locally
+# Set TRACER_ENABLE_AUTH=False in app/.env to disable authentication locally
 
 # 5. Start the dev server (Python API + frontend with hot reload)
 cd app
 pnpm dev
 ```
 
-`pnpm dev` starts the API, the Vite dev server, and a trace generator as dekit tasks and attaches a console to them. The tasks run in a detached runner, so they survive closing the terminal: press `q` to detach and leave them running, `Q` to stop everything, or run `dekit down` from a shell. `pnpm dev:down` stops the dekit stack and any other dev servers (Vite, Storybook, `phoenix serve`) started from this checkout; add `--dry-run` to only list them. `dekit help` documents the rest of the CLI.
+`pnpm dev` starts the API, the Vite dev server, and a trace generator as dekit tasks and attaches a console to them. The tasks run in a detached runner, so they survive closing the terminal: press `q` to detach and leave them running, `Q` to stop everything, or run `dekit down` from a shell. `pnpm dev:down` stops the dekit stack and any other dev servers (Vite, Storybook, `tracer serve`) started from this checkout; add `--dry-run` to only list them. `dekit help` documents the rest of the CLI.
 
-Open [http://localhost:6006](http://localhost:6006). If authentication is enabled, log in with **`admin@localhost`** / **`admin`**, or set `PHOENIX_ENABLE_AUTH=False` in `js/app/.env` to bypass it.
+Open [http://localhost:6006](http://localhost:6006). If authentication is enabled, log in with **`admin@localhost`** / **`admin`**, or set `TRACER_ENABLE_AUTH=False` in `js/app/.env` to bypass it.
 
-> **💡 Tip:** Optionally use an in-memory database for a fresh Phoenix on every restart:
+> **💡 Tip:** Optionally use an in-memory database for a fresh Tracer on every restart:
 >
 > ```bash
-> PHOENIX_SQL_DATABASE_URL=sqlite:///:memory: pnpm dev
+> TRACER_SQL_DATABASE_URL=sqlite:///:memory: pnpm dev
 > ```
 
-To send traces to your dev server, point any OpenInference/OpenTelemetry instrumented app at `http://localhost:6006` (for example, `PHOENIX_COLLECTOR_ENDPOINT=http://localhost:6006`). See the [Vercel AI SDK tracing guide](https://arize.com/docs/phoenix/integrations/typescript/vercel/vercel-ai-sdk-tracing-js) or the runnable [AI SDK agent example](./js/examples/apps/ai-sdk-agent) for a minimal traced agent.
+To send traces to your dev server, point any OpenInference/OpenTelemetry instrumented app at `http://localhost:6006` (for example, `TRACER_COLLECTOR_ENDPOINT=http://localhost:6006`). See the [Vercel AI SDK tracing guide](https://arize.com/docs/phoenix/integrations/typescript/vercel/vercel-ai-sdk-tracing-js) or the runnable [AI SDK agent example](./js/examples/apps/ai-sdk-agent) for a minimal traced agent.
 
 If a step fails, consult the detailed setup instructions below.
 
-### Running only the UI against an existing Phoenix server
+### Running only the UI against an existing Tracer server
 
-To work on the frontend without running the Python server, point the Vite dev server at an existing Phoenix server. `js/app/.env.example` sets `PHOENIX_BACKEND_URL` to the team's shared dev server, so after you copy it to `js/app/.env` this runs as is:
+To work on the frontend without running the Python server, point the Vite dev server at an existing Tracer server. `js/app/.env.example` sets `TRACER_BACKEND_URL` to the team's shared dev server, so after you copy it to `js/app/.env` this runs as is:
 
 ```bash
 cd js/app
 pnpm dev:ui-only
 ```
 
-To use a different server, set the variable inline, for example `PHOENIX_BACKEND_URL=http://localhost:6006 pnpm dev:ui-only`.
+To use a different server, set the variable inline, for example `TRACER_BACKEND_URL=http://localhost:6006 pnpm dev:ui-only`.
 
-Open the `UI` URL it prints ([http://localhost:5173](http://localhost:5173), or the next free port if 5173 is taken). Vite serves the UI with hot reload and proxies every other request (GraphQL, REST, auth) to the backend set in `PHOENIX_BACKEND_URL`. The page config (`window.Config`) comes from the backend. If the backend runs under a path prefix (for example `https://phoenix.example.com/phoenix`), open the UI under the same prefix (`http://localhost:5173/phoenix`).
+Open the `UI` URL it prints ([http://localhost:5173](http://localhost:5173), or the next free port if 5173 is taken). Vite serves the UI with hot reload and proxies every other request (GraphQL, REST, auth) to the backend set in `TRACER_BACKEND_URL`. The page config (`window.Config`) comes from the backend. If the backend runs under a path prefix (for example `https://phoenix.example.com/phoenix`), open the UI under the same prefix (`http://localhost:5173/tracer`).
 
-The local UI must be compatible with the backend's GraphQL schema, so use a backend that runs a version close to your branch. Log in with email and password. OAuth2 redirects go to the backend's domain, so OAuth2 login does not work locally. Browsers share `localhost` cookies across ports, so logging in here logs you out of a local Phoenix on another port, and the other way around.
+The local UI must be compatible with the backend's GraphQL schema, so use a backend that runs a version close to your branch. Log in with email and password. OAuth2 redirects go to the backend's domain, so OAuth2 login does not work locally. Browsers share `localhost` cookies across ports, so logging in here logs you out of a local Tracer on another port, and the other way around.
 
 ## Setting Up Your macOS Development Environment
 
@@ -95,13 +95,13 @@ scripts/uv.sh add <package>   # or: scripts/uv.sh lock
 pnpm --dir js/app uv lock     # the same wrapper, from pnpm
 ```
 
-The following command installs the main `arize-phoenix` package and all sub-packages in editable mode with development dependencies. It uses the default development Python version. CI still tests the lowest supported version.
+The following command installs the main `tracer` package and all sub-packages in editable mode with development dependencies. It uses the default development Python version. CI still tests the lowest supported version.
 
 ```bash
 uv sync --python 3.11 --all-packages
 ```
 
-The sub-packages (`phoenix.evals`, `phoenix.otel`, and `phoenix.client`) located under the packages/ directory are automatically installed in editable mode via the `uv` workspace configuration.
+The sub-packages (`tracer.evals`, `tracer.otel`, and `tracer.client`) located under the packages/ directory are automatically installed in editable mode via the `uv` workspace configuration.
 
 **Next**, install the web build dependencies.
 
@@ -133,7 +133,7 @@ Check out the `README.md` file in the `js/app` directory for more information on
 
 ## Testing and Linting
 
-Phoenix is backed with either a `sqlite` or `postgresql` database. By default, tests that involve
+Tracer is backed with either a `sqlite` or `postgresql` database. By default, tests that involve
 persistence in some way run against both backends. Ensure that `postgresql` is installed on your
 system.
 
@@ -150,7 +150,7 @@ pg_config --bindir
 This command should point to the `homebrew` install of `postgresql`, if it doesn't, try creating
 a fresh Python environment or modifying your `PATH`.
 
-Phoenix uses `uv` to manage the development environment and run linters, formatters, type-checks, and tests. `uv.lock` pins every dependency, so a fresh `uv sync` reproduces the environment CI tests against.
+Tracer uses `uv` to manage the development environment and run linters, formatters, type-checks, and tests. `uv.lock` pins every dependency, so a fresh `uv sync` reproduces the environment CI tests against.
 
 ```bash
 uv sync --all-packages
@@ -209,7 +209,7 @@ To add or modify a Jupyter notebook, the following commands are needed to pass C
 
 ## Contributing Documentation
 
-Phoenix documentation is built using [Mintlify](https://mintlify.com/). The documentation source files are located in the `docs/` directory.
+Tracer documentation is built using [Mintlify](https://mintlify.com/). The documentation source files are located in the `docs/` directory.
 
 ### Getting Started
 
@@ -237,7 +237,7 @@ For more details on Mintlify's features, including formatting, components, and d
 
 ## Building the Package
 
-To build Phoenix, you must build the `app` and the python package.
+To build Tracer, you must build the `app` and the python package.
 
 To build the `app`, navigate to the `js/app` directory and run
 
@@ -253,17 +253,17 @@ make build-python
 
 If successful, a source distribution (a tarball) and a Python `wheel` will appear in the `dist` folder at the repo base directory.
 
-## Installing a Phoenix Build
+## Installing a Tracer Build
 
-We recommend using a separate virtual environment (e.g., `phoenixtest`) for installing and testing the builds created above.
+We recommend using a separate virtual environment (e.g., `tracertest`) for installing and testing the builds created above.
 
-To install Phoenix from the source distribution (i.e., tarball), run
+To install Tracer from the source distribution (i.e., tarball), run
 
 ```bash
 pip install /path/to/source/distribution/tarball.tar.gz
 ```
 
-To install Phoenix from the Python `wheel`, you must first install `wheel` with
+To install Tracer from the Python `wheel`, you must first install `wheel` with
 
 ```bash
 pip install wheel
@@ -339,8 +339,8 @@ Use cursor-based pagination. Each request gives a cursor to the next page of res
 ## Cursor / VS Code
 
 A recommended list of extensions for Cursor/VSCode is located in the `.vscode/extensions.json` file.
-When opening Phoenix in Cursor, you will automatically be prompted to install the recommended extensions.
-After doing so, consider pasting the following settings into your workspace settings at `.vscode/settings.json` to make sure the extensions work when Phoenix is opened at the root of the monorepo.
+When opening Tracer in Cursor, you will automatically be prompted to install the recommended extensions.
+After doing so, consider pasting the following settings into your workspace settings at `.vscode/settings.json` to make sure the extensions work when Tracer is opened at the root of the monorepo.
 
 ```json
 {
@@ -391,7 +391,7 @@ The dev server runs with `debugpy` enabled, allowing you to attach a debugger fr
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Attach to Phoenix Dev Server",
+      "name": "Attach to Tracer Dev Server",
       "type": "debugpy",
       "request": "attach",
       "connect": {
@@ -417,7 +417,7 @@ This launches both the Python server and the frontend UI simultaneously using [d
 > **💡 Tip:** Use in-memory SQLite for a fresh database without affecting your existing on-disk data:
 >
 > ```bash
-> PHOENIX_SQL_DATABASE_URL=sqlite:///:memory: pnpm dev
+> TRACER_SQL_DATABASE_URL=sqlite:///:memory: pnpm dev
 > ```
 >
 > **💡 Tip:** Customize ports via environment variables:
@@ -439,7 +439,7 @@ This launches both the Python server and the frontend UI simultaneously using [d
 4. **Attach the debugger**:
 
 - Press `⇧⌘D` (macOS) or `Ctrl+Shift+D` (Windows/Linux) to open the Run and Debug panel
-- Select **"Attach to Phoenix Dev Server"** from the dropdown
+- Select **"Attach to Tracer Dev Server"** from the dropdown
 - Press `F5` or click the green play button
 
 5. **Trigger your code** by making a request to the server via the UI or API.

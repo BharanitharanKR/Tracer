@@ -1,11 +1,11 @@
 import { fetchQuery, graphql } from "react-relay";
 
-import { emitAgentDataChange } from "@phoenix/agent/shared/agentDataChanges";
+import { emitAgentDataChange } from "@tracer/agent/shared/agentDataChanges";
 import {
   runDatasetMutation,
   type DatasetWriteApplyResult,
-} from "@phoenix/agent/shared/pendingDatasetWrite";
-import RelayEnvironment from "@phoenix/RelayEnvironment";
+} from "@tracer/agent/shared/pendingDatasetWrite";
+import RelayEnvironment from "@tracer/RelayEnvironment";
 
 import type { deleteDatasetToolMutation } from "./__generated__/deleteDatasetToolMutation.graphql";
 import type { deleteDatasetToolNameQuery } from "./__generated__/deleteDatasetToolNameQuery.graphql";

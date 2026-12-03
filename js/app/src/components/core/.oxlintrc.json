@@ -7,11 +7,11 @@
       {
         "paths": [
           {
-            "name": "@phoenix/components/core",
+            "name": "@tracer/components/core",
             "message": "Do not import from the core barrel within core; use deep imports."
           },
           {
-            "name": "@phoenix/components",
+            "name": "@tracer/components",
             "message": "Do not import from the components barrel within core; use deep imports."
           }
         ]

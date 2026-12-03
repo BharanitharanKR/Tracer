@@ -6,7 +6,7 @@ import {
   editPromptInputSchema,
   readPromptInputSchema,
   removePromptInstanceInputSchema,
-} from "@phoenix/agent/tools/playgroundPrompt/schemas";
+} from "@tracer/agent/tools/playgroundPrompt/schemas";
 
 import type { UIOperationDescriptor } from "../types";
 import { defineUIOperation } from "../types";

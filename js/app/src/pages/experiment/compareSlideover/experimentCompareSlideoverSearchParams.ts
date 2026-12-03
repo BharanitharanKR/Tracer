@@ -4,7 +4,7 @@ import {
   COMPARE_LANE_REPETITION_PARAM,
   EXPERIMENT_COMPARE_DETAILS_MODE_PARAM,
   SELECTED_EXAMPLE_ID_PARAM,
-} from "@phoenix/constants/searchParams";
+} from "@tracer/constants/searchParams";
 
 const EXPERIMENT_COMPARE_DETAILS_MODES = ["details", "traces"] as const;
 

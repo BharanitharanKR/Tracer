@@ -31,29 +31,29 @@ import {
   OverflowRow,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   SessionAnnotationSummaryGroupToken,
   SessionAnnotationSummaryGroupTokens,
-} from "@phoenix/components/annotation/SessionAnnotationSummaryGroup";
-import { useProjectAnnotationConfigsByName } from "@phoenix/components/annotation/useProjectAnnotationConfigsByName";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { useTimeRange } from "@phoenix/components/datetime";
+} from "@tracer/components/annotation/SessionAnnotationSummaryGroup";
+import { useProjectAnnotationConfigsByName } from "@tracer/components/annotation/useProjectAnnotationConfigsByName";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { useTimeRange } from "@tracer/components/datetime";
 import {
   expandableSelectableTableCSS,
   TABLE_DATA_CELL_CLASS,
-} from "@phoenix/components/table/styles";
-import type { ColumnDef, Table } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { TimestampCell } from "@phoenix/components/table/TimestampCell";
-import { LatencyText } from "@phoenix/components/trace/LatencyText";
-import { SessionTokenCosts } from "@phoenix/components/trace/SessionTokenCosts";
-import { SessionTokenCount } from "@phoenix/components/trace/SessionTokenCount";
-import { SESSION_FILTER_CONDITION_PARAM } from "@phoenix/constants/searchParams";
-import { useStreamState } from "@phoenix/contexts/StreamStateContext";
-import { useTracingContext } from "@phoenix/contexts/TracingContext";
-import { useSessionPagination } from "@phoenix/pages/trace/SessionPaginationContext";
-import { getSessionDetailsPath } from "@phoenix/utils/urlUtils";
+} from "@tracer/components/table/styles";
+import type { ColumnDef, Table } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { TimestampCell } from "@tracer/components/table/TimestampCell";
+import { LatencyText } from "@tracer/components/trace/LatencyText";
+import { SessionTokenCosts } from "@tracer/components/trace/SessionTokenCosts";
+import { SessionTokenCount } from "@tracer/components/trace/SessionTokenCount";
+import { SESSION_FILTER_CONDITION_PARAM } from "@tracer/constants/searchParams";
+import { useStreamState } from "@tracer/contexts/StreamStateContext";
+import { useTracingContext } from "@tracer/contexts/TracingContext";
+import { useSessionPagination } from "@tracer/pages/trace/SessionPaginationContext";
+import { getSessionDetailsPath } from "@tracer/utils/urlUtils";
 
 import {
   ColumnHeaderCell,

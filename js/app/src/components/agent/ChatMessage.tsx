@@ -4,15 +4,15 @@ import { isTextUIPart } from "ai";
 import {
   getAssistantMessageMetadata,
   type AgentUIMessage,
-} from "@phoenix/agent/chat/types";
+} from "@tracer/agent/chat/types";
 import {
   Message,
   MessageActions,
   MessageContent,
   MessageCopyAction,
   MessageToolbar,
-} from "@phoenix/components/ai/message";
-import { MarkdownBlock } from "@phoenix/components/markdown";
+} from "@tracer/components/ai/message";
+import { MarkdownBlock } from "@tracer/components/markdown";
 
 import { AssistantMessageActions } from "./AssistantMessageActions";
 import { GenerativeUI } from "./generativeUI";

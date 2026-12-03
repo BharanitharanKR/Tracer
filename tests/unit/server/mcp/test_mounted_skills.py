@@ -8,8 +8,8 @@ from fastapi import FastAPI
 from fastmcp import Client
 from fastmcp.client.transports import StreamableHttpTransport
 
-from phoenix.db.types.data_stream_protocol import UIMessage
-from phoenix.server.agents.skill_requests import inject_requested_skills
+from tracer.db.types.data_stream_protocol import UIMessage
+from tracer.server.agents.skill_requests import inject_requested_skills
 from tests.unit.graphql import AsyncGraphQLClient
 
 
@@ -21,9 +21,9 @@ def mounted_skills(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         (directory / "SKILL.md").write_text(
             f"---\nname: {name}\ndescription: Team instructions\n---\nTeam workflow\n"
         )
-    monkeypatch.setenv("PHOENIX_SKILLS_PATHS", str(tmp_path))
-    monkeypatch.setattr("phoenix.server.app.get_env_enable_mcp_server", lambda: True)
-    monkeypatch.setattr("phoenix.server.mcp_server.get_env_mcp_code_mode", lambda: False)
+    monkeypatch.setenv("TRACER_SKILLS_PATHS", str(tmp_path))
+    monkeypatch.setattr("tracer.server.app.get_env_enable_mcp_server", lambda: True)
+    monkeypatch.setattr("tracer.server.mcp_server.get_env_mcp_code_mode", lambda: False)
 
 
 @pytest.mark.real_agent_mcp_server

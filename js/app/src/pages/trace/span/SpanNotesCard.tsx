@@ -11,11 +11,11 @@ import {
   ToggleButton,
   Tooltip,
   TooltipTrigger,
-} from "@phoenix/components";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
-import { RowExpandToggleButton } from "@phoenix/components/table";
-import { NOTE_HOTKEY } from "@phoenix/constants/annotationConstants";
-import { usePreferencesContext } from "@phoenix/contexts";
+} from "@tracer/components";
+import { CompactEmptyState } from "@tracer/components/core/empty";
+import { RowExpandToggleButton } from "@tracer/components/table";
+import { NOTE_HOTKEY } from "@tracer/constants/annotationConstants";
+import { usePreferencesContext } from "@tracer/contexts";
 
 import { useSpanInfoCardProps } from "../SpanInfoCardsContext";
 import { useOpenSpanNoteBar } from "../SpanNoteBarContext";

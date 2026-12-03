@@ -1,8 +1,8 @@
 import { FieldError, Input as AriaInput, Label } from "react-aria-components";
 
-import { Text } from "@phoenix/components/core/content";
-import type { ComponentSize } from "@phoenix/components/core/types";
-import { isRedacted, redactedPreviewText } from "@phoenix/utils/redactionUtils";
+import { Text } from "@tracer/components/core/content";
+import type { ComponentSize } from "@tracer/components/core/types";
+import { isRedacted, redactedPreviewText } from "@tracer/utils/redactionUtils";
 
 import { TextField } from "./TextField";
 

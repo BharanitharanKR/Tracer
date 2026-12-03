@@ -1,18 +1,18 @@
-"""TypeScript examples in the public skills type-check against the workspace Phoenix packages.
+"""TypeScript examples in the public skills type-check against the workspace Tracer packages.
 
 Every fenced block tagged exactly ```typescript or ```ts in ``skills/`` is written to a file and
-checked by one ``tsc`` run. ``@arizeai/phoenix-client``, ``@arizeai/phoenix-evals`` and
-``@arizeai/phoenix-otel`` resolve to ``js/packages/phoenix-*`` in this checkout, through their
+checked by one ``tsc`` run. ``tracer-client``, ``tracer-evals`` and
+``tracer-otel`` resolve to ``js/packages/tracer-*`` in this checkout, through their
 built ``exports``, so renaming a client function fails every skill example that still calls it.
 
 The check handles fragments the way ``test_skill_python_examples.py`` does:
 
 - An undefined name isn't an error. TypeScript treats it as ``any``, so calls on it go
-  unchecked, while every name imported from Phoenix is still checked. A block that calls
+  unchecked, while every name imported from Tracer is still checked. A block that calls
   ``register`` or ``getSpans`` without importing it gets the import, so those calls are
   checked too.
-- An import that doesn't resolve is an error only for ``@arizeai/phoenix-*`` modules. Other
-  packages resolve when one of the three Phoenix packages depends on them, such as
+- An import that doesn't resolve is an error only for ``tracer-*`` modules. Other
+  packages resolve when one of the three Tracer packages depends on them, such as
   ``@arizeai/openinference-core``; the rest are the reader's to install.
 - Each block is its own ES module, so top-level ``await`` works and blocks don't share names.
 - ``(...)``, or a line holding only ``...``, stands for the arguments the example leaves out.
@@ -41,7 +41,7 @@ from skill_examples import REPO_ROOT, location, public_skill_dirs
 
 JS_ROOT = REPO_ROOT / "js"
 _TSC = JS_ROOT / "node_modules" / ".bin" / "tsc"
-_CHECKED_PACKAGES = ("phoenix-client", "phoenix-evals", "phoenix-otel")
+_CHECKED_PACKAGES = ("tracer-client", "tracer-evals", "tracer-otel")
 _TYPESCRIPT_FENCE = re.compile(
     r"^[ \t]*```(?:typescript|ts)[ \t]*\n(.*?)^[ \t]*```", re.DOTALL | re.MULTILINE
 )
@@ -69,10 +69,10 @@ _MODULE_NAME = re.compile(r"(?:module|import of) '([^']+)'")
 _OMITTED_ARGUMENTS = re.compile(r"\(\s*\.\.\.\s*\)")
 _OMITTED_ARGUMENT_LINE = re.compile(r"^(\s*)\.\.\.,?\s*$", re.MULTILINE)
 _SPREAD_ANYTHING = "...([] as any[])"
-# Phoenix functions that fragments often call without importing them, and where they live.
+# Tracer functions that fragments often call without importing them, and where they live.
 _PRELUDE_IMPORTS = {
-    "register": "@arizeai/phoenix-otel",
-    "getSpans": "@arizeai/phoenix-client/spans",
+    "register": "tracer-otel",
+    "getSpans": "tracer-client/spans",
 }
 
 # Examples that fail today, keyed by test ID. Each entry is a bug in the skill; fix the skill
@@ -109,7 +109,7 @@ EXAMPLES = _examples()
 
 
 def _link_node_modules(node_modules: Path) -> None:
-    """Links the Phoenix packages and their own dependencies, Phoenix's copies first."""
+    """Links the Tracer packages and their own dependencies, Tracer's copies first."""
     linked: set[str] = set()
 
     def link(name: str, target: Path) -> None:
@@ -135,7 +135,7 @@ def _link_node_modules(node_modules: Path) -> None:
 
 
 def _prelude(source: str) -> str:
-    """Returns imports for the Phoenix functions a fragment calls without importing them."""
+    """Returns imports for the Tracer functions a fragment calls without importing them."""
     lines = []
     for name, module in _PRELUDE_IMPORTS.items():
         calls = re.search(rf"(?<![.\w]){name}\s*\(", source)
@@ -164,7 +164,7 @@ def _is_reported(code: str, message: str) -> bool:
         return False
     if code in _MISSING_MODULE_CODES:
         module = _MODULE_NAME.search(message)
-        return bool(module and module.group(1).startswith("@arizeai/phoenix-"))
+        return bool(module and module.group(1).startswith("tracer-"))
     return True
 
 

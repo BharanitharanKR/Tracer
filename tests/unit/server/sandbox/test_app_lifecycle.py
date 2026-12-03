@@ -1,6 +1,6 @@
 """Lifecycle smoke tests for the post-refactor sandbox module.
 
-After the cross-replica-deterministic refactor, ``phoenix.server.sandbox``
+After the cross-replica-deterministic refactor, ``tracer.server.sandbox``
 no longer exposes any of:
 
 - ``_BACKEND_CACHE``
@@ -23,7 +23,7 @@ from __future__ import annotations
 
 def test_sandbox_module_no_longer_exports_cache_or_session_manager_surfaces() -> None:
     """The deleted cache + global-session-manager surfaces must not reappear."""
-    import phoenix.server.sandbox as sandbox_module
+    import tracer.server.sandbox as sandbox_module
 
     deleted_names = [
         "_BACKEND_CACHE",
@@ -38,21 +38,21 @@ def test_sandbox_module_no_longer_exports_cache_or_session_manager_surfaces() ->
     ]
     for name in deleted_names:
         assert not hasattr(sandbox_module, name), (
-            f"{name!r} must not be exported from phoenix.server.sandbox; "
+            f"{name!r} must not be exported from tracer.server.sandbox; "
             "the cross-replica-deterministic refactor deleted this surface"
         )
 
 
 def test_build_sandbox_backend_is_the_sole_factory() -> None:
     """``build_sandbox_backend`` remains the public factory."""
-    from phoenix.server.sandbox import build_sandbox_backend  # noqa: F401
+    from tracer.server.sandbox import build_sandbox_backend  # noqa: F401
 
 
 def test_session_manager_import_path_is_stable() -> None:
     """The lifespan imports ``SandboxSessionManager`` from
-    ``phoenix.server.sandbox.session_manager``; the symbol must remain there.
+    ``tracer.server.sandbox.session_manager``; the symbol must remain there.
     """
-    from phoenix.server.sandbox.session_manager import (  # noqa: F401
+    from tracer.server.sandbox.session_manager import (  # noqa: F401
         SandboxSessionManager,
         SessionInvalidated,
         SessionLimitExceeded,
@@ -60,13 +60,13 @@ def test_session_manager_import_path_is_stable() -> None:
 
 
 def test_app_module_imports_without_referencing_deleted_symbols() -> None:
-    """Importing ``phoenix.server.app`` must succeed without pulling in any
+    """Importing ``tracer.server.app`` must succeed without pulling in any
     of the deleted shutdown-callback surfaces. A regression that re-adds
     ``register_session_manager`` / ``close_all_backends`` calls inside
     ``create_app`` / ``_lifespan`` would either fail this import or surface
     via the attribute check below.
     """
-    import phoenix.server.app as app_module
+    import tracer.server.app as app_module
 
     # Defense-in-depth: app.py must not have re-grown an import of the
     # deleted symbols.

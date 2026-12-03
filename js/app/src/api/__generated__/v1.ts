@@ -1231,7 +1231,7 @@ export interface paths {
         };
         /**
          * List built-in model provider families
-         * @description Retrieve the built-in model provider families available to this deployment. Built-in families are a fixed enum rather than stored records, so this list is not paginated; it is narrowed by the PHOENIX_ALLOWED_PROVIDERS environment variable when that is set. User-defined providers are listed separately by `GET /v1/custom_model_providers`.
+         * @description Retrieve the built-in model provider families available to this deployment. Built-in families are a fixed enum rather than stored records, so this list is not paginated; it is narrowed by the TRACER_ALLOWED_PROVIDERS environment variable when that is set. User-defined providers are listed separately by `GET /v1/custom_model_providers`.
          */
         get: operations["getModelProviders"];
         put?: never;
@@ -1583,7 +1583,7 @@ export interface paths {
          * OpenAI-compatible chat completions
          * @description Creates a chat completion using the OpenAI wire format, proxying to the selected provider with credentials resolved on the server (secret store first, environment second) — callers never handle provider API keys. Model must be '{provider}:{model_name}' for a built-in provider (one of anthropic, aws, azure_openai, cerebras, deepseek, fireworks, google, groq, meta, minimax, moonshot, ollama, openai, perplexity, together, xai, zai) or 'custom:{provider_id}:{model_name}' for a stored custom provider, e.g. 'openai:gpt-4o' or 'anthropic:claude-sonnet-4-5'. Set `stream: true` for server-sent events of `chat.completion.chunk` payloads terminated by `data: [DONE]`. Tool calling is not supported.
          *
-         *     **Phoenix is not an AI gateway.** The same server also takes on trace ingestion traffic, so routing production LLM calls through it competes with ingestion. Use this endpoint only to quickly try out different models in non-production environments.
+         *     **Tracer is not an AI gateway.** The same server also takes on trace ingestion traffic, so routing production LLM calls through it competes with ingestion. Use this endpoint only to quickly try out different models in non-production environments.
          */
         post: operations["createChatCompletion"];
         delete?: never;
@@ -1909,7 +1909,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/arize_phoenix_version": {
+    "/tracer_version": {
         parameters: {
             query?: never;
             header?: never;
@@ -1917,7 +1917,7 @@ export interface paths {
             cookie?: never;
         };
         /** Version */
-        get: operations["version_arize_phoenix_version_get"];
+        get: operations["version_tracer_version_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2229,7 +2229,7 @@ export interface components {
         };
         /**
          * BuiltInProviderModelSelection
-         * @description Chat against a Phoenix built-in provider.
+         * @description Chat against a Tracer built-in provider.
          *
          *     Credentials and connection details (base URL, Azure endpoint, AWS
          *     region) are resolved from the secret store first and the process
@@ -2421,12 +2421,12 @@ export interface components {
             /** Id */
             id: string;
             /** @description The turn's new user message to append. May be omitted for client-tool continuation, where ``toolOutputs`` resolve the trailing assistant message's pending tool calls instead. */
-            message?: components["schemas"]["PhoenixUIMessage"] | null;
+            message?: components["schemas"]["TracerUIMessage"] | null;
             /**
              * Tooloutputs
              * @description Client-executed tool results for pending tool calls on the transcript's trailing assistant message, matched by ``toolCallId``. Submitted alone they continue the assistant turn; submitted with ``message`` they resolve dangling tool calls before the new user turn runs.
              */
-            toolOutputs?: (components["schemas"]["phoenix__db__types__data_stream_protocol__request_types__ToolOutputAvailablePart"] | components["schemas"]["phoenix__db__types__data_stream_protocol__request_types__ToolOutputErrorPart"] | components["schemas"]["phoenix__db__types__data_stream_protocol__request_types__DynamicToolOutputAvailablePart"] | components["schemas"]["phoenix__db__types__data_stream_protocol__request_types__DynamicToolOutputErrorPart"])[];
+            toolOutputs?: (components["schemas"]["tracer__db__types__data_stream_protocol__request_types__ToolOutputAvailablePart"] | components["schemas"]["tracer__db__types__data_stream_protocol__request_types__ToolOutputErrorPart"] | components["schemas"]["tracer__db__types__data_stream_protocol__request_types__DynamicToolOutputAvailablePart"] | components["schemas"]["tracer__db__types__data_stream_protocol__request_types__DynamicToolOutputErrorPart"])[];
             /**
              * Toolapprovals
              * @description Responses to tool calls awaiting approval on the trailing assistant message, matched by ``toolCallId``. Cannot be combined with ``message``.
@@ -2454,7 +2454,7 @@ export interface components {
             exportRemoteTraces?: boolean;
             /**
              * Instrumentuserid
-             * @description When true and the request is authenticated as a PhoenixUser, attaches the user's email as the OpenInference ``user.id`` span attribute on all traced work for this request.
+             * @description When true and the request is authenticated as a TracerUser, attaches the user's email as the OpenInference ``user.id`` span attribute on all traced work for this request.
              * @default false
              */
             instrumentUserId?: boolean;
@@ -2506,7 +2506,7 @@ export interface components {
          *     ``code`` says why (see ``AgentSessionConflictError``).
          */
         CompactAgentSessionResponseBody: {
-            data: components["schemas"]["PhoenixUIMessage"];
+            data: components["schemas"]["TracerUIMessage"];
         };
         /** ContinuousAnnotationConfig */
         ContinuousAnnotationConfig: {
@@ -3810,7 +3810,7 @@ export interface components {
         };
         /**
          * LegacyAssistantMetadataUIMessage
-         * @description ``UIMessage`` with ``metadata`` narrowed to ``PhoenixAssistantMessageMetadata``.
+         * @description ``UIMessage`` with ``metadata`` narrowed to ``TracerAssistantMessageMetadata``.
          */
         LegacyAssistantMetadataUIMessage: {
             /** Id */
@@ -3826,7 +3826,7 @@ export interface components {
         };
         /**
          * LegacyChatRegenerateMessage
-         * @description Regenerate message extended with Phoenix-specific fields.
+         * @description Regenerate message extended with Tracer-specific fields.
          */
         LegacyChatRegenerateMessage: {
             /**
@@ -3852,7 +3852,7 @@ export interface components {
             exportRemoteTraces?: boolean;
             /**
              * Attachuserid
-             * @description When true and the request is authenticated as a PhoenixUser, attaches the user's email as the OpenInference ``user.id`` span attribute on all traced work for this request.
+             * @description When true and the request is authenticated as a TracerUser, attaches the user's email as the OpenInference ``user.id`` span attribute on all traced work for this request.
              * @default false
              */
             attachUserId?: boolean;
@@ -3880,7 +3880,7 @@ export interface components {
         LegacyChatRequest: components["schemas"]["LegacyChatSubmitMessage"] | components["schemas"]["LegacyChatRegenerateMessage"];
         /**
          * LegacyChatSubmitMessage
-         * @description Submit message extended with Phoenix-specific fields.
+         * @description Submit message extended with Tracer-specific fields.
          */
         LegacyChatSubmitMessage: {
             /**
@@ -3904,7 +3904,7 @@ export interface components {
             exportRemoteTraces?: boolean;
             /**
              * Attachuserid
-             * @description When true and the request is authenticated as a PhoenixUser, attaches the user's email as the OpenInference ``user.id`` span attribute on all traced work for this request.
+             * @description When true and the request is authenticated as a TracerUser, attaches the user's email as the OpenInference ``user.id`` span attribute on all traced work for this request.
              * @default false
              */
             attachUserId?: boolean;
@@ -3928,7 +3928,7 @@ export interface components {
         /** ListAgentSessionMessagesResponseBody */
         ListAgentSessionMessagesResponseBody: {
             /** Data */
-            data: components["schemas"]["PhoenixUIMessage"][];
+            data: components["schemas"]["TracerUIMessage"][];
             /** Next Cursor */
             next_cursor: string | null;
         };
@@ -4066,8 +4066,8 @@ export interface components {
          * @description ``UIMessage.metadata`` as a registry of namespaces.
          */
         MessageMetadata: {
-            /** Phoenix */
-            phoenix?: (components["schemas"]["PhoenixAssistantMessageMetadata"] | components["schemas"]["PhoenixUserMessageMetadata"]) | null;
+            /** Tracer */
+            tracer?: (components["schemas"]["TracerAssistantMessageMetadata"] | components["schemas"]["TracerUserMessageMetadata"]) | null;
             pydantic_ai?: components["schemas"]["PydanticAIMessageMetadata"] | null;
         };
         /**
@@ -4379,10 +4379,10 @@ export interface components {
             data: components["schemas"]["Prompt"];
         };
         /**
-         * PhoenixAssistantMessageMetadata
-         * @description The ``phoenix`` metadata namespace of an assistant message.
+         * TracerAssistantMessageMetadata
+         * @description The ``tracer`` metadata namespace of an assistant message.
          */
-        PhoenixAssistantMessageMetadata: {
+        TracerAssistantMessageMetadata: {
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -4399,10 +4399,10 @@ export interface components {
             interrupted?: boolean;
         };
         /**
-         * PhoenixUIMessage
-         * @description ``UIMessage`` with metadata narrowed to the Phoenix wire shapes.
+         * TracerUIMessage
+         * @description ``UIMessage`` with metadata narrowed to the Tracer wire shapes.
          */
-        PhoenixUIMessage: {
+        TracerUIMessage: {
             /** Id */
             id: string;
             /**
@@ -4412,14 +4412,14 @@ export interface components {
             role: "system" | "user" | "assistant";
             metadata?: components["schemas"]["MessageMetadata"] | null;
             /** Parts */
-            parts: (components["schemas"]["TextUIPart"] | components["schemas"]["ReasoningUIPart"] | components["schemas"]["phoenix__db__types__data_stream_protocol__request_types__ToolInputStreamingPart"] | components["schemas"]["ToolInputAvailablePart"] | components["schemas"]["phoenix__db__types__data_stream_protocol__request_types__ToolOutputAvailablePart"] | components["schemas"]["phoenix__db__types__data_stream_protocol__request_types__ToolOutputErrorPart"] | components["schemas"]["ToolApprovalRequestedPart"] | components["schemas"]["ToolApprovalRespondedPart"] | components["schemas"]["ToolOutputDeniedPart"] | components["schemas"]["phoenix__db__types__data_stream_protocol__request_types__DynamicToolInputStreamingPart"] | components["schemas"]["DynamicToolInputAvailablePart"] | components["schemas"]["phoenix__db__types__data_stream_protocol__request_types__DynamicToolOutputAvailablePart"] | components["schemas"]["phoenix__db__types__data_stream_protocol__request_types__DynamicToolOutputErrorPart"] | components["schemas"]["DynamicToolApprovalRequestedPart"] | components["schemas"]["DynamicToolApprovalRespondedPart"] | components["schemas"]["DynamicToolOutputDeniedPart"] | components["schemas"]["SourceUrlUIPart"] | components["schemas"]["SourceDocumentUIPart"] | components["schemas"]["FileUIPart"] | components["schemas"]["DataUIPart"] | components["schemas"]["StepStartUIPart"])[];
+            parts: (components["schemas"]["TextUIPart"] | components["schemas"]["ReasoningUIPart"] | components["schemas"]["tracer__db__types__data_stream_protocol__request_types__ToolInputStreamingPart"] | components["schemas"]["ToolInputAvailablePart"] | components["schemas"]["tracer__db__types__data_stream_protocol__request_types__ToolOutputAvailablePart"] | components["schemas"]["tracer__db__types__data_stream_protocol__request_types__ToolOutputErrorPart"] | components["schemas"]["ToolApprovalRequestedPart"] | components["schemas"]["ToolApprovalRespondedPart"] | components["schemas"]["ToolOutputDeniedPart"] | components["schemas"]["tracer__db__types__data_stream_protocol__request_types__DynamicToolInputStreamingPart"] | components["schemas"]["DynamicToolInputAvailablePart"] | components["schemas"]["tracer__db__types__data_stream_protocol__request_types__DynamicToolOutputAvailablePart"] | components["schemas"]["tracer__db__types__data_stream_protocol__request_types__DynamicToolOutputErrorPart"] | components["schemas"]["DynamicToolApprovalRequestedPart"] | components["schemas"]["DynamicToolApprovalRespondedPart"] | components["schemas"]["DynamicToolOutputDeniedPart"] | components["schemas"]["SourceUrlUIPart"] | components["schemas"]["SourceDocumentUIPart"] | components["schemas"]["FileUIPart"] | components["schemas"]["DataUIPart"] | components["schemas"]["StepStartUIPart"])[];
         };
         /**
-         * PhoenixUserMessageMetadata
-         * @description The ``phoenix`` metadata namespace the browser attaches to outgoing
+         * TracerUserMessageMetadata
+         * @description The ``tracer`` metadata namespace the browser attaches to outgoing
          *     user messages.
          */
-        PhoenixUserMessageMetadata: {
+        TracerUserMessageMetadata: {
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -6119,7 +6119,7 @@ export interface components {
          * @description The trailing assistant message with the submitted approvals applied.
          */
         SubmitAgentSessionToolApprovalsResponseBody: {
-            data: components["schemas"]["PhoenixUIMessage"];
+            data: components["schemas"]["TracerUIMessage"];
         };
         /**
          * SubmitAgentSessionToolOutputsRequestBody
@@ -6130,7 +6130,7 @@ export interface components {
              * Tooloutputs
              * @description Client tool results for pending calls on the trailing assistant message, matched by ``toolCallId``. Resending a persisted output verbatim is a no-op; an output that differs from the persisted result or matches no call is rejected with HTTP 409 and code ``agent_session_tool_outputs_conflict``.
              */
-            toolOutputs: (components["schemas"]["phoenix__db__types__data_stream_protocol__request_types__ToolOutputAvailablePart"] | components["schemas"]["phoenix__db__types__data_stream_protocol__request_types__ToolOutputErrorPart"] | components["schemas"]["phoenix__db__types__data_stream_protocol__request_types__DynamicToolOutputAvailablePart"] | components["schemas"]["phoenix__db__types__data_stream_protocol__request_types__DynamicToolOutputErrorPart"])[];
+            toolOutputs: (components["schemas"]["tracer__db__types__data_stream_protocol__request_types__ToolOutputAvailablePart"] | components["schemas"]["tracer__db__types__data_stream_protocol__request_types__ToolOutputErrorPart"] | components["schemas"]["tracer__db__types__data_stream_protocol__request_types__DynamicToolOutputAvailablePart"] | components["schemas"]["tracer__db__types__data_stream_protocol__request_types__DynamicToolOutputErrorPart"])[];
             /**
              * Lastmessageid
              * @description The trailing assistant message's id. On mismatch the submission is rejected with HTTP 409 and code ``agent_session_messages_stale``.
@@ -6142,7 +6142,7 @@ export interface components {
          * @description The trailing assistant message with the submitted outputs applied.
          */
         SubmitAgentSessionToolOutputsResponseBody: {
-            data: components["schemas"]["PhoenixUIMessage"];
+            data: components["schemas"]["TracerUIMessage"];
         };
         /** TextContentPart */
         TextContentPart: {
@@ -6863,7 +6863,7 @@ export interface components {
          * DynamicToolInputStreamingPart
          * @description Dynamic tool part in input-streaming state.
          */
-        phoenix__db__types__data_stream_protocol__request_types__DynamicToolInputStreamingPart: {
+        tracer__db__types__data_stream_protocol__request_types__DynamicToolInputStreamingPart: {
             /**
              * Type
              * @default dynamic-tool
@@ -6901,7 +6901,7 @@ export interface components {
          * DynamicToolOutputAvailablePart
          * @description Dynamic tool part in output-available state.
          */
-        phoenix__db__types__data_stream_protocol__request_types__DynamicToolOutputAvailablePart: {
+        tracer__db__types__data_stream_protocol__request_types__DynamicToolOutputAvailablePart: {
             /**
              * Type
              * @default dynamic-tool
@@ -6947,7 +6947,7 @@ export interface components {
          * DynamicToolOutputErrorPart
          * @description Dynamic tool part in output-error state.
          */
-        phoenix__db__types__data_stream_protocol__request_types__DynamicToolOutputErrorPart: {
+        tracer__db__types__data_stream_protocol__request_types__DynamicToolOutputErrorPart: {
             /**
              * Type
              * @default dynamic-tool
@@ -6991,7 +6991,7 @@ export interface components {
          * ToolInputStreamingPart
          * @description Tool part in input-streaming state.
          */
-        phoenix__db__types__data_stream_protocol__request_types__ToolInputStreamingPart: {
+        tracer__db__types__data_stream_protocol__request_types__ToolInputStreamingPart: {
             /** Type */
             type: string;
             /** Toolcallid */
@@ -7023,7 +7023,7 @@ export interface components {
          * ToolOutputAvailablePart
          * @description Tool part in output-available state.
          */
-        phoenix__db__types__data_stream_protocol__request_types__ToolOutputAvailablePart: {
+        tracer__db__types__data_stream_protocol__request_types__ToolOutputAvailablePart: {
             /** Type */
             type: string;
             /** Toolcallid */
@@ -7063,7 +7063,7 @@ export interface components {
          * ToolOutputErrorPart
          * @description Tool part in output-error state.
          */
-        phoenix__db__types__data_stream_protocol__request_types__ToolOutputErrorPart: {
+        tracer__db__types__data_stream_protocol__request_types__ToolOutputErrorPart: {
             /** Type */
             type: string;
             /** Toolcallid */
@@ -7348,12 +7348,12 @@ export interface components {
             errorText: string;
         };
         /**
-         * PhoenixToolCallCallbackProviderMetadata
-         * @description Shape of the ``phoenix`` namespace the browser returns in
+         * TracerToolCallCallbackProviderMetadata
+         * @description Shape of the ``tracer`` namespace the browser returns in
          *     ``callProviderMetadata`` on resolved tool parts: the server-stamped fields
          *     plus browser-recorded execution timings.
          */
-        PhoenixToolCallCallbackProviderMetadata: {
+        TracerToolCallCallbackProviderMetadata: {
             /**
              * Toolexecutionenvironment
              * @enum {string}
@@ -7381,12 +7381,12 @@ export interface components {
             outcome?: "interrupted" | null;
         };
         /**
-         * PhoenixToolCallProviderMetadata
-         * @description Payload Phoenix stamps under the ``phoenix`` namespace of Vercel AI
+         * TracerToolCallProviderMetadata
+         * @description Payload Tracer stamps under the ``tracer`` namespace of Vercel AI
          *     ``providerMetadata`` on tool-call chunks (``tool-input-start`` and
          *     ``tool-input-available``).
          */
-        PhoenixToolCallProviderMetadata: {
+        TracerToolCallProviderMetadata: {
             /**
              * Toolexecutionenvironment
              * @enum {string}
@@ -13292,10 +13292,10 @@ export interface operations {
                 idp_name: string;
             };
             cookie: {
-                "phoenix-oauth2-state": string;
-                "phoenix-oauth2-login-context"?: string | null;
-                "phoenix-oauth2-nonce": string;
-                "phoenix-oauth2-code-verifier"?: string | null;
+                "tracer-oauth2-state": string;
+                "tracer-oauth2-login-context"?: string | null;
+                "tracer-oauth2-nonce": string;
+                "tracer-oauth2-code-verifier"?: string | null;
             };
         };
         requestBody?: never;
@@ -14112,7 +14112,7 @@ export interface operations {
             };
         };
     };
-    version_arize_phoenix_version_get: {
+    version_tracer_version_get: {
         parameters: {
             query?: never;
             header?: never;

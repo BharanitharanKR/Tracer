@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import type { AgentCapabilities } from "@phoenix/agent/extensions/capabilities";
-import type { AgentStore } from "@phoenix/store/agentStore";
+import type { AgentCapabilities } from "@tracer/agent/extensions/capabilities";
+import type { AgentStore } from "@tracer/store/agentStore";
 
 import {
   getMountedUIOperationHandler,
@@ -102,13 +102,13 @@ export async function dispatchUIOperationCall({
     };
   }
 
-  // Script-level approval gate — the operation counterpart of phoenix-gql's
+  // Script-level approval gate — the operation counterpart of tracer-gql's
   // mutation policy. Reads are always free. State-changing operations (kind
   // `write` or `approval`) execute only with the user's consent: implicit in
   // bypass edit mode, and in manual edit mode granted when the user accepted
   // the enclosing script's `write_description` before the run. A
   // state-changing call from an unapproved script is refused with
-  // instructions to re-issue — exactly how phoenix-gql refuses an unapproved
+  // instructions to re-issue — exactly how tracer-gql refuses an unapproved
   // mutation — so omitting `write_description` never skips approval.
   if (
     descriptor.operationKind !== "read" &&

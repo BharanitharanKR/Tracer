@@ -1,11 +1,11 @@
 import { useMemo } from "react";
 
-import { MetadataLabel } from "@phoenix/pages/project/MetadataLabel";
+import { MetadataLabel } from "@tracer/pages/project/MetadataLabel";
 import {
   makeMetadataTooltipFilterCondition,
   MetadataTooltip,
-} from "@phoenix/pages/project/MetadataTooltip";
-import { jsonStringToFlatObject } from "@phoenix/utils/jsonUtils";
+} from "@tracer/pages/project/MetadataTooltip";
+import { jsonStringToFlatObject } from "@tracer/utils/jsonUtils";
 
 type MetadataTableCellProps = {
   metadata: unknown;

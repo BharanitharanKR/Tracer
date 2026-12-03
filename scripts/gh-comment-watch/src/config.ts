@@ -67,7 +67,7 @@ export const PORT = positiveIntegerEnv("PORT", 58736);
  */
 export const DB_FILE_NAME =
   process.env.DB_FILE_NAME ??
-  path.join(os.homedir(), ".phoenix", ".gh-comment-watch", "local.db");
+  path.join(os.homedir(), ".tracer", ".gh-comment-watch", "local.db");
 
 /** Concurrent GitHub fetches during a sync. */
 export const CONCURRENCY = positiveIntegerEnv("CONCURRENCY", 8);

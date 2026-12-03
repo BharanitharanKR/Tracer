@@ -1,7 +1,7 @@
 import type { Completion } from "@codemirror/autocomplete";
 
-import { createAIQueryDSL } from "@phoenix/components/filter/ai/createAIQueryDSL";
-import type { DSLFilterSnippet } from "@phoenix/components/filter/DSLFilterConditionField";
+import { createAIQueryDSL } from "@tracer/components/filter/ai/createAIQueryDSL";
+import type { DSLFilterSnippet } from "@tracer/components/filter/DSLFilterConditionField";
 
 /**
  * The experiment run filter DSL vocabulary: the fields the typeahead

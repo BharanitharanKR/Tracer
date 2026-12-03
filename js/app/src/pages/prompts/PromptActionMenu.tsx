@@ -16,9 +16,9 @@ import {
   Popover,
   PopoverArrow,
   Text,
-} from "@phoenix/components";
-import { StopPropagation } from "@phoenix/components/StopPropagation";
-import { PromptLabelSelectionContent } from "@phoenix/pages/prompt/PromptLabelConfigButton";
+} from "@tracer/components";
+import { StopPropagation } from "@tracer/components/StopPropagation";
+import { PromptLabelSelectionContent } from "@tracer/pages/prompt/PromptLabelConfigButton";
 
 import { DeletePromptDialog } from "./DeletePromptDialog";
 

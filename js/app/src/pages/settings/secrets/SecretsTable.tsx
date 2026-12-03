@@ -11,14 +11,14 @@ import {
   MarkerTrigger,
   StatusIndicator,
   Text,
-} from "@phoenix/components";
-import { EmptyState, EmptyStateGraphic } from "@phoenix/components/core/empty";
-import { tableCSS } from "@phoenix/components/table/styles";
-import { TableEmptyWrap } from "@phoenix/components/table/TableEmptyWrap";
-import type { ColumnDef } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { TimestampCell } from "@phoenix/components/table/TimestampCell";
-import { UserPicture } from "@phoenix/components/user/UserPicture";
+} from "@tracer/components";
+import { EmptyState, EmptyStateGraphic } from "@tracer/components/core/empty";
+import { tableCSS } from "@tracer/components/table/styles";
+import { TableEmptyWrap } from "@tracer/components/table/TableEmptyWrap";
+import type { ColumnDef } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { TimestampCell } from "@tracer/components/table/TimestampCell";
+import { UserPicture } from "@tracer/components/user/UserPicture";
 
 import type { SettingsSecretsPageFragment$data } from "./__generated__/SettingsSecretsPageFragment.graphql";
 import { DeleteSecretButton } from "./DeleteSecretButton";
@@ -152,7 +152,7 @@ export function SecretsTable({
       titleExtra={
         <DocumentationHelp topic="secrets">
           Store write-only credentials for providers, sandboxes, and other
-          Phoenix integrations.
+          Tracer integrations.
         </DocumentationHelp>
       }
       extra={<NewSecretButton connectionId={connectionId} />}

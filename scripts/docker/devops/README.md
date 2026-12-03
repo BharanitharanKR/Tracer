@@ -1,6 +1,6 @@
-# Phoenix Development Environment
+# Tracer Development Environment
 
-Complete Docker Compose development environment with Phoenix, PostgreSQL, Grafana, Prometheus, Tempo, Loki, OpenTelemetry Collector, and OIDC authentication using Traefik reverse proxy.
+Complete Docker Compose development environment with Tracer, PostgreSQL, Grafana, Prometheus, Tempo, Loki, OpenTelemetry Collector, and OIDC authentication using Traefik reverse proxy.
 
 ## Quick Start
 
@@ -17,7 +17,7 @@ Complete Docker Compose development environment with Phoenix, PostgreSQL, Grafan
 
 ## Access
 
-- **Phoenix**: http://localhost:18273/phoenix/
+- **Tracer**: http://localhost:18273/tracer/
 - **SMTP Mail**: http://localhost:18273/mail/
 - **Database**: localhost:5433 (postgres/postgres)
 - **Grafana** (`--profile grafana`): http://localhost:18273/grafana/ (Prometheus, Tempo, and Loki datasources pre-provisioned with trace-to-logs correlation)

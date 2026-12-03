@@ -1,7 +1,7 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 
-import type { SearchButtonProps } from "@phoenix/components";
-import { Button, Flex, SearchButton } from "@phoenix/components";
+import type { SearchButtonProps } from "@tracer/components";
+import { Button, Flex, SearchButton } from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

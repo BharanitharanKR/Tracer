@@ -4,7 +4,7 @@ Runs from /app every night:
 
     python evals/nightly_grounding.py
 
-An LLM judge reviews each support-bot reply in Phoenix and logs its verdict as a
+An LLM judge reviews each support-bot reply in Tracer and logs its verdict as a
 `grounded` span annotation (`pass` or `fail`) on the reply's root span, so you can filter
 for failing replies in the UI. The script then prints the grounded rate.
 """
@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 from openai import OpenAI
-from phoenix.client import Client
+from tracer.client import Client
 
 PROJECT = "support-bot"
 ANNOTATION = "grounded"

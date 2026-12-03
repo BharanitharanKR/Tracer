@@ -6,7 +6,7 @@ import { Controller, useForm } from "react-hook-form";
 import { userEvent } from "storybook/test";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { Button } from "@phoenix/components/core/button";
+import { Button } from "@tracer/components/core/button";
 
 import { RedactedCredentialField } from "../RedactedCredentialField";
 

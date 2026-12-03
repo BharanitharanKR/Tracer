@@ -1,11 +1,11 @@
-import { createClientToolTimingRecorder } from "@phoenix/agent/chat/clientToolTimings";
-import { flushToolOutputs } from "@phoenix/agent/chat/toolOutputFlush";
-import type { AgentUIMessage } from "@phoenix/agent/chat/types";
+import { createClientToolTimingRecorder } from "@tracer/agent/chat/clientToolTimings";
+import { flushToolOutputs } from "@tracer/agent/chat/toolOutputFlush";
+import type { AgentUIMessage } from "@tracer/agent/chat/types";
 
 const FLUSH_URL = "/v1/agent_sessions/session-1/tool_outputs";
 
 const CLIENT_CALL_METADATA = {
-  phoenix: {
+  tracer: {
     toolExecutionEnvironment: "client",
     toolInputEmittedAt: "2026-08-05T20:35:35+00:00",
   },
@@ -158,8 +158,8 @@ describe("flushToolOutputs", () => {
     await settle();
 
     const body = JSON.parse(fetchMock.mock.calls[0][1].body);
-    const phoenixMetadata = body.toolOutputs[0].callProviderMetadata.phoenix;
-    expect(phoenixMetadata.clientStartedAt).toBe("2026-08-05T20:36:00.000Z");
-    expect(phoenixMetadata.clientEndedAt).toBe("2026-08-05T20:36:00.000Z");
+    const tracerMetadata = body.toolOutputs[0].callProviderMetadata.tracer;
+    expect(tracerMetadata.clientStartedAt).toBe("2026-08-05T20:36:00.000Z");
+    expect(tracerMetadata.clientEndedAt).toBe("2026-08-05T20:36:00.000Z");
   });
 });

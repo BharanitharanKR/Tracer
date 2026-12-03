@@ -1,37 +1,37 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { Flex, View } from "@phoenix/components";
-import type { AnnotationConfig } from "@phoenix/components/annotation";
+import { Flex, View } from "@tracer/components";
+import type { AnnotationConfig } from "@tracer/components/annotation";
 import {
   ExperimentAnnotationAggregates,
   ExperimentCostAndLatencySummary,
   ExperimentRunCellAnnotationsList,
-} from "@phoenix/components/experiment";
-import type { ExperimentCostAndLatencySummaryExperiment } from "@phoenix/components/experiment/ExperimentCostAndLatencySummary";
+} from "@tracer/components/experiment";
+import type { ExperimentCostAndLatencySummaryExperiment } from "@tracer/components/experiment/ExperimentCostAndLatencySummary";
 import type {
   DeltaDisplay,
   ExperimentRunMetric,
   ExperimentRunMetricsSource,
   MetricDelta,
-} from "@phoenix/components/experiment/experimentDeltaUtils";
+} from "@tracer/components/experiment/experimentDeltaUtils";
 import {
   computeLabelDelta,
   computeMetricDelta,
   DEFAULT_RELATIVE_NEUTRAL_THRESHOLD,
   EXPERIMENT_RUN_METRICS,
   getExperimentRunMetricValue,
-} from "@phoenix/components/experiment/experimentDeltaUtils";
+} from "@tracer/components/experiment/experimentDeltaUtils";
 import {
   ExperimentLabelDelta,
   ExperimentMetricCell,
   ExperimentMetricDelta,
   ExperimentRunMetricDelta,
-} from "@phoenix/components/experiment/ExperimentMetricDelta";
+} from "@tracer/components/experiment/ExperimentMetricDelta";
 import {
   costFormatter,
   floatFormatter,
   latencyMsFormatter,
-} from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/utils/numberFormatUtils";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

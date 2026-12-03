@@ -3,9 +3,9 @@
 import sqlalchemy as sa
 from sqlalchemy import select
 
-from phoenix.auth import DEFAULT_SYSTEM_EMAIL
-from phoenix.db import models
-from phoenix.server.types import DbSessionFactory
+from tracer.auth import DEFAULT_SYSTEM_EMAIL
+from tracer.db import models
+from tracer.server.types import DbSessionFactory
 
 
 async def _count(db: DbSessionFactory, table: type[models.Base]) -> int:

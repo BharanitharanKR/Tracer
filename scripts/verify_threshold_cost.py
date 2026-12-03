@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = [
-#     "arize-phoenix-otel",
+#     "tracer-otel",
 #     "httpx",
 # ]
 # ///
@@ -9,16 +9,16 @@
 
 Sends two OpenInference LLM spans for a model with `threshold_based` tier
 pricing in the cost manifest — one below the 200k prompt-token threshold and
-one above — waits for Phoenix to ingest and compute span costs, then queries
+one above — waits for Tracer to ingest and compute span costs, then queries
 the GraphQL cost API and compares the results against expected values derived
 from the manifest.
 
 Usage:
     uv run verify_threshold_cost.py [--base-url http://localhost:6006]
 
-The target Phoenix server must be running this branch, with a database that
+The target Tracer server must be running this branch, with a database that
 was (re)started on this branch so the facilitator has synced the manifest
-customizations into the `token_prices` table. Set PHOENIX_API_KEY if the
+customizations into the `token_prices` table. Set TRACER_API_KEY if the
 server has auth enabled.
 """
 
@@ -40,7 +40,7 @@ COMPLETION_TOKENS = 2_000
 MANIFEST_PATH = (
     Path(__file__).parent.parent
     / "src"
-    / "phoenix"
+    / "tracer"
     / "server"
     / "cost_tracking"
     / "manifests"
@@ -93,7 +93,7 @@ def expected_costs(prompt_tokens: int, completion_tokens: int) -> dict[str, floa
 
 def send_spans(base_url: str, project_name: str, run_id: str) -> dict[str, int]:
     """Emit one below-threshold and one above-threshold LLM span. Returns span names."""
-    from phoenix.otel import register
+    from tracer.otel import register
 
     tracer_provider = register(
         endpoint=f"{base_url}/v1/traces",
@@ -163,7 +163,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--base-url",
-        default=os.environ.get("PHOENIX_COLLECTOR_ENDPOINT", "http://localhost:6006"),
+        default=os.environ.get("TRACER_COLLECTOR_ENDPOINT", "http://localhost:6006"),
     )
     parser.add_argument("--timeout", type=float, default=30.0, help="seconds to wait for costs")
     args = parser.parse_args()
@@ -175,7 +175,7 @@ def main() -> int:
     span_tokens = send_spans(base_url, project_name, run_id)
 
     headers = {}
-    if api_key := os.environ.get("PHOENIX_API_KEY"):
+    if api_key := os.environ.get("TRACER_API_KEY"):
         headers["Authorization"] = f"Bearer {api_key}"
 
     with httpx.Client(headers=headers, timeout=10.0) as client:

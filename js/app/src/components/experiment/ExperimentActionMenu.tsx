@@ -4,7 +4,7 @@ import { Controller, useForm } from "react-hook-form";
 import { graphql, useMutation } from "react-relay";
 import { useNavigate, useParams } from "react-router";
 
-import type { ButtonProps } from "@phoenix/components";
+import type { ButtonProps } from "@tracer/components";
 import {
   Alert,
   Button,
@@ -27,22 +27,22 @@ import {
   TextArea,
   TextField,
   View,
-} from "@phoenix/components";
-import { JSONBlock } from "@phoenix/components/code";
+} from "@tracer/components";
+import { JSONBlock } from "@tracer/components/code";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
-import { useSetExperimentBaseline } from "@phoenix/components/experiment/useSetExperimentBaseline";
-import { StopPropagation } from "@phoenix/components/StopPropagation";
-import { useNotify, useNotifyError, useNotifySuccess } from "@phoenix/contexts";
-import { useCredentialsContext } from "@phoenix/contexts/CredentialsContext";
-import { toGqlCredentials } from "@phoenix/pages/playground/playgroundUtils";
-import { assertUnreachable } from "@phoenix/typeUtils";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components/core/dialog";
+import { useSetExperimentBaseline } from "@tracer/components/experiment/useSetExperimentBaseline";
+import { StopPropagation } from "@tracer/components/StopPropagation";
+import { useNotify, useNotifyError, useNotifySuccess } from "@tracer/contexts";
+import { useCredentialsContext } from "@tracer/contexts/CredentialsContext";
+import { toGqlCredentials } from "@tracer/pages/playground/playgroundUtils";
+import { assertUnreachable } from "@tracer/typeUtils";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 export enum ExperimentAction {
   GO_TO_EXPERIMENT_RUN_TRACES = "GO_TO_EXPERIMENT_RUN_TRACES",

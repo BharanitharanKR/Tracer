@@ -4,10 +4,10 @@ import uuid
 from typing import Any
 
 import pandas as pd
-from phoenix.client import Client
-from phoenix.client.experiments import create_evaluator
+from tracer.client import Client
+from tracer.client.experiments import create_evaluator
 
-phoenix_client = Client()
+tracer_client = Client()
 
 examples = []
 for i in range(300):
@@ -25,7 +25,7 @@ for i in range(300):
 df = pd.DataFrame(examples)
 
 dataset_name = "multipage-experiment-dataset-" + str(uuid.uuid4())
-dataset = phoenix_client.datasets.create_dataset(
+dataset = tracer_client.datasets.create_dataset(
     name=dataset_name,
     dataframe=df,
     input_keys=["question"],
@@ -54,7 +54,7 @@ def random_score_with_bias(input: dict[str, Any], output: str, expected: dict[st
     return min(1.0, base_score + random.uniform(-0.2, 0.2))
 
 
-experiment = phoenix_client.experiments.run_experiment(
+experiment = tracer_client.experiments.run_experiment(
     dataset=dataset,
     task=dummy_task,
     experiment_name="dummy-experiment",

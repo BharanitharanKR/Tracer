@@ -3,7 +3,7 @@ import { graphql } from "react-relay";
 import {
   runDatasetMutation,
   type DatasetWriteApplyResult,
-} from "@phoenix/agent/shared/pendingDatasetWrite";
+} from "@tracer/agent/shared/pendingDatasetWrite";
 
 import type { patchDatasetSplitToolMutation } from "./__generated__/patchDatasetSplitToolMutation.graphql";
 import { fetchSplitsByNames } from "./listSplits";

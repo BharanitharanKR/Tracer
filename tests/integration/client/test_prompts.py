@@ -44,9 +44,9 @@ from openai.types.chat import (
 )
 from openai.types.chat.completion_create_params import CompletionCreateParamsBase
 from openai.types.shared_params import ResponseFormatJSONSchema
-from phoenix.client import Client as _PhoenixClient
-from phoenix.client.types import PromptVersion
-from phoenix.client.utils.template_formatters import NO_OP_FORMATTER
+from tracer.client import Client as _TracerClient
+from tracer.client.types import PromptVersion
+from tracer.client.utils.template_formatters import NO_OP_FORMATTER
 from pydantic import BaseModel, ConfigDict, Field, create_model
 from typing_extensions import assert_never
 
@@ -452,7 +452,7 @@ class TestUserId:
     ) -> None:
         u = _get_user(_app, _MEMBER).log_in(_app)
         api_key = str(u.create_api_key(_app))
-        prompt = _PhoenixClient(base_url=_app.base_url, api_key=api_key).prompts.create(
+        prompt = _TracerClient(base_url=_app.base_url, api_key=api_key).prompts.create(
             name=token_hex(8),
             version=PromptVersion.from_openai(
                 CompletionCreateParamsBase(
@@ -472,8 +472,8 @@ class TestMetadata:
         _app: _AppInfo,
     ) -> None:
         """Test that metadata can be created and retrieved for prompts."""
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -518,17 +518,17 @@ class TestMetadata:
 def _can_recreate_via_client(_app: _AppInfo, version: PromptVersion, api_key: str) -> None:
     new_name = token_hex(8)
     base_url = _app.base_url
-    a = _PhoenixClient(base_url=base_url, api_key=api_key).prompts.create(
+    a = _TracerClient(base_url=base_url, api_key=api_key).prompts.create(
         name=new_name, version=version
     )
     assert version.id != a.id
     expected = version._dumps()
     assert not DeepDiff(expected, a._dumps())
-    b = _PhoenixClient(base_url=base_url, api_key=api_key).prompts.get(prompt_identifier=new_name)
+    b = _TracerClient(base_url=base_url, api_key=api_key).prompts.get(prompt_identifier=new_name)
     assert a.id == b.id
     assert not DeepDiff(expected, b._dumps())
     same_name = new_name
-    c = _PhoenixClient(base_url=base_url, api_key=api_key).prompts.create(
+    c = _TracerClient(base_url=base_url, api_key=api_key).prompts.create(
         name=same_name, version=version
     )
     assert a.id != c.id
@@ -573,7 +573,7 @@ def _create_chat_prompt(
     }
     response, _ = _gql(app, api_key, query=_CREATE_CHAT_PROMPT, variables=variables)
     prompt_id = response["data"]["createChatPrompt"]["id"]
-    return _PhoenixClient(base_url=app.base_url, api_key=api_key).prompts.get(
+    return _TracerClient(base_url=app.base_url, api_key=api_key).prompts.get(
         prompt_identifier=prompt_id
     )
 
@@ -1322,7 +1322,7 @@ class TestClient:
     ) -> None:
         api_key = _app.admin_secret
         prompt_identifier = token_hex(16)
-        from phoenix.client import Client
+        from tracer.client import Client
 
         client = Client(base_url=_app.base_url, api_key=api_key)
         for model_provider in model_providers.split(","):
@@ -1348,13 +1348,13 @@ class TestClient:
         _app: _AppInfo,
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
-        from phoenix.client import AsyncClient, Client
-        from phoenix.client.constants.server_requirements import CREATE_PROMPT_TAGS
-        from phoenix.client.utils.server_requirements import Version
+        from tracer.client import AsyncClient, Client
+        from tracer.client.constants.server_requirements import CREATE_PROMPT_TAGS
+        from tracer.client.utils.server_requirements import Version
 
         # The source server supports tags before its release version is bumped.
         monkeypatch.setattr(
-            "phoenix.client.resources.prompts.CREATE_PROMPT_TAGS",
+            "tracer.client.resources.prompts.CREATE_PROMPT_TAGS",
             replace(CREATE_PROMPT_TAGS, min_server_version=Version(0, 0, 0)),
         )
 
@@ -1410,8 +1410,8 @@ class TestClient:
         # Set up test environment with admin secret
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 

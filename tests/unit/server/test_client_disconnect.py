@@ -6,8 +6,8 @@ import pytest
 from asgi_lifespan import LifespanManager
 from starlette.types import ASGIApp, Message
 
-from phoenix.server.app import create_app
-from phoenix.server.types import DbSessionFactory
+from tracer.server.app import create_app
+from tracer.server.types import DbSessionFactory
 from tests.unit.conftest import TestBulkInserter, patch_dml_event_handler, patch_grpc_server
 
 
@@ -87,8 +87,8 @@ async def test_client_disconnect_during_mcp_tool_call_does_not_escape_app(
     ``BaseHTTPMiddleware`` around the mount then raises
     ``RuntimeError("No response returned.")`` from ``call_next``.
     """
-    monkeypatch.setattr("phoenix.server.app.get_env_enable_mcp_server", lambda: True)
-    monkeypatch.setattr("phoenix.server.mcp_server.get_env_mcp_code_mode", lambda: False)
+    monkeypatch.setattr("tracer.server.app.get_env_enable_mcp_server", lambda: True)
+    monkeypatch.setattr("tracer.server.mcp_server.get_env_mcp_code_mode", lambda: False)
     protocol_version = "2026-07-28"
     body = json.dumps(
         {

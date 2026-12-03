@@ -8,8 +8,8 @@ import {
 } from "react";
 import { graphql, useRefetchableFragment } from "react-relay";
 
-import { useStreamState } from "@phoenix/contexts/StreamStateContext";
-import { useInterval } from "@phoenix/hooks/useInterval";
+import { useStreamState } from "@tracer/contexts/StreamStateContext";
+import { useInterval } from "@tracer/hooks/useInterval";
 
 import type { ProjectOnboardingOverlay_project$key } from "./__generated__/ProjectOnboardingOverlay_project.graphql";
 import { ProjectOnboarding } from "./ProjectOnboarding";

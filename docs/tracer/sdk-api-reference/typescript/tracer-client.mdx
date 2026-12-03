@@ -1,0 +1,62 @@
+---
+title: "tracer-client"
+---
+
+[![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-client)](https://www.npmjs.com/package/@arizeai/phoenix-client)
+
+TypeScript client for the [Tracer](https://github.com/Arize-ai/phoenix) API. Use it to manage prompts, datasets, dataset labels, experiments, spans, sessions, secrets, and raw REST calls against a Tracer server.
+
+## Installation
+
+```bash
+npm install tracer-client
+```
+
+<Note>
+`tracer-client` ships local docs and source code inside `node_modules/tracer-client/`.
+
+Browse the website version under [tracer-client Docs](/docs/tracer/sdk-api-reference/typescript/packages/tracer-client/overview).
+</Note>
+
+## Start Here
+
+- [Package overview](/docs/tracer/sdk-api-reference/typescript/packages/tracer-client/overview) for the module map, configuration, and local `node_modules` layout
+- [Prompts](/docs/tracer/sdk-api-reference/typescript/packages/tracer-client/prompts)
+- [Model Providers](/docs/tracer/sdk-api-reference/typescript/packages/tracer-client/model-providers)
+- [Datasets and dataset labels](/docs/tracer/sdk-api-reference/typescript/packages/tracer-client/datasets)
+- [Experiments](/docs/tracer/sdk-api-reference/typescript/packages/tracer-client/experiments)
+- [CI Eval Tests](/docs/tracer/sdk-api-reference/typescript/packages/tracer-client/ci-evals)
+- [Spans](/docs/tracer/sdk-api-reference/typescript/packages/tracer-client/spans)
+- [Sessions](/docs/tracer/sdk-api-reference/typescript/packages/tracer-client/sessions)
+- [Secrets](/docs/tracer/sdk-api-reference/typescript/packages/tracer-client/secrets)
+- [Users](/docs/tracer/sdk-api-reference/typescript/packages/tracer-client/users)
+
+## Local Install Pattern
+
+After install, a coding agent can inspect:
+
+```text
+node_modules/tracer-client/docs/
+node_modules/tracer-client/src/
+```
+
+That gives the agent version-matched prose plus the exact implementation and type definitions that shipped with your project.
+
+## Agent session capability checks
+
+The client exports a capability requirement for each PXI [agent session](/docs/tracer/pxi-advanced#conversations) REST route, so a program can confirm a Tracer server is new enough before calling one. There are eight — `AGENT_SESSION_CREATE`, `AGENT_SESSION_LIST`, `AGENT_SESSION_GET`, `AGENT_SESSION_PATCH`, `AGENT_SESSION_MESSAGES`, `AGENT_SESSION_TOOL_OUTPUTS`, `AGENT_SESSION_COMPACT`, and `AGENT_SESSION_CHAT` — and each requires Tracer 20.0.0 or newer. Pass one to `ensureServerCapability`, which throws a clear upgrade error against an older server:
+
+```ts
+import { createClient, ensureServerCapability, AGENT_SESSION_CHAT } from "tracer-client";
+
+const client = createClient(); // reads TRACER_ENDPOINT / TRACER_API_KEY
+await ensureServerCapability({ client, requirement: AGENT_SESSION_CHAT });
+```
+
+This is the same check the `pxi` terminal client runs at startup before it opens a session.
+
+## API Reference
+
+Use the generated TypeDoc for full API details:
+
+- [TypeScript API docs](https://arize-ai.github.io/phoenix/modules/_arizeai_phoenix-client.html)

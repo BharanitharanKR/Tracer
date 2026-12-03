@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 
-import { TextSkeleton } from "@phoenix/components";
-import { TableSkeleton } from "@phoenix/components/table";
+import { TextSkeleton } from "@tracer/components";
+import { TableSkeleton } from "@tracer/components/table";
 
 const settingsCardSkeletonCSS = css`
   .settings-card-skeleton__header {

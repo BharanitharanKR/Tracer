@@ -2,7 +2,7 @@
 Parity tests to ensure Python and TypeScript Mustache variable extraction behave identically.
 
 These tests document the expected behavior that both implementations should follow.
-The Python implementation is in phoenix.utilities.template_formatters.MustacheTemplateFormatter
+The Python implementation is in tracer.utilities.template_formatters.MustacheTemplateFormatter
 The TypeScript implementation is in js/app/src/components/templateEditor/language/mustacheLike/
 
 Both implementations should:
@@ -15,7 +15,7 @@ Both implementations should:
 
 import pytest
 
-from phoenix.utilities.template_formatters import MustacheTemplateFormatter
+from tracer.utilities.template_formatters import MustacheTemplateFormatter
 
 
 class TestMustacheParserParity:
@@ -238,7 +238,7 @@ class TestMustacheParserDepthTracking:
 
     def test_malformed_template_raises_error(self) -> None:
         """Verify that malformed templates (unclosed sections, orphan closers) raise errors."""
-        from phoenix.utilities.template_formatters import TemplateFormatterError
+        from tracer.utilities.template_formatters import TemplateFormatterError
 
         formatter = MustacheTemplateFormatter()
 

@@ -1,8 +1,8 @@
 import { Suspense, useEffect } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 
-import type { PromptCommand } from "@phoenix/agent/slashCommands/promptCommands";
-import { PromptInputTextarea } from "@phoenix/components/ai/prompt-input";
+import type { PromptCommand } from "@tracer/agent/slashCommands/promptCommands";
+import { PromptInputTextarea } from "@tracer/components/ai/prompt-input";
 
 import { PROMPT_MAX_ROWS, SkillPromptInput } from "./SkillPromptInput";
 import {

@@ -6,12 +6,12 @@ import {
   DisclosureGroup,
   DisclosurePanel,
   DisclosureTrigger,
-} from "@phoenix/components";
-import type { PromptModelConfigurationCard__main$key } from "@phoenix/pages/prompt/__generated__/PromptModelConfigurationCard__main.graphql";
-import { PromptInvocationParameters } from "@phoenix/pages/prompt/PromptInvocationParameters";
-import { PromptLLM } from "@phoenix/pages/prompt/PromptLLM";
-import { PromptResponseFormat } from "@phoenix/pages/prompt/PromptResponseFormat";
-import { PromptTools } from "@phoenix/pages/prompt/PromptTools";
+} from "@tracer/components";
+import type { PromptModelConfigurationCard__main$key } from "@tracer/pages/prompt/__generated__/PromptModelConfigurationCard__main.graphql";
+import { PromptInvocationParameters } from "@tracer/pages/prompt/PromptInvocationParameters";
+import { PromptLLM } from "@tracer/pages/prompt/PromptLLM";
+import { PromptResponseFormat } from "@tracer/pages/prompt/PromptResponseFormat";
+import { PromptTools } from "@tracer/pages/prompt/PromptTools";
 
 export function PromptModelConfigurationCard({
   promptVersion: promptVersionFragment,

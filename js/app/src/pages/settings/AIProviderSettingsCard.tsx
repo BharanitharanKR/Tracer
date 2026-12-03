@@ -9,11 +9,11 @@ import {
   Loading,
   Text,
   View,
-} from "@phoenix/components";
-import { fieldBaseCSS } from "@phoenix/components/core/field/styles";
-import type { ModelMenuValue } from "@phoenix/components/generative";
-import { ModelMenu } from "@phoenix/components/generative";
-import { usePreferencesContext } from "@phoenix/contexts/PreferencesContext";
+} from "@tracer/components";
+import { fieldBaseCSS } from "@tracer/components/core/field/styles";
+import type { ModelMenuValue } from "@tracer/components/generative";
+import { ModelMenu } from "@tracer/components/generative";
+import { usePreferencesContext } from "@tracer/contexts/PreferencesContext";
 
 /**
  * Settings card that lets the user choose the default provider + model used

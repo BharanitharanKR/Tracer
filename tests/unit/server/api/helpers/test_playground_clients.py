@@ -21,11 +21,11 @@ from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanE
 from opentelemetry.trace import INVALID_SPAN, StatusCode, Tracer
 from pydantic import SecretStr
 
-from phoenix.db import models
-from phoenix.db.types.db_helper_types import UNDEFINED
-from phoenix.db.types.experiment_config import OpenAIConnectionConfig
-from phoenix.db.types.model_provider import LLMClientFactory, ModelProvider
-from phoenix.db.types.prompts import (
+from tracer.db import models
+from tracer.db.types.db_helper_types import UNDEFINED
+from tracer.db.types.experiment_config import OpenAIConnectionConfig
+from tracer.db.types.model_provider import LLMClientFactory, ModelProvider
+from tracer.db.types.prompts import (
     PromptAnthropicInvocationParameters,
     PromptAnthropicInvocationParametersContent,
     PromptAwsInvocationParameters,
@@ -41,11 +41,11 @@ from phoenix.db.types.prompts import (
     PromptToolRaw,
     PromptTools,
 )
-from phoenix.server.api.evaluators import _request_tool_call_in_prompt
-from phoenix.server.api.exceptions import BadRequest
-from phoenix.server.api.helpers import playground_clients
-from phoenix.server.api.helpers.message_helpers import PlaygroundMessage, create_playground_message
-from phoenix.server.api.helpers.playground_clients import (
+from tracer.server.api.evaluators import _request_tool_call_in_prompt
+from tracer.server.api.exceptions import BadRequest
+from tracer.server.api.helpers import playground_clients
+from tracer.server.api.helpers.message_helpers import PlaygroundMessage, create_playground_message
+from tracer.server.api.helpers.playground_clients import (
     OPENAI_CHAT_COMPLETIONS_MODELS,
     OPENAI_REASONING_MODELS,
     AnthropicClient,
@@ -63,16 +63,16 @@ from phoenix.server.api.helpers.playground_clients import (
     anthropic_model_supports_forced_tool_choice,
     get_openai_client_class,
 )
-from phoenix.server.api.helpers.playground_registry import (
+from tracer.server.api.helpers.playground_registry import (
     PLAYGROUND_CLIENT_REGISTRY,
     PROVIDER_DEFAULT,
 )
-from phoenix.server.api.input_types.GenerativeCredentialInput import GenerativeCredentialInput
-from phoenix.server.api.input_types.ModelClientOptionsInput import OpenAIApiType
-from phoenix.server.api.types.ChatCompletionMessageRole import ChatCompletionMessageRole
-from phoenix.server.api.types.ChatCompletionSubscriptionPayload import TextChunk, ToolCallChunk
-from phoenix.server.api.types.GenerativeProvider import GenerativeProviderKey
-from phoenix.server.types import DbSessionFactory
+from tracer.server.api.input_types.GenerativeCredentialInput import GenerativeCredentialInput
+from tracer.server.api.input_types.ModelClientOptionsInput import OpenAIApiType
+from tracer.server.api.types.ChatCompletionMessageRole import ChatCompletionMessageRole
+from tracer.server.api.types.ChatCompletionSubscriptionPayload import TextChunk, ToolCallChunk
+from tracer.server.api.types.GenerativeProvider import GenerativeProviderKey
+from tracer.server.types import DbSessionFactory
 from tests.unit.vcr import CustomVCR
 
 
@@ -1694,7 +1694,7 @@ class TestCustomProviderClientSelection:
         model_name: str,
         expected_class: type[OpenAICompatibleClient],
     ) -> None:
-        import phoenix.db.types.model_provider as mp
+        import tracer.db.types.model_provider as mp
 
         config = mp.GenerativeModelCustomerProviderConfig(
             root=mp.OpenAICustomProviderConfig(
@@ -1807,7 +1807,7 @@ class TestResolveProviderApiKey:
     async def test_db_secret_with_base_url_is_allowed(
         self, db: DbSessionFactory, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        from phoenix.server.encryption import EncryptionService
+        from tracer.server.encryption import EncryptionService
 
         monkeypatch.setenv("OPENAI_API_KEY", "sk-from-env")
         encryption = EncryptionService()

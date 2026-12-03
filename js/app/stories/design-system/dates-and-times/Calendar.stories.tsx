@@ -5,8 +5,8 @@ import type {
   CalendarProps,
   DateValue,
   RangeCalendarProps,
-} from "@phoenix/components";
-import { Calendar, RangeCalendar } from "@phoenix/components";
+} from "@tracer/components";
+import { Calendar, RangeCalendar } from "@tracer/components";
 
 /**
  * Calendar picks a single date from a month grid. `RangeCalendar` is its

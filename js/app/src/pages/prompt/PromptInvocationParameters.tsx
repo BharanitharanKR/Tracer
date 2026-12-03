@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { graphql, useFragment } from "react-relay";
 
-import { Flex, List, ListItem, Text, View } from "@phoenix/components";
-import { readPromptInvocationParameters } from "@phoenix/pages/playground/PromptInvocationParametersReadableFragment";
-import { safelyStringifyJSON } from "@phoenix/utils/jsonUtils";
+import { Flex, List, ListItem, Text, View } from "@tracer/components";
+import { readPromptInvocationParameters } from "@tracer/pages/playground/PromptInvocationParametersReadableFragment";
+import { safelyStringifyJSON } from "@tracer/utils/jsonUtils";
 
 import type { PromptInvocationParameters__main$key } from "./__generated__/PromptInvocationParameters__main.graphql";
 

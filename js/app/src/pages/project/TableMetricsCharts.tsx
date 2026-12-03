@@ -1,17 +1,17 @@
 import { memo, type ReactNode } from "react";
 import { Group, Panel } from "react-resizable-panels";
 
-import { useTimeRange } from "@phoenix/components";
+import { useTimeRange } from "@tracer/components";
 import {
   ChartPanelStrip,
   ChartPanelStripSkeleton,
   METRIC_CHARTS_CONTENT_PANEL_ID,
   MetricChartsPanel,
   useMetricChartsLayout,
-} from "@phoenix/components/chart";
-import { useProjectContext } from "@phoenix/contexts/ProjectContext";
-import { useStreamState } from "@phoenix/contexts/StreamStateContext";
-import { useTracingContext } from "@phoenix/contexts/TracingContext";
+} from "@tracer/components/chart";
+import { useProjectContext } from "@tracer/contexts/ProjectContext";
+import { useStreamState } from "@tracer/contexts/StreamStateContext";
+import { useTracingContext } from "@tracer/contexts/TracingContext";
 
 import type { MetricChartTableView } from "./constants";
 import {

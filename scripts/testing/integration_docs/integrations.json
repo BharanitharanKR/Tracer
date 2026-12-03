@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "description": "Runnable Phoenix integration documentation checks. Add an entry only after its example and verifier are supported.",
+  "description": "Runnable Tracer integration documentation checks. Add an entry only after its example and verifier are supported.",
   "integrations": [
     {
       "id": "openai-python",
-      "document": "docs/phoenix/integrations/llm-providers/openai/openai-tracing.mdx",
+      "document": "docs/tracer/integrations/llm-providers/openai/openai-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "run_section": "Run OpenAI",
@@ -22,7 +22,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -34,7 +34,7 @@
     },
     {
       "id": "openai-javascript",
-      "document": "docs/phoenix/integrations/llm-providers/openai/openai-node-js-sdk.mdx",
+      "document": "docs/tracer/integrations/llm-providers/openai/openai-node-js-sdk.mdx",
       "language": "javascript",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -50,7 +50,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -62,7 +62,7 @@
     },
     {
       "id": "openai-go",
-      "document": "docs/phoenix/integrations/llm-providers/openai/openai-go-sdk.mdx",
+      "document": "docs/tracer/integrations/llm-providers/openai/openai-go-sdk.mdx",
       "language": "go",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -78,7 +78,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -90,7 +90,7 @@
     },
     {
       "id": "anthropic-python",
-      "document": "docs/phoenix/integrations/llm-providers/anthropic/anthropic-tracing.mdx",
+      "document": "docs/tracer/integrations/llm-providers/anthropic/anthropic-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "run_section": "Run Anthropic",
@@ -108,7 +108,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -120,7 +120,7 @@
     },
     {
       "id": "anthropic-javascript",
-      "document": "docs/phoenix/integrations/llm-providers/anthropic/anthropic-sdk-typescript.mdx",
+      "document": "docs/tracer/integrations/llm-providers/anthropic/anthropic-sdk-typescript.mdx",
       "language": "javascript",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -136,7 +136,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -148,7 +148,7 @@
     },
     {
       "id": "anthropic-go",
-      "document": "docs/phoenix/integrations/llm-providers/anthropic/anthropic-sdk-go.mdx",
+      "document": "docs/tracer/integrations/llm-providers/anthropic/anthropic-sdk-go.mdx",
       "language": "go",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -164,7 +164,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -176,7 +176,7 @@
     },
     {
       "id": "ollama-python",
-      "document": "docs/phoenix/integrations/llm-providers/ollama/ollama-tracing.mdx",
+      "document": "docs/tracer/integrations/llm-providers/ollama/ollama-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "run_section": "Run Ollama",
@@ -197,7 +197,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -213,7 +213,7 @@
     },
     {
       "id": "ollama-javascript",
-      "document": "docs/phoenix/integrations/llm-providers/ollama/ollama-node-js-sdk.mdx",
+      "document": "docs/tracer/integrations/llm-providers/ollama/ollama-node-js-sdk.mdx",
       "language": "javascript",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -233,7 +233,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -249,7 +249,7 @@
     },
     {
       "id": "ollama-go",
-      "document": "docs/phoenix/integrations/llm-providers/ollama/ollama-go-sdk.mdx",
+      "document": "docs/tracer/integrations/llm-providers/ollama/ollama-go-sdk.mdx",
       "language": "go",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -269,7 +269,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -285,7 +285,7 @@
     },
     {
       "id": "amazon-bedrock-python-lint",
-      "document": "docs/phoenix/integrations/llm-providers/amazon-bedrock/amazon-bedrock-tracing.mdx",
+      "document": "docs/tracer/integrations/llm-providers/amazon-bedrock/amazon-bedrock-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -296,12 +296,12 @@
         "language": "python"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "strands-agents-python-lint",
-      "document": "docs/phoenix/integrations/python/strands-agents/strands-agents-tracing.mdx",
+      "document": "docs/tracer/integrations/python/strands-agents/strands-agents-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -312,12 +312,12 @@
         "language": "python"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "cohere-python-lint",
-      "document": "docs/phoenix/integrations/llm-providers/cohere/cohere-tracing.mdx",
+      "document": "docs/tracer/integrations/llm-providers/cohere/cohere-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -328,12 +328,12 @@
         "language": "python"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "together-python-lint",
-      "document": "docs/phoenix/integrations/llm-providers/together/together-tracing.mdx",
+      "document": "docs/tracer/integrations/llm-providers/together/together-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -345,12 +345,12 @@
         "project_name_prop": "projectName"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "openrouter-python-lint",
-      "document": "docs/phoenix/integrations/llm-providers/openrouter/openai-tracing.mdx",
+      "document": "docs/tracer/integrations/llm-providers/openrouter/openai-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -362,12 +362,12 @@
         "project_name_prop": "projectName"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "orcarouter-python-lint",
-      "document": "docs/phoenix/integrations/llm-providers/orcarouter/openai-tracing.mdx",
+      "document": "docs/tracer/integrations/llm-providers/orcarouter/openai-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -379,12 +379,12 @@
         "project_name_prop": "projectName"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "guardrails-python",
-      "document": "docs/phoenix/integrations/python/guardrails-ai/guardrails-ai-tracing.mdx",
+      "document": "docs/tracer/integrations/python/guardrails-ai/guardrails-ai-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -402,7 +402,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -414,7 +414,7 @@
     },
     {
       "id": "langchain-python",
-      "document": "docs/phoenix/integrations/python/langchain/langchain-tracing.mdx",
+      "document": "docs/tracer/integrations/python/langchain/langchain-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "run_section": "Run LangChain",
@@ -432,7 +432,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -444,7 +444,7 @@
     },
     {
       "id": "openai-agents-typescript",
-      "document": "docs/phoenix/integrations/typescript/openai-agents.mdx",
+      "document": "docs/tracer/integrations/typescript/openai-agents.mdx",
       "language": "javascript",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -460,7 +460,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -472,7 +472,7 @@
     },
     {
       "id": "instructor-python",
-      "document": "docs/phoenix/integrations/python/instructor/instructor-tracing.mdx",
+      "document": "docs/tracer/integrations/python/instructor/instructor-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -489,7 +489,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -502,7 +502,7 @@
     },
     {
       "id": "llamaindex-python",
-      "document": "docs/phoenix/integrations/python/llamaindex/llamaindex-tracing.mdx",
+      "document": "docs/tracer/integrations/python/llamaindex/llamaindex-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -518,7 +518,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -531,7 +531,7 @@
     },
     {
       "id": "dspy-python",
-      "document": "docs/phoenix/integrations/python/dspy/dspy-tracing.mdx",
+      "document": "docs/tracer/integrations/python/dspy/dspy-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -548,7 +548,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -561,7 +561,7 @@
     },
     {
       "id": "haystack-python",
-      "document": "docs/phoenix/integrations/python/haystack/haystack-tracing.mdx",
+      "document": "docs/tracer/integrations/python/haystack/haystack-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -578,7 +578,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -591,7 +591,7 @@
     },
     {
       "id": "langgraph-python",
-      "document": "docs/phoenix/integrations/python/langgraph/langgraph-tracing.mdx",
+      "document": "docs/tracer/integrations/python/langgraph/langgraph-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -608,7 +608,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -621,7 +621,7 @@
     },
     {
       "id": "agno-python",
-      "document": "docs/phoenix/integrations/python/agno/agno-tracing.mdx",
+      "document": "docs/tracer/integrations/python/agno/agno-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -638,7 +638,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -651,7 +651,7 @@
     },
     {
       "id": "atomic-agents-python",
-      "document": "docs/phoenix/integrations/python/atomic-agents/atomic-agents-tracing.mdx",
+      "document": "docs/tracer/integrations/python/atomic-agents/atomic-agents-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -667,7 +667,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -680,7 +680,7 @@
     },
     {
       "id": "autogen-agentchat-python",
-      "document": "docs/phoenix/integrations/python/autogen/autogen-agentchat-tracing.mdx",
+      "document": "docs/tracer/integrations/python/autogen/autogen-agentchat-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -697,7 +697,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -710,7 +710,7 @@
     },
     {
       "id": "autogen-python",
-      "document": "docs/phoenix/integrations/python/autogen/autogen-tracing.mdx",
+      "document": "docs/tracer/integrations/python/autogen/autogen-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -727,7 +727,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -740,7 +740,7 @@
     },
     {
       "id": "llamaindex-workflows-python",
-      "document": "docs/phoenix/integrations/python/llamaindex/llamaindex-workflows-tracing.mdx",
+      "document": "docs/tracer/integrations/python/llamaindex/llamaindex-workflows-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -756,7 +756,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -769,7 +769,7 @@
     },
     {
       "id": "microsoft-agent-framework-python",
-      "document": "docs/phoenix/integrations/python/microsoft-agent-framework/microsoft-agent-framework-tracing.mdx",
+      "document": "docs/tracer/integrations/python/microsoft-agent-framework/microsoft-agent-framework-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -786,7 +786,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -799,7 +799,7 @@
     },
     {
       "id": "microsoft-agent-framework-dotnet",
-      "document": "docs/phoenix/integrations/dotnet/microsoft-agent-framework/microsoft-agent-framework-tracing.mdx",
+      "document": "docs/tracer/integrations/dotnet/microsoft-agent-framework/microsoft-agent-framework-tracing.mdx",
       "language": "dotnet",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -823,7 +823,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -835,7 +835,7 @@
     },
     {
       "id": "smolagents-python",
-      "document": "docs/phoenix/integrations/python/hugging-face-smolagents/smolagents-tracing.mdx",
+      "document": "docs/tracer/integrations/python/hugging-face-smolagents/smolagents-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -852,7 +852,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -865,7 +865,7 @@
     },
     {
       "id": "beeai-python",
-      "document": "docs/phoenix/integrations/python/beeai/beeai-tracing-python.mdx",
+      "document": "docs/tracer/integrations/python/beeai/beeai-tracing-python.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -882,7 +882,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -895,7 +895,7 @@
     },
     {
       "id": "crewai-python",
-      "document": "docs/phoenix/integrations/python/crewai/crewai-tracing.mdx",
+      "document": "docs/tracer/integrations/python/crewai/crewai-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -912,7 +912,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "AGENT",
         "required_attributes": [
           "input.value"
@@ -925,7 +925,7 @@
     },
     {
       "id": "litellm-python",
-      "document": "docs/phoenix/integrations/llm-providers/litellm/litellm-tracing.mdx",
+      "document": "docs/tracer/integrations/llm-providers/litellm/litellm-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -942,7 +942,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -955,7 +955,7 @@
     },
     {
       "id": "pydantic-ai-python",
-      "document": "docs/phoenix/integrations/python/pydantic/pydantic-tracing.mdx",
+      "document": "docs/tracer/integrations/python/pydantic/pydantic-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -971,7 +971,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -984,7 +984,7 @@
     },
     {
       "id": "portkey-python",
-      "document": "docs/phoenix/integrations/python/portkey/portkey-tracing.mdx",
+      "document": "docs/tracer/integrations/python/portkey/portkey-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -1002,7 +1002,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -1015,7 +1015,7 @@
     },
     {
       "id": "beeai-typescript",
-      "document": "docs/phoenix/integrations/typescript/beeai/beeai-tracing-js.mdx",
+      "document": "docs/tracer/integrations/typescript/beeai/beeai-tracing-js.mdx",
       "language": "javascript",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -1034,7 +1034,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -1046,7 +1046,7 @@
     },
     {
       "id": "mastra-typescript",
-      "document": "docs/phoenix/integrations/typescript/mastra/mastra-tracing.mdx",
+      "document": "docs/tracer/integrations/typescript/mastra/mastra-tracing.mdx",
       "language": "javascript",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -1062,7 +1062,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -1074,7 +1074,7 @@
     },
     {
       "id": "vercel-ai-sdk-typescript",
-      "document": "docs/phoenix/integrations/typescript/vercel/vercel-ai-sdk-tracing-js.mdx",
+      "document": "docs/tracer/integrations/typescript/vercel/vercel-ai-sdk-tracing-js.mdx",
       "language": "javascript",
       "install_section": "Installation",
       "setup_section": "Setup",
@@ -1090,7 +1090,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -1102,7 +1102,7 @@
     },
     {
       "id": "ag2-python",
-      "document": "docs/phoenix/integrations/python/ag2/ag2-tracing.mdx",
+      "document": "docs/tracer/integrations/python/ag2/ag2-tracing.mdx",
       "language": "python",
       "install_section": "Install AG2 Classic",
       "setup_section": "Setup AG2 Classic",
@@ -1120,7 +1120,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -1132,7 +1132,7 @@
     },
     {
       "id": "openai-agents-python",
-      "document": "docs/phoenix/integrations/llm-providers/openai/openai-agents-sdk-tracing.mdx",
+      "document": "docs/tracer/integrations/llm-providers/openai/openai-agents-sdk-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -1150,7 +1150,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -1162,7 +1162,7 @@
     },
     {
       "id": "langchain-typescript",
-      "document": "docs/phoenix/integrations/typescript/langchain/langchain-js.mdx",
+      "document": "docs/tracer/integrations/typescript/langchain/langchain-js.mdx",
       "language": "javascript",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -1178,7 +1178,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -1190,7 +1190,7 @@
     },
     {
       "id": "mcp-python",
-      "document": "docs/phoenix/integrations/python/mcp-tracing.mdx",
+      "document": "docs/tracer/integrations/python/mcp-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -1214,7 +1214,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -1226,7 +1226,7 @@
     },
     {
       "id": "mcp-typescript",
-      "document": "docs/phoenix/integrations/typescript/mcp/mcp-tracing-typescript.mdx",
+      "document": "docs/tracer/integrations/typescript/mcp/mcp-tracing-typescript.mdx",
       "language": "javascript",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -1247,28 +1247,28 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "amazon-bedrock-evals-python-lint",
-      "document": "docs/phoenix/integrations/llm-providers/amazon-bedrock/amazon-bedrock-evals.mdx",
+      "document": "docs/tracer/integrations/llm-providers/amazon-bedrock/amazon-bedrock-evals.mdx",
       "language": "python",
-      "install_section": "Using Amazon Bedrock with Phoenix Evals",
-      "setup_section": "Using Amazon Bedrock with Phoenix Evals",
-      "run_section": "Using Amazon Bedrock with Phoenix Evals",
+      "install_section": "Using Amazon Bedrock with Tracer Evals",
+      "setup_section": "Using Amazon Bedrock with Tracer Evals",
+      "run_section": "Using Amazon Bedrock with Tracer Evals",
       "required_env": [],
       "setup": {
         "source": "section_code",
         "language": "python"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "amazon-bedrock-agents-python-lint",
-      "document": "docs/phoenix/integrations/llm-providers/amazon-bedrock/amazon-bedrock-agents-tracing.mdx",
+      "document": "docs/tracer/integrations/llm-providers/amazon-bedrock/amazon-bedrock-agents-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -1280,12 +1280,12 @@
         "project_name_prop": "projectName"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "amazon-bedrock-agent-runtime-javascript-lint",
-      "document": "docs/phoenix/integrations/llm-providers/amazon-bedrock/amazon-bedrock-agent-runtime-js.mdx",
+      "document": "docs/tracer/integrations/llm-providers/amazon-bedrock/amazon-bedrock-agent-runtime-js.mdx",
       "language": "javascript",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -1296,12 +1296,12 @@
         "language": "javascript"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "claude-managed-agents-python-lint",
-      "document": "docs/phoenix/integrations/platforms/claude-managed-agents/claude-managed-agents-tracing.mdx",
+      "document": "docs/tracer/integrations/platforms/claude-managed-agents/claude-managed-agents-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup tracing",
@@ -1312,12 +1312,12 @@
         "language": "python"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "scalekit-javascript-lint",
-      "document": "docs/phoenix/integrations/platforms/scalekit/scalekit-tracing.mdx",
+      "document": "docs/tracer/integrations/platforms/scalekit/scalekit-tracing.mdx",
       "language": "javascript",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -1340,12 +1340,12 @@
         }
       ],
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "typesafe-python",
-      "document": "docs/phoenix/integrations/llm-providers/typesafe/typesafe-python.mdx",
+      "document": "docs/tracer/integrations/llm-providers/typesafe/typesafe-python.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -1363,7 +1363,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "DECISION",
         "required_attributes": [
           "decision.provider",
@@ -1377,7 +1377,7 @@
     },
     {
       "id": "typesafe-typescript",
-      "document": "docs/phoenix/integrations/llm-providers/typesafe/typesafe-typescript.mdx",
+      "document": "docs/tracer/integrations/llm-providers/typesafe/typesafe-typescript.mdx",
       "language": "javascript",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -1393,7 +1393,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "DECISION",
         "required_attributes": [
           "decision.provider",
@@ -1407,10 +1407,10 @@
     },
     {
       "id": "langchain4j-java",
-      "document": "docs/phoenix/integrations/java/langchain4j/langchain4j-tracing.mdx",
+      "document": "docs/tracer/integrations/java/langchain4j/langchain4j-tracing.mdx",
       "language": "java",
       "install_section": "Prerequisites",
-      "setup_section": "Configuration for Phoenix Tracing",
+      "setup_section": "Configuration for Tracer Tracing",
       "run_section": "Run LangChain4j",
       "required_env": [
         "OPENAI_API_KEY"
@@ -1423,7 +1423,7 @@
           {
             "filename": "Main.java",
             "sections": [
-              "Configuration for Phoenix Tracing",
+              "Configuration for Tracer Tracing",
               "Run LangChain4j"
             ],
             "compose": "main"
@@ -1434,7 +1434,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -1446,10 +1446,10 @@
     },
     {
       "id": "spring-ai-java",
-      "document": "docs/phoenix/integrations/java/springai/springai-tracing.mdx",
+      "document": "docs/tracer/integrations/java/springai/springai-tracing.mdx",
       "language": "java",
       "install_section": "Prerequisites",
-      "setup_section": "Configuration for Phoenix Tracing",
+      "setup_section": "Configuration for Tracer Tracing",
       "run_section": "Run Spring AI",
       "required_env": [
         "OPENAI_API_KEY"
@@ -1462,7 +1462,7 @@
           {
             "filename": "Main.java",
             "sections": [
-              "Configuration for Phoenix Tracing",
+              "Configuration for Tracer Tracing",
               "Run Spring AI"
             ],
             "compose": "main"
@@ -1473,7 +1473,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -1485,7 +1485,7 @@
     },
     {
       "id": "java-annotation-openai",
-      "document": "docs/phoenix/integrations/java/annotation/annotation-tracing.mdx",
+      "document": "docs/tracer/integrations/java/annotation/annotation-tracing.mdx",
       "language": "java",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -1512,13 +1512,13 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM"
       }
     },
     {
       "id": "openlit-python-always-skip",
-      "document": "docs/phoenix/integrations/python/openlit/openlit-tracing.mdx",
+      "document": "docs/tracer/integrations/python/openlit/openlit-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -1529,12 +1529,12 @@
         "language": "python"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "cloudflare-ai-gateway-python-always-skip",
-      "document": "docs/phoenix/integrations/llm-providers/cloudflare-ai-gateway/cloudflare-ai-gateway-tracing.mdx",
+      "document": "docs/tracer/integrations/llm-providers/cloudflare-ai-gateway/cloudflare-ai-gateway-tracing.mdx",
       "language": "python",
       "install_section": "Prerequisites",
       "setup_section": "Set up tracing",
@@ -1545,12 +1545,12 @@
         "language": "python"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "vllm-python-always-skip",
-      "document": "docs/phoenix/integrations/llm-providers/vllm/vllm-tracing.mdx",
+      "document": "docs/tracer/integrations/llm-providers/vllm/vllm-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -1561,12 +1561,12 @@
         "language": "python"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "temporal-python-always-skip",
-      "document": "docs/phoenix/integrations/python/temporal/temporal-tracing.mdx",
+      "document": "docs/tracer/integrations/python/temporal/temporal-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -1577,12 +1577,12 @@
         "language": "python"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "antigravity-always-skip",
-      "document": "docs/phoenix/integrations/coding-agents/antigravity.mdx",
+      "document": "docs/tracer/integrations/coding-agents/antigravity.mdx",
       "language": "skip",
       "install_section": "",
       "run_section": "",
@@ -1592,12 +1592,12 @@
         "language": "skip"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "claude-code-always-skip",
-      "document": "docs/phoenix/integrations/coding-agents/claude-code.mdx",
+      "document": "docs/tracer/integrations/coding-agents/claude-code.mdx",
       "language": "skip",
       "install_section": "",
       "run_section": "",
@@ -1607,12 +1607,12 @@
         "language": "skip"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "codex-always-skip",
-      "document": "docs/phoenix/integrations/coding-agents/codex.mdx",
+      "document": "docs/tracer/integrations/coding-agents/codex.mdx",
       "language": "skip",
       "install_section": "",
       "run_section": "",
@@ -1622,12 +1622,12 @@
         "language": "skip"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "copilot-always-skip",
-      "document": "docs/phoenix/integrations/coding-agents/copilot.mdx",
+      "document": "docs/tracer/integrations/coding-agents/copilot.mdx",
       "language": "skip",
       "install_section": "",
       "run_section": "",
@@ -1637,12 +1637,12 @@
         "language": "skip"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "cursor-always-skip",
-      "document": "docs/phoenix/integrations/coding-agents/cursor.mdx",
+      "document": "docs/tracer/integrations/coding-agents/cursor.mdx",
       "language": "skip",
       "install_section": "",
       "run_section": "",
@@ -1652,12 +1652,12 @@
         "language": "skip"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "devin-always-skip",
-      "document": "docs/phoenix/integrations/coding-agents/devin.mdx",
+      "document": "docs/tracer/integrations/coding-agents/devin.mdx",
       "language": "skip",
       "install_section": "",
       "run_section": "",
@@ -1667,12 +1667,12 @@
         "language": "skip"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "gemini-always-skip",
-      "document": "docs/phoenix/integrations/coding-agents/gemini.mdx",
+      "document": "docs/tracer/integrations/coding-agents/gemini.mdx",
       "language": "skip",
       "install_section": "",
       "run_section": "",
@@ -1682,12 +1682,12 @@
         "language": "skip"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "kiro-always-skip",
-      "document": "docs/phoenix/integrations/coding-agents/kiro.mdx",
+      "document": "docs/tracer/integrations/coding-agents/kiro.mdx",
       "language": "skip",
       "install_section": "",
       "run_section": "",
@@ -1697,12 +1697,12 @@
         "language": "skip"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "oh-my-pi-always-skip",
-      "document": "docs/phoenix/integrations/coding-agents/oh-my-pi.mdx",
+      "document": "docs/tracer/integrations/coding-agents/oh-my-pi.mdx",
       "language": "skip",
       "install_section": "",
       "run_section": "",
@@ -1712,12 +1712,12 @@
         "language": "skip"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "opencode-always-skip",
-      "document": "docs/phoenix/integrations/coding-agents/opencode.mdx",
+      "document": "docs/tracer/integrations/coding-agents/opencode.mdx",
       "language": "skip",
       "install_section": "",
       "run_section": "",
@@ -1727,12 +1727,12 @@
         "language": "skip"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "dify-always-skip",
-      "document": "docs/phoenix/integrations/platforms/dify/dify-tracing.mdx",
+      "document": "docs/tracer/integrations/platforms/dify/dify-tracing.mdx",
       "language": "skip",
       "install_section": "",
       "run_section": "",
@@ -1742,12 +1742,12 @@
         "language": "skip"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "flowise-always-skip",
-      "document": "docs/phoenix/integrations/platforms/flowise/flowise-tracing.mdx",
+      "document": "docs/tracer/integrations/platforms/flowise/flowise-tracing.mdx",
       "language": "skip",
       "install_section": "",
       "run_section": "",
@@ -1757,12 +1757,12 @@
         "language": "skip"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "langflow-always-skip",
-      "document": "docs/phoenix/integrations/platforms/langflow/langflow-tracing.mdx",
+      "document": "docs/tracer/integrations/platforms/langflow/langflow-tracing.mdx",
       "language": "skip",
       "install_section": "",
       "run_section": "",
@@ -1772,12 +1772,12 @@
         "language": "skip"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "prompt-flow-always-skip",
-      "document": "docs/phoenix/integrations/platforms/prompt-flow/prompt-flow-tracing.mdx",
+      "document": "docs/tracer/integrations/platforms/prompt-flow/prompt-flow-tracing.mdx",
       "language": "skip",
       "install_section": "",
       "run_section": "",
@@ -1787,12 +1787,12 @@
         "language": "skip"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "nemo-agent-always-skip",
-      "document": "docs/phoenix/integrations/python/nvidia/nemo-agent-tracing.mdx",
+      "document": "docs/tracer/integrations/python/nvidia/nemo-agent-tracing.mdx",
       "language": "skip",
       "install_section": "",
       "run_section": "",
@@ -1802,12 +1802,12 @@
         "language": "skip"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "truefoundry-always-skip",
-      "document": "docs/phoenix/integrations/platforms/truefoundry/truefoundry-tracing.mdx",
+      "document": "docs/tracer/integrations/platforms/truefoundry/truefoundry-tracing.mdx",
       "language": "skip",
       "install_section": "",
       "run_section": "",
@@ -1817,12 +1817,12 @@
         "language": "skip"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "openrouter-broadcast-always-skip",
-      "document": "docs/phoenix/integrations/llm-providers/openrouter/openrouter-broadcast.mdx",
+      "document": "docs/tracer/integrations/llm-providers/openrouter/openrouter-broadcast.mdx",
       "language": "skip",
       "install_section": "",
       "run_section": "",
@@ -1832,12 +1832,12 @@
         "language": "skip"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "n8n-always-skip",
-      "document": "docs/phoenix/integrations/platforms/n8n/n8n-tracing.mdx",
+      "document": "docs/tracer/integrations/platforms/n8n/n8n-tracing.mdx",
       "language": "skip",
       "install_section": "",
       "run_section": "",
@@ -1847,12 +1847,12 @@
         "language": "skip"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "openwebui-always-skip",
-      "document": "docs/phoenix/integrations/platforms/openwebui/openwebui-tracing.mdx",
+      "document": "docs/tracer/integrations/platforms/openwebui/openwebui-tracing.mdx",
       "language": "skip",
       "install_section": "",
       "run_section": "",
@@ -1862,12 +1862,12 @@
         "language": "skip"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "livekit-agents-always-skip",
-      "document": "docs/phoenix/integrations/python/livekit-agents/livekit-agents-tracing.mdx",
+      "document": "docs/tracer/integrations/python/livekit-agents/livekit-agents-tracing.mdx",
       "language": "skip",
       "install_section": "",
       "run_section": "",
@@ -1877,12 +1877,12 @@
         "language": "skip"
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "gemini-go",
-      "document": "docs/phoenix/integrations/llm-providers/google-gen-ai/gemini-go-sdk.mdx",
+      "document": "docs/tracer/integrations/llm-providers/google-gen-ai/gemini-go-sdk.mdx",
       "language": "go",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -1898,7 +1898,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "required_attributes": [
           "gen_ai.request.model"
         ],
@@ -1909,7 +1909,7 @@
     },
     {
       "id": "google-genai-python",
-      "document": "docs/phoenix/integrations/llm-providers/google-gen-ai/google-genai-tracing.mdx",
+      "document": "docs/tracer/integrations/llm-providers/google-gen-ai/google-genai-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -1927,7 +1927,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -1940,7 +1940,7 @@
     },
     {
       "id": "google-adk-provider-python",
-      "document": "docs/phoenix/integrations/llm-providers/google-adk/google-adk-tracing.mdx",
+      "document": "docs/tracer/integrations/llm-providers/google-adk/google-adk-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -1958,7 +1958,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -1971,7 +1971,7 @@
     },
     {
       "id": "google-adk-java",
-      "document": "docs/phoenix/integrations/java/google-adk/google-adk-tracing.mdx",
+      "document": "docs/tracer/integrations/java/google-adk/google-adk-tracing.mdx",
       "language": "java",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -1999,7 +1999,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -2011,7 +2011,7 @@
     },
     {
       "id": "google-adk-python",
-      "document": "docs/phoenix/integrations/python/google-adk/google-adk-tracing.mdx",
+      "document": "docs/tracer/integrations/python/google-adk/google-adk-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup <a href=\"#setup\" id=\"setup\"></a>",
@@ -2029,7 +2029,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -2042,7 +2042,7 @@
     },
     {
       "id": "claude-agent-sdk-python",
-      "document": "docs/phoenix/integrations/python/claude-agent-sdk.mdx",
+      "document": "docs/tracer/integrations/python/claude-agent-sdk.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -2060,7 +2060,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "AGENT",
         "required_attributes": [
           "llm.model_name"
@@ -2072,7 +2072,7 @@
     },
     {
       "id": "claude-agent-sdk-typescript",
-      "document": "docs/phoenix/integrations/typescript/claude-agent-sdk.mdx",
+      "document": "docs/tracer/integrations/typescript/claude-agent-sdk.mdx",
       "language": "javascript",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -2088,7 +2088,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "AGENT",
         "required_attributes": [
           "llm.model_name"
@@ -2100,7 +2100,7 @@
     },
     {
       "id": "amazon-bedrock-javascript-lint",
-      "document": "docs/phoenix/integrations/llm-providers/amazon-bedrock/amazon-bedrock-sdk-js.mdx",
+      "document": "docs/tracer/integrations/llm-providers/amazon-bedrock/amazon-bedrock-sdk-js.mdx",
       "language": "javascript",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -2113,12 +2113,12 @@
         "require_non_empty": false
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "qdrant-python-lint",
-      "document": "docs/phoenix/integrations/vector-databases/qdrant.mdx",
+      "document": "docs/tracer/integrations/vector-databases/qdrant.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Full Script",
@@ -2132,12 +2132,12 @@
         "require_non_empty": false
       },
       "verification": {
-        "kind": "phoenix_spans"
+        "kind": "tracer_spans"
       }
     },
     {
       "id": "groq-python",
-      "document": "docs/phoenix/integrations/llm-providers/groq/groq-tracing.mdx",
+      "document": "docs/tracer/integrations/llm-providers/groq/groq-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -2155,7 +2155,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"
@@ -2168,7 +2168,7 @@
     },
     {
       "id": "mistral-python",
-      "document": "docs/phoenix/integrations/llm-providers/mistralai/mistralai-tracing.mdx",
+      "document": "docs/tracer/integrations/llm-providers/mistralai/mistralai-tracing.mdx",
       "language": "python",
       "install_section": "Install",
       "setup_section": "Setup",
@@ -2186,7 +2186,7 @@
         "require_non_empty": true
       },
       "verification": {
-        "kind": "phoenix_spans",
+        "kind": "tracer_spans",
         "span_kind": "LLM",
         "required_attributes": [
           "llm.model_name"

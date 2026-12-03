@@ -10,13 +10,13 @@ import {
   StatusIndicator,
   Text,
   View,
-} from "@phoenix/components";
-import type { BrowserModelAvailability } from "@phoenix/components/generative/browserAI";
+} from "@tracer/components";
+import type { BrowserModelAvailability } from "@tracer/components/generative/browserAI";
 import {
   downloadBrowserModel,
   getBrowserBuiltInModel,
   useBrowserModelAvailability,
-} from "@phoenix/components/generative/browserAI";
+} from "@tracer/components/generative/browserAI";
 
 import { CardFootnote } from "./CardFootnote";
 import { toErrorMessage } from "./useAIQuery";
@@ -191,7 +191,7 @@ export function BrowserModelCard() {
           </Text>
           {renderStatusDetail()}
           <CardFootnote icon={<Icon svg={<Icons.Info />} />}>
-            Phoenix can’t delete the model — {browserName} owns the download.
+            Tracer can’t delete the model — {browserName} owns the download.
             {browserName === "Chrome" ? (
               <>
                 {" "}

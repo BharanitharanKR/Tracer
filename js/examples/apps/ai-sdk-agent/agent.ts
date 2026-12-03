@@ -1,16 +1,16 @@
 /**
  * Minimal agent example
  *
- * The smallest traced agent: importing ./instrumentation.js registers Phoenix
+ * The smallest traced agent: importing ./instrumentation.js registers Tracer
  * telemetry, so the agent's tool-loop run below is traced end to end — the
- * agent span, each LLM step, and the tool call all land in Phoenix.
+ * agent span, each LLM step, and the tool call all land in Tracer.
  */
 
 import { openai } from "@ai-sdk/openai";
 import { stepCountIs, tool, ToolLoopAgent } from "ai";
 import { z } from "zod";
 
-// Importing this module registers Phoenix tracing before any LLM calls run
+// Importing this module registers Tracer tracing before any LLM calls run
 import { projectName, provider } from "./instrumentation.js";
 
 const agent = new ToolLoopAgent({
@@ -46,10 +46,10 @@ await provider.shutdown();
 
 // The redirect route resolves the project by name, so the link works without
 // knowing the project id
-const phoenixBaseUrl =
-  process.env.PHOENIX_COLLECTOR_ENDPOINT ?? "http://localhost:6006";
+const tracerBaseUrl =
+  process.env.TRACER_COLLECTOR_ENDPOINT ?? "http://localhost:6006";
 const projectUrl = new URL(
   `redirects/projects/${encodeURIComponent(projectName)}`,
-  phoenixBaseUrl.endsWith("/") ? phoenixBaseUrl : `${phoenixBaseUrl}/`
+  tracerBaseUrl.endsWith("/") ? tracerBaseUrl : `${tracerBaseUrl}/`
 );
 console.log(`\n✅ Done - view the trace at ${projectUrl}`);

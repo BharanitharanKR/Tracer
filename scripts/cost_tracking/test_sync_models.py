@@ -20,8 +20,8 @@ from sync_models import (
     update_manifest,
 )
 
-from phoenix.db.models import GenerativeModelType
-from phoenix.server.cost_tracking.manifest import compute_models_sha256
+from tracer.db.models import GenerativeModelType
+from tracer.server.cost_tracking.manifest import compute_models_sha256
 
 PREVIOUS = datetime(2026, 10, 1, tzinfo=timezone.utc)
 NOW = datetime(2026, 10, 14, 12, 30, 15, 123456, tzinfo=timezone.utc)

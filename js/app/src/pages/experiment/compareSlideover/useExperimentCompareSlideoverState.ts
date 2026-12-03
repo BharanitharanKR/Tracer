@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-import { useStableSearchParams } from "@phoenix/hooks";
+import { useStableSearchParams } from "@tracer/hooks";
 
 import type { ExperimentCompareNavigationItem } from "./experimentCompareExampleNavigation";
 import type { ExperimentCompareSlideoverState } from "./experimentCompareSlideoverSearchParams";

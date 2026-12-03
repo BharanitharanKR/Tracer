@@ -1,4 +1,4 @@
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
 
 import type { useExperimentCompareChartsStore as UseExperimentCompareChartsStore } from "../experimentCompareChartsStore";
 
@@ -13,7 +13,7 @@ beforeAll(async () => {
     await import("../experimentCompareChartsStore"));
 });
 
-const STORAGE_KEY = "arize-phoenix-experiment-compare-charts";
+const STORAGE_KEY = "tracer-experiment-compare-charts";
 
 describe("experimentCompareChartsStore", () => {
   beforeEach(() => {

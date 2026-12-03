@@ -2,8 +2,8 @@ import { act, useState, type RefObject } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { AgentFabPlacement } from "@phoenix/store/agentStore";
-import type { Bounds, Size } from "@phoenix/types/geometry";
+import type { AgentFabPlacement } from "@tracer/store/agentStore";
+import type { Bounds, Size } from "@tracer/types/geometry";
 
 import { ResizableFloatingPanel } from "../ResizableFloatingPanel";
 

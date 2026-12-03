@@ -1,24 +1,24 @@
 import { css } from "@emotion/react";
 
-import { Flex, Text, truncateSingleCSS } from "@phoenix/components";
+import { Flex, Text, truncateSingleCSS } from "@tracer/components";
 import {
   computeMeanPerRun,
   indexSummariesByAnnotationName,
-} from "@phoenix/components/experiment/experimentDeltaUtils";
+} from "@tracer/components/experiment/experimentDeltaUtils";
 import {
   ExperimentMetricStat,
   ExperimentMetricStatRow,
-} from "@phoenix/components/experiment/ExperimentMetricDelta";
-import { ExperimentRunLatency } from "@phoenix/components/experiment/ExperimentRunLatency";
-import { ExperimentRunTokenCosts } from "@phoenix/components/experiment/ExperimentRunTokenCosts";
-import { ExperimentRunTokenCount } from "@phoenix/components/experiment/ExperimentRunTokenCount";
-import { RunGroupStatDelta } from "@phoenix/pages/experiment/ExperimentRepeatedRunGroupMetadata";
-import type { SelectedTraceDetails } from "@phoenix/pages/experiment/TraceDetailsDrawer";
+} from "@tracer/components/experiment/ExperimentMetricDelta";
+import { ExperimentRunLatency } from "@tracer/components/experiment/ExperimentRunLatency";
+import { ExperimentRunTokenCosts } from "@tracer/components/experiment/ExperimentRunTokenCosts";
+import { ExperimentRunTokenCount } from "@tracer/components/experiment/ExperimentRunTokenCount";
+import { RunGroupStatDelta } from "@tracer/pages/experiment/ExperimentRepeatedRunGroupMetadata";
+import type { SelectedTraceDetails } from "@tracer/pages/experiment/TraceDetailsDrawer";
 import {
   costFormatter,
   latencyMsFormatter,
   numberFormatter,
-} from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/utils/numberFormatUtils";
 
 import {
   buildLaneAnnotationRow,

@@ -4,17 +4,17 @@ from typing import Any, Awaitable, Callable, NamedTuple, Optional
 import pytest
 from sqlalchemy import insert, select
 
-from phoenix.db import models
-from phoenix.db.types.annotation_configs import (
+from tracer.db import models
+from tracer.db.types.annotation_configs import (
     CategoricalAnnotationValue,
     CategoricalOutputConfig,
     OptimizationDirection,
     OutputConfigType,
 )
-from phoenix.db.types.evaluators import InputMapping
-from phoenix.db.types.identifier import Identifier
-from phoenix.db.types.model_provider import ModelProvider
-from phoenix.db.types.prompts import (
+from tracer.db.types.evaluators import InputMapping
+from tracer.db.types.identifier import Identifier
+from tracer.db.types.model_provider import ModelProvider
+from tracer.db.types.prompts import (
     PromptChatTemplate,
     PromptMessage,
     PromptOpenAIInvocationParameters,
@@ -26,9 +26,9 @@ from phoenix.db.types.prompts import (
     PromptToolFunctionDefinition,
     PromptTools,
 )
-from phoenix.server.sandbox import SANDBOX_ADAPTER_METADATA
-from phoenix.server.sandbox.sync import sync_languages, sync_sandbox_providers
-from phoenix.server.types import DbSessionFactory
+from tracer.server.sandbox import SANDBOX_ADAPTER_METADATA
+from tracer.server.sandbox.sync import sync_languages, sync_sandbox_providers
+from tracer.server.types import DbSessionFactory
 
 
 @pytest.fixture

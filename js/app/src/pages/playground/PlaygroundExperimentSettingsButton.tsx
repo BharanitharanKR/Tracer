@@ -15,8 +15,8 @@ import {
   TextArea,
   TextField,
   View,
-} from "@phoenix/components";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
+} from "@tracer/components";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
 
 const TEMPLATE_VARIABLES_PATH_OPTIONS = [
   {

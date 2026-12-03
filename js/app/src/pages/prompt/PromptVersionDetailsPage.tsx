@@ -15,12 +15,12 @@ import {
   TooltipTrigger,
   TriggerWrap,
   View,
-} from "@phoenix/components";
-import { PromptChatMessages } from "@phoenix/components/prompt/PromptChatMessagesCard";
-import { useOwnedPreloadedQuery } from "@phoenix/hooks";
-import { PromptModelConfigurationCard } from "@phoenix/pages/prompt/PromptModelConfigurationCard";
-import type { PromptVersionLoaderData } from "@phoenix/pages/prompt/promptVersionLoader";
-import { promptVersionLoaderQuery } from "@phoenix/pages/prompt/promptVersionLoader";
+} from "@tracer/components";
+import { PromptChatMessages } from "@tracer/components/prompt/PromptChatMessagesCard";
+import { useOwnedPreloadedQuery } from "@tracer/hooks";
+import { PromptModelConfigurationCard } from "@tracer/pages/prompt/PromptModelConfigurationCard";
+import type { PromptVersionLoaderData } from "@tracer/pages/prompt/promptVersionLoader";
+import { promptVersionLoaderQuery } from "@tracer/pages/prompt/promptVersionLoader";
 
 import { TagPromptVersionButton } from "../../components/prompt/TagPromptVersionButton";
 import type {

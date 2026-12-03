@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 
-import { findPromptCommandTokens } from "@phoenix/agent/slashCommands/promptCommands";
-import { findSlashTokens } from "@phoenix/agent/slashCommands/slashTokens";
+import { findPromptCommandTokens } from "@tracer/agent/slashCommands/promptCommands";
+import { findSlashTokens } from "@tracer/agent/slashCommands/slashTokens";
 
 /**
  * Shared box metrics that the overlay and the textarea must agree on exactly,

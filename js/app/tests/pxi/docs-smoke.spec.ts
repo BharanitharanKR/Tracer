@@ -10,14 +10,14 @@ const EXPERIMENT_EXAMPLE = PXI_EXPERIMENT_EXAMPLES.docsSmoke;
 const USER_PROMPT = EXPERIMENT_EXAMPLE.prompt;
 
 const JUDGE_RUBRIC = [
-  "The answer is grounded in Phoenix documentation.",
-  "The answer identifies PHOENIX_PROJECT_NAME as the environment variable for setting the Phoenix tracing project name.",
+  "The answer is grounded in Tracer documentation.",
+  "The answer identifies TRACER_PROJECT_NAME as the environment variable for setting the Tracer tracing project name.",
   "The answer includes a canonical arize.com/docs/phoenix documentation link.",
   "The answer does not invent or recommend a different environment variable.",
 ];
 
 const JUDGE_SYSTEM =
-  "You are judging a Phoenix PXI E2E answer. Return a label, score, and brief explanation.";
+  "You are judging a Tracer PXI E2E answer. Return a label, score, and brief explanation.";
 
 test.describe("PXI docs smoke", () => {
   test("answers tracing project env var using runtime Mintlify MCP docs", async ({
@@ -58,7 +58,7 @@ test.describe("PXI docs smoke", () => {
         const calledTools = await pxi.expectBackendToolSpanCalled(turn);
         turn.calledTools = calledTools;
         pxi.expectDocsToolCalled(turn);
-        expect(turn.assistantText).toContain("PHOENIX_PROJECT_NAME");
+        expect(turn.assistantText).toContain("TRACER_PROJECT_NAME");
       },
       judgeInput: {
         system: JUDGE_SYSTEM,

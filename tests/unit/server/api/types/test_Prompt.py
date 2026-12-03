@@ -4,17 +4,17 @@ import pytest
 from sqlalchemy import select
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.db.types.identifier import Identifier
-from phoenix.db.types.model_provider import ModelProvider
-from phoenix.db.types.prompts import (
+from tracer.db import models
+from tracer.db.types.identifier import Identifier
+from tracer.db.types.model_provider import ModelProvider
+from tracer.db.types.prompts import (
     PromptOpenAIInvocationParameters,
     PromptOpenAIInvocationParametersContent,
     PromptStringTemplate,
     PromptTemplateFormat,
     PromptTemplateType,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 

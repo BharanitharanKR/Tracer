@@ -3,7 +3,7 @@ import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";
 import { userEvent } from "storybook/test";
 
-import { PromptInput } from "@phoenix/components/ai/prompt-input";
+import { PromptInput } from "@tracer/components/ai/prompt-input";
 
 import { SkillPromptInput } from "../SkillPromptInput";
 

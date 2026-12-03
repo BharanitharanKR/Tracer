@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { JSONTable } from "@phoenix/components/code";
+import { JSONTable } from "@tracer/components/code";
 import {
   expandStringifiedJSON,
   filterFlatJSONEntries,
   toFlatJSONEntries,
-} from "@phoenix/utils/jsonUtils";
+} from "@tracer/utils/jsonUtils";
 
 /**
  * `JSONTable` renders flattened JSON entries as a sortable two column table

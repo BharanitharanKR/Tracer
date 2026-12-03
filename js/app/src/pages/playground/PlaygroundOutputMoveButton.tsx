@@ -5,12 +5,12 @@ import {
   Tooltip,
   TooltipArrow,
   TooltipTrigger,
-} from "@phoenix/components";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
-import type { ChatMessage, PlaygroundNormalizedInstance } from "@phoenix/store";
-import { generateMessageId } from "@phoenix/store";
-import { convertMessageToolCallsToProvider } from "@phoenix/store/playground/playgroundStoreUtils";
-import { safelyParseJSON } from "@phoenix/utils/jsonUtils";
+} from "@tracer/components";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
+import type { ChatMessage, PlaygroundNormalizedInstance } from "@tracer/store";
+import { generateMessageId } from "@tracer/store";
+import { convertMessageToolCallsToProvider } from "@tracer/store/playground/playgroundStoreUtils";
+import { safelyParseJSON } from "@tracer/utils/jsonUtils";
 
 import type { PartialOutputToolCall } from "./PlaygroundToolCall";
 import { getChatRole } from "./playgroundUtils";

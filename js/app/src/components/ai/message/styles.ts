@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
 
-import { revealOnHoverCSS } from "@phoenix/components/core/styles";
+import { revealOnHoverCSS } from "@tracer/components/core/styles";
 
 // ---------------------------------------------------------------------------
 // Message (root container)

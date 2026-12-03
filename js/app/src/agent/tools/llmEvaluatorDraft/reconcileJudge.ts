@@ -1,14 +1,14 @@
-import { isTemplateFormat } from "@phoenix/components/templateEditor/types";
-import { parseInvocationConfig } from "@phoenix/pages/playground/providerAdapters";
-import { chatMessageRolesSchema } from "@phoenix/pages/playground/schemas";
+import { isTemplateFormat } from "@tracer/components/templateEditor/types";
+import { parseInvocationConfig } from "@tracer/pages/playground/providerAdapters";
+import { chatMessageRolesSchema } from "@tracer/pages/playground/schemas";
 import {
   type ChatMessage,
   type PlaygroundNormalizedInstance,
   generateMessageId,
   type PlaygroundStore,
-} from "@phoenix/store/playground";
-import type { ModelConfigByProvider } from "@phoenix/store/preferencesStore";
-import { isModelProvider } from "@phoenix/utils/generativeUtils";
+} from "@tracer/store/playground";
+import type { ModelConfigByProvider } from "@tracer/store/preferencesStore";
+import { isModelProvider } from "@tracer/utils/generativeUtils";
 
 import type { EditLlmEvaluatorDraftOperation } from "./types";
 

@@ -1,7 +1,7 @@
 import type { FocusManagerOptions } from "react-aria";
 import { useFocusManager } from "react-aria";
 
-import { useScopedHotkeys } from "@phoenix/hooks/useScopedHotkeys";
+import { useScopedHotkeys } from "@tracer/hooks/useScopedHotkeys";
 
 /**
  * Place this component inside of a FocusScope, give it a hotkey, and it will

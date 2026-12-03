@@ -2,9 +2,9 @@ import {
   authFetch,
   isRedirectingToLogin,
   isRedirectingToLoginError,
-} from "@phoenix/authFetch";
-import { BASE_URL, VERSION } from "@phoenix/config";
-import { isAbortError } from "@phoenix/utils/errorUtils";
+} from "@tracer/authFetch";
+import { BASE_URL, VERSION } from "@tracer/config";
+import { isAbortError } from "@tracer/utils/errorUtils";
 
 /**
  * Request body for `POST /client_errors`. Mirrors the server's `ErrorReport` model,

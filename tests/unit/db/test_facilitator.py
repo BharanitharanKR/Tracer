@@ -14,17 +14,17 @@ from pydantic import SecretStr
 from sqlalchemy import select
 from starlette.types import ASGIApp
 
-from phoenix.auth import (
+from tracer.auth import (
     DEFAULT_ADMIN_EMAIL,
     DEFAULT_ADMIN_PASSWORD,
     compute_password_hash,
     is_valid_password,
 )
-from phoenix.db import models
-from phoenix.db.enums import ENUM_COLUMNS
-from phoenix.db.facilitator import (
-    PHOENIX_CLI_OAUTH2_CLIENT_ID,
-    PHOENIX_CLI_OAUTH2_REDIRECT_URIS,
+from tracer.db import models
+from tracer.db.enums import ENUM_COLUMNS
+from tracer.db.facilitator import (
+    TRACER_CLI_OAUTH2_CLIENT_ID,
+    TRACER_CLI_OAUTH2_REDIRECT_URIS,
     USER_FEEDBACK_ANNOTATION_NAME,
     Facilitator,
     _ensure_admins,
@@ -34,14 +34,14 @@ from phoenix.db.facilitator import (
     _ensure_oauth2_clients,
     _ensure_user_roles,
 )
-from phoenix.db.types.trace_retention import (
+from tracer.db.types.trace_retention import (
     MaxDaysRule,
     TraceRetentionCronExpression,
     TraceRetentionRule,
 )
-from phoenix.server.cost_tracking.apply_manifest import get_applied_manifest_version
-from phoenix.server.cost_tracking.manifest import SUPPORTED_SCHEMA_VERSION
-from phoenix.server.types import DbSessionFactory
+from tracer.server.cost_tracking.apply_manifest import get_applied_manifest_version
+from tracer.server.cost_tracking.manifest import SUPPORTED_SCHEMA_VERSION
+from tracer.server.types import DbSessionFactory
 from tests.unit.server.cost_tracking.test_apply_manifest import (
     _active_built_in_prices,
     _apply,
@@ -90,7 +90,7 @@ class TestEnsureUserRoles:
         monkeypatch: MonkeyPatch,
         caplog: pytest.LogCaptureFixture,
     ) -> None:
-        monkeypatch.delenv("PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD", raising=False)
+        monkeypatch.delenv("TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD", raising=False)
         await _ensure_enums(db)
         await _ensure_user_roles(db)
         await _ensure_oauth2_clients(db)
@@ -101,7 +101,7 @@ class TestEnsureUserRoles:
             )
             cli_client_id = await session.scalar(
                 select(models.OAuth2Client.id).where(
-                    models.OAuth2Client.client_id == PHOENIX_CLI_OAUTH2_CLIENT_ID
+                    models.OAuth2Client.client_id == TRACER_CLI_OAUTH2_CLIENT_ID
                 )
             )
             assert admin is not None
@@ -134,17 +134,17 @@ class TestEnsureUserRoles:
                     code_hash=token_hex(16),
                     user_id=admin.id,
                     oauth2_client_id=cli_client_id,
-                    redirect_uri=PHOENIX_CLI_OAUTH2_REDIRECT_URIS[0],
+                    redirect_uri=TRACER_CLI_OAUTH2_REDIRECT_URIS[0],
                     code_challenge=token_hex(16),
                     code_challenge_method="S256",
                     expires_at=expires_at,
                 )
             )
 
-        monkeypatch.setenv("PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD", "upgraded-initial-secret")
-        with caplog.at_level("INFO", logger="phoenix.db.facilitator"):
+        monkeypatch.setenv("TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD", "upgraded-initial-secret")
+        with caplog.at_level("INFO", logger="tracer.db.facilitator"):
             await _ensure_user_roles(db)
-        assert "Applied PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD" in caplog.text
+        assert "Applied TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD" in caplog.text
 
         async with db() as session:
             admin = await session.scalar(
@@ -174,9 +174,9 @@ class TestEnsureUserRoles:
         assert authorization_codes == []
         assert len(grant_revoked_ats) == 1 and grant_revoked_ats[0] is not None
 
-        # Once customized, a subsequent change to PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD
+        # Once customized, a subsequent change to TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD
         # does not overwrite the password.
-        monkeypatch.setenv("PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD", "different-secret")
+        monkeypatch.setenv("TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD", "different-secret")
         await _ensure_user_roles(db)
 
         async with db() as session:
@@ -198,10 +198,10 @@ class TestEnsureUserRoles:
         monkeypatch: MonkeyPatch,
         reset_password: bool,
     ) -> None:
-        monkeypatch.delenv("PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD", raising=False)
+        monkeypatch.delenv("TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD", raising=False)
         await _ensure_enums(db)
         await _ensure_user_roles(db)
-        monkeypatch.setenv("PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD", "bootstrap-secret")
+        monkeypatch.setenv("TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD", "bootstrap-secret")
 
         loop = asyncio.get_running_loop()
         verified_default_password = asyncio.Event()
@@ -213,7 +213,7 @@ class TestEnsureUserRoles:
             assert resume_bootstrap.wait(timeout=10), "Bootstrap was not resumed"
             return valid
 
-        monkeypatch.setattr("phoenix.db.facilitator.is_valid_password", verify_and_pause)
+        monkeypatch.setattr("tracer.db.facilitator.is_valid_password", verify_and_pause)
         new_salt = token_bytes(32)
         new_hash = compute_password_hash(password=SecretStr("operator-secret"), salt=new_salt)
         bootstrap = asyncio.create_task(_ensure_user_roles(db))
@@ -256,7 +256,7 @@ class TestEnsureUserRoles:
         db: DbSessionFactory,
         monkeypatch: MonkeyPatch,
     ) -> None:
-        monkeypatch.delenv("PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD", raising=False)
+        monkeypatch.delenv("TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD", raising=False)
         await _ensure_enums(db)
         await _ensure_user_roles(db)
 
@@ -269,7 +269,7 @@ class TestEnsureUserRoles:
             original_hash = admin.password_hash
             original_salt = admin.password_salt
 
-        monkeypatch.setenv("PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD", "upgraded-initial-secret")
+        monkeypatch.setenv("TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD", "upgraded-initial-secret")
         await _ensure_user_roles(db)
 
         async with db() as session:
@@ -292,12 +292,12 @@ class TestEnsureOAuth2Clients:
         async with db() as session:
             client = await session.scalar(
                 select(models.OAuth2Client).where(
-                    models.OAuth2Client.client_id == PHOENIX_CLI_OAUTH2_CLIENT_ID
+                    models.OAuth2Client.client_id == TRACER_CLI_OAUTH2_CLIENT_ID
                 )
             )
 
         assert client is not None
-        assert client.redirect_uris == PHOENIX_CLI_OAUTH2_REDIRECT_URIS
+        assert client.redirect_uris == TRACER_CLI_OAUTH2_REDIRECT_URIS
 
     async def test_reconciles_existing_cli_redirect_uris(
         self,
@@ -306,7 +306,7 @@ class TestEnsureOAuth2Clients:
         async with db() as session:
             session.add(
                 models.OAuth2Client(
-                    client_id=PHOENIX_CLI_OAUTH2_CLIENT_ID,
+                    client_id=TRACER_CLI_OAUTH2_CLIENT_ID,
                     name="Existing CLI",
                     redirect_uris=[],
                     grant_types=["authorization_code"],
@@ -320,14 +320,14 @@ class TestEnsureOAuth2Clients:
         async with db() as session:
             client = await session.scalar(
                 select(models.OAuth2Client).where(
-                    models.OAuth2Client.client_id == PHOENIX_CLI_OAUTH2_CLIENT_ID
+                    models.OAuth2Client.client_id == TRACER_CLI_OAUTH2_CLIENT_ID
                 )
             )
 
         assert client is not None
         assert client.name == "Existing CLI"
         assert client.grant_types == ["authorization_code"]
-        assert client.redirect_uris == PHOENIX_CLI_OAUTH2_REDIRECT_URIS
+        assert client.redirect_uris == TRACER_CLI_OAUTH2_REDIRECT_URIS
 
 
 class TestEnsureStartupAdmins:
@@ -339,7 +339,7 @@ class TestEnsureStartupAdmins:
         email_sending_fails: bool,
     ) -> None:
         monkeypatch.setenv(
-            "PHOENIX_ADMINS",
+            "TRACER_ADMINS",
             (
                 "Washington, George, Jr.=george@example.com;"
                 "Franklin, Benjamin=benjamin@example.com;"
@@ -412,21 +412,21 @@ class TestEnsureStartupAdmins:
         db: DbSessionFactory,
         monkeypatch: MonkeyPatch,
     ) -> None:
-        """When PHOENIX_DISABLE_BASIC_AUTH=true and LDAP is configured (no OAuth2),
+        """When TRACER_DISABLE_BASIC_AUTH=true and LDAP is configured (no OAuth2),
         startup admins should be created as LDAP users."""
         # Configure admins and disable basic auth
-        monkeypatch.setenv("PHOENIX_ADMINS", "LDAP Admin=ldap_admin@example.com")
-        monkeypatch.setenv("PHOENIX_DISABLE_BASIC_AUTH", "true")
+        monkeypatch.setenv("TRACER_ADMINS", "LDAP Admin=ldap_admin@example.com")
+        monkeypatch.setenv("TRACER_DISABLE_BASIC_AUTH", "true")
 
         # Configure minimal LDAP settings (required for LDAPConfig.from_env() to return non-None)
-        monkeypatch.setenv("PHOENIX_LDAP_HOST", "ldap.example.com")
-        monkeypatch.setenv("PHOENIX_LDAP_PORT", "389")
-        monkeypatch.setenv("PHOENIX_LDAP_BIND_DN", "cn=admin,dc=example,dc=com")
-        monkeypatch.setenv("PHOENIX_LDAP_BIND_PASSWORD", "secret")
-        monkeypatch.setenv("PHOENIX_LDAP_USER_SEARCH_BASE_DNS", '["ou=users,dc=example,dc=com"]')
-        monkeypatch.setenv("PHOENIX_LDAP_USER_SEARCH_FILTER", "(uid=%s)")
+        monkeypatch.setenv("TRACER_LDAP_HOST", "ldap.example.com")
+        monkeypatch.setenv("TRACER_LDAP_PORT", "389")
+        monkeypatch.setenv("TRACER_LDAP_BIND_DN", "cn=admin,dc=example,dc=com")
+        monkeypatch.setenv("TRACER_LDAP_BIND_PASSWORD", "secret")
+        monkeypatch.setenv("TRACER_LDAP_USER_SEARCH_BASE_DNS", '["ou=users,dc=example,dc=com"]')
+        monkeypatch.setenv("TRACER_LDAP_USER_SEARCH_FILTER", "(uid=%s)")
         monkeypatch.setenv(
-            "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS", '[{"group_dn": "*", "role": "MEMBER"}]'
+            "TRACER_LDAP_GROUP_ROLE_MAPPINGS", '[{"group_dn": "*", "role": "MEMBER"}]'
         )
 
         # Initialize enums and create admin
@@ -452,26 +452,26 @@ class TestEnsureStartupAdmins:
         db: DbSessionFactory,
         monkeypatch: MonkeyPatch,
     ) -> None:
-        """When PHOENIX_DISABLE_BASIC_AUTH=true and OAuth2 is configured,
+        """When TRACER_DISABLE_BASIC_AUTH=true and OAuth2 is configured,
         startup admins should be created as OAuth2 users (not LDAP)."""
         # Configure admins and disable basic auth
-        monkeypatch.setenv("PHOENIX_ADMINS", "OAuth2 Admin=oauth_admin@example.com")
-        monkeypatch.setenv("PHOENIX_DISABLE_BASIC_AUTH", "true")
+        monkeypatch.setenv("TRACER_ADMINS", "OAuth2 Admin=oauth_admin@example.com")
+        monkeypatch.setenv("TRACER_DISABLE_BASIC_AUTH", "true")
 
         # Configure OAuth2 (this takes priority over LDAP)
-        monkeypatch.setenv("PHOENIX_OAUTH2_IDP1_CLIENT_ID", "test-client-id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_IDP1_CLIENT_SECRET", "test-secret")
-        monkeypatch.setenv("PHOENIX_OAUTH2_IDP1_OIDC_CONFIG_URL", "https://example.com/.well-known")
+        monkeypatch.setenv("TRACER_OAUTH2_IDP1_CLIENT_ID", "test-client-id")
+        monkeypatch.setenv("TRACER_OAUTH2_IDP1_CLIENT_SECRET", "test-secret")
+        monkeypatch.setenv("TRACER_OAUTH2_IDP1_OIDC_CONFIG_URL", "https://example.com/.well-known")
 
         # Also configure LDAP to verify OAuth2 takes priority
-        monkeypatch.setenv("PHOENIX_LDAP_HOST", "ldap.example.com")
-        monkeypatch.setenv("PHOENIX_LDAP_PORT", "389")
-        monkeypatch.setenv("PHOENIX_LDAP_BIND_DN", "cn=admin,dc=example,dc=com")
-        monkeypatch.setenv("PHOENIX_LDAP_BIND_PASSWORD", "secret")
-        monkeypatch.setenv("PHOENIX_LDAP_USER_SEARCH_BASE_DNS", '["ou=users,dc=example,dc=com"]')
-        monkeypatch.setenv("PHOENIX_LDAP_USER_SEARCH_FILTER", "(uid=%s)")
+        monkeypatch.setenv("TRACER_LDAP_HOST", "ldap.example.com")
+        monkeypatch.setenv("TRACER_LDAP_PORT", "389")
+        monkeypatch.setenv("TRACER_LDAP_BIND_DN", "cn=admin,dc=example,dc=com")
+        monkeypatch.setenv("TRACER_LDAP_BIND_PASSWORD", "secret")
+        monkeypatch.setenv("TRACER_LDAP_USER_SEARCH_BASE_DNS", '["ou=users,dc=example,dc=com"]')
+        monkeypatch.setenv("TRACER_LDAP_USER_SEARCH_FILTER", "(uid=%s)")
         monkeypatch.setenv(
-            "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS", '[{"group_dn": "*", "role": "MEMBER"}]'
+            "TRACER_LDAP_GROUP_ROLE_MAPPINGS", '[{"group_dn": "*", "role": "MEMBER"}]'
         )
 
         # Initialize enums and create admin
@@ -545,7 +545,7 @@ class TestEnsureModelCosts:
         monkeypatch: MonkeyPatch,
         db: DbSessionFactory,
     ) -> None:
-        from phoenix.db import facilitator
+        from tracer.db import facilitator
 
         bundled = tmp_path / "bundled.json"
         _write_manifest(bundled, [_manifest_model("bundled-model")], day=1)
@@ -575,7 +575,7 @@ class TestEnsureModelCosts:
         caplog: pytest.LogCaptureFixture,
         db: DbSessionFactory,
     ) -> None:
-        from phoenix.db import facilitator
+        from tracer.db import facilitator
 
         broken = tmp_path / "broken.json"
         broken.write_text("not json")
@@ -645,8 +645,8 @@ class TestEnsureBuiltinEvaluators:
         Test that _ensure_builtin_evaluators properly syncs the in-memory
         builtin evaluator registry to the database.
         """
-        from phoenix.db.facilitator import _ensure_builtin_evaluators
-        from phoenix.server.api.evaluators import get_builtin_evaluators
+        from tracer.db.facilitator import _ensure_builtin_evaluators
+        from tracer.server.api.evaluators import get_builtin_evaluators
 
         # First ensure enums exist (required for evaluator kinds)
         await _ensure_enums(db)
@@ -704,8 +704,8 @@ class TestEnsureBuiltinEvaluators:
         db: DbSessionFactory,
     ) -> None:
         """Test that calling _ensure_builtin_evaluators multiple times is idempotent."""
-        from phoenix.db.facilitator import _ensure_builtin_evaluators
-        from phoenix.server.api.evaluators import get_builtin_evaluators
+        from tracer.db.facilitator import _ensure_builtin_evaluators
+        from tracer.server.api.evaluators import get_builtin_evaluators
 
         await _ensure_enums(db)
 
@@ -729,8 +729,8 @@ class TestEnsureUserFeedbackAnnotationConfig:
         self,
         db: DbSessionFactory,
     ) -> None:
-        from phoenix.db.facilitator import _ensure_user_feedback_annotation_config
-        from phoenix.db.types.annotation_configs import (
+        from tracer.db.facilitator import _ensure_user_feedback_annotation_config
+        from tracer.db.types.annotation_configs import (
             CategoricalAnnotationConfig,
             OptimizationDirection,
         )
@@ -756,8 +756,8 @@ class TestEnsureUserFeedbackAnnotationConfig:
         self,
         db: DbSessionFactory,
     ) -> None:
-        from phoenix.db.facilitator import _ensure_user_feedback_annotation_config
-        from phoenix.db.types.annotation_configs import (
+        from tracer.db.facilitator import _ensure_user_feedback_annotation_config
+        from tracer.db.types.annotation_configs import (
             AnnotationType,
             FreeformAnnotationConfig,
         )

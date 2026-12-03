@@ -1,13 +1,13 @@
 import { commitLocalUpdate } from "react-relay";
 
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
-import RelayEnvironment from "@phoenix/RelayEnvironment";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
+import RelayEnvironment from "@tracer/RelayEnvironment";
 
 import { createDatasetStore } from "../datasetStore";
 
 const { fetchDataset } = vi.hoisted(() => ({ fetchDataset: vi.fn() }));
 
-vi.mock("@phoenix/RelayEnvironment", async () => {
+vi.mock("@tracer/RelayEnvironment", async () => {
   const { Environment, Network, RecordSource, Store } =
     await import("relay-runtime");
   return {

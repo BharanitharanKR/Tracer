@@ -32,31 +32,31 @@ import {
   Text,
   Truncate,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   EmptyState,
   EmptyStateArea,
   EmptyStateGraphic,
-} from "@phoenix/components/core/empty";
-import { compactResizeHandleCSS } from "@phoenix/components/resize";
-import { LatencyText } from "@phoenix/components/trace/LatencyText";
-import { TokenCosts } from "@phoenix/components/trace/TokenCosts";
-import { TokenCount } from "@phoenix/components/trace/TokenCount";
-import { TraceTreeProvider } from "@phoenix/components/trace/TraceTree";
-import { TraceTreeSkeleton } from "@phoenix/components/trace/TraceTreeSkeleton";
+} from "@tracer/components/core/empty";
+import { compactResizeHandleCSS } from "@tracer/components/resize";
+import { LatencyText } from "@tracer/components/trace/LatencyText";
+import { TokenCosts } from "@tracer/components/trace/TokenCosts";
+import { TokenCount } from "@tracer/components/trace/TokenCount";
+import { TraceTreeProvider } from "@tracer/components/trace/TraceTree";
+import { TraceTreeSkeleton } from "@tracer/components/trace/TraceTreeSkeleton";
 import {
   SELECTED_SPAN_NODE_ID_PARAM,
   SELECTED_TRACE_ID_PARAM,
-} from "@phoenix/constants/searchParams";
-import { useTimeFormatters } from "@phoenix/hooks";
+} from "@tracer/constants/searchParams";
+import { useTimeFormatters } from "@tracer/hooks";
 import type {
   SessionDetailsTracesView_traces$data,
   SessionDetailsTracesView_traces$key,
-} from "@phoenix/pages/trace/__generated__/SessionDetailsTracesView_traces.graphql";
-import type { SessionDetailsTracesViewQuery } from "@phoenix/pages/trace/__generated__/SessionDetailsTracesViewQuery.graphql";
-import type { SessionDetailsTracesViewRefetchQuery } from "@phoenix/pages/trace/__generated__/SessionDetailsTracesViewRefetchQuery.graphql";
-import type { SessionDetailsTracesViewTreeQuery } from "@phoenix/pages/trace/__generated__/SessionDetailsTracesViewTreeQuery.graphql";
-import { SESSION_DETAILS_PAGE_SIZE } from "@phoenix/pages/trace/constants";
+} from "@tracer/pages/trace/__generated__/SessionDetailsTracesView_traces.graphql";
+import type { SessionDetailsTracesViewQuery } from "@tracer/pages/trace/__generated__/SessionDetailsTracesViewQuery.graphql";
+import type { SessionDetailsTracesViewRefetchQuery } from "@tracer/pages/trace/__generated__/SessionDetailsTracesViewRefetchQuery.graphql";
+import type { SessionDetailsTracesViewTreeQuery } from "@tracer/pages/trace/__generated__/SessionDetailsTracesViewTreeQuery.graphql";
+import { SESSION_DETAILS_PAGE_SIZE } from "@tracer/pages/trace/constants";
 
 import { ConnectedTraceTree } from "./ConnectedTraceTree";
 import { SpanDetails, SpanDetailsSkeleton } from "./SpanDetails";

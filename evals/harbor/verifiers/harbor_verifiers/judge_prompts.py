@@ -16,8 +16,8 @@ from typing import Any
 
 import httpx
 
-PHOENIX_EVALS_MARKER = "extract_structured_data"
-"""The schema or tool name phoenix-evals evaluators request a structured result through."""
+TRACER_EVALS_MARKER = "extract_structured_data"
+"""The schema or tool name tracer-evals evaluators request a structured result through."""
 UPSTREAMS = {"openai": "https://api.openai.com", "anthropic": "https://api.anthropic.com"}
 _HOP_HEADERS = {"host", "content-length", "connection", "accept-encoding", "transfer-encoding"}
 _MAX_PROMPT_CHARS = 12_000
@@ -37,8 +37,8 @@ class LLMCall:
         return str(self.body.get("model", ""))
 
     @property
-    def uses_phoenix_evals(self) -> bool:
-        return PHOENIX_EVALS_MARKER in json.dumps(self.body)
+    def uses_tracer_evals(self) -> bool:
+        return TRACER_EVALS_MARKER in json.dumps(self.body)
 
     @property
     def is_generation(self) -> bool:
@@ -257,7 +257,7 @@ def seen_only_ids(seen: Iterable[Any], unseen: Iterable[Any]) -> set[str]:
     return seen_ids - {i for text in _strings(list(unseen)) for i in _ID.findall(text)}
 
 
-PINNED_MODEL = os.environ.get("PHOENIX_EVALS_PINNED_MODEL", "gpt-5-nano")
+PINNED_MODEL = os.environ.get("TRACER_EVALS_PINNED_MODEL", "gpt-5-nano")
 """The only model a task's nightly API key can call, so the only one its judges may use."""
 
 RUBRIC = {
@@ -333,7 +333,7 @@ def _grade_request(
     evidence: Mapping[str, str],
     deterministic: Collection[str],
 ) -> dict[str, Any]:
-    from phoenix.evals import LLM
+    from tracer.evals import LLM
 
     from harbor_verifiers.grading import GRADER_MODEL, GRADER_PROVIDER
 
@@ -386,9 +386,9 @@ def prompt_scores(
         "models": dict(Counter(call.model for call in calls)),
     }
     if not generations:
-        return {"uses_phoenix_evals": 0.0, "prompt_quality": 0.0}, details
+        return {"uses_tracer_evals": 0.0, "prompt_quality": 0.0}, details
     scores = {
-        "uses_phoenix_evals": sum(c.uses_phoenix_evals for c in generations) / len(generations)
+        "uses_tracer_evals": sum(c.uses_tracer_evals for c in generations) / len(generations)
     }
 
     groups: dict[str, list[LLMCall]] = {}

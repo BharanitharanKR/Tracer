@@ -10,7 +10,7 @@ import {
 import { Controller, useForm } from "react-hook-form";
 import invariant from "tiny-invariant";
 
-import { authApiFetch } from "@phoenix/api/authApiFetch";
+import { authApiFetch } from "@tracer/api/authApiFetch";
 import {
   Alert,
   Button,
@@ -34,19 +34,19 @@ import {
   Text,
   TextField,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   FileDropZone,
   FileList,
   type FileWithProgress,
-} from "@phoenix/components/core/dropzone";
-import { Tab, TabList, TabPanel, Tabs } from "@phoenix/components/core/tabs";
-import { assertUnreachable } from "@phoenix/typeUtils";
-import { parseCSVFile } from "@phoenix/utils/csvUtils";
-import { getRestErrorDetail } from "@phoenix/utils/errorUtils";
-import { isGlobalIdOfType } from "@phoenix/utils/globalIdUtils";
-import { formatJSONLError, parseJSONLFile } from "@phoenix/utils/jsonlUtils";
-import { isPlainObject, safelyParseJSONString } from "@phoenix/utils/jsonUtils";
+} from "@tracer/components/core/dropzone";
+import { Tab, TabList, TabPanel, Tabs } from "@tracer/components/core/tabs";
+import { assertUnreachable } from "@tracer/typeUtils";
+import { parseCSVFile } from "@tracer/utils/csvUtils";
+import { getRestErrorDetail } from "@tracer/utils/errorUtils";
+import { isGlobalIdOfType } from "@tracer/utils/globalIdUtils";
+import { formatJSONLError, parseJSONLFile } from "@tracer/utils/jsonlUtils";
+import { isPlainObject, safelyParseJSONString } from "@tracer/utils/jsonUtils";
 
 import {
   ColumnAssigner,

@@ -5,25 +5,25 @@ import pytest
 from sqlalchemy import select
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.db.types.annotation_configs import (
+from tracer.db import models
+from tracer.db.types.annotation_configs import (
     CategoricalAnnotationValue,
     CategoricalOutputConfig,
     ContinuousOutputConfig,
     OptimizationDirection,
 )
-from phoenix.db.types.evaluators import InputMapping
-from phoenix.db.types.identifier import Identifier
-from phoenix.db.types.model_provider import ModelProvider
-from phoenix.db.types.prompts import (
+from tracer.db.types.evaluators import InputMapping
+from tracer.db.types.identifier import Identifier
+from tracer.db.types.model_provider import ModelProvider
+from tracer.db.types.prompts import (
     PromptOpenAIInvocationParameters,
     PromptOpenAIInvocationParametersContent,
     PromptStringTemplate,
     PromptTemplateFormat,
     PromptTemplateType,
 )
-from phoenix.server.api.types.Evaluator import BuiltInEvaluator, DatasetEvaluator, LLMEvaluator
-from phoenix.server.types import DbSessionFactory
+from tracer.server.api.types.Evaluator import BuiltInEvaluator, DatasetEvaluator, LLMEvaluator
+from tracer.server.types import DbSessionFactory
 from tests.unit._helpers import _user_role_id
 from tests.unit.graphql import AsyncGraphQLClient
 
@@ -777,7 +777,7 @@ class TestBuiltInEvaluatorMultiOutput:
         """Verify GraphQL outputConfigs returns a list for builtin evaluators."""
         from sqlalchemy import select
 
-        from phoenix.server.api.types.Evaluator import BuiltInEvaluator
+        from tracer.server.api.types.Evaluator import BuiltInEvaluator
 
         # Look up the Contains evaluator (categorical) from the database
         async with db() as session:
@@ -1387,7 +1387,7 @@ class TestCodeEvaluatorVersionGraphQLTraversal:
     ) -> None:
         import sqlalchemy as sa
 
-        from phoenix.server.sandbox.sync import sync_languages
+        from tracer.server.sandbox.sync import sync_languages
 
         async with db() as session:
             await sync_languages(session)

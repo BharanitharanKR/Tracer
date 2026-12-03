@@ -21,11 +21,11 @@ WORKDIR /app
 RUN chown agent:agent /app
 COPY wheels/ /wheels/
 RUN uv pip install --system --no-cache /wheels/*.whl
-COPY container_assets/ /opt/phoenix-eval/
+COPY container_assets/ /opt/tracer-eval/
 COPY --chown=agent:agent workdir/ /app/
 COPY data/ /data/
-# Root-only: the agent phase runs as `agent` and reaches the data only through Phoenix.
-RUN chmod 700 /data && chmod 600 /data/phoenix.db
+# Root-only: the agent phase runs as `agent` and reaches the data only through Tracer.
+RUN chmod 700 /data && chmod 600 /data/tracer.db
 # Harbor does not remove tests between steps of a multi-step task.
 # Ensure that an agent running in a later step cannot read the tests for previous steps.
 RUN install -d -m 700 /tests

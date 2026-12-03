@@ -3,8 +3,8 @@ import { fetchQuery, graphql, loadQuery } from "react-relay";
 import type { LoaderFunctionArgs } from "react-router";
 import { redirect, replace } from "react-router";
 
-import RelayEnvironment from "@phoenix/RelayEnvironment";
-import { appPreferencesStore } from "@phoenix/store/preferencesStore";
+import RelayEnvironment from "@tracer/RelayEnvironment";
+import { appPreferencesStore } from "@tracer/store/preferencesStore";
 
 import type { dashboardsLoaderQuery as DashboardsLoaderQuery } from "./__generated__/dashboardsLoaderQuery.graphql";
 import type { dashboardsLoaderRememberedProjectQuery } from "./__generated__/dashboardsLoaderRememberedProjectQuery.graphql";

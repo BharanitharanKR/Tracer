@@ -1,5 +1,5 @@
-import type { TokenProps } from "@phoenix/components/core/token";
-import { Token } from "@phoenix/components/core/token";
+import type { TokenProps } from "@tracer/components/core/token";
+import { Token } from "@tracer/components/core/token";
 
 import { getSpanKindColor } from "./spanKindColor";
 

@@ -4,7 +4,7 @@ Generate sitemap.xml files from docs.json.
 
 This script parses docs.json and extracts all page URLs from the navigation
 and footer sections to create a standard sitemap.xml file. The sitemap is
-written to both the repository root and docs/phoenix/ directories.
+written to both the repository root and docs/tracer/ directories.
 """
 
 import json
@@ -117,7 +117,7 @@ def generate_sitemap_xml(
     for path in urls:
         url_element = ET.SubElement(urlset, "url")
 
-        # Create the full URL - paths already include "docs/phoenix" prefix
+        # Create the full URL - paths already include "docs/tracer" prefix
         full_url = f"{base_url}/{path}"
         loc = ET.SubElement(url_element, "loc")
         loc.text = full_url
@@ -141,7 +141,7 @@ def main() -> None:
     script_dir = Path(__file__).parent
     repo_root = script_dir.parent
     docs_json_path = repo_root / "docs.json"
-    docs_phoenix_dir = repo_root / "docs" / "phoenix"
+    docs_tracer_dir = repo_root / "docs" / "tracer"
 
     # Read docs.json
     if not docs_json_path.exists():
@@ -187,7 +187,7 @@ def main() -> None:
     # Write to both locations
     output_paths = [
         repo_root / "sitemap.xml",
-        docs_phoenix_dir / "sitemap.xml",
+        docs_tracer_dir / "sitemap.xml",
     ]
 
     for output_path in output_paths:

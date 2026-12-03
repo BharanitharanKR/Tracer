@@ -2,8 +2,8 @@ import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 import type { ComponentProps, ReactNode } from "react";
 import { Group, Panel } from "react-resizable-panels";
 
-import { Button, Flex, Text, Token, View } from "@phoenix/components";
-import { TitledPanel } from "@phoenix/components/react-resizable-panels";
+import { Button, Flex, Text, Token, View } from "@tracer/components";
+import { TitledPanel } from "@tracer/components/react-resizable-panels";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

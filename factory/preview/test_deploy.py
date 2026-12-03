@@ -12,7 +12,7 @@ from settings import PreviewSettings
 def test_comparison_links_each_engine_and_reports_seed_failures() -> None:
     def result(name: str, outcome: str = "preview: seed finished") -> Any:
         return deploy.PreviewResult(
-            f"phoenix-{name}", f"https://{name}.example.com", "SUCCESS", outcome, ""
+            f"tracer-{name}", f"https://{name}.example.com", "SUCCESS", outcome, ""
         )
 
     results = [
@@ -73,7 +73,7 @@ def test_comment_omits_unselected_revisions_and_engines() -> None:
         ),
         results=[
             deploy.PreviewResult(
-                "phoenix-head-postgres",
+                "tracer-head-postgres",
                 "https://head.example.com",
                 "SUCCESS",
                 "preview: seed finished",
@@ -97,8 +97,8 @@ def test_comment_omits_unselected_revisions_and_engines() -> None:
     ("summary", "kind"),
     [
         ("Delete volume lgtm-data", "resource.delete"),
-        ("Delete service phoenix-head-sqlite", "resource.delete"),
-        ("Delete database phoenix-head-postgres-db", "variable.delete"),
+        ("Delete service tracer-head-sqlite", "resource.delete"),
+        ("Delete database tracer-head-postgres-db", "variable.delete"),
     ],
 )
 def test_plan_rejects_unrelated_destructive_changes(summary: str, kind: str) -> None:
@@ -113,11 +113,11 @@ def test_plan_allows_removing_disabled_instances_and_databases() -> None:
     changes = [
         {"summary": summary, "kind": "resource.delete", "severity": "destructive"}
         for summary in (
-            "Delete service phoenix-base-sqlite",
-            "Delete service phoenix-base-postgres",
-            "Delete database phoenix-base-postgres-db",
-            "Delete service phoenix-head-postgres",
-            "Delete database phoenix-head-postgres-db",
+            "Delete service tracer-base-sqlite",
+            "Delete service tracer-base-postgres",
+            "Delete database tracer-base-postgres-db",
+            "Delete service tracer-head-postgres",
+            "Delete database tracer-head-postgres-db",
         )
     ]
     assert deploy.allow_preview_removals(

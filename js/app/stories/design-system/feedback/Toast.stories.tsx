@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
-import { Button, Flex, Link, Text, Toast } from "@phoenix/components";
-import { ToastRegion } from "@phoenix/components/core/toast/ToastRegion";
-import type { NotificationHookParams } from "@phoenix/contexts";
-import { useToastQueue } from "@phoenix/contexts";
+import { Button, Flex, Link, Text, Toast } from "@tracer/components";
+import { ToastRegion } from "@tracer/components/core/toast/ToastRegion";
+import type { NotificationHookParams } from "@tracer/contexts";
+import { useToastQueue } from "@tracer/contexts";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 import type { NotifyHook } from "../../utils/ToastStage";

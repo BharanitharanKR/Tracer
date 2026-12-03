@@ -1,4 +1,4 @@
-import { savePromptInputSchema } from "@phoenix/agent/tools/playgroundSavePrompt/schemas";
+import { savePromptInputSchema } from "@tracer/agent/tools/playgroundSavePrompt/schemas";
 
 import type { UIOperationDescriptor } from "../types";
 import { defineUIOperation } from "../types";

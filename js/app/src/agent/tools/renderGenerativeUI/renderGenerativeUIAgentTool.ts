@@ -1,5 +1,5 @@
-import { defineTool } from "@phoenix/agent/extensions/registry/defineTool";
-import { GENERATIVE_UI_TOOL_NAME } from "@phoenix/components/agent/generativeUICatalog";
+import { defineTool } from "@tracer/agent/extensions/registry/defineTool";
+import { GENERATIVE_UI_TOOL_NAME } from "@tracer/components/agent/generativeUICatalog";
 
 import {
   getRenderGenerativeUIInvalidInputErrorText,

@@ -3,7 +3,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 import { vi } from "vitest";
 
-import { installTestMatchMedia } from "@phoenix/__tests__/installTestMatchMedia";
+import { installTestMatchMedia } from "@tracer/__tests__/installTestMatchMedia";
 
 import { SettingsPage } from "../SettingsPage";
 

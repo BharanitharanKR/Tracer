@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
 
-import type { SelectProps } from "@phoenix/components";
+import type { SelectProps } from "@tracer/components";
 import {
   Button,
   FieldError,
@@ -11,8 +11,8 @@ import {
   SelectChevronUpDownIcon,
   SelectItem,
   SelectValue,
-} from "@phoenix/components";
-import { isUserRole, normalizeUserRole, UserRole } from "@phoenix/constants";
+} from "@tracer/components";
+import { isUserRole, normalizeUserRole, UserRole } from "@tracer/constants";
 
 const UserRoles = Object.values(UserRole);
 

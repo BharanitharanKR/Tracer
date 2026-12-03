@@ -1,6 +1,6 @@
 """Builds the `support-chat` traces for `judge-trust` and the answers the verifier expects.
 
-Writes `fixture/phoenix_seed.json` and `tests/expected.json`. Run from the repository
+Writes `fixture/tracer_seed.json` and `tests/expected.json`. Run from the repository
 root:
 
     uv run python evals/harbor/datasets/eval-workflows/tasks/judge-trust/fixture/build.py
@@ -825,7 +825,7 @@ def expected_for(cases: dict[str, dict[str, Any]]) -> dict[str, Any]:
 def main() -> None:
     spec, cases = build()
     expected = expected_for(cases)
-    write_json(HERE / "phoenix_seed.json", spec)
+    write_json(HERE / "tracer_seed.json", spec)
     write_json(TASK / "tests" / "expected.json", expected)
     print(json.dumps(expected, indent=1))
     for mistake, misread in misreadings(cases).items():

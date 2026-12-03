@@ -14,9 +14,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from phoenix.client import Client
-from phoenix.client.__generated__ import v1
-from phoenix.evals.evaluators import Score
+from tracer.client import Client
+from tracer.client.__generated__ import v1
+from tracer.evals.evaluators import Score
 
 from evals.pxi.online_evals import judge
 from evals.pxi.online_evals.evaluators import EVALUATORS
@@ -343,7 +343,7 @@ async def run_evaluators(
 
 
 def _default_project() -> str | None:
-    return os.getenv("PHOENIX_PROJECT") or os.getenv("PHOENIX_PROJECT_NAME")
+    return os.getenv("TRACER_PROJECT") or os.getenv("TRACER_PROJECT_NAME")
 
 
 def _build_run_report(
@@ -415,8 +415,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default=default_project,
         required=default_project is None,
         help=(
-            "Phoenix project to evaluate (required unless PHOENIX_PROJECT or "
-            "PHOENIX_PROJECT_NAME is set)."
+            "Tracer project to evaluate (required unless TRACER_PROJECT or "
+            "TRACER_PROJECT_NAME is set)."
         ),
     )
     parser.add_argument(

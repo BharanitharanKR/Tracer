@@ -7,21 +7,21 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from phoenix.server.monty_runtime import (
+from tracer.server.monty_runtime import (
     DEFAULT_GUEST_MAX_MEMORY_BYTES,
     DEFAULT_GUEST_MAX_RECURSION_DEPTH,
     MontyBusy,
     MontyRuntime,
 )
-from phoenix.server.sandbox.monty_backend import (
+from tracer.server.sandbox.monty_backend import (
     DEFAULT_RESULT_BYTES,
     DEFAULT_STREAM_OUTPUT_BYTES,
     MontyAdapter,
     MontySandboxBackend,
     _BoundedTextSink,
 )
-from phoenix.server.sandbox.result_protocol import extract_framed_result
-from phoenix.server.sandbox.types import (
+from tracer.server.sandbox.result_protocol import extract_framed_result
+from tracer.server.sandbox.types import (
     MontyConfig,
     SandboxRuntimeContext,
     SandboxValidationUnavailable,
@@ -126,7 +126,7 @@ async def test_execute_truncates_guest_output(runtime: MontyRuntime) -> None:
 
     assert result.success
     assert result.stdout.startswith("[output truncated: 10 earlier bytes dropped]")
-    assert "===PHOENIX_RESULT_BEGIN===" in result.stdout
+    assert "===TRACER_RESULT_BEGIN===" in result.stdout
 
 
 async def test_execute_rejects_oversized_result(runtime: MontyRuntime) -> None:

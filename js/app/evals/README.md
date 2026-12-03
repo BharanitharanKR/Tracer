@@ -1,9 +1,9 @@
 # Evals
 
-Vitest suites that measure prompt quality with [Phoenix experiments](https://arize.com/docs/phoenix), kept apart from the unit tests because they call real LLMs. Run them with:
+Vitest suites that measure prompt quality with [Tracer experiments](https://arize.com/docs/phoenix), kept apart from the unit tests because they call real LLMs. Run them with:
 
 ```bash
-pnpm eval  # records experiments to PHOENIX_HOST (default http://localhost:6006)
+pnpm eval  # records experiments to TRACER_HOST (default http://localhost:6006)
 ```
 
 ## AI query (`evals/aiQuery`)
@@ -38,8 +38,8 @@ instead. A suite passes only when its gated rate (`filter_correct`, or
 `intent_captured` for the intent suite) clears the model's bar — raise
 those bars as the prompt improves.
 
-The session and trace prompt suites require a named project in the Phoenix at
-`PHOENIX_HOST` — `PHOENIX_EVAL_VOCABULARY_PROJECT` (default `"default"`) — and
+The session and trace prompt suites require a named project in the Tracer at
+`TRACER_HOST` — `TRACER_EVAL_VOCABULARY_PROJECT` (default `"default"`) — and
 use that project's runtime vocabulary, the same one the filter fields serve.
 
 The Gemma model proxies the default on-device browser model (Gemma is
@@ -47,7 +47,7 @@ Gemini Nano's open-model family, and it takes the system prompt folded
 into the first user turn, like the browser Prompt API); the flash-lite
 tiers proxy the smallest hosted provider models.
 
-When recording to a Phoenix, every AI SDK call (generations and the
+When recording to a Tracer, every AI SDK call (generations and the
 judge) is traced via `telemetry.ts` — each experiment run's trace shows
 the LLM spans under the test's task span.
 
@@ -56,7 +56,7 @@ the LLM spans under the test's task span.
 | Variable                                             | Purpose                                                                                                               |
 | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | `GOOGLE_GENERATIVE_AI_API_KEY` (or `GEMINI_API_KEY`) | Required — the suites skip without it                                                                                 |
-| `PHOENIX_HOST` / `PHOENIX_API_KEY`                   | Where runs record as experiments — defaults to http://localhost:6006; set `PHOENIX_TEST_TRACKING=false` for a dry run |
-| `PHOENIX_EVAL_VOCABULARY_PROJECT`                    | Exact-name project the session/trace suites pull filter vocabulary from — defaults to `"default"`                     |
+| `TRACER_HOST` / `TRACER_API_KEY`                   | Where runs record as experiments — defaults to http://localhost:6006; set `TRACER_TEST_TRACKING=false` for a dry run |
+| `TRACER_EVAL_VOCABULARY_PROJECT`                    | Exact-name project the session/trace suites pull filter vocabulary from — defaults to `"default"`                     |
 
 Variables are read from `js/app/.env` (shell variables win).

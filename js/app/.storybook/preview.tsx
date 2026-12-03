@@ -31,13 +31,13 @@ import {
   type ThumbnailParameters,
 } from "../stories/_meta/thumbnail";
 
-export const THEME_CHANGE_EVENT = "phoenix:system-theme-change";
+export const THEME_CHANGE_EVENT = "tracer:system-theme-change";
 
 /**
- * Phoenix design system background colors (gray-75)
+ * Tracer design system background colors (gray-75)
  * @see app/src/GlobalStyles.tsx --global-background-color-default
  */
-const PHOENIX_BACKGROUND = {
+const TRACER_BACKGROUND = {
   light: "rgb(253, 253, 253)", // light theme gray-75
   dark: "rgb(14, 14, 14)", // dark theme gray-75
 } as const;
@@ -45,17 +45,17 @@ const PHOENIX_BACKGROUND = {
 const lightDocsTheme = create({
   ...themes.light,
   base: "light",
-  appBg: PHOENIX_BACKGROUND.light,
-  appContentBg: PHOENIX_BACKGROUND.light,
-  appPreviewBg: PHOENIX_BACKGROUND.light,
+  appBg: TRACER_BACKGROUND.light,
+  appContentBg: TRACER_BACKGROUND.light,
+  appPreviewBg: TRACER_BACKGROUND.light,
 });
 
 const darkDocsTheme = create({
   ...themes.dark,
   base: "dark",
-  appBg: PHOENIX_BACKGROUND.dark,
-  appContentBg: PHOENIX_BACKGROUND.dark,
-  appPreviewBg: PHOENIX_BACKGROUND.dark,
+  appBg: TRACER_BACKGROUND.dark,
+  appContentBg: TRACER_BACKGROUND.dark,
+  appPreviewBg: TRACER_BACKGROUND.dark,
 });
 
 const darkModeQuery = "(prefers-color-scheme: dark)";
@@ -266,7 +266,7 @@ function getStoryContentStyle(
 
 function createDocsEmotionCache(theme: ProviderTheme) {
   return createCache({
-    key: `phoenix-docs-${theme}`,
+    key: `tracer-docs-${theme}`,
   });
 }
 
@@ -387,7 +387,7 @@ function useDocsThemeMode(): string {
  * `parameters.controls.disable`.
  *
  * A file whose stories are peers, with no single representative instance,
- * sets `parameters.phoenixDocs.showPrimary: false`. The page then skips the
+ * sets `parameters.tracerDocs.showPrimary: false`. The page then skips the
  * unlabeled primary canvas and lists every story under Stories, each with
  * its name as a heading.
  */
@@ -398,7 +398,7 @@ function DocsPage() {
   const { preparedMeta } = useOf("meta", ["meta"]);
   const controlsDisabled = preparedMeta.parameters.controls?.disable === true;
   const showPrimary =
-    preparedMeta.parameters.phoenixDocs?.showPrimary !== false;
+    preparedMeta.parameters.tracerDocs?.showPrimary !== false;
   return (
     <>
       <Title />
@@ -423,7 +423,7 @@ function ThemedDocsContainer(props: DocsContainerProps) {
 
   // Directly set background color on body to bypass Storybook theme caching
   useEffect(() => {
-    document.body.style.backgroundColor = PHOENIX_BACKGROUND[effectiveTheme];
+    document.body.style.backgroundColor = TRACER_BACKGROUND[effectiveTheme];
   }, [effectiveTheme]);
 
   return (
@@ -750,7 +750,7 @@ const preview: Preview = {
       if (!isBoth) {
         return (
           <div
-            data-phoenix-story-root="true"
+            data-tracer-story-root="true"
             style={{ display: "flex", minHeight: "100%", width: "100%" }}
           >
             <ThemedStory theme={resolvedThemes[0]} frame={frame}>
@@ -762,9 +762,9 @@ const preview: Preview = {
 
       return (
         <div
-          data-phoenix-story-root="true"
+          data-tracer-story-root="true"
           style={{
-            backgroundColor: PHOENIX_BACKGROUND[systemTheme],
+            backgroundColor: TRACER_BACKGROUND[systemTheme],
             display: "flex",
             flexDirection: themeLayout,
             height: "100%",

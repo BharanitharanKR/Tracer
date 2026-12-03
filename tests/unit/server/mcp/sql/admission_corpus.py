@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from phoenix.db.helpers import SupportedSQLDialectName
-from phoenix.server.mcp.sql.parse import AdmissionOutcome
+from tracer.db.helpers import SupportedSQLDialectName
+from tracer.server.mcp.sql.parse import AdmissionOutcome
 
 
 @dataclass(frozen=True)

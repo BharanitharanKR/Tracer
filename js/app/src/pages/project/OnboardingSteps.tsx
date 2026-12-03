@@ -1,18 +1,18 @@
 import { css } from "@emotion/react";
 
-import { ExternalLink, Flex, Heading, Text, View } from "@phoenix/components";
+import { ExternalLink, Flex, Heading, Text, View } from "@tracer/components";
 import {
   IsAuthenticated,
   GenerateAPIKeyButton,
-} from "@phoenix/components/auth";
-import { BashBlockWithCopy } from "@phoenix/components/code/BashBlockWithCopy";
-import { CodeWrap } from "@phoenix/components/code/CodeWrap";
-import { PackageManagerCommandBlock } from "@phoenix/components/code/PackageManagerCommandBlock";
-import { Separator } from "@phoenix/components/core/toolbar";
-import { IS_HOSTED_DEPLOYMENT } from "@phoenix/components/project/hosting";
-import { getEnvironmentVariables } from "@phoenix/components/project/integrationSnippets";
-import type { EnvVar } from "@phoenix/pages/project/integrationDefinitions";
-import type { ProgrammingLanguage } from "@phoenix/types/code";
+} from "@tracer/components/auth";
+import { BashBlockWithCopy } from "@tracer/components/code/BashBlockWithCopy";
+import { CodeWrap } from "@tracer/components/code/CodeWrap";
+import { PackageManagerCommandBlock } from "@tracer/components/code/PackageManagerCommandBlock";
+import { Separator } from "@tracer/components/core/toolbar";
+import { IS_HOSTED_DEPLOYMENT } from "@tracer/components/project/hosting";
+import { getEnvironmentVariables } from "@tracer/components/project/integrationSnippets";
+import type { EnvVar } from "@tracer/pages/project/integrationDefinitions";
+import type { ProgrammingLanguage } from "@tracer/types/code";
 
 import { ImplementationCodeBlock } from "./ImplementationCodeBlock";
 

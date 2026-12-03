@@ -1,5 +1,5 @@
-# Phoenix Examples
+# Tracer Examples
 
-A collection of examples demonstrating how to use Phoenix.
+A collection of examples demonstrating how to use Tracer.
 
-Have an interesting use-case for phoenix? Submit a PR to add it to the list!
+Have an interesting use-case for tracer? Submit a PR to add it to the list!

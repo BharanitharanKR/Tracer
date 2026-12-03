@@ -2,7 +2,7 @@
   "name": "ai-sdk-agent",
   "version": "1.0.0",
   "private": true,
-  "description": "Minimal Vercel AI SDK v7 agent traced with @arizeai/phoenix-otel",
+  "description": "Minimal Vercel AI SDK v7 agent traced with tracer-otel",
   "type": "module",
   "scripts": {
     "start": "tsx agent.ts",
@@ -11,7 +11,7 @@
   "dependencies": {
     "@ai-sdk/openai": "4.0.108",
     "@ai-sdk/otel": "^1.0.152",
-    "@arizeai/phoenix-otel": "workspace:*",
+    "tracer-otel": "workspace:*",
     "ai": "^7.0.152",
     "zod": "^4.6.7"
   },

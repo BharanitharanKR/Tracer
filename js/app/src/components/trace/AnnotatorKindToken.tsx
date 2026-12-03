@@ -1,5 +1,5 @@
-import { Token } from "@phoenix/components";
-import type { AnnotatorKind } from "@phoenix/constants";
+import { Token } from "@tracer/components";
+import type { AnnotatorKind } from "@tracer/constants";
 
 const colorByAnnotatorKind: Record<AnnotatorKind, string> = {
   HUMAN: "var(--global-color-blue-500)",

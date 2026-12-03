@@ -14,13 +14,13 @@ import { installRootHeadings } from "./sidebar/rootHeadings";
 import { installSearchDocsTitles } from "./sidebar/searchDocsTitles";
 import { installSubjectOverviews } from "./sidebar/subjectOverviews";
 
-const THEME_CHANGE_EVENT = "phoenix:system-theme-change";
+const THEME_CHANGE_EVENT = "tracer:system-theme-change";
 
 /**
- * Phoenix design system background colors (gray-75)
+ * Tracer design system background colors (gray-75)
  * @see app/src/GlobalStyles.tsx --global-background-color-default
  */
-const PHOENIX_BACKGROUND = {
+const TRACER_BACKGROUND = {
   light: "rgb(253, 253, 253)", // light theme gray-75
   dark: "rgb(14, 14, 14)", // dark theme gray-75
 } as const;
@@ -28,9 +28,9 @@ const PHOENIX_BACKGROUND = {
 /**
  * Chip colors, as `r, g, b` triples per manager theme.
  *
- * The manager runs in its own iframe and cannot read the Phoenix CSS custom
+ * The manager runs in its own iframe and cannot read the Tracer CSS custom
  * properties, which are defined in the preview, so the color is hardcoded per
- * theme, mirroring the Phoenix token it comes from.
+ * theme, mirroring the Tracer token it comes from.
  *
  * `1000` is the step with good contrast against its own theme's background
  * because the ramps invert between themes, so one triple serves as both the
@@ -67,8 +67,8 @@ const CHIP_ROLE_BY_TAG: Readonly<Record<string, ChipRole>> = {
 
 const CHIP_TAG_ORDER: readonly string[] = [usage.unused];
 
-const CHIP_STYLE_ELEMENT_ID = "phoenix-sidebar-chip-styles";
-const SIDEBAR_THEME_ATTRIBUTE = "data-phoenix-sidebar-theme";
+const CHIP_STYLE_ELEMENT_ID = "tracer-sidebar-chip-styles";
+const SIDEBAR_THEME_ATTRIBUTE = "data-tracer-sidebar-theme";
 
 /**
  * Chips are styled by class, not by inline style, so a theme change repaints
@@ -83,7 +83,7 @@ function ensureChipStyles() {
   const rules = (Object.keys(CHIP_COLORS) as ChipRole[]).flatMap((role) =>
     (["light", "dark"] as const).flatMap((mode) => [
       `
-        [${SIDEBAR_THEME_ATTRIBUTE}="${mode}"] .phoenix-chip--${role} {
+        [${SIDEBAR_THEME_ATTRIBUTE}="${mode}"] .tracer-chip--${role} {
           color: rgb(${CHIP_COLORS[role][mode]});
           background: rgba(${CHIP_COLORS[role][mode]}, 0.16);
         }`,
@@ -98,7 +98,7 @@ function ensureChipStyles() {
        */
       `
         [${SIDEBAR_THEME_ATTRIBUTE}="${mode}"]
-        .sidebar-item[data-selected="true"] .phoenix-chip--${role} {
+        .sidebar-item[data-selected="true"] .tracer-chip--${role} {
           color: ${CHIP_ON_SOLID[mode]};
           background: rgb(${CHIP_COLORS[role][mode]});
         }`,
@@ -107,13 +107,13 @@ function ensureChipStyles() {
   const style = document.createElement("style");
   style.id = CHIP_STYLE_ELEMENT_ID;
   style.textContent = `
-    .phoenix-chip-row {
+    .tracer-chip-row {
       display: flex;
       flex-wrap: wrap;
       gap: 3px;
       margin-top: 2px;
     }
-    .phoenix-chip {
+    .tracer-chip {
       border-radius: 3px;
       font-size: 9px;
       font-weight: 700;
@@ -162,13 +162,13 @@ function renderSidebarLabel(item: API_HashEntry) {
     React.createElement("span", null, item.name),
     React.createElement(
       "span",
-      { className: "phoenix-chip-row" },
+      { className: "tracer-chip-row" },
       chips.map((tag) =>
         React.createElement(
           "span",
           {
             key: tag,
-            className: `phoenix-chip phoenix-chip--${CHIP_ROLE_BY_TAG[tag]}`,
+            className: `tracer-chip tracer-chip--${CHIP_ROLE_BY_TAG[tag]}`,
           },
           tag
         )
@@ -180,13 +180,13 @@ function renderSidebarLabel(item: API_HashEntry) {
 const lightTheme = create({
   ...themes.light,
   base: "light",
-  appPreviewBg: PHOENIX_BACKGROUND.light,
+  appPreviewBg: TRACER_BACKGROUND.light,
 });
 
 const darkTheme = create({
   ...themes.dark,
   base: "dark",
-  appPreviewBg: PHOENIX_BACKGROUND.dark,
+  appPreviewBg: TRACER_BACKGROUND.dark,
 });
 
 function getThemeForScheme(scheme: string) {
@@ -288,8 +288,8 @@ function ThemeToolbar() {
   );
 }
 
-addons.register("phoenix-theme-toolbar", () => {
-  addons.add("phoenix-theme-toolbar/tool", {
+addons.register("tracer-theme-toolbar", () => {
+  addons.add("tracer-theme-toolbar/tool", {
     type: types.TOOL,
     title: "Theme",
     render: ThemeToolbar,
@@ -323,9 +323,9 @@ addons.setConfig({
   },
 });
 
-addons.register("phoenix-subject-overviews", installSubjectOverviews);
+addons.register("tracer-subject-overviews", installSubjectOverviews);
 
-addons.register("phoenix-manager-options", (api) => {
+addons.register("tracer-manager-options", (api) => {
   const mode = api.getGlobals()?.theme ?? "both";
   applySidebarTheme(mode);
   api.setOptions({
@@ -335,7 +335,7 @@ addons.register("phoenix-manager-options", (api) => {
 });
 
 // Listen for system theme changes when in "auto" mode
-addons.register("phoenix-auto-theme", (api) => {
+addons.register("tracer-auto-theme", (api) => {
   const channel = addons.getChannel();
 
   const getThemeMode = () => api.getGlobals()?.theme ?? "both";

@@ -9,11 +9,11 @@ from sqlalchemy.engine import Connection, ExecutionContext
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.dml import Update
 
-from phoenix.db import models
-from phoenix.db.helpers import PROJECT_GRADIENTS
-from phoenix.db.insertion.span import insert_span
-from phoenix.server.types import DbSessionFactory
-from phoenix.trace.schemas import Span, SpanContext, SpanEvent, SpanKind, SpanStatusCode
+from tracer.db import models
+from tracer.db.helpers import PROJECT_GRADIENTS
+from tracer.db.insertion.span import insert_span
+from tracer.server.types import DbSessionFactory
+from tracer.trace.schemas import Span, SpanContext, SpanEvent, SpanKind, SpanStatusCode
 from tests.unit._helpers import _peek_first_row, _selects_from
 
 _START_TIME = datetime(2026, 1, 1, tzinfo=timezone.utc)

@@ -1,6 +1,6 @@
-import { PythonBlock } from "@phoenix/components/code/PythonBlock";
-import { TypeScriptBlock } from "@phoenix/components/code/TypeScriptBlock";
-import type { CodeEvaluatorLanguage } from "@phoenix/types";
+import { PythonBlock } from "@tracer/components/code/PythonBlock";
+import { TypeScriptBlock } from "@tracer/components/code/TypeScriptBlock";
+import type { CodeEvaluatorLanguage } from "@tracer/types";
 
 const BASIC_SETUP = { lineNumbers: true };
 

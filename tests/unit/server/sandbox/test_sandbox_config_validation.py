@@ -5,7 +5,7 @@ from typing import Any, Mapping, Optional
 import pytest
 from pydantic import BaseModel
 
-from phoenix.server.sandbox.types import (
+from tracer.server.sandbox.types import (
     DependenciesConfig,
     E2BDeployment,
     InternetAccessConfig,
@@ -74,7 +74,7 @@ def test_nested_leaf_models_forbid_extra_fields(
 
 def _validate_deps(packages: list[str], language: str) -> DependenciesConfig:
     # Daytona chosen because its Config accepts both PYTHON and TYPESCRIPT.
-    from phoenix.server.sandbox.types import DaytonaConfig
+    from tracer.server.sandbox.types import DaytonaConfig
 
     cfg = DaytonaConfig.model_validate(
         {"language": language, "dependencies": {"packages": packages}}

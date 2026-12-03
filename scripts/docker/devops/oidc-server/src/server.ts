@@ -25,9 +25,9 @@ const __dirname = dirname(__filename);
 
 const PORT = parseInt(process.env.OIDC_PORT || "9000");
 const ISSUER = process.env.OIDC_ISSUER || `http://localhost:${PORT}`;
-const CLIENT_ID = process.env.OIDC_CLIENT_ID || "phoenix-oidc-client-id";
+const CLIENT_ID = process.env.OIDC_CLIENT_ID || "tracer-oidc-client-id";
 const CLIENT_SECRET =
-  process.env.OIDC_CLIENT_SECRET || "phoenix-oidc-client-secret-abc-123";
+  process.env.OIDC_CLIENT_SECRET || "tracer-oidc-client-secret-abc-123";
 
 const PUBLIC_BASE_URL = process.env.OIDC_PUBLIC_BASE_URL || ISSUER;
 
@@ -163,7 +163,7 @@ async function setupRoutes() {
 
   fastify.get("/health", async () => ({
     status: "ok",
-    service: "phoenix-oidc-dev",
+    service: "tracer-oidc-dev",
     timestamp: new Date().toISOString(),
     users: oidcServer.getUsers().length,
   }));
@@ -176,16 +176,16 @@ async function setupRoutes() {
       user_agent:
         request.headers["user-agent"]?.substring(0, 100) + "..." || "unknown",
       debug_request_context: {
-        likely_phoenix_client:
-          request.headers["user-agent"]?.includes("Phoenix") || false,
+        likely_tracer_client:
+          request.headers["user-agent"]?.includes("Tracer") || false,
         likely_grafana_client:
           request.headers["user-agent"]?.includes("Grafana") || false,
         request_from_localhost:
           request.ip === "127.0.0.1" || request.ip?.includes("172.18."),
         headers_count: Object.keys(request.headers).length,
       },
-      phoenix_debug_hint:
-        "Phoenix should discover PKCE support from code_challenge_methods_supported field",
+      tracer_debug_hint:
+        "Tracer should discover PKCE support from code_challenge_methods_supported field",
     };
     console.log(JSON.stringify(discoveryRequest));
 
@@ -201,7 +201,7 @@ async function setupRoutes() {
         userinfo_endpoint: discoveryDoc.userinfo_endpoint,
         jwks_uri: discoveryDoc.jwks_uri,
       },
-      debug_phoenix_integration: {
+      debug_tracer_integration: {
         pkce_auth_endpoint_available: "/pkce/auth",
         pkce_token_endpoint_available: "/pkce/token",
         supports_s256_method: true,
@@ -446,7 +446,7 @@ async function start() {
     await setupRoutes();
     await fastify.listen({ port: PORT, host: "0.0.0.0" });
 
-    Logger.logEvent("phoenix_oidc_server_started", {
+    Logger.logEvent("tracer_oidc_server_started", {
       protocol: "HTTP",
       port: PORT,
       internal_server: ISSUER,

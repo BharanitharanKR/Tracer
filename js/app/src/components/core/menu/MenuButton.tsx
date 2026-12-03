@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import type { PropsWithChildren, Ref } from "react";
 
-import { classNames } from "@phoenix/utils/classNames";
+import { classNames } from "@tracer/utils/classNames";
 
 import { Button, type ButtonProps } from "../button";
 

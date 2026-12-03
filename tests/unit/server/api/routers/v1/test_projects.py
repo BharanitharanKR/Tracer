@@ -11,19 +11,19 @@ import pytest
 from sqlalchemy import select
 from strawberry.relay import GlobalID
 
-from phoenix.config import DEFAULT_PROJECT_NAME, PLAYGROUND_PROJECT_NAME
-from phoenix.db import models
-from phoenix.db.constants import DEFAULT_PROJECT_TRACE_RETENTION_POLICY_ID
-from phoenix.db.types.evaluators import InputMapping
-from phoenix.db.types.identifier import Identifier
-from phoenix.db.types.trace_retention import (
+from tracer.config import DEFAULT_PROJECT_NAME, PLAYGROUND_PROJECT_NAME
+from tracer.db import models
+from tracer.db.constants import DEFAULT_PROJECT_TRACE_RETENTION_POLICY_ID
+from tracer.db.types.evaluators import InputMapping
+from tracer.db.types.identifier import Identifier
+from tracer.db.types.trace_retention import (
     MaxCountRule,
     TraceRetentionCronExpression,
     TraceRetentionRule,
 )
-from phoenix.server.api.types.node import from_global_id_with_expected_type
-from phoenix.server.api.types.Project import Project
-from phoenix.server.types import DbSessionFactory
+from tracer.server.api.types.node import from_global_id_with_expected_type
+from tracer.server.api.types.Project import Project
+from tracer.server.types import DbSessionFactory
 
 
 class TestProjects:

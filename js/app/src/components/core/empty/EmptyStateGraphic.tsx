@@ -3,7 +3,7 @@ import type { SerializedStyles } from "@emotion/react";
 import { useId } from "react";
 import type { ReactNode } from "react";
 
-import { Icon, Icons } from "@phoenix/components/core/icon";
+import { Icon, Icons } from "@tracer/components/core/icon";
 
 /**
  * The decorative "stacked cards" graphic shown above an {@link EmptyState}.
@@ -25,7 +25,7 @@ interface EmptyStateGraphicSpec {
   /** Which encoded composition (and thus icon size) to render. */
   size: EmptyStateGraphicSize;
   /**
-   * The icon for the focal card. Typically a Phoenix `<Icon>` element — it
+   * The icon for the focal card. Typically a Tracer `<Icon>` element — it
    * inherits the graphic's icon color and is sized to fit the slot.
    */
   icon: ReactNode;
@@ -36,7 +36,7 @@ interface EmptyStateGraphicSpec {
  * Each entry pins both the icon and the size, so a given surface looks the same
  * everywhere it appears and the noun→icon mapping cannot drift.
  *
- * To add a surface, add an entry here — see the phoenix-design skill
+ * To add a surface, add an entry here — see the tracer-design skill
  * (`rules/empty-states.md`). `genericAdd` is the fallback for surfaces that do
  * not (yet) warrant their own entry. The `satisfies` checks every value against
  * {@link EmptyStateGraphicSpec} while keeping the keys as literals, so

@@ -2,9 +2,9 @@ import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 import { useState } from "react";
 
-import { Alert, Button, View } from "@phoenix/components";
-import type { DSLFilterValidationFailureReason } from "@phoenix/components/filter";
-import { TableSkeleton } from "@phoenix/components/table";
+import { Alert, Button, View } from "@tracer/components";
+import type { DSLFilterValidationFailureReason } from "@tracer/components/filter";
+import { TableSkeleton } from "@tracer/components/table";
 
 const pendingDSLFilterCSS = css`
   display: flex;

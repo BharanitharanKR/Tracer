@@ -1,5 +1,5 @@
-import { parseListDatasetExamplesInput } from "@phoenix/agent/tools/datasetExamples";
-import { parseListDatasetsInput } from "@phoenix/agent/tools/listDatasets";
+import { parseListDatasetExamplesInput } from "@tracer/agent/tools/datasetExamples";
+import { parseListDatasetsInput } from "@tracer/agent/tools/listDatasets";
 
 import type { ToolInvocationPart } from "./toolPartTypes";
 

@@ -3,9 +3,9 @@ from unittest.mock import Mock
 
 import pytest
 
-from phoenix.server import trace_filters
-from phoenix.server.api.exceptions import BadRequest
-from phoenix.server.trace_filters import (
+from tracer.server import trace_filters
+from tracer.server.api.exceptions import BadRequest
+from tracer.server.trace_filters import (
     TraceFilterConditionError,
     compile_trace_filter,
     get_filtered_trace_rowids_subquery,
@@ -97,7 +97,7 @@ def test_index_error_from_the_compiler_reads_as_an_invalid_condition(
     def raise_index_error(*args: object, **kwargs: object) -> None:
         raise IndexError("list index out of range")
 
-    monkeypatch.setattr("phoenix.trace.dsl.filter._validate_semantics", raise_index_error)
+    monkeypatch.setattr("tracer.trace.dsl.filter._validate_semantics", raise_index_error)
     with pytest.raises(TraceFilterConditionError) as exc_info:
         compile_trace_filter("name == 'x'")
     assert isinstance(exc_info.value, BadRequest)

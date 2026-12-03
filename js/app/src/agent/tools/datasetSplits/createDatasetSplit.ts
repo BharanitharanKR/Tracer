@@ -1,8 +1,8 @@
 import { commitMutation, graphql } from "react-relay";
 
-import { emitAgentDataChange } from "@phoenix/agent/shared/agentDataChanges";
-import type { DatasetWriteApplyResult } from "@phoenix/agent/shared/pendingDatasetWrite";
-import RelayEnvironment from "@phoenix/RelayEnvironment";
+import { emitAgentDataChange } from "@tracer/agent/shared/agentDataChanges";
+import type { DatasetWriteApplyResult } from "@tracer/agent/shared/pendingDatasetWrite";
+import RelayEnvironment from "@tracer/RelayEnvironment";
 
 import type { createDatasetSplitToolMutation } from "./__generated__/createDatasetSplitToolMutation.graphql";
 import type { createDatasetSplitToolWithExamplesMutation } from "./__generated__/createDatasetSplitToolWithExamplesMutation.graphql";

@@ -13,14 +13,14 @@ from openinference.semconv.trace import SpanAttributes
 from opentelemetry.proto.common.v1.common_pb2 import AnyValue, ArrayValue, KeyValue
 from pytest import approx
 
-from phoenix.trace.otel import (
+from tracer.trace.otel import (
     _decode_identifier,
     _encode_identifier,
     coerce_otlp_span_attributes,
     decode_otlp_span,
     encode_span_to_otlp,
 )
-from phoenix.trace.schemas import (
+from tracer.trace.schemas import (
     EXCEPTION_ESCAPED,
     EXCEPTION_MESSAGE,
     EXCEPTION_STACKTRACE,
@@ -508,7 +508,7 @@ def test_coerce_otlp_span_attributes() -> None:
 
 def test_decode_otlp_span_synthesizes_oi_attrs_from_gen_ai() -> None:
     """A span emitted with only OTel ``gen_ai.*`` semconv attrs should decode to a
-    Phoenix Span whose attributes carry the equivalent OpenInference keys."""
+    Tracer Span whose attributes carry the equivalent OpenInference keys."""
     input_messages = json.dumps([{"role": "user", "parts": [{"type": "text", "content": "Hello"}]}])
     output_messages = json.dumps(
         [

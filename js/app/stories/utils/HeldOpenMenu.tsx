@@ -14,7 +14,7 @@ import {
 } from "react-aria-components";
 import { useMenuTriggerState } from "react-stately";
 
-import { Menu, MenuContainer, MenuTrigger } from "@phoenix/components";
+import { Menu, MenuContainer, MenuTrigger } from "@tracer/components";
 
 import { HeldOpenCell } from "./HeldOpenCell";
 

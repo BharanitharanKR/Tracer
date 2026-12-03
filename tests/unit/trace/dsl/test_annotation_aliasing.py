@@ -13,12 +13,12 @@ from uuid import UUID
 import pytest
 from sqlalchemy import select
 
-import phoenix.trace.dsl.filter
-from phoenix.db import models
-from phoenix.server.types import DbSessionFactory
-from phoenix.trace.dsl.filter import SpanFilter
-from phoenix.trace.dsl.session_filter import SessionFilter
-from phoenix.trace.dsl.trace_filter import TraceFilter
+import tracer.trace.dsl.filter
+from tracer.db import models
+from tracer.server.types import DbSessionFactory
+from tracer.trace.dsl.filter import SpanFilter
+from tracer.trace.dsl.session_filter import SessionFilter
+from tracer.trace.dsl.trace_filter import TraceFilter
 from tests.unit._helpers import _add_project, _add_span, _add_trace
 
 _NIL = "00000000000000000000000000000000"
@@ -41,7 +41,7 @@ _GRAINS = [
 
 def _compile(grain: Grain, condition: str) -> Any:
     with patch.object(
-        phoenix.trace.dsl.filter,
+        tracer.trace.dsl.filter,
         "uuid4",
         return_value=UUID(hex=_NIL),
     ):

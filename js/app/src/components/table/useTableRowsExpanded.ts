@@ -1,4 +1,4 @@
-import { usePreferencesContext } from "@phoenix/contexts";
+import { usePreferencesContext } from "@tracer/contexts";
 
 /**
  * The row-height preference the tracing and experiments tables share, with the

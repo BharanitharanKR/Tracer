@@ -3,8 +3,8 @@ import math
 import pytest
 import strawberry
 
-from phoenix.metrics.retrieval_metrics import RetrievalMetrics
-from phoenix.server.api.types.DocumentEvaluationSummary import DocumentEvaluationSummary
+from tracer.metrics.retrieval_metrics import RetrievalMetrics
+from tracer.server.api.types.DocumentEvaluationSummary import DocumentEvaluationSummary
 
 
 @pytest.mark.parametrize(

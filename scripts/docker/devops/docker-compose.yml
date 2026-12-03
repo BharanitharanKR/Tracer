@@ -32,7 +32,7 @@ services:
           memory: 256M
           cpus: "0.5"
 
-  phoenix:
+  tracer:
     build:
       dockerfile: scripts/docker/devops/Dockerfile
       context: ../../..
@@ -48,50 +48,50 @@ services:
       smtp-dev:
         condition: service_started
     environment:
-      - PHOENIX_SQL_DATABASE_URL=postgresql://postgres:postgres@db:5433/postgres
-      - PHOENIX_ENABLE_PROMETHEUS=true
-      - PHOENIX_LOG_LEVEL=DEBUG
-      - PHOENIX_HOST_ROOT_PATH=/phoenix
-      - PHOENIX_ROOT_URL=http://localhost:18273/phoenix
+      - TRACER_SQL_DATABASE_URL=postgresql://postgres:postgres@db:5433/postgres
+      - TRACER_ENABLE_PROMETHEUS=true
+      - TRACER_LOG_LEVEL=DEBUG
+      - TRACER_HOST_ROOT_PATH=/tracer
+      - TRACER_ROOT_URL=http://localhost:18273/tracer
       - PYTHONDONTWRITEBYTECODE=1
       - PYTHONUNBUFFERED=1
       # OIDC Authentication
-      - PHOENIX_ENABLE_AUTH=true
-      - PHOENIX_DISABLE_BASIC_AUTH=true
-      - PHOENIX_SECRET=phoenix-secret-abc-123-for-development-only-not-secure
-      - PHOENIX_ADMIN_SECRET=phoenix-admin-secret-abc-123-for-development-only-not-secure
-      - PHOENIX_ADMINS=TestUser=testuser@arize.com
-      - PHOENIX_OAUTH2_DEV_CLIENT_ID=phoenix-oidc-client-id
-      - PHOENIX_OAUTH2_DEV_CLIENT_SECRET=phoenix-oidc-client-secret-abc-123
-      - PHOENIX_OAUTH2_DEV_OIDC_CONFIG_URL=http://localhost:18273/oidc/.well-known/openid-configuration
-      - PHOENIX_OAUTH2_DEV_DISPLAY_NAME=OIDC
-      - PHOENIX_OAUTH2_DEV_ALLOW_SIGN_UP=false
-      - PHOENIX_OAUTH2_DEV_AUTO_LOGIN=true
+      - TRACER_ENABLE_AUTH=true
+      - TRACER_DISABLE_BASIC_AUTH=true
+      - TRACER_SECRET=tracer-secret-abc-123-for-development-only-not-secure
+      - TRACER_ADMIN_SECRET=tracer-admin-secret-abc-123-for-development-only-not-secure
+      - TRACER_ADMINS=TestUser=testuser@arize.com
+      - TRACER_OAUTH2_DEV_CLIENT_ID=tracer-oidc-client-id
+      - TRACER_OAUTH2_DEV_CLIENT_SECRET=tracer-oidc-client-secret-abc-123
+      - TRACER_OAUTH2_DEV_OIDC_CONFIG_URL=http://localhost:18273/oidc/.well-known/openid-configuration
+      - TRACER_OAUTH2_DEV_DISPLAY_NAME=OIDC
+      - TRACER_OAUTH2_DEV_ALLOW_SIGN_UP=false
+      - TRACER_OAUTH2_DEV_AUTO_LOGIN=true
       # SMTP Configuration
-      - PHOENIX_SMTP_HOSTNAME=localhost
-      - PHOENIX_SMTP_PORT=1025
-      - PHOENIX_SMTP_USERNAME=dev
-      - PHOENIX_SMTP_PASSWORD=dev
-      - PHOENIX_SMTP_MAIL_FROM=noreply@phoenix.dev
-      - PHOENIX_SMTP_VALIDATE_CERTS=false
+      - TRACER_SMTP_HOSTNAME=localhost
+      - TRACER_SMTP_PORT=1025
+      - TRACER_SMTP_USERNAME=dev
+      - TRACER_SMTP_PASSWORD=dev
+      - TRACER_SMTP_MAIL_FROM=noreply@phoenix.dev
+      - TRACER_SMTP_VALIDATE_CERTS=false
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.phoenix-redirect.rule=Host(`localhost`) && Path(`/phoenix`)"
-      - "traefik.http.routers.phoenix-redirect.middlewares=phoenix-redirect-middleware"
-      - "traefik.http.routers.phoenix-redirect.service=phoenix"
-      - "traefik.http.middlewares.phoenix-redirect-middleware.redirectregex.regex=^/phoenix$$"
-      - "traefik.http.middlewares.phoenix-redirect-middleware.redirectregex.replacement=/phoenix/"
-      - "traefik.http.routers.phoenix.rule=Host(`localhost`) && PathPrefix(`/phoenix/`)"
-      - "traefik.http.services.phoenix.loadbalancer.server.port=6006"
-      - "traefik.http.middlewares.phoenix-stripprefix.stripprefix.prefixes=/phoenix"
-      - "traefik.http.routers.phoenix.middlewares=phoenix-stripprefix"
+      - "traefik.http.routers.tracer-redirect.rule=Host(`localhost`) && Path(`/tracer`)"
+      - "traefik.http.routers.tracer-redirect.middlewares=tracer-redirect-middleware"
+      - "traefik.http.routers.tracer-redirect.service=tracer"
+      - "traefik.http.middlewares.tracer-redirect-middleware.redirectregex.regex=^/tracer$$"
+      - "traefik.http.middlewares.tracer-redirect-middleware.redirectregex.replacement=/tracer/"
+      - "traefik.http.routers.tracer.rule=Host(`localhost`) && PathPrefix(`/tracer/`)"
+      - "traefik.http.services.tracer.loadbalancer.server.port=6006"
+      - "traefik.http.middlewares.tracer-stripprefix.stripprefix.prefixes=/tracer"
+      - "traefik.http.routers.tracer.middlewares=tracer-stripprefix"
       # OAuth discovery lives at the host root: RFC 8414/9728 path-inserted
       # well-knowns put the segment between host and path, so MCP clients probe
-      # /.well-known/... outside /phoenix. Forward them unmodified (no strip);
-      # Phoenix registers the matching aliases under PHOENIX_HOST_ROOT_PATH.
-      - "traefik.http.routers.phoenix-wellknown.rule=Host(`localhost`) && PathPrefix(`/.well-known/`)"
-      - "traefik.http.routers.phoenix-wellknown.service=phoenix"
-      - "service.name=phoenix"
+      # /.well-known/... outside /tracer. Forward them unmodified (no strip);
+      # Tracer registers the matching aliases under TRACER_HOST_ROOT_PATH.
+      - "traefik.http.routers.tracer-wellknown.rule=Host(`localhost`) && PathPrefix(`/.well-known/`)"
+      - "traefik.http.routers.tracer-wellknown.service=tracer"
+      - "service.name=tracer"
       - "service.type=application"
       - "monitoring.priority=high"
       - "network.simulation=false"
@@ -147,8 +147,8 @@ services:
       - OIDC_ISSUER=http://localhost:18273/oidc
       - OIDC_PUBLIC_BASE_URL=http://localhost:18273/oidc
       - OIDC_AUTH_ENDPOINT=http://localhost:18273/oidc/auth
-      - OIDC_CLIENT_ID=phoenix-oidc-client-id
-      - OIDC_CLIENT_SECRET=phoenix-oidc-client-secret-abc-123
+      - OIDC_CLIENT_ID=tracer-oidc-client-id
+      - OIDC_CLIENT_SECRET=tracer-oidc-client-secret-abc-123
       - OIDC_CLIENT_AUTH_METHOD=oidc
       # Database connection
       - DB_HOST=db
@@ -229,15 +229,15 @@ services:
     expose:
       - "5173"
     volumes:
-      - ../../../js/app:/phoenix/js/app:cached
-      - /phoenix/js/app/node_modules
-      - /phoenix/js/app/.vite-config
+      - ../../../js/app:/tracer/js/app:cached
+      - /tracer/js/app/node_modules
+      - /tracer/js/app/.vite-config
     environment:
       - NODE_ENV=development
       - VITE_HMR_CLIENT_PORT=18273
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.vite-dev.rule=Host(`localhost`) && PathPrefix(`/phoenix/vite`)"
+      - "traefik.http.routers.vite-dev.rule=Host(`localhost`) && PathPrefix(`/tracer/vite`)"
       - "traefik.http.routers.vite-dev.priority=100"
       - "traefik.http.services.vite-dev.loadbalancer.server.port=5173"
       - "service.name=vite-dev"
@@ -306,7 +306,7 @@ services:
       - GF_AUTH_GENERIC_OAUTH_EMAIL_ATTRIBUTE_PATH=email
       # Groups and role mappings
       - GF_AUTH_GENERIC_OAUTH_GROUPS_ATTRIBUTE_PATH=groups
-      - GF_AUTH_GENERIC_OAUTH_ALLOWED_GROUPS=phoenix-admins
+      - GF_AUTH_GENERIC_OAUTH_ALLOWED_GROUPS=tracer-admins
       - GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_PATH=role
       - GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_STRICT=true
       - GF_AUTH_GENERIC_OAUTH_ALLOW_ASSIGN_GRAFANA_ADMIN=true

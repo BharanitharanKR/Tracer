@@ -13,7 +13,7 @@ from evals.harbor.scripts.fixture_inputs import (
 
 def create_task(task: Path) -> Path:
     task.mkdir(parents=True)
-    (task / "task.toml").write_text('[metadata]\nfixture = "phoenix-seed"\n')
+    (task / "task.toml").write_text('[metadata]\nfixture = "tracer-seed"\n')
     environment = task / "environment"
     for name in check_job_staged.STAGED:
         output = environment / name.replace("*", "test")
@@ -30,7 +30,7 @@ def test_preflight_rejects_stale_environment_without_seed(
     job.write_text(yaml.safe_dump({"tasks": [{"path": str(task)}]}))
     monkeypatch.setattr("sys.argv", ["check_job_staged.py", str(job)])
     assert check_job_staged.main() == 1
-    assert "phoenix_seed.json" in capsys.readouterr().err
+    assert "tracer_seed.json" in capsys.readouterr().err
 
 
 def test_preflight_rejects_empty_selection(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -74,15 +74,15 @@ def test_failed_restage_blocks_preflight_and_preserves_old_database(
 
     task = create_task(tmp_path / "task")
     (task / "fixture").mkdir()
-    seed = task / "fixture/phoenix_seed.json"
+    seed = task / "fixture/tracer_seed.json"
     seed.write_text("{}")
-    database = task / "environment/data/phoenix.db"
+    database = task / "environment/data/tracer.db"
     database.write_bytes(b"old database")
     context = tmp_path / "context"
     context.mkdir()
     monkeypatch.setattr(staging, "build_context", lambda: context)
-    monkeypatch.setattr(staging, "hash_phoenix_sources", lambda: "source")
-    monkeypatch.setattr(check_job_staged, "hash_phoenix_sources", lambda: "source")
+    monkeypatch.setattr(staging, "hash_tracer_sources", lambda: "source")
+    monkeypatch.setattr(check_job_staged, "hash_tracer_sources", lambda: "source")
     key = compute_environment_key(task, compute_fixture_key(task, "source"))
     (task / "environment" / STAGE_STATUS).write_text(key)
     job = tmp_path / "job.yaml"
@@ -107,7 +107,7 @@ def test_reseed_preserves_generations_and_other_datasets(
     from evals.harbor.scripts import stage_harbor_environments as staging
 
     script = tmp_path / "fixture.sh"
-    script.write_text('#!/bin/bash\nprintf fixture > "$1/phoenix.db"\n')
+    script.write_text('#!/bin/bash\nprintf fixture > "$1/tracer.db"\n')
     monkeypatch.setattr(staging, "HERE", tmp_path)
     monkeypatch.setattr(staging, "list_fixture_inputs", lambda task: [script])
     first = staging.prepare_fixture(tmp_path, "selected", reseed=False)
@@ -119,16 +119,16 @@ def test_reseed_preserves_generations_and_other_datasets(
     assert staging.prepare_fixture(tmp_path, "selected", reseed=False).resolve() == regenerated
 
 
-def test_fixture_cache_tracks_seed_seeder_and_phoenix_source(
+def test_fixture_cache_tracks_seed_seeder_and_tracer_source(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     from evals.harbor.scripts import fixture_inputs
 
     task = create_task(tmp_path / "task")
-    seed = task / "fixture/phoenix_seed.json"
+    seed = task / "fixture/tracer_seed.json"
     seed.parent.mkdir()
     seed.write_text("{}")
-    seeder = tmp_path / "environments/fixtures/seed_phoenix.py"
+    seeder = tmp_path / "environments/fixtures/seed_tracer.py"
     seeder.parent.mkdir(parents=True)
     seeder.write_text("version one")
     monkeypatch.setattr(fixture_inputs, "HERE", tmp_path)
@@ -150,17 +150,17 @@ def test_staging_prepares_only_job_selection_and_preserves_previous_environment(
     unselected = create_task(tmp_path / "dataset/unselected")
     for task in [selected, unselected]:
         (task / "fixture").mkdir()
-        (task / "fixture/phoenix_seed.json").write_text("{}")
-        (task / "environment/data/phoenix.db").write_bytes(b"previous database")
+        (task / "fixture/tracer_seed.json").write_text("{}")
+        (task / "environment/data/tracer.db").write_bytes(b"previous database")
     script = tmp_path / "fixture.sh"
-    script.write_text('#!/bin/bash\nprintf new > "$1/phoenix.db"\n')
+    script.write_text('#!/bin/bash\nprintf new > "$1/tracer.db"\n')
     context = tmp_path / "context"
     context.mkdir()
     (context / "Dockerfile").write_text("FROM example\n")
     monkeypatch.setattr(staging, "HERE", tmp_path)
     monkeypatch.setattr(staging, "build_context", lambda: context)
     monkeypatch.setattr(staging, "list_fixture_inputs", lambda task: [script])
-    monkeypatch.setattr(staging, "hash_phoenix_sources", lambda: "source")
+    monkeypatch.setattr(staging, "hash_tracer_sources", lambda: "source")
     monkeypatch.setenv("HARBOR_CLI", "0")
     monkeypatch.setenv("HARBOR_CLIENT_VERSION", "released")
     monkeypatch.delenv("HARBOR_TASKS_DIR", raising=False)
@@ -174,15 +174,15 @@ def test_staging_prepares_only_job_selection_and_preserves_previous_environment(
     )
     monkeypatch.setattr("sys.argv", ["stage_harbor_environments.py", str(job)])
     assert staging.main() == 0
-    assert (selected / "environment/data/phoenix.db").read_bytes() == b"new"
+    assert (selected / "environment/data/tracer.db").read_bytes() == b"new"
     previous = list(
         (tmp_path / ".cache/task-environments").glob(
-            "previous-selected-*/environment/data/phoenix.db"
+            "previous-selected-*/environment/data/tracer.db"
         )
     )
     assert len(previous) == 1
     assert previous[0].read_bytes() == b"previous database"
-    assert (unselected / "environment/data/phoenix.db").read_bytes() == b"previous database"
+    assert (unselected / "environment/data/tracer.db").read_bytes() == b"previous database"
     assert not (unselected / "environment" / STAGE_STATUS).exists()
 
 
@@ -192,16 +192,16 @@ def test_missing_seed_fails_before_build_and_invalidates_old_environment(
     from evals.harbor.scripts import stage_harbor_environments as staging
 
     task = create_task(tmp_path / "task")
-    (task / "environment/data/phoenix.db").write_bytes(b"previous database")
+    (task / "environment/data/tracer.db").write_bytes(b"previous database")
 
     def unexpected_build() -> Path:
         pytest.fail("Missing inputs must fail before building wheels")
 
     monkeypatch.setattr(staging, "build_context", unexpected_build)
-    with pytest.raises(ValueError, match="phoenix_seed.json is missing"):
+    with pytest.raises(ValueError, match="tracer_seed.json is missing"):
         staging.prepare_tasks([task], reseed=False)
     assert (task / "environment" / STAGE_STATUS).read_text() == "incomplete"
-    assert (task / "environment/data/phoenix.db").read_bytes() == b"previous database"
+    assert (task / "environment/data/tracer.db").read_bytes() == b"previous database"
 
 
 def test_unavailable_fixture_does_not_replace_cached_generation(
@@ -212,7 +212,7 @@ def test_unavailable_fixture_does_not_replace_cached_generation(
     from evals.harbor.scripts import stage_harbor_environments as staging
 
     script = tmp_path / "fixture.sh"
-    script.write_text('#!/bin/bash\nprintf fixture > "$1/phoenix.db"\n')
+    script.write_text('#!/bin/bash\nprintf fixture > "$1/tracer.db"\n')
     monkeypatch.setattr(staging, "HERE", tmp_path)
     monkeypatch.setattr(staging, "list_fixture_inputs", lambda task: [script])
     original = staging.prepare_fixture(tmp_path, "selected", reseed=False)
@@ -252,13 +252,13 @@ def test_job_selection_rejects_remote_datasets_instead_of_staging_part_of_job(
 def test_preflight_rejects_changed_workdir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     task = create_task(tmp_path / "task")
     (task / "fixture").mkdir()
-    (task / "fixture/phoenix_seed.json").write_text("{}")
+    (task / "fixture/tracer_seed.json").write_text("{}")
     (task / "environment" / STAGE_STATUS).write_text(
         compute_environment_key(task, compute_fixture_key(task, "source"))
     )
     job = tmp_path / "job.yaml"
     job.write_text(yaml.safe_dump({"tasks": [{"path": str(task)}]}))
-    monkeypatch.setattr(check_job_staged, "hash_phoenix_sources", lambda: "source")
+    monkeypatch.setattr(check_job_staged, "hash_tracer_sources", lambda: "source")
     monkeypatch.setattr("sys.argv", ["check_job_staged.py", str(job)])
     assert check_job_staged.main() == 0
     (task / "workdir").mkdir()

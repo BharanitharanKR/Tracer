@@ -13,7 +13,7 @@ export function parsePatchExperimentInput(
   return patchExperimentInputSchema.safeParse(input).data ?? null;
 }
 
-// Context (tool call, session, output callback) assembled by Phoenix, not the model.
+// Context (tool call, session, output callback) assembled by Tracer, not the model.
 export function parsePatchExperimentActionContext(
   input: unknown
 ): PatchExperimentActionContext | null {

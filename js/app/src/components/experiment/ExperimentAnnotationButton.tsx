@@ -2,9 +2,9 @@ import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 import { Pressable } from "react-aria-components";
 
-import { Flex } from "@phoenix/components";
-import type { Annotation } from "@phoenix/components/annotation";
-import { AnnotationNameAndValue } from "@phoenix/components/annotation";
+import { Flex } from "@tracer/components";
+import type { Annotation } from "@tracer/components/annotation";
+import { AnnotationNameAndValue } from "@tracer/components/annotation";
 
 /**
  * A button that appears like a list item but that is still interactive

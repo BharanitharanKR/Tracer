@@ -1,8 +1,8 @@
 import type { Ref } from "react";
 import { Checkbox as AriaCheckbox } from "react-aria-components";
 
-import { checkboxCSS } from "@phoenix/components/core/checkbox/styles";
-import type { CheckboxProps } from "@phoenix/components/core/checkbox/types";
+import { checkboxCSS } from "@tracer/components/core/checkbox/styles";
+import type { CheckboxProps } from "@tracer/components/core/checkbox/types";
 
 function Checkbox({
   ref,

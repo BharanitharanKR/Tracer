@@ -9,10 +9,10 @@ from alembic.config import Config
 from sqlalchemy import Column, Connection, MetaData, Table, insert
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from phoenix.db.migrations.data_migration_scripts.populate_project_sessions import (
+from tracer.db.migrations.data_migration_scripts.populate_project_sessions import (
     populate_project_sessions,
 )
-from phoenix.db.models import JSON_
+from tracer.db.models import JSON_
 
 from . import _down, _run_async, _up, _version_num
 

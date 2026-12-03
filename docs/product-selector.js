@@ -23,8 +23,8 @@
 
     const label = document.createElement("a");
     label.className = "page-context-dropdown__label";
-    label.href = "/docs/phoenix";
-    label.textContent = "Arize Phoenix";
+    label.href = "/docs/tracer";
+    label.textContent = "Tracer";
 
     const trigger = document.createElement("button");
     trigger.type = "button";
@@ -53,7 +53,7 @@
     menu.setAttribute("aria-label", "Choose documentation");
 
     [
-      ["Arize Phoenix", "/docs/phoenix"],
+      ["Tracer", "/docs/tracer"],
       ["Arize AX", "https://arize.com/docs/ax"],
     ].forEach(([text, href]) => {
       const link = document.createElement("a");
@@ -61,7 +61,7 @@
       link.href = href;
       link.textContent = text;
       link.setAttribute("role", "menuitem");
-      if (text === "Arize Phoenix") link.dataset.selected = "true";
+      if (text === "Tracer") link.dataset.selected = "true";
       menu.append(link);
     });
 

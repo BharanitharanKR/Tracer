@@ -5,7 +5,7 @@ import {
   Icons,
   Tooltip,
   TooltipTrigger,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 /**
  * Toggles how much of a row a table shows: a single clipped line each, so the

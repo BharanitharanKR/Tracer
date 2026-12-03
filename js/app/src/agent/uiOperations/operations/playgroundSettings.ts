@@ -1,8 +1,8 @@
-import { setAppendedMessagesPathInputSchema } from "@phoenix/agent/tools/playgroundAppendedMessagesPath/schemas";
-import { setPlaygroundExperimentRecordingInputSchema } from "@phoenix/agent/tools/playgroundExperimentRecording/schemas";
-import { setPlaygroundRepetitionsInputSchema } from "@phoenix/agent/tools/playgroundRepetitions/schemas";
-import { setTemplateVariablesPathInputSchema } from "@phoenix/agent/tools/playgroundTemplateVariablesPath/schemas";
-import { setVariableValuesInputSchema } from "@phoenix/agent/tools/playgroundVariableValues/schemas";
+import { setAppendedMessagesPathInputSchema } from "@tracer/agent/tools/playgroundAppendedMessagesPath/schemas";
+import { setPlaygroundExperimentRecordingInputSchema } from "@tracer/agent/tools/playgroundExperimentRecording/schemas";
+import { setPlaygroundRepetitionsInputSchema } from "@tracer/agent/tools/playgroundRepetitions/schemas";
+import { setTemplateVariablesPathInputSchema } from "@tracer/agent/tools/playgroundTemplateVariablesPath/schemas";
+import { setVariableValuesInputSchema } from "@tracer/agent/tools/playgroundVariableValues/schemas";
 
 import type { UIOperationDescriptor } from "../types";
 import { defineUIOperation } from "../types";

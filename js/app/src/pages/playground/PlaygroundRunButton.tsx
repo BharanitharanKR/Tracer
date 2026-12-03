@@ -7,9 +7,9 @@ import {
   Icons,
   Keyboard,
   VisuallyHidden,
-} from "@phoenix/components";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
-import { useModifierKey } from "@phoenix/hooks/useModifierKey";
+} from "@tracer/components";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
+import { useModifierKey } from "@tracer/hooks/useModifierKey";
 
 import { useCancelPlaygroundRun } from "./useCancelPlaygroundRun";
 

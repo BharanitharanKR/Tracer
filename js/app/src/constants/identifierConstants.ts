@@ -11,7 +11,7 @@ export const ALLOWED_IDENTIFIER_CHARACTERS_PATTERN = /^[_a-z0-9-]*$/;
 export const LEADING_AND_TRAILING_ALPHANUMERIC_CHARACTERS_PATTERN =
   /^([a-z0-9](.*[a-z0-9])?)?$/;
 
-/** Canonical help text for every user-editable Phoenix identifier field. */
+/** Canonical help text for every user-editable Tracer identifier field. */
 export const IDENTIFIER_DESCRIPTION =
   "Lowercase letters, digits, dashes, and underscores. Must start and end with a letter or digit.";
 

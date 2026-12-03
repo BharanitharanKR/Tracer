@@ -7,9 +7,9 @@ from typing import Any
 import pytest
 from sqlalchemy import Select, func, insert, select
 
-from phoenix.db import models
-from phoenix.server.types import DbSessionFactory
-from phoenix.trace.dsl.filter import SpanFilter, SpanFilterError
+from tracer.db import models
+from tracer.server.types import DbSessionFactory
+from tracer.trace.dsl.filter import SpanFilter, SpanFilterError
 
 _TS = datetime.fromisoformat("2021-01-01T00:00:00.000+00:00")
 
@@ -511,7 +511,7 @@ def test_a_cost_typo_falls_back_to_an_attribute_path(condition: str) -> None:
 def test_cost_names_no_longer_read_the_attribute_of_the_same_name(name: str) -> None:
     from ast import unparse
 
-    from phoenix.trace.dsl.filter import SPAN_BINDINGS
+    from tracer.trace.dsl.filter import SPAN_BINDINGS
 
     assert name in SPAN_BINDINGS.binding_names or name in SPAN_BINDINGS.iterables
     if name != "cost_details":
@@ -523,7 +523,7 @@ def test_cost_names_no_longer_read_the_attribute_of_the_same_name(name: str) -> 
 def test_token_names_are_not_claimed(name: str) -> None:
     from ast import unparse
 
-    from phoenix.trace.dsl.filter import SPAN_BINDINGS
+    from tracer.trace.dsl.filter import SPAN_BINDINGS
 
     assert name not in SPAN_BINDINGS.binding_names
     assert name not in SPAN_BINDINGS.iterables
@@ -533,14 +533,14 @@ def test_token_names_are_not_claimed(name: str) -> None:
 def test_projection_does_not_resolve_cost_names() -> None:
     from ast import unparse
 
-    from phoenix.trace.dsl.filter import Projector
+    from tracer.trace.dsl.filter import Projector
 
     rendered = unparse(Projector("total_cost").translated)
     assert "attributes[['total_cost']]" in rendered
 
 
 def test_cost_members_have_one_declared_type_on_both_sides() -> None:
-    from phoenix.trace.dsl.filter import _SPAN_COST_SCALARS, _get_named_filter_value_type
+    from tracer.trace.dsl.filter import _SPAN_COST_SCALARS, _get_named_filter_value_type
 
     for member in _SPAN_COST_SCALARS:
         assert _get_named_filter_value_type(member) == "number"

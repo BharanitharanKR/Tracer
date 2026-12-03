@@ -1,8 +1,8 @@
-import { SegmentedControl, SegmentedControlItem } from "@phoenix/components";
-import type { SizingProps } from "@phoenix/components/core/types";
-import { TemplateFormats } from "@phoenix/components/templateEditor/constants";
-import { isTemplateFormat } from "@phoenix/components/templateEditor/types";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
+import { SegmentedControl, SegmentedControlItem } from "@tracer/components";
+import type { SizingProps } from "@tracer/components/core/types";
+import { TemplateFormats } from "@tracer/components/templateEditor/constants";
+import { isTemplateFormat } from "@tracer/components/templateEditor/types";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
 
 export type TemplateFormatRadioGroupProps = SizingProps & {
   /**

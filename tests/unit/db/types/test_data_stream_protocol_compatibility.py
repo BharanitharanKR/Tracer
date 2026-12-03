@@ -8,8 +8,8 @@ from pydantic.json_schema import JsonSchemaMode
 from pydantic_ai.ui.vercel_ai import _models as upstream_models
 from pydantic_ai.ui.vercel_ai import request_types as upstream_request_types
 
-from phoenix.db.types.data_stream_protocol import _models as vendored_models
-from phoenix.db.types.data_stream_protocol import request_types as vendored_request_types
+from tracer.db.types.data_stream_protocol import _models as vendored_models
+from tracer.db.types.data_stream_protocol import request_types as vendored_request_types
 
 _LOCAL_FIELD_ADDITIONS: dict[str, frozenset[str]] = {
     "ToolInputStreamingPart": frozenset({"raw_input"}),
@@ -19,7 +19,7 @@ _LOCAL_FIELD_ADDITIONS: dict[str, frozenset[str]] = {
     "DynamicToolOutputAvailablePart": frozenset({"result_provider_metadata"}),
     "DynamicToolOutputErrorPart": frozenset({"result_provider_metadata"}),
 }
-"""Fields Phoenix adds to the vendored parts because pydantic-ai lags AI SDK v7.
+"""Fields Tracer adds to the vendored parts because pydantic-ai lags AI SDK v7.
 
 These are stripped before comparing against upstream so the rest of the vendored
 source is still held to exact equality. Delete an entry once upstream carries the
@@ -32,7 +32,7 @@ def _source_ast(module: ModuleType) -> ast.Module:
 
 
 def _strip_local_additions(tree: ast.Module) -> ast.Module:
-    """Remove Phoenix's added field declarations from a vendored module's AST."""
+    """Remove Tracer's added field declarations from a vendored module's AST."""
     stripped: dict[str, set[str]] = {}
     for node in ast.walk(tree):
         if not isinstance(node, ast.ClassDef):
@@ -57,7 +57,7 @@ def _strip_local_additions(tree: ast.Module) -> ast.Module:
 
 
 def _strip_local_properties(schema: dict[str, Any], module: ModuleType) -> dict[str, Any]:
-    """Remove the JSON Schema properties for Phoenix's added fields."""
+    """Remove the JSON Schema properties for Tracer's added fields."""
     for class_name, fields in _LOCAL_FIELD_ADDITIONS.items():
         properties = schema["$defs"][class_name]["properties"]
         for field in fields:

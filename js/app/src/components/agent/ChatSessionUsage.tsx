@@ -3,8 +3,8 @@ import { useMemo } from "react";
 import {
   getAssistantMessageMetadata,
   type AgentUIMessage,
-} from "@phoenix/agent/chat/types";
-import { ChatTokenUsage } from "@phoenix/components/ai/token-usage";
+} from "@tracer/agent/chat/types";
+import { ChatTokenUsage } from "@tracer/components/ai/token-usage";
 
 type ChatSessionUsageProps = {
   /** The session's current transcript; usage comes from the latest assistant turn. */

@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 
-import { Flex, Icon, Icons, Text, View } from "@phoenix/components";
-import { EmptyState, EmptyStateGraphic } from "@phoenix/components/core/empty";
-import { useTimeFormatters } from "@phoenix/hooks/useTimeFormatters";
+import { Flex, Icon, Icons, Text, View } from "@tracer/components";
+import { EmptyState, EmptyStateGraphic } from "@tracer/components/core/empty";
+import { useTimeFormatters } from "@tracer/hooks/useTimeFormatters";
 
 import { DeleteAPIKeyButton } from "./DeleteAPIKeyButton";
 

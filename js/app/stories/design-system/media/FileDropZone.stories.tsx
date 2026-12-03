@@ -14,8 +14,8 @@ import {
   Flex,
   View,
   Text,
-} from "@phoenix/components";
-import { DropOverlay, DropZone } from "@phoenix/components/core/dropzone";
+} from "@tracer/components";
+import { DropOverlay, DropZone } from "@tracer/components/core/dropzone";
 
 const fileChipCSS = css`
   display: inline-flex;

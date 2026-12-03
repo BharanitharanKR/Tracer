@@ -1,18 +1,18 @@
 import { graphql, useFragment, useMutation } from "react-relay";
 
-import { MessageCopyAction } from "@phoenix/components/ai/message/MessageCopyAction";
+import { MessageCopyAction } from "@tracer/components/ai/message/MessageCopyAction";
 import {
   FeedbackActionToolbar,
   type FeedbackValue,
-} from "@phoenix/components/feedback";
+} from "@tracer/components/feedback";
 import {
   getUserFeedbackIdentifier,
   getUserFeedbackScore,
-} from "@phoenix/constants";
-import { useViewer } from "@phoenix/contexts";
-import type { TraceActionToolbar_trace$key } from "@phoenix/pages/trace/__generated__/TraceActionToolbar_trace.graphql";
-import type { TraceActionToolbarCreateAnnotationMutation } from "@phoenix/pages/trace/__generated__/TraceActionToolbarCreateAnnotationMutation.graphql";
-import type { TraceActionToolbarDeleteAnnotationMutation } from "@phoenix/pages/trace/__generated__/TraceActionToolbarDeleteAnnotationMutation.graphql";
+} from "@tracer/constants";
+import { useViewer } from "@tracer/contexts";
+import type { TraceActionToolbar_trace$key } from "@tracer/pages/trace/__generated__/TraceActionToolbar_trace.graphql";
+import type { TraceActionToolbarCreateAnnotationMutation } from "@tracer/pages/trace/__generated__/TraceActionToolbarCreateAnnotationMutation.graphql";
+import type { TraceActionToolbarDeleteAnnotationMutation } from "@tracer/pages/trace/__generated__/TraceActionToolbarDeleteAnnotationMutation.graphql";
 
 function getFeedbackValue(
   label: string | null | undefined

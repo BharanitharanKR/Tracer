@@ -1,7 +1,7 @@
 """Reference semantics for the session filter DSL, as executable Python.
 
 `matches` evaluates a filter condition directly over the in-memory fixture sessions defined
-here, independently of the SQLAlchemy translation in `phoenix.trace.dsl.session_filter`. The
+here, independently of the SQLAlchemy translation in `tracer.trace.dsl.session_filter`. The
 differential suite in `test_session_filter.py` seeds the same fixtures into the database and
 asserts the compiled row set equals this module's selection.
 

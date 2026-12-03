@@ -3,7 +3,7 @@ export function getAgnoCodePython({
 }: {
   projectName: string;
 }): string {
-  return `from phoenix.otel import register
+  return `from tracer.otel import register
 
 tracer_provider = register(
   project_name="${projectName}",

@@ -4,13 +4,13 @@ import type {
   ApprovalSource,
   EvaluatorSubmitResult,
   EvaluatorSubmitToolOutput,
-} from "@phoenix/agent/tools/approval";
-import type { OutputConfigDraft } from "@phoenix/agent/tools/codeEvaluatorDraft";
-import type { TemplateFormat } from "@phoenix/components/templateEditor/types";
+} from "@tracer/agent/tools/approval";
+import type { OutputConfigDraft } from "@tracer/agent/tools/codeEvaluatorDraft";
+import type { TemplateFormat } from "@tracer/components/templateEditor/types";
 import type {
   EvaluatorInputMapping,
   EvaluatorMappingSource,
-} from "@phoenix/types";
+} from "@tracer/types";
 
 export type {
   ApprovalSource,
@@ -18,7 +18,7 @@ export type {
   EvaluatorSubmitToolOutput,
 };
 
-import type { UIOperationResultEmitter } from "@phoenix/agent/uiOperations/types";
+import type { UIOperationResultEmitter } from "@tracer/agent/uiOperations/types";
 
 import type {
   editLlmEvaluatorDraftInputSchema,

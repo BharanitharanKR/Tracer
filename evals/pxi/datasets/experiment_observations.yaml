@@ -62,7 +62,7 @@ examples:
             ui.playground.run(input: {}): Promise<UIResult>;
 
             /**
-             * Read the output from the currently mounted playground's latest run. The result includes each matching instance's raw output, run status, errors, tool calls, and traceId when the run produced a Phoenix trace. Use this after `playground.run` finishes so you can inspect the model response and analyze the trace.
+             * Read the output from the currently mounted playground's latest run. The result includes each matching instance's raw output, run status, errors, tool calls, and traceId when the run produced a Tracer trace. Use this after `playground.run` finishes so you can inspect the model response and analyze the trace.
              * kind: read; available on the current page.
              */
             ui.playground.run.readOutput(input: { instanceId?: number; repetitionNumber?: number }): Promise<UIResult<{ status: "not_started" | "running" | "partial" | "finished"; instances: unknown[]; message: string }>>;
@@ -92,7 +92,7 @@ examples:
             ui.playground.prompt.save(input: { instanceId?: number; promptId?: string; name?: string; description: string; tags?: string[] }): Promise<UIResult>;
 
             /**
-             * Switch the selected model for one mounted playground instance. This tool applies immediately, like the playground model menu. If there is exactly one playground instance, `instanceId` may be omitted. If there are multiple comparison instances, pass the numeric `instanceId` from the playground context. Take `target` verbatim from a `playground.model.list` result (`builtinModels[].target` or `customProviderModels[].target`): {type: 'builtin', provider, modelName} for Phoenix built-in providers, {type: 'custom', customProviderId, modelName} for a configured custom provider.
+             * Switch the selected model for one mounted playground instance. This tool applies immediately, like the playground model menu. If there is exactly one playground instance, `instanceId` may be omitted. If there are multiple comparison instances, pass the numeric `instanceId` from the playground context. Take `target` verbatim from a `playground.model.list` result (`builtinModels[].target` or `customProviderModels[].target`): {type: 'builtin', provider, modelName} for Tracer built-in providers, {type: 'custom', customProviderId, modelName} for a configured custom provider.
              * kind: write; available on the current page.
              */
             ui.playground.model.set(input: { instanceId?: number; target: unknown }): Promise<UIResult>;
@@ -210,14 +210,14 @@ examples:
             - id: r1
               name: bash
               args:
-                summary: Read the requested Phoenix data.
+                summary: Read the requested Tracer data.
                 command: >-
-                  phoenix-gql 'query { node(id: "RXhwZXJpbWVudDoxMA==") { ... on Experiment { metadata averageRunLatencyMs } } }'
+                  tracer-gql 'query { node(id: "RXhwZXJpbWVudDoxMA==") { ... on Experiment { metadata averageRunLatencyMs } } }'
         - role: tool
           tool_call_id: r1
           name: bash
           content:
-            command: 'phoenix-gql ''query { node(id: "RXhwZXJpbWVudDoxMA==") { ... on Experiment { metadata averageRunLatencyMs } } }'''
+            command: 'tracer-gql ''query { node(id: "RXhwZXJpbWVudDoxMA==") { ... on Experiment { metadata averageRunLatencyMs } } }'''
             stdout: '{"data":{"node":{"metadata":{},"averageRunLatencyMs":2840}}}'
             stderr: ''
             exitCode: 0
@@ -274,14 +274,14 @@ examples:
             - id: r1
               name: bash
               args:
-                summary: Read the requested Phoenix data.
+                summary: Read the requested Tracer data.
                 command: >-
-                  phoenix-gql 'query { node(id: "RXhwZXJpbWVudDoyMA==") { ... on Experiment { metadata } } }'
+                  tracer-gql 'query { node(id: "RXhwZXJpbWVudDoyMA==") { ... on Experiment { metadata } } }'
         - role: tool
           tool_call_id: r1
           name: bash
           content:
-            command: 'phoenix-gql ''query { node(id: "RXhwZXJpbWVudDoyMA==") { ... on Experiment { metadata } } }'''
+            command: 'tracer-gql ''query { node(id: "RXhwZXJpbWVudDoyMA==") { ... on Experiment { metadata } } }'''
             stdout: |-
               {"data":{"node":{"metadata":{"hypothesis":"tighter system prompt reduces hedging","changed_variable":"system_prompt","baseline_experiment_id":"RXhwZXJpbWVudDox"}}}}
             stderr: ''

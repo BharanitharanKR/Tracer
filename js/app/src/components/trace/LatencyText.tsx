@@ -1,10 +1,10 @@
 import { css } from "@emotion/react";
 import { useMemo } from "react";
 
-import type { TextProps } from "@phoenix/components";
-import { Flex, Icon, Icons, Text } from "@phoenix/components";
-import type { TextColorValue } from "@phoenix/components/core/types/style";
-import { latencyMsFormatter } from "@phoenix/utils/numberFormatUtils";
+import type { TextProps } from "@tracer/components";
+import { Flex, Icon, Icons, Text } from "@tracer/components";
+import type { TextColorValue } from "@tracer/components/core/types/style";
+import { latencyMsFormatter } from "@tracer/utils/numberFormatUtils";
 /**
  * The thresholds for the latency text color.
  * The numbers are in milliseconds.

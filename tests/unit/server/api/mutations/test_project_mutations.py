@@ -3,8 +3,8 @@ from secrets import token_hex
 
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.types import DbSessionFactory
 
 from ....graphql import AsyncGraphQLClient
 

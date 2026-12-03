@@ -3,68 +3,68 @@ import type { Meta, StoryObj } from "@storybook/react";
 import type { ReactNode } from "react";
 import { useState } from "react";
 
-import type { PendingDatasetWrite } from "@phoenix/agent/shared/pendingDatasetWrite";
+import type { PendingDatasetWrite } from "@tracer/agent/shared/pendingDatasetWrite";
 import {
   CREATE_ANNOTATION_CONFIG_TOOL_NAME,
   UPDATE_ANNOTATION_CONFIG_TOOL_NAME,
   type PendingAnnotationConfigWrite,
-} from "@phoenix/agent/tools/annotationConfig";
+} from "@tracer/agent/tools/annotationConfig";
 import {
   BATCH_SPAN_ANNOTATE_TOOL_NAME,
   type PendingBatchSpanAnnotate,
-} from "@phoenix/agent/tools/batchSpanAnnotate";
-import { CREATE_DATASET_TOOL_NAME } from "@phoenix/agent/tools/createDataset";
+} from "@tracer/agent/tools/batchSpanAnnotate";
+import { CREATE_DATASET_TOOL_NAME } from "@tracer/agent/tools/createDataset";
 import {
   DELETE_DATASET_TOOL_NAME,
   PATCH_DATASET_TOOL_NAME,
-} from "@phoenix/agent/tools/datasetEdit";
+} from "@tracer/agent/tools/datasetEdit";
 import {
   ADD_DATASET_EXAMPLES_TOOL_NAME,
   DELETE_DATASET_EXAMPLES_TOOL_NAME,
   PATCH_DATASET_EXAMPLES_TOOL_NAME,
-} from "@phoenix/agent/tools/datasetExamples";
+} from "@tracer/agent/tools/datasetExamples";
 import {
   CREATE_DATASET_LABEL_TOOL_NAME,
   DELETE_DATASET_LABELS_TOOL_NAME,
   SET_DATASET_LABELS_TOOL_NAME,
-} from "@phoenix/agent/tools/datasetLabels";
+} from "@tracer/agent/tools/datasetLabels";
 import {
   CREATE_DATASET_SPLIT_TOOL_NAME,
   DELETE_DATASET_SPLITS_TOOL_NAME,
   PATCH_DATASET_SPLIT_TOOL_NAME,
   SET_DATASET_EXAMPLE_SPLITS_TOOL_NAME,
-} from "@phoenix/agent/tools/datasetSplits";
+} from "@tracer/agent/tools/datasetSplits";
 import {
   DOCS_FILESYSTEM_QUERY_TOOL_NAME,
   DOCS_SEARCH_TOOL_NAME,
-} from "@phoenix/agent/tools/docs";
+} from "@tracer/agent/tools/docs";
 import {
   PATCH_EXPERIMENT_TOOL_NAME,
   type PendingPatchExperiment,
-} from "@phoenix/agent/tools/patchExperiment";
-import { ADD_SPANS_TO_DATASET_TOOL_NAME } from "@phoenix/agent/tools/spansToDataset";
+} from "@tracer/agent/tools/patchExperiment";
+import { ADD_SPANS_TO_DATASET_TOOL_NAME } from "@tracer/agent/tools/spansToDataset";
 import {
   renderUIOperationCatalog,
   searchUIOperations,
-} from "@phoenix/agent/uiOperations/catalog";
+} from "@tracer/agent/uiOperations/catalog";
 import {
   EXECUTE_BROWSER_ACTION_TOOL_NAME,
   SCRIPT_REJECTED_OUTPUT,
-} from "@phoenix/agent/uiOperations/executeBrowserActionTool";
-import { playgroundPromptOperations } from "@phoenix/agent/uiOperations/operations/playgroundPrompt";
-import { SEARCH_BROWSER_ACTIONS_TOOL_NAME } from "@phoenix/agent/uiOperations/searchBrowserActionsTool";
-import { Flex, Text } from "@phoenix/components";
+} from "@tracer/agent/uiOperations/executeBrowserActionTool";
+import { playgroundPromptOperations } from "@tracer/agent/uiOperations/operations/playgroundPrompt";
+import { SEARCH_BROWSER_ACTIONS_TOOL_NAME } from "@tracer/agent/uiOperations/searchBrowserActionsTool";
+import { Flex, Text } from "@tracer/components";
 import {
   ElicitationDraftProvider,
   type PendingElicitationDraft,
-} from "@phoenix/components/agent/ElicitationDraftContext";
+} from "@tracer/components/agent/ElicitationDraftContext";
 import {
   ToolPart,
   type ToolPartType,
-} from "@phoenix/components/agent/ToolPart";
-import { AgentChatRuntimeProvider } from "@phoenix/contexts/AgentChatRuntimeContext";
-import { AgentContext } from "@phoenix/contexts/AgentContext";
-import { createAgentStore } from "@phoenix/store/agentStore";
+} from "@tracer/components/agent/ToolPart";
+import { AgentChatRuntimeProvider } from "@tracer/contexts/AgentChatRuntimeContext";
+import { AgentContext } from "@tracer/contexts/AgentContext";
+import { createAgentStore } from "@tracer/store/agentStore";
 
 const containerCSS = css`
   max-width: 780px;
@@ -188,7 +188,7 @@ const bashErrorPart = makePart({
   toolName: "bash",
   state: "output-error",
   input: { command: "npm run build" },
-  errorText: "Process exited with code 1: Module not found: @phoenix/missing",
+  errorText: "Process exited with code 1: Module not found: @tracer/missing",
 });
 
 const bashRunningPart = makePart({
@@ -208,19 +208,19 @@ const bashMultilineCommandPart = makePart({
   state: "output-available",
   input: {
     command: `docker run -d \\
-  --name phoenix-db \\
-  -e POSTGRES_USER=phoenix \\
+  --name tracer-db \\
+  -e POSTGRES_USER=tracer \\
   -e POSTGRES_PASSWORD=secret \\
-  -e POSTGRES_DB=phoenix \\
+  -e POSTGRES_DB=tracer \\
   -p 5432:5432 \\
   postgres:15`,
   },
   output: {
     command: `docker run -d \\
-  --name phoenix-db \\
-  -e POSTGRES_USER=phoenix \\
+  --name tracer-db \\
+  -e POSTGRES_USER=tracer \\
   -e POSTGRES_PASSWORD=secret \\
-  -e POSTGRES_DB=phoenix \\
+  -e POSTGRES_DB=tracer \\
   -p 5432:5432 \\
   postgres:15`,
     stdout: "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6",
@@ -247,7 +247,7 @@ const editPart = makePart({
   input: {
     file: "/workspace/src/App.tsx",
     old_string: 'const title = "Hello"',
-    new_string: 'const title = "Hello, Phoenix"',
+    new_string: 'const title = "Hello, Tracer"',
   },
   output: "Edit applied successfully",
 });
@@ -513,7 +513,7 @@ const docsFileSystemQueryPart = makePart({
   state: "output-available",
   input: { command: "head -80 /docs/tracing/quickstart.mdx" },
   output:
-    "# Getting Started with Tracing\n\nPhoenix tracing helps you understand your LLM application's behavior...\n\n## Installation\n\n```bash\npip install arize-phoenix\n```\n\n## Quick Start\n\nImport and initialize the tracer:\n\n```python\nimport phoenix as px\npx.launch_app()\n```",
+    "# Getting Started with Tracing\n\nTracer tracing helps you understand your LLM application's behavior...\n\n## Installation\n\n```bash\npip install tracer\n```\n\n## Quick Start\n\nImport and initialize the tracer:\n\n```python\nimport tracer as px\npx.launch_app()\n```",
 });
 
 const docsFileSystemQueryRunningPart = makePart({
@@ -525,15 +525,15 @@ const docsFileSystemQueryRunningPart = makePart({
 const loadSkillRunningPart = makePart({
   toolName: "load_skill",
   state: "input-available",
-  input: { skill_name: "phoenix-frontend" },
+  input: { skill_name: "tracer-frontend" },
 });
 
 const loadSkillCompletedPart = makePart({
   toolName: "load_skill",
   state: "output-available",
-  input: { skill_name: "phoenix-frontend" },
+  input: { skill_name: "tracer-frontend" },
   output:
-    "# Phoenix Frontend Development Guide\n\nThis skill provides guidance for working with the Phoenix frontend codebase...\n\n## Key Concepts\n\n- Components live in `src/components`\n- Use Emotion for styling\n- Follow the design system tokens",
+    "# Tracer Frontend Development Guide\n\nThis skill provides guidance for working with the Tracer frontend codebase...\n\n## Key Concepts\n\n- Components live in `src/components`\n- Use Emotion for styling\n- Follow the design system tokens",
 });
 
 const loadSkillErrorPart = makePart({
@@ -544,7 +544,7 @@ const loadSkillErrorPart = makePart({
 });
 
 const loadSkillReferenceInput = {
-  skill_name: "phoenix-graphql",
+  skill_name: "tracer-graphql",
   reference_name: "project-spans-traces.md",
 };
 
@@ -1253,7 +1253,7 @@ export const DatasetWrites: Story = {
 };
 
 /**
- * The other writes to Phoenix records that pause for approval: annotation
+ * The other writes to Tracer records that pause for approval: annotation
  * configs, span annotations and experiment metadata. Each has its own
  * approval body.
  */

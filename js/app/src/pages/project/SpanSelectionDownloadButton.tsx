@@ -5,11 +5,11 @@ import {
   Icons,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   SpanDownloadDialog,
   type SpanDownloadDialogProps,
-} from "@phoenix/components/trace/SpanDownloadDialog";
+} from "@tracer/components/trace/SpanDownloadDialog";
 
 type SpanSelectionDownloadButtonProps = SpanDownloadDialogProps;
 

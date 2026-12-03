@@ -14,10 +14,10 @@ import sqlalchemy as sa
 from alembic.config import Config
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from phoenix.db import models
-from phoenix.db.types.identifier import Identifier
-from phoenix.db.types.model_provider import ModelProvider
-from phoenix.db.types.prompts import (
+from tracer.db import models
+from tracer.db.types.identifier import Identifier
+from tracer.db.types.model_provider import ModelProvider
+from tracer.db.types.prompts import (
     PromptChatTemplate,
     PromptOpenAIInvocationParameters,
     PromptOpenAIInvocationParametersContent,

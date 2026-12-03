@@ -11,9 +11,9 @@ import pytest
 
 pytest.importorskip("wasmtime", reason="wasmtime optional extra not installed")
 
-from phoenix.server.sandbox import SecretsContext  # noqa: E402
-from phoenix.server.sandbox.types import ExecutionResult  # noqa: E402
-from phoenix.server.sandbox.wasm_backend import (  # noqa: E402
+from tracer.server.sandbox import SecretsContext  # noqa: E402
+from tracer.server.sandbox.types import ExecutionResult  # noqa: E402
+from tracer.server.sandbox.wasm_backend import (  # noqa: E402
     WASMAdapter,
     WASMBackend,
     WASMBinaryProbe,
@@ -52,17 +52,17 @@ class TestWASMBackendExecute:
         backend = WASMBackend()
 
         with patch(
-            "phoenix.server.sandbox._download.ensure_wasm_binary",
+            "tracer.server.sandbox._download.ensure_wasm_binary",
             return_value=fake_path,
         ):
             with patch(
-                "phoenix.server.sandbox.wasm_backend._run_wasm",
+                "tracer.server.sandbox.wasm_backend._run_wasm",
                 return_value=expected,
             ) as mock_run:
                 result = await backend.execute("print('hello')", session_key="k")
 
         assert result is expected
-        from phoenix.server.sandbox.wasm_backend import _DEFAULT_TIMEOUT_SECONDS
+        from tracer.server.sandbox.wasm_backend import _DEFAULT_TIMEOUT_SECONDS
 
         mock_run.assert_called_once_with(fake_path, "print('hello')", _DEFAULT_TIMEOUT_SECONDS)
 
@@ -84,7 +84,7 @@ class TestWASMAdapter:
         assert get_args(WASMAdapter.config_model.model_fields["language"].annotation) == ("PYTHON",)
 
     def test_build_backend_returns_wasm_backend(self) -> None:
-        from phoenix.server.sandbox.types import NoCredentials, WASMConfig, WASMDeployment
+        from tracer.server.sandbox.types import NoCredentials, WASMConfig, WASMDeployment
 
         adapter = WASMAdapter()
         backend = adapter.build_backend(
@@ -97,7 +97,7 @@ class TestWASMAdapter:
 
 class TestEngineCaching:
     def test_get_engine_and_module_caches_by_path(self) -> None:
-        from phoenix.server.sandbox.wasm_backend import _MODULE_CACHE, _get_engine_and_module
+        from tracer.server.sandbox.wasm_backend import _MODULE_CACHE, _get_engine_and_module
 
         fake_path = Path("/fake/test-cache.wasm")
         cache_key = str(fake_path)
@@ -114,7 +114,7 @@ class TestEngineCaching:
         _MODULE_CACHE.pop(cache_key, None)
 
     def test_different_paths_get_different_caches(self) -> None:
-        from phoenix.server.sandbox.wasm_backend import _MODULE_CACHE, _get_engine_and_module
+        from tracer.server.sandbox.wasm_backend import _MODULE_CACHE, _get_engine_and_module
 
         path_a = Path("/fake/a.wasm")
         path_b = Path("/fake/b.wasm")
@@ -182,7 +182,7 @@ class TestRunWasmStdoutCapture:
         fake_store = MagicMock()
 
         with patch(
-            "phoenix.server.sandbox.wasm_backend._get_engine_and_module",
+            "tracer.server.sandbox.wasm_backend._get_engine_and_module",
             return_value=(MagicMock(), MagicMock()),
         ):
             with patch("wasmtime.WasiConfig", _CapturingWasiConfig):
@@ -245,7 +245,7 @@ class TestRunWasmStdoutCapture:
         fake_store = MagicMock()
 
         with patch(
-            "phoenix.server.sandbox.wasm_backend._get_engine_and_module",
+            "tracer.server.sandbox.wasm_backend._get_engine_and_module",
             return_value=(MagicMock(), MagicMock()),
         ):
             with patch("wasmtime.WasiConfig", _CapturingWasiConfig):
@@ -312,7 +312,7 @@ class TestRunWasmStdoutCapture:
         fake_store = MagicMock()
 
         with patch(
-            "phoenix.server.sandbox.wasm_backend._get_engine_and_module",
+            "tracer.server.sandbox.wasm_backend._get_engine_and_module",
             return_value=(MagicMock(), MagicMock()),
         ):
             with patch("wasmtime.WasiConfig", _CapturingWasiConfig):
@@ -391,11 +391,11 @@ class TestEpochTicker:
         mock_instance.exports.return_value = mock_exports
 
         with patch(
-            "phoenix.server.sandbox.wasm_backend._get_engine_and_module",
+            "tracer.server.sandbox.wasm_backend._get_engine_and_module",
             return_value=(engine, module),
         ):
             with patch(
-                "phoenix.server.sandbox.wasm_backend._engine_epoch_ticker",
+                "tracer.server.sandbox.wasm_backend._engine_epoch_ticker",
                 _fake_ticker,
             ):
                 with patch("wasmtime.WasiConfig", _CapturingWasiConfig):
@@ -437,10 +437,10 @@ class TestEpochTicker:
                 raise RuntimeError("wasm trap: interrupt")
 
         with patch(
-            "phoenix.server.sandbox.wasm_backend._get_engine_and_module",
+            "tracer.server.sandbox.wasm_backend._get_engine_and_module",
             return_value=(MagicMock(), MagicMock()),
         ):
-            with patch("phoenix.server.sandbox.wasm_backend.time.monotonic", monotonic_stub):
+            with patch("tracer.server.sandbox.wasm_backend.time.monotonic", monotonic_stub):
                 with patch.object(wasmtime, "WasiConfig", return_value=MagicMock()):
                     with patch.object(wasmtime, "Store", return_value=MagicMock()):
                         with patch.object(wasmtime, "Linker", _Linker):
@@ -466,7 +466,7 @@ class TestTempFileCleanup:
         mock_linker = MagicMock()
         mock_linker.instantiate.side_effect = RuntimeError("instantiate failed")
         with patch(
-            "phoenix.server.sandbox.wasm_backend._get_engine_and_module",
+            "tracer.server.sandbox.wasm_backend._get_engine_and_module",
             return_value=(MagicMock(), MagicMock()),
         ):
             with patch("tempfile.NamedTemporaryFile", return_value=_NamedTempFile()):
@@ -485,7 +485,7 @@ class TestTempFileCleanup:
         mock_linker = MagicMock()
         mock_linker.instantiate.side_effect = RuntimeError("stop before real instantiate")
         with patch(
-            "phoenix.server.sandbox.wasm_backend._get_engine_and_module",
+            "tracer.server.sandbox.wasm_backend._get_engine_and_module",
             return_value=(MagicMock(), MagicMock()),
         ):
             with patch.object(wasmtime, "WasiConfig", return_value=mock_wasi):
@@ -498,9 +498,9 @@ class TestTempFileCleanup:
 
 class TestWASMAdapterProbeBinary:
     def test_probe_returns_available_when_resolver_returns_path(self) -> None:
-        fake_path = Path("/opt/phoenix/wasm/python-3.12.0.wasm")
+        fake_path = Path("/opt/tracer/wasm/python-3.12.0.wasm")
         with patch(
-            "phoenix.server.sandbox._download.resolve_wasm_binary_if_present",
+            "tracer.server.sandbox._download.resolve_wasm_binary_if_present",
             return_value=fake_path,
         ):
             with patch(
@@ -516,10 +516,10 @@ class TestWASMAdapterProbeBinary:
     def test_probe_returns_env_var_set_but_missing_detail(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        env_path = "/opt/phoenix/wasm/python-3.12.0.wasm"
-        monkeypatch.setenv("PHOENIX_WASM_BINARY_PATH", env_path)
+        env_path = "/opt/tracer/wasm/python-3.12.0.wasm"
+        monkeypatch.setenv("TRACER_WASM_BINARY_PATH", env_path)
         with patch(
-            "phoenix.server.sandbox._download.resolve_wasm_binary_if_present",
+            "tracer.server.sandbox._download.resolve_wasm_binary_if_present",
             return_value=None,
         ):
             with patch(
@@ -529,14 +529,14 @@ class TestWASMAdapterProbeBinary:
         assert probe.available is False
         assert probe.path is None
         assert probe.detail == (
-            f"PHOENIX_WASM_BINARY_PATH={Path(env_path)} is set but the file does not exist."
+            f"TRACER_WASM_BINARY_PATH={Path(env_path)} is set but the file does not exist."
         )
         mock_urlopen.assert_not_called()
 
     def test_probe_returns_unset_no_cache_detail(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.delenv("PHOENIX_WASM_BINARY_PATH", raising=False)
+        monkeypatch.delenv("TRACER_WASM_BINARY_PATH", raising=False)
         with patch(
-            "phoenix.server.sandbox._download.resolve_wasm_binary_if_present",
+            "tracer.server.sandbox._download.resolve_wasm_binary_if_present",
             return_value=None,
         ):
             with patch(
@@ -551,28 +551,28 @@ class TestWASMAdapterProbeBinary:
     def test_probe_returns_external_resources_disallowed_detail(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.delenv("PHOENIX_WASM_BINARY_PATH", raising=False)
-        monkeypatch.setenv("PHOENIX_ALLOW_EXTERNAL_RESOURCES", "false")
+        monkeypatch.delenv("TRACER_WASM_BINARY_PATH", raising=False)
+        monkeypatch.setenv("TRACER_ALLOW_EXTERNAL_RESOURCES", "false")
         with patch(
-            "phoenix.server.sandbox._download.resolve_wasm_binary_if_present",
+            "tracer.server.sandbox._download.resolve_wasm_binary_if_present",
             return_value=None,
         ):
             probe = WASMAdapter.probe_binary()
         assert probe.available is False
         assert probe.path is None
         assert probe.detail == (
-            "PHOENIX_ALLOW_EXTERNAL_RESOURCES=false: "
-            "set PHOENIX_WASM_BINARY_PATH to a local copy to enable WASM."
+            "TRACER_ALLOW_EXTERNAL_RESOURCES=false: "
+            "set TRACER_WASM_BINARY_PATH to a local copy to enable WASM."
         )
 
     def test_probe_returns_no_local_storage_detail(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.delenv("PHOENIX_WASM_BINARY_PATH", raising=False)
+        monkeypatch.delenv("TRACER_WASM_BINARY_PATH", raising=False)
         with patch(
-            "phoenix.server.sandbox._download.resolve_wasm_binary_if_present",
+            "tracer.server.sandbox._download.resolve_wasm_binary_if_present",
             return_value=None,
         ):
             with patch(
-                "phoenix.config._no_local_storage",
+                "tracer.config._no_local_storage",
                 return_value=True,
             ):
                 with patch(
@@ -582,15 +582,15 @@ class TestWASMAdapterProbeBinary:
                     probe = WASMAdapter.probe_binary()
         assert probe.available is False
         assert probe.path is None
-        assert probe.detail == "No-local-storage mode: set PHOENIX_WORKING_DIR to enable WASM."
+        assert probe.detail == "No-local-storage mode: set TRACER_WORKING_DIR to enable WASM."
         mock_urlopen.assert_not_called()
 
     def test_probe_does_not_invoke_real_resolver_network_path(
         self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
     ) -> None:
-        from phoenix.server.sandbox import _download
+        from tracer.server.sandbox import _download
 
-        monkeypatch.delenv("PHOENIX_WASM_BINARY_PATH", raising=False)
+        monkeypatch.delenv("TRACER_WASM_BINARY_PATH", raising=False)
         empty_cache = tmp_path / "cache"
         with patch(
             "urllib.request.urlopen", side_effect=AssertionError("network used")
@@ -603,11 +603,11 @@ class TestWASMAdapterProbeBinary:
 
 class TestSandboxBackendsResolverWASMStatus:
     async def test_wasm_reports_available_when_probe_finds_binary(self) -> None:
-        from phoenix.server.api.types.SandboxConfig import (
+        from tracer.server.api.types.SandboxConfig import (
             SandboxBackendStatus,
             get_sandbox_backend_info,
         )
-        from phoenix.server.sandbox import _SANDBOX_ADAPTERS
+        from tracer.server.sandbox import _SANDBOX_ADAPTERS
 
         with patch.dict(_SANDBOX_ADAPTERS, {"WASM": WASMAdapter()}, clear=False):
             with patch.object(
@@ -616,7 +616,7 @@ class TestSandboxBackendsResolverWASMStatus:
                 return_value=WASMBinaryProbe(
                     available=True,
                     detail=None,
-                    path=Path("/opt/phoenix/wasm/python-3.12.0.wasm"),
+                    path=Path("/opt/tracer/wasm/python-3.12.0.wasm"),
                 ),
             ):
                 infos = await get_sandbox_backend_info(
@@ -627,14 +627,14 @@ class TestSandboxBackendsResolverWASMStatus:
         assert wasm.status_detail is None
 
     async def test_wasm_reports_unavailable_when_env_var_set_but_missing(self) -> None:
-        from phoenix.server.api.types.SandboxConfig import (
+        from tracer.server.api.types.SandboxConfig import (
             SandboxBackendStatus,
             get_sandbox_backend_info,
         )
-        from phoenix.server.sandbox import _SANDBOX_ADAPTERS
+        from tracer.server.sandbox import _SANDBOX_ADAPTERS
 
-        env_path = "/opt/phoenix/wasm/python-3.12.0.wasm"
-        detail = f"PHOENIX_WASM_BINARY_PATH={env_path} is set but the file does not exist."
+        env_path = "/opt/tracer/wasm/python-3.12.0.wasm"
+        detail = f"TRACER_WASM_BINARY_PATH={env_path} is set but the file does not exist."
         with patch.dict(_SANDBOX_ADAPTERS, {"WASM": WASMAdapter()}, clear=False):
             with patch.object(
                 WASMAdapter,
@@ -649,11 +649,11 @@ class TestSandboxBackendsResolverWASMStatus:
         assert wasm.status_detail == detail
 
     async def test_wasm_reports_unavailable_when_unset_and_no_cache(self) -> None:
-        from phoenix.server.api.types.SandboxConfig import (
+        from tracer.server.api.types.SandboxConfig import (
             SandboxBackendStatus,
             get_sandbox_backend_info,
         )
-        from phoenix.server.sandbox import _SANDBOX_ADAPTERS
+        from tracer.server.sandbox import _SANDBOX_ADAPTERS
 
         detail = "WASM binary not present locally; will download on first use."
         with patch.dict(_SANDBOX_ADAPTERS, {"WASM": WASMAdapter()}, clear=False):
@@ -672,13 +672,13 @@ class TestSandboxBackendsResolverWASMStatus:
     async def test_wasm_reports_disabled_when_excluded_by_env(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        from phoenix.server.api.types.SandboxConfig import (
+        from tracer.server.api.types.SandboxConfig import (
             SandboxBackendStatus,
             get_sandbox_backend_info,
         )
-        from phoenix.server.sandbox import _SANDBOX_ADAPTERS
+        from tracer.server.sandbox import _SANDBOX_ADAPTERS
 
-        monkeypatch.setenv("PHOENIX_ALLOWED_SANDBOX_PROVIDERS", "DENO")
+        monkeypatch.setenv("TRACER_ALLOWED_SANDBOX_PROVIDERS", "DENO")
         with patch.dict(_SANDBOX_ADAPTERS, {"WASM": WASMAdapter()}, clear=False):
             infos = await get_sandbox_backend_info(
                 secrets=_empty_secrets_context(),
@@ -688,13 +688,13 @@ class TestSandboxBackendsResolverWASMStatus:
         assert wasm.status_detail == "Disabled on the server."
 
     async def test_wasm_reports_no_local_storage_status_detail(self) -> None:
-        from phoenix.server.api.types.SandboxConfig import (
+        from tracer.server.api.types.SandboxConfig import (
             SandboxBackendStatus,
             get_sandbox_backend_info,
         )
-        from phoenix.server.sandbox import _SANDBOX_ADAPTERS
+        from tracer.server.sandbox import _SANDBOX_ADAPTERS
 
-        detail = "No-local-storage mode: set PHOENIX_WORKING_DIR to enable WASM."
+        detail = "No-local-storage mode: set TRACER_WORKING_DIR to enable WASM."
         with patch.dict(_SANDBOX_ADAPTERS, {"WASM": WASMAdapter()}, clear=False):
             with patch.object(
                 WASMAdapter,
@@ -709,14 +709,14 @@ class TestSandboxBackendsResolverWASMStatus:
         assert wasm.status_detail == detail
 
     async def test_wasm_status_path_does_not_invoke_network(self) -> None:
-        from phoenix.server.api.types.SandboxConfig import (
+        from tracer.server.api.types.SandboxConfig import (
             get_sandbox_backend_info,
         )
-        from phoenix.server.sandbox import _SANDBOX_ADAPTERS
+        from tracer.server.sandbox import _SANDBOX_ADAPTERS
 
         with patch.dict(_SANDBOX_ADAPTERS, {"WASM": WASMAdapter()}, clear=False):
             with patch(
-                "phoenix.server.sandbox._download.resolve_wasm_binary_if_present",
+                "tracer.server.sandbox._download.resolve_wasm_binary_if_present",
                 return_value=None,
             ):
                 with patch(
@@ -736,7 +736,7 @@ class TestRunWasmMemoryLimit:
     def test_sets_store_memory_limit_before_instantiate(self) -> None:
         import wasmtime
 
-        from phoenix.server.sandbox.wasm_backend import _MAX_WASM_MEMORY_BYTES
+        from tracer.server.sandbox.wasm_backend import _MAX_WASM_MEMORY_BYTES
 
         class _NoopStart:
             def __call__(self, store: object) -> None:
@@ -757,7 +757,7 @@ class TestRunWasmMemoryLimit:
             return mock_instance
 
         with patch(
-            "phoenix.server.sandbox.wasm_backend._get_engine_and_module",
+            "tracer.server.sandbox.wasm_backend._get_engine_and_module",
             return_value=(MagicMock(), MagicMock()),
         ):
             with patch("wasmtime.Linker") as mock_linker_cls:
@@ -776,7 +776,7 @@ class TestBoundedOutputSink:
     linear-memory limit does not cover."""
 
     def test_passes_through_output_under_limit(self) -> None:
-        from phoenix.server.sandbox.wasm_backend import _BoundedOutputSink
+        from tracer.server.sandbox.wasm_backend import _BoundedOutputSink
 
         sink = _BoundedOutputSink(limit=1024)
         sink.write(b"hello ")
@@ -785,7 +785,7 @@ class TestBoundedOutputSink:
         assert sink.getvalue() == "hello world"
 
     def test_output_exactly_at_limit_is_not_truncated(self) -> None:
-        from phoenix.server.sandbox.wasm_backend import _BoundedOutputSink
+        from tracer.server.sandbox.wasm_backend import _BoundedOutputSink
 
         sink = _BoundedOutputSink(limit=5)
         sink.write(b"abcde")
@@ -796,19 +796,19 @@ class TestBoundedOutputSink:
         """The window must retain the tail: the code-evaluator harness prints
         its fenced result markers last, so dropping the tail would break result
         parsing for any evaluator that prints a lot before emitting them."""
-        from phoenix.server.sandbox.wasm_backend import _BoundedOutputSink
+        from tracer.server.sandbox.wasm_backend import _BoundedOutputSink
 
         sink = _BoundedOutputSink(limit=64)
         sink.write(b"NOISE" * 1000)  # chatty user code, far past the cap
-        sink.write(b"===PHOENIX_RESULT_BEGIN===\n{}\n===PHOENIX_RESULT_END===")
+        sink.write(b"===TRACER_RESULT_BEGIN===\n{}\n===TRACER_RESULT_END===")
 
         value = sink.getvalue()
-        assert value.endswith("===PHOENIX_RESULT_END===")
-        assert "===PHOENIX_RESULT_BEGIN===" in value
+        assert value.endswith("===TRACER_RESULT_END===")
+        assert "===TRACER_RESULT_BEGIN===" in value
         assert "[output truncated" in value
 
     def test_retained_output_stays_bounded(self) -> None:
-        from phoenix.server.sandbox.wasm_backend import _BoundedOutputSink
+        from tracer.server.sandbox.wasm_backend import _BoundedOutputSink
 
         sink = _BoundedOutputSink(limit=100)
         for _ in range(100_000):  # 5 MB written in 50-byte chunks
@@ -824,7 +824,7 @@ class TestBoundedOutputSink:
         """A single callback payload larger than the window must be sliced
         down on arrival — not appended whole — so the sink's footprint tracks
         the window, not the largest payload a guest can hand it in one write."""
-        from phoenix.server.sandbox.wasm_backend import _BoundedOutputSink
+        from tracer.server.sandbox.wasm_backend import _BoundedOutputSink
 
         sink = _BoundedOutputSink(limit=100)
         sink.write(b"H" * 10_000 + b"T" * 100)  # one 10100-byte payload

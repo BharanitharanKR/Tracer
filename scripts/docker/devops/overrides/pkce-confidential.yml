@@ -3,14 +3,14 @@ services:
     environment:
       - OIDC_CLIENT_AUTH_METHOD=pkce-confidential
 
-  phoenix:
+  tracer:
     environment:
-      - PHOENIX_OAUTH2_DEV_USE_PKCE=true
-      - PHOENIX_OAUTH2_DEV_CLIENT_SECRET=phoenix-oidc-client-secret-abc-123
-      - PHOENIX_OAUTH2_DEV_TOKEN_ENDPOINT_AUTH_METHOD=client_secret_basic
-      - PHOENIX_OAUTH2_DEV_SCOPES=groups
-      - PHOENIX_OAUTH2_DEV_GROUPS_ATTRIBUTE_PATH=groups
-      - PHOENIX_OAUTH2_DEV_ALLOWED_GROUPS=phoenix-admins,phoenix-members,phoenix-viewers
+      - TRACER_OAUTH2_DEV_USE_PKCE=true
+      - TRACER_OAUTH2_DEV_CLIENT_SECRET=tracer-oidc-client-secret-abc-123
+      - TRACER_OAUTH2_DEV_TOKEN_ENDPOINT_AUTH_METHOD=client_secret_basic
+      - TRACER_OAUTH2_DEV_SCOPES=groups
+      - TRACER_OAUTH2_DEV_GROUPS_ATTRIBUTE_PATH=groups
+      - TRACER_OAUTH2_DEV_ALLOWED_GROUPS=tracer-admins,tracer-members,tracer-viewers
 
   grafana:
     profiles: ["pkce-confidential"]
@@ -20,7 +20,7 @@ services:
       - GF_AUTH_GENERIC_OAUTH_TOKEN_URL=http://localhost:18273/oidc/token
       - GF_AUTH_GENERIC_OAUTH_API_URL=http://localhost:18273/oidc/userinfo
       - GF_AUTH_GENERIC_OAUTH_GROUPS_ATTRIBUTE_PATH=groups
-      - GF_AUTH_GENERIC_OAUTH_ALLOWED_GROUPS=phoenix-admins
+      - GF_AUTH_GENERIC_OAUTH_ALLOWED_GROUPS=tracer-admins
     extra_hosts:
       - "localhost:host-gateway"
     labels:

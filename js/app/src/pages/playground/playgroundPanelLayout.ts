@@ -1,5 +1,5 @@
-import { TemplateFormats } from "@phoenix/components/templateEditor/constants";
-import type { TemplateFormat } from "@phoenix/components/templateEditor/types";
+import { TemplateFormats } from "@tracer/components/templateEditor/constants";
+import type { TemplateFormat } from "@tracer/components/templateEditor/types";
 
 export const PLAYGROUND_PANEL_LAYOUT_ID = "playground-panels-v2";
 

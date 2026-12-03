@@ -1,7 +1,7 @@
 import { graphql, useLazyLoadQuery } from "react-relay";
 
-import { Card, CopyToClipboardButton } from "@phoenix/components";
-import { JSONBlock } from "@phoenix/components/code";
+import { Card, CopyToClipboardButton } from "@tracer/components";
+import { JSONBlock } from "@tracer/components/code";
 
 import type { ExperimentCompareExampleRevisionCardQuery } from "./__generated__/ExperimentCompareExampleRevisionCardQuery.graphql";
 

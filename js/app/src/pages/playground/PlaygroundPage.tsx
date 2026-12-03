@@ -1,7 +1,7 @@
 import { Suspense, useMemo } from "react";
 import { useLoaderData, useSearchParams } from "react-router";
 
-import { TemplateFormats } from "@phoenix/components/templateEditor/constants";
+import { TemplateFormats } from "@tracer/components/templateEditor/constants";
 
 import { Playground } from "./Playground";
 import type { PlaygroundPageLoaderData } from "./playgroundPageLoader";

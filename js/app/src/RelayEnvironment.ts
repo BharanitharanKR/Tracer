@@ -9,9 +9,9 @@ import {
 } from "relay-runtime";
 import invariant from "tiny-invariant";
 
-import { authFetch } from "@phoenix/authFetch";
-import { ServerResponseError } from "@phoenix/components/exception/serverConnectionError";
-import { BASE_URL } from "@phoenix/config";
+import { authFetch } from "@tracer/authFetch";
+import { ServerResponseError } from "@tracer/components/exception/serverConnectionError";
+import { BASE_URL } from "@tracer/config";
 
 import {
   instrumentRelayEnvironment,

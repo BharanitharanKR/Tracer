@@ -21,8 +21,8 @@ import {
   TextArea,
   TextField,
   View,
-} from "@phoenix/components";
-import { useNotifySuccess } from "@phoenix/contexts";
+} from "@tracer/components";
+import { useNotifySuccess } from "@tracer/contexts";
 import type {
   AnnotationConfig,
   AnnotationConfigCategorical,
@@ -30,7 +30,7 @@ import type {
   AnnotationConfigFreeform,
   AnnotationConfigOptimizationDirection,
   AnnotationConfigType,
-} from "@phoenix/pages/settings/types";
+} from "@tracer/pages/settings/types";
 
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 

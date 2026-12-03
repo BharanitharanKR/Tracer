@@ -36,24 +36,24 @@ import {
   TextArea,
   TextField,
   View,
-} from "@phoenix/components";
-import { PythonSVG, TypeScriptSVG } from "@phoenix/components/core/icon/Icons";
+} from "@tracer/components";
+import { PythonSVG, TypeScriptSVG } from "@tracer/components/core/icon/Icons";
 import {
   SandboxProviderSelect,
   SandboxProviderSelectFallback,
-} from "@phoenix/components/sandbox/SandboxProviderSelect";
-import { IDENTIFIER_DESCRIPTION } from "@phoenix/constants";
-import { useNotifySuccess } from "@phoenix/contexts";
-import { TransformingInputController } from "@phoenix/hooks/useTransformingInput";
-import { transformCasePreservingEnvironmentVariableInput } from "@phoenix/utils/environmentVariableUtils";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components/sandbox/SandboxProviderSelect";
+import { IDENTIFIER_DESCRIPTION } from "@tracer/constants";
+import { useNotifySuccess } from "@tracer/contexts";
+import { TransformingInputController } from "@tracer/hooks/useTransformingInput";
+import { transformCasePreservingEnvironmentVariableInput } from "@tracer/utils/environmentVariableUtils";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 import {
   getIdentifier,
   transformIdentifierInput,
   trimIdentifierSeparators,
   validateIdentifier,
-} from "@phoenix/utils/identifierUtils";
-import { validateDependencyPackages } from "@phoenix/utils/packageSpecUtils";
+} from "@tracer/utils/identifierUtils";
+import { validateDependencyPackages } from "@tracer/utils/packageSpecUtils";
 
 import type { SandboxConfigDialogCreateSandboxConfigMutation } from "./__generated__/SandboxConfigDialogCreateSandboxConfigMutation.graphql";
 import type { SandboxConfigDialogSecretsQuery } from "./__generated__/SandboxConfigDialogSecretsQuery.graphql";
@@ -379,7 +379,7 @@ function SandboxConfigDialogContent(props: SandboxConfigDialogContentProps) {
           <Flex direction="column" gap="size-200">
             {shouldShowLocalDenoTrustWarning(activeBackend) ? (
               <Alert variant="warning">
-                Deno runs locally on the Phoenix server and relies on Deno's
+                Deno runs locally on the Tracer server and relies on Deno's
                 permission system for isolation. Only enable it for trusted code
                 execution.
               </Alert>
@@ -930,7 +930,7 @@ function SecretKeyComboBox({
         <ComboBox
           label="Secret"
           placeholder="Select a secret"
-          // Phoenix's ComboBox size scale is offset from TextField's: ComboBox
+          // Tracer's ComboBox size scale is offset from TextField's: ComboBox
           // "L" matches TextField "M" (both → --global-input-height-m). Use "L"
           // so this picker visually aligns with the sibling Name TextField.
           size="L"

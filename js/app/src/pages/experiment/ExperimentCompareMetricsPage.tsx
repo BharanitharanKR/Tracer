@@ -17,25 +17,25 @@ import {
   TooltipTrigger,
   TriggerWrap,
   View,
-} from "@phoenix/components";
-import type { OptimizationDirectionResult } from "@phoenix/components/annotation";
-import { ColorSwatch } from "@phoenix/components/color/ColorSwatch";
-import { useExperimentColors } from "@phoenix/components/experiment";
+} from "@tracer/components";
+import type { OptimizationDirectionResult } from "@tracer/components/annotation";
+import { ColorSwatch } from "@tracer/components/color/ColorSwatch";
+import { useExperimentColors } from "@tracer/components/experiment";
 import {
   computeMetricDelta,
   DEFAULT_RELATIVE_NEUTRAL_THRESHOLD,
   OPERATIONAL_METRIC_OPTIMIZATION_DIRECTION,
-} from "@phoenix/components/experiment/experimentDeltaUtils";
-import { ExperimentMetricDelta } from "@phoenix/components/experiment/ExperimentMetricDelta";
-import { useTheme } from "@phoenix/contexts";
-import { ExperimentComparePageQueriesCompareMetricsQuery } from "@phoenix/pages/experiment/ExperimentComparePageQueries";
-import { compareAnnotationMeanScores } from "@phoenix/pages/experiment/utils";
-import { getWordColor } from "@phoenix/utils/colorUtils";
+} from "@tracer/components/experiment/experimentDeltaUtils";
+import { ExperimentMetricDelta } from "@tracer/components/experiment/ExperimentMetricDelta";
+import { useTheme } from "@tracer/contexts";
+import { ExperimentComparePageQueriesCompareMetricsQuery } from "@tracer/pages/experiment/ExperimentComparePageQueries";
+import { compareAnnotationMeanScores } from "@tracer/pages/experiment/utils";
+import { getWordColor } from "@tracer/utils/colorUtils";
 import {
   costFormatter,
   latencyMsFormatter,
   numberFormatter,
-} from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/utils/numberFormatUtils";
 
 import type {
   ExperimentCompareMetricsPage_experiments$data,

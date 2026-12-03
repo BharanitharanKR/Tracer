@@ -75,7 +75,7 @@ describe("getErrorMessagesFromRelaySubscriptionError", () => {
 
 describe("getRestErrorDetail", () => {
   it("should return a plain-text error body, but not an HTML error page", () => {
-    // Phoenix serves HTTPExceptions as text/plain, which openapi-fetch keeps
+    // Tracer serves HTTPExceptions as text/plain, which openapi-fetch keeps
     // as a string.
     const body =
       "No examples found in this dataset with the following IDs: 'RGF0YXNldEV4YW1wbGU6MQ=='";

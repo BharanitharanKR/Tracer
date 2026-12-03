@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 import type { Meta, StoryFn } from "@storybook/react";
 
-import { ProgressBar } from "@phoenix/components";
-import { useWordColor } from "@phoenix/hooks/useWordColor";
+import { ProgressBar } from "@tracer/components";
+import { useWordColor } from "@tracer/hooks/useWordColor";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

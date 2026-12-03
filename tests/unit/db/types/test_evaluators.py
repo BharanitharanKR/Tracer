@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from phoenix.db.types.evaluators import InputMapping
+from tracer.db.types.evaluators import InputMapping
 
 
 class TestJSONPathValidation:

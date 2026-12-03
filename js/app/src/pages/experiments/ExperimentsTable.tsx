@@ -29,31 +29,31 @@ import {
   TooltipTrigger,
   TriggerWrap,
   View,
-} from "@phoenix/components";
-import type { AnnotationConfig } from "@phoenix/components/annotation";
-import { AnnotationColorSwatch } from "@phoenix/components/annotation";
-import { CopyToClipboardButton } from "@phoenix/components/core/copy/CopyToClipboardButton";
-import { DebouncedSearch } from "@phoenix/components/core/field/DebouncedSearch";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
+} from "@tracer/components";
+import type { AnnotationConfig } from "@tracer/components/annotation";
+import { AnnotationColorSwatch } from "@tracer/components/annotation";
+import { CopyToClipboardButton } from "@tracer/components/core/copy/CopyToClipboardButton";
+import { DebouncedSearch } from "@tracer/components/core/field/DebouncedSearch";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
 import {
   BaselineExperimentBadge,
   ExperimentStatus,
   ExperimentTokenCount,
   SequenceNumberToken,
-} from "@phoenix/components/experiment";
-import { ExperimentActionMenu } from "@phoenix/components/experiment/ExperimentActionMenu";
+} from "@tracer/components/experiment";
+import { ExperimentActionMenu } from "@tracer/components/experiment/ExperimentActionMenu";
 import {
   indexAnnotationConfigsByName,
   indexSummariesByAnnotationName,
-} from "@phoenix/components/experiment/experimentDeltaUtils";
-import type { ExperimentRunMetric } from "@phoenix/components/experiment/experimentDeltaUtils";
+} from "@tracer/components/experiment/experimentDeltaUtils";
+import type { ExperimentRunMetric } from "@tracer/components/experiment/experimentDeltaUtils";
 import {
   ExperimentAnnotationMeanDelta,
   ExperimentMetricCell,
   ExperimentRunMetricDelta,
-} from "@phoenix/components/experiment/ExperimentMetricDelta";
-import { ExperimentTokenCosts } from "@phoenix/components/experiment/ExperimentTokenCosts";
-import { StopPropagation } from "@phoenix/components/StopPropagation";
+} from "@tracer/components/experiment/ExperimentMetricDelta";
+import { ExperimentTokenCosts } from "@tracer/components/experiment/ExperimentTokenCosts";
+import { StopPropagation } from "@tracer/components/StopPropagation";
 import {
   ColumnHeaderCell,
   ColumnOrderingProvider,
@@ -65,36 +65,36 @@ import {
   TableViewSettingsButton,
   useColumnOrder,
   useTableRowsExpanded,
-} from "@phoenix/components/table";
-import { CellWithControlsWrap } from "@phoenix/components/table/CellWithControlsWrap";
+} from "@tracer/components/table";
+import { CellWithControlsWrap } from "@tracer/components/table/CellWithControlsWrap";
 import {
   CHECKBOX_COLUMN_ID,
   CHECKBOX_COLUMN_PINNING,
-} from "@phoenix/components/table/constants";
+} from "@tracer/components/table/constants";
 import {
   expandableSelectableTableCSS,
   getCommonPinningStyles,
   TABLE_DATA_CELL_CLASS,
-} from "@phoenix/components/table/styles";
-import type { ColumnDef, Table } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { TextCell } from "@phoenix/components/table/TextCell";
-import { TimestampCell } from "@phoenix/components/table/TimestampCell";
-import { useShiftClickRowSelection } from "@phoenix/components/table/useShiftClickRowSelection";
-import { LatencyText } from "@phoenix/components/trace/LatencyText";
-import { UserPicture } from "@phoenix/components/user/UserPicture";
-import { EXPERIMENTS_TABLE_STORAGE_KEY_PREFIX } from "@phoenix/constants/storageConstants";
-import { usePersistedState } from "@phoenix/hooks";
-import { useInterval } from "@phoenix/hooks/useInterval";
-import { useWordColor } from "@phoenix/hooks/useWordColor";
-import { calculateAnnotationScorePercentile } from "@phoenix/pages/experiment/utils";
-import { datasetEvaluatorsToAnnotationConfigs } from "@phoenix/utils/datasetEvaluatorUtils";
+} from "@tracer/components/table/styles";
+import type { ColumnDef, Table } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { TextCell } from "@tracer/components/table/TextCell";
+import { TimestampCell } from "@tracer/components/table/TimestampCell";
+import { useShiftClickRowSelection } from "@tracer/components/table/useShiftClickRowSelection";
+import { LatencyText } from "@tracer/components/trace/LatencyText";
+import { UserPicture } from "@tracer/components/user/UserPicture";
+import { EXPERIMENTS_TABLE_STORAGE_KEY_PREFIX } from "@tracer/constants/storageConstants";
+import { usePersistedState } from "@tracer/hooks";
+import { useInterval } from "@tracer/hooks/useInterval";
+import { useWordColor } from "@tracer/hooks/useWordColor";
+import { calculateAnnotationScorePercentile } from "@tracer/pages/experiment/utils";
+import { datasetEvaluatorsToAnnotationConfigs } from "@tracer/utils/datasetEvaluatorUtils";
 import {
   floatFormatter,
   formatPercent,
   intFormatter,
-} from "@phoenix/utils/numberFormatUtils";
-import { makeSafeColumnId } from "@phoenix/utils/tableUtils";
+} from "@tracer/utils/numberFormatUtils";
+import { makeSafeColumnId } from "@tracer/utils/tableUtils";
 
 import type {
   ExperimentsTableFragment$data,

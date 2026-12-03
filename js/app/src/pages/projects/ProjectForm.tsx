@@ -11,24 +11,24 @@ import {
   TextArea,
   TextField,
   View,
-} from "@phoenix/components";
-import { fieldBaseCSS } from "@phoenix/components/core/field/styles";
+} from "@tracer/components";
+import { fieldBaseCSS } from "@tracer/components/core/field/styles";
 import {
   GradientCircle,
   GradientCircleRadio,
   GradientCircleRadioGroup,
-} from "@phoenix/components/project";
+} from "@tracer/components/project";
 import {
   PROJECT_NAME_DESCRIPTION,
   URI_SAFE_LEADING_AND_TRAILING_MESSAGE,
   URI_SAFE_LEADING_AND_TRAILING_PATTERN,
   URI_SAFE_PATTERN,
-} from "@phoenix/constants";
-import { TransformingInputController } from "@phoenix/hooks/useTransformingInput";
+} from "@tracer/constants";
+import { TransformingInputController } from "@tracer/hooks/useTransformingInput";
 import {
   transformURISafeInput,
   trimURISafeSeparators,
-} from "@phoenix/utils/uriUtils";
+} from "@tracer/utils/uriUtils";
 
 export type ProjectFormParams = {
   name: string;

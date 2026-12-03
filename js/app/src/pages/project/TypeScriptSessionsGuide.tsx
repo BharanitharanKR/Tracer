@@ -1,7 +1,7 @@
-import { ExternalLink, Heading, Text, View } from "@phoenix/components";
-import { CodeWrap } from "@phoenix/components/code";
-import { PackageManagerCommandBlock } from "@phoenix/components/code/PackageManagerCommandBlock";
-import { TypeScriptBlockWithCopy } from "@phoenix/components/code/TypeScriptBlockWithCopy";
+import { ExternalLink, Heading, Text, View } from "@tracer/components";
+import { CodeWrap } from "@tracer/components/code";
+import { PackageManagerCommandBlock } from "@tracer/components/code/PackageManagerCommandBlock";
+import { TypeScriptBlockWithCopy } from "@tracer/components/code/TypeScriptBlockWithCopy";
 
 const ADD_SESSION_ID_TYPESCRIPT = `import { trace } from "@opentelemetry/api";
 import { SemanticConventions } from "@arizeai/openinference-semantic-conventions";

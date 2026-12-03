@@ -12,8 +12,8 @@ from pydantic_ai.models.function import AgentInfo, FunctionModel
 
 from evals.pxi.evaluators.tools import evaluate_tools_called, tool_calls_from_output
 from evals.pxi.harness import agent_task
-from phoenix.server.agents.agent_factory import build_agent as real_build_agent
-from phoenix.server.mcp.skills import PXI_SKILLS_ROOTS, load_skills
+from tracer.server.agents.agent_factory import build_agent as real_build_agent
+from tracer.server.mcp.skills import PXI_SKILLS_ROOTS, load_skills
 
 
 @pytest.fixture(autouse=True)
@@ -39,13 +39,13 @@ async def test_skills_and_references_execute_with_production_definitions(
         [
             ToolCallPart(
                 tool_name="load_skill",
-                args={"skill_name": "phoenix-graphql"},
+                args={"skill_name": "tracer-graphql"},
                 tool_call_id="skill",
             ),
             ToolCallPart(
                 tool_name="load_skill_reference",
                 args={
-                    "skill_name": "phoenix-graphql",
+                    "skill_name": "tracer-graphql",
                     "reference_name": "references/experiments.md",
                 },
                 tool_call_id="reference",
@@ -95,7 +95,7 @@ async def test_skills_and_references_execute_with_production_definitions(
             "bash",
             {
                 "summary": "Read experiments",
-                "command": "phoenix-gql '{ datasets { edges { node { id } } } }'",
+                "command": "tracer-gql '{ datasets { edges { node { id } } } }'",
             },
         ),
         ("execute", {"code": "return await call_tool('listProjects', {})"}),
@@ -142,7 +142,7 @@ async def test_catalog_discovery_is_available(monkeypatch: pytest.MonkeyPatch) -
     assert output["assistant_text"] == "Found project tools."
 
 
-@pytest.mark.parametrize("dependency", ["phoenix_mcp_server", "schema"])
+@pytest.mark.parametrize("dependency", ["tracer_mcp_server", "schema"])
 async def test_missing_backend_fails_before_model_request(
     monkeypatch: pytest.MonkeyPatch, dependency: str
 ) -> None:

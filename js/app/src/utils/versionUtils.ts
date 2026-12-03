@@ -98,10 +98,10 @@ export function isVersionNewerBy({
 }
 
 /**
- * Builds the GitHub release notes URL for an arize-phoenix version.
- * @param version - the phoenix version, e.g. "12.0.0"
+ * Builds the GitHub release notes URL for an tracer version.
+ * @param version - the tracer version, e.g. "12.0.0"
  * @returns the URL of the GitHub release for that version
  */
-export function getPhoenixReleaseNotesUrl(version: string): string {
+export function getTracerReleaseNotesUrl(version: string): string {
   return `https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v${version}`;
 }

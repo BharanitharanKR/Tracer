@@ -3,12 +3,12 @@ import type { LanguageModel } from "ai";
 import {
   createServerLanguageModel,
   encodeServerModelId,
-} from "@phoenix/components/generative/serverLanguageModel";
+} from "@tracer/components/generative/serverLanguageModel";
 
 import type { AIQueryServerModelConfig } from "./types";
 
 /**
- * Encodes a server model config as the model string the Phoenix server's
+ * Encodes a server model config as the model string the Tracer server's
  * OpenAI-compatible `/v1/chat/completions` endpoint understands (see
  * {@link encodeServerModelId} for the wire format).
  */
@@ -21,7 +21,7 @@ export function toServerModelId(config: AIQueryServerModelConfig): string {
 }
 
 /**
- * Creates the AI SDK model that AI query runs through the Phoenix server's
+ * Creates the AI SDK model that AI query runs through the Tracer server's
  * chat completions proxy.
  */
 export async function createServerModel(

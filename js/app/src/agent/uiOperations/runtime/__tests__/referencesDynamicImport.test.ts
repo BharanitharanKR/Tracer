@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { referencesDynamicImport } from "@phoenix/agent/uiOperations/runtime/jsSandboxWorker";
+import { referencesDynamicImport } from "@tracer/agent/uiOperations/runtime/jsSandboxWorker";
 
 describe("referencesDynamicImport", () => {
   it("rejects dynamic import() and import.meta exfil forms", () => {

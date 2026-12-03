@@ -3,8 +3,8 @@ import type { UIMatch } from "react-router";
 import {
   SELECTED_SPAN_NODE_ID_PARAM,
   SELECTED_TRACE_ID_PARAM,
-} from "@phoenix/constants/searchParams";
-import { getTraceSelectionSlots } from "@phoenix/utils/traceSelectionUtils";
+} from "@tracer/constants/searchParams";
+import { getTraceSelectionSlots } from "@tracer/utils/traceSelectionUtils";
 
 import type { AgentContext } from "./agentContextTypes";
 
@@ -40,9 +40,9 @@ export function deriveRouteContexts(
   const params = collectRouteParams(matches);
   const contexts: AgentContext[] = [];
 
-  // The `:projectId` route segment carries a Phoenix relay node ID; the
+  // The `:projectId` route segment carries a Tracer relay node ID; the
   // `:traceId` segment carries an OpenTelemetry hex trace ID; the
-  // `:spanId` segment (used by /playground/spans/:spanId) carries a Phoenix
+  // `:spanId` segment (used by /playground/spans/:spanId) carries a Tracer
   // relay node ID, as does the `?selectedSpanNodeId=` search param. See
   // agentContextTypes.ts for the format conventions.
   const projectNodeId = params["projectId"];

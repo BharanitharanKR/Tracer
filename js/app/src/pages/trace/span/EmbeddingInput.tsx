@@ -1,12 +1,12 @@
 import { EmbeddingAttributePostfixes } from "@arizeai/openinference-semantic-conventions";
 import { css } from "@emotion/react";
 
-import { Card, CopyToClipboardButton } from "@phoenix/components";
+import { Card, CopyToClipboardButton } from "@tracer/components";
 import {
   ConnectedMarkdownBlock,
   MarkdownDisplayProvider,
-} from "@phoenix/components/markdown";
-import type { AttributeEmbeddingEmbedding } from "@phoenix/openInference/tracing/types";
+} from "@tracer/components/markdown";
+import type { AttributeEmbeddingEmbedding } from "@tracer/openInference/tracing/types";
 
 import { useSpanInfoCardProps } from "../SpanInfoCardsContext";
 import { defaultCardProps } from "./constants";

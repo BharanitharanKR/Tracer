@@ -14,10 +14,10 @@ import {
   truncateModelName,
   useCategoryChartColors,
   useInteractiveLegend,
-} from "@phoenix/components/chart";
-import type { ProjectMetricViewProps } from "@phoenix/pages/project/metrics/types";
-import { useMetricQueryFetchOptions } from "@phoenix/pages/project/metrics/types";
-import { intFormatter } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/components/chart";
+import type { ProjectMetricViewProps } from "@tracer/pages/project/metrics/types";
+import { useMetricQueryFetchOptions } from "@tracer/pages/project/metrics/types";
+import { intFormatter } from "@tracer/utils/numberFormatUtils";
 
 import type { TopModelsByTokenQuery } from "./__generated__/TopModelsByTokenQuery.graphql";
 import { ModelTokenDetailBarShape } from "./ModelTokenDetailBarShape";

@@ -1,10 +1,10 @@
-import { Icons } from "@phoenix/components";
+import { Icons } from "@tracer/components";
 import {
   DEFAULT_QUICK_ACTIONS,
   type EmptyStateQuickAction,
-} from "@phoenix/components/agent/ChatEmptyState";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
-import type { AgentState } from "@phoenix/store/agentStore";
+} from "@tracer/components/agent/ChatEmptyState";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
+import type { AgentState } from "@tracer/store/agentStore";
 
 import type { AgentContext } from "../context/agentContextTypes";
 import { selectActiveContexts } from "../context/selectors";

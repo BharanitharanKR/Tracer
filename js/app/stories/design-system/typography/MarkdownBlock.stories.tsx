@@ -1,14 +1,14 @@
 import { css } from "@emotion/react";
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { Card, View } from "@phoenix/components";
+import { Card, View } from "@tracer/components";
 import {
   ConnectedMarkdownBlock,
   ConnectedMarkdownModeSelect,
   MarkdownBlock,
   MarkdownDisplayProvider,
-} from "@phoenix/components/markdown";
-import { PreferencesProvider } from "@phoenix/contexts";
+} from "@tracer/components/markdown";
+import { PreferencesProvider } from "@tracer/contexts";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 
@@ -17,7 +17,7 @@ const containerCSS = css`
 `;
 
 const complexMarkdown = [
-  "# Phoenix Markdown QA",
+  "# Tracer Markdown QA",
   "",
   "Use this story to validate the shared markdown abstraction while we migrate renderers.",
   "",
@@ -28,7 +28,7 @@ const complexMarkdown = [
   "- Keeps inline code like `pnpm storybook`",
   "",
   "1. Ordered lists should keep numbering",
-  "2. Links should inherit app styling: [Phoenix docs](https://arize.com/docs/phoenix)",
+  "2. Links should inherit app styling: [Tracer docs](https://arize.com/docs/phoenix)",
   "3. Task lists and tables should stay readable",
   "",
   "> Blockquotes should feel visually distinct without overpowering the body copy.",
@@ -51,7 +51,7 @@ const complexMarkdown = [
   "",
   "```json",
   "{",
-  '  "project": "phoenix",',
+  '  "project": "tracer",',
   '  "renderer": "streamdown",',
   '  "preserveToggle": true,',
   '  "checks": ["links", "lists", "tables", "code"]',

@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import { useId, useState } from "react";
 import { Provider, TextContext } from "react-aria-components";
 
-import { Label, Text } from "@phoenix/components";
-import { fieldBaseCSS } from "@phoenix/components/core/field/styles";
-import { classNames } from "@phoenix/utils/classNames";
+import { Label, Text } from "@tracer/components";
+import { fieldBaseCSS } from "@tracer/components/core/field/styles";
+import { classNames } from "@tracer/utils/classNames";
 
 const codeEditorFormWrapperCSS = css`
   &.is-hovered {

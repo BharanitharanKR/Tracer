@@ -2,7 +2,7 @@ import {
   EmptyState,
   EmptyStateArea,
   EmptyStateGraphic,
-} from "@phoenix/components/core/empty";
+} from "@tracer/components/core/empty";
 
 export function AnnotationsEmpty({
   description = "No annotations for this span",

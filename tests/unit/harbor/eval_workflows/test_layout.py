@@ -22,8 +22,8 @@ TASKS = sorted(path for path in TASKS_DIR.iterdir() if (path / "task.toml").exis
 def test_task_layout(task: Path) -> None:
     config = tomllib.loads((task / "task.toml").read_text())
     assert config["task"]["name"] == f"arize/eval-workflows-{task.name}"
-    assert config["metadata"]["fixture"] == "phoenix-seed"
-    assert config["metadata"]["arize-phoenix"]["reference_output_path"] == "tests/expected.json"
+    assert config["metadata"]["fixture"] == "tracer-seed"
+    assert config["metadata"]["tracer"]["reference_output_path"] == "tests/expected.json"
     assert isinstance(json.loads((task / "tests" / "expected.json").read_text())["reference"], str)
     assert not (task / "tests" / "truth.json").exists()
     assert config["agent"]["user"] == "agent"
@@ -32,7 +32,7 @@ def test_task_layout(task: Path) -> None:
     assert "environment/" in (task / ".gitignore").read_text().splitlines()
     for name in ("tests/test.sh", "solution/solve.sh"):
         assert os.access(task / name, os.X_OK), f"{name} is not executable"
-    json.loads((task / "fixture" / "phoenix_seed.json").read_text())
+    json.loads((task / "fixture" / "tracer_seed.json").read_text())
     instruction = (task / "instruction.md").read_text()
     assert instruction.endswith("\n") and not instruction.endswith("\n\n")
     assert "answer.txt" not in instruction, "the reply is graded, not an answer file"

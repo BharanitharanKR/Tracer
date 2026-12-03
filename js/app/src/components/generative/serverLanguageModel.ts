@@ -1,10 +1,10 @@
 import type { LanguageModel } from "ai";
 
-import { authFetch } from "@phoenix/authFetch";
-import { prependBasename } from "@phoenix/utils/routingUtils";
+import { authFetch } from "@tracer/authFetch";
+import { prependBasename } from "@tracer/utils/routingUtils";
 
 /**
- * Encodes a provider model as the model string the Phoenix server's
+ * Encodes a provider model as the model string the Tracer server's
  * OpenAI-compatible `/v1/chat/completions` endpoint understands:
  * `{provider}:{model_name}` for built-in providers and
  * `custom:{provider_id}:{model_name}` for stored custom provider records.
@@ -22,7 +22,7 @@ export function encodeServerModelId(
 }
 
 /**
- * Creates an AI SDK model backed by the Phoenix server's OpenAI-compatible
+ * Creates an AI SDK model backed by the Tracer server's OpenAI-compatible
  * `/v1/chat/completions` proxy. Credentials are resolved on the server and
  * requests ride on the app's normal auth — the cookie carries the session
  * and `authFetch` refreshes an expired token — so no key ever reaches the
@@ -48,7 +48,7 @@ export async function createServerLanguageModel(
     window.location.origin
   ).toString();
   return createOpenAICompatible({
-    name: "phoenix",
+    name: "tracer",
     baseURL,
     fetch: authFetch,
     includeUsage: options?.includeUsage,

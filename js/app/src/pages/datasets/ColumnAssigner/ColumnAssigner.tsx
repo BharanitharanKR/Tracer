@@ -11,12 +11,12 @@ import {
   Switch,
   Text,
   TooltipTrigger,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   RichTooltip,
   RichTooltipDescription,
   RichTooltipTitle,
-} from "@phoenix/components/core/tooltip";
+} from "@tracer/components/core/tooltip";
 
 import { NON_OBJECT_CONFLICT_MARKER } from "./collapseUtils";
 import { ColumnBucket } from "./ColumnBucket";

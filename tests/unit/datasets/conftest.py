@@ -3,9 +3,9 @@ from typing import Any
 
 import pytest
 
-from phoenix.db import models
-from phoenix.db.models import ExperimentRunOutput
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.db.models import ExperimentRunOutput
+from tracer.server.types import DbSessionFactory
 
 
 @pytest.fixture

@@ -1,5 +1,5 @@
 services:
-  phoenix:
+  tracer:
     build:
       dockerfile: scripts/docker/devops/Dockerfile.vite
       context: ../../..

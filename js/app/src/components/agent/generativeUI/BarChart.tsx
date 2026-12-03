@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 
-import { useGrayscaleCategoricalColors } from "@phoenix/components/chart";
-import { formatIntShort } from "@phoenix/utils/numberFormatUtils";
+import { useGrayscaleCategoricalColors } from "@tracer/components/chart";
+import { formatIntShort } from "@tracer/utils/numberFormatUtils";
 
 import { ChartFrame } from "./ChartFrame";
 import type { ChartDatum } from "./types";

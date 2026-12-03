@@ -2,10 +2,10 @@ import { css } from "@emotion/react";
 import { useParams } from "react-router";
 import invariant from "tiny-invariant";
 
-import { EdgeFade } from "@phoenix/components";
-import { ChartPanelSkeleton } from "@phoenix/components/chart";
-import type { ExperimentMetricChartKey } from "@phoenix/pages/dataset/constants";
-import { ExperimentsEmpty } from "@phoenix/pages/experiments/ExperimentsEmpty";
+import { EdgeFade } from "@tracer/components";
+import { ChartPanelSkeleton } from "@tracer/components/chart";
+import type { ExperimentMetricChartKey } from "@tracer/pages/dataset/constants";
+import { ExperimentsEmpty } from "@tracer/pages/experiments/ExperimentsEmpty";
 
 import { getExperimentMetricChart } from "./chartCatalog";
 import {

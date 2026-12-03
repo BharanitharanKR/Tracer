@@ -5,7 +5,7 @@ import {
   type ToolUIPart,
 } from "ai";
 
-import type { AgentToolCall } from "@phoenix/agent/extensions/toolRegistry";
+import type { AgentToolCall } from "@tracer/agent/extensions/toolRegistry";
 
 import { isPendingClientToolCallPart } from "./chatUtils";
 import type { AgentUIMessage, AgentUIMessagePart } from "./types";

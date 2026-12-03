@@ -3,7 +3,7 @@ from typing import Any, ContextManager
 
 import pytest
 
-from phoenix.db.types.annotation_configs import (
+from tracer.db.types.annotation_configs import (
     AnnotationType,
     CategoricalAnnotationConfig,
     CategoricalAnnotationValue,

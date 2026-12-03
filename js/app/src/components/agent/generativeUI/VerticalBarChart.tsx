@@ -13,7 +13,7 @@ import {
   ChartEmptyStateOverlay,
   defaultCartesianGridProps,
   useGrayscaleCategoricalColors,
-} from "@phoenix/components/chart";
+} from "@tracer/components/chart";
 
 import { ChartFrame } from "./ChartFrame";
 import type { VerticalBarDatum } from "./types";

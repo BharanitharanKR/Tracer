@@ -1,4 +1,4 @@
-import { isStringKeyedObject } from "@phoenix/typeUtils";
+import { isStringKeyedObject } from "@tracer/typeUtils";
 
 import { formatContentAsString, safelyParseJSON } from "./jsonUtils";
 

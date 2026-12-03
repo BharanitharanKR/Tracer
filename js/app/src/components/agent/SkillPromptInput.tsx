@@ -3,8 +3,8 @@ import { AnimatePresence } from "motion/react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-import type { PromptCommand } from "@phoenix/agent/slashCommands/promptCommands";
-import { usePromptInputContext } from "@phoenix/components/ai/prompt-input/PromptInputContext";
+import type { PromptCommand } from "@tracer/agent/slashCommands/promptCommands";
+import { usePromptInputContext } from "@tracer/components/ai/prompt-input/PromptInputContext";
 
 import {
   isCaretOnFirstLine,

@@ -7,7 +7,7 @@ import {
   type DataPart,
 } from "@json-render/react";
 
-import { ErrorBoundary } from "@phoenix/components/exception";
+import { ErrorBoundary } from "@tracer/components/exception";
 
 import {
   JSON_RENDER_DATA_PART_TYPE,

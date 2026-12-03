@@ -3,14 +3,14 @@ import { useState } from "react";
 import { RelayEnvironmentProvider } from "react-relay";
 import { Environment, Network, RecordSource, Store } from "relay-runtime";
 
-import { SpanPreviewCard } from "@phoenix/components/trace/SpanPreviewCard";
-import { SpanPreviewTooltip } from "@phoenix/components/trace/SpanPreviewTooltip";
+import { SpanPreviewCard } from "@tracer/components/trace/SpanPreviewCard";
+import { SpanPreviewTooltip } from "@tracer/components/trace/SpanPreviewTooltip";
 import type {
   TokenDetailsBreakdownProps,
   TokenDetailTotals,
-} from "@phoenix/components/trace/TokenDetailsBreakdown";
-import { TOKEN_DETAILS_BREAKDOWN_TOOLTIP_WIDTH } from "@phoenix/components/trace/TokenDetailsBreakdown";
-import type { ISpanItem } from "@phoenix/components/trace/types";
+} from "@tracer/components/trace/TokenDetailsBreakdown";
+import { TOKEN_DETAILS_BREAKDOWN_TOOLTIP_WIDTH } from "@tracer/components/trace/TokenDetailsBreakdown";
+import type { ISpanItem } from "@tracer/components/trace/types";
 
 import type { SpanAnnotationFixture } from "../../constants/annotationFixtures";
 import {

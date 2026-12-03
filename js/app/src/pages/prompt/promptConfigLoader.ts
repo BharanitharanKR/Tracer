@@ -1,7 +1,7 @@
 import { graphql, loadQuery } from "react-relay";
 import type { LoaderFunctionArgs } from "react-router";
 
-import RelayEnvironment from "@phoenix/RelayEnvironment";
+import RelayEnvironment from "@tracer/RelayEnvironment";
 
 import type { promptConfigLoaderQuery as PromptConfigLoaderQuery } from "./__generated__/promptConfigLoaderQuery.graphql";
 

@@ -42,10 +42,10 @@ def _env_auth(
 ) -> dict[str, str]:
     """Configure authentication and security environment variables for testing."""
     return {
-        "PHOENIX_ENABLE_AUTH": "true",
-        "PHOENIX_DISABLE_RATE_LIMIT": "true",
-        "PHOENIX_SECRET": token_hex(16),
-        "PHOENIX_ADMIN_SECRET": str(_admin_secret),
+        "TRACER_ENABLE_AUTH": "true",
+        "TRACER_DISABLE_RATE_LIMIT": "true",
+        "TRACER_SECRET": token_hex(16),
+        "TRACER_ADMIN_SECRET": str(_admin_secret),
     }
 
 
@@ -55,7 +55,7 @@ def _env_admin(
 ) -> dict[str, str]:
     """Configure admin environment variables for testing."""
     return {
-        "PHOENIX_ADMINS": f"John Doe={_admin_email}",
+        "TRACER_ADMINS": f"John Doe={_admin_email}",
     }
 
 
@@ -74,11 +74,11 @@ def _env_database_usage() -> dict[str, str]:
     """
     return {
         # Set extremely low capacity to trigger thresholds during testing
-        "PHOENIX_DATABASE_ALLOCATED_STORAGE_CAPACITY_GIBIBYTES": "0.001",
+        "TRACER_DATABASE_ALLOCATED_STORAGE_CAPACITY_GIBIBYTES": "0.001",
         # Notification threshold: 0.1% of 0.001 GiB = ~1 KB
-        "PHOENIX_DATABASE_USAGE_EMAIL_WARNING_THRESHOLD_PERCENTAGE": "0.1",
+        "TRACER_DATABASE_USAGE_EMAIL_WARNING_THRESHOLD_PERCENTAGE": "0.1",
         # Blocking threshold: 0.2% of 0.001 GiB = ~2 KB
-        "PHOENIX_DATABASE_USAGE_INSERTION_BLOCKING_THRESHOLD_PERCENTAGE": "0.2",
+        "TRACER_DATABASE_USAGE_INSERTION_BLOCKING_THRESHOLD_PERCENTAGE": "0.2",
     }
 
 
@@ -105,7 +105,7 @@ def _env(
         **_env_smtp,
         **_env_admin,
         **_env_database_usage,
-        "PHOENIX_SUPPORT_EMAIL": _support_email,
+        "TRACER_SUPPORT_EMAIL": _support_email,
     }
 
 
@@ -188,7 +188,7 @@ class TestDbDiskUsageMonitor:
                 message = matching_messages[-1]  # Get the most recent matching message
                 assert message["Cc"] == _support_email
                 assert (
-                    message["Subject"] == "[Phoenix] Database Disk Space Usage Threshold Exceeded"
+                    message["Subject"] == "[Tracer] Database Disk Space Usage Threshold Exceeded"
                 )
                 assert (soup := _extract_html(message))
                 assert soup.title

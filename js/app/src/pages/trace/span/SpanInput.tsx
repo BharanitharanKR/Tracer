@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 
-import { Card, CopyToClipboardButton, Flex } from "@phoenix/components";
+import { Card, CopyToClipboardButton, Flex } from "@tracer/components";
 import {
   ConnectedMarkdownModeSelect,
   MarkdownDisplayProvider,
-} from "@phoenix/components/markdown";
+} from "@tracer/components/markdown";
 
 import { useSpanInfoCardProps } from "../SpanInfoCardsContext";
 import { defaultCardProps } from "./constants";

@@ -1,7 +1,7 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 
-import type { TagGroupProps } from "@phoenix/components";
-import { Label, Tag, TagGroup, TagList } from "@phoenix/components";
+import type { TagGroupProps } from "@tracer/components";
+import { Label, Tag, TagGroup, TagList } from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

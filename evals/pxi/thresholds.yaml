@@ -83,7 +83,7 @@ overrides:
     # footprint-three-axis-read was quarantined regression -> dev on
     # 2026-08-25: on the browser-action surface the agent deterministically
     # drifts to an execute_browser_action script instead of the prescribed
-    # bash phoenix-gql read (see the dataset notes). Keep its dev cells
+    # bash tracer-gql read (see the dataset notes). Keep its dev cells
     # non-gating while the agent deficiency is investigated.
     correct_tools_called:
       dev:

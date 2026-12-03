@@ -2,7 +2,7 @@ import { css } from "@emotion/react";
 import type { Meta, StoryFn } from "@storybook/react";
 import type { CSSProperties } from "react";
 
-import { EdgeFade, Skeleton } from "@phoenix/components";
+import { EdgeFade, Skeleton } from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

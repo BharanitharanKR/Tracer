@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { RichTooltip, TooltipTrigger, TriggerWrap } from "@phoenix/components";
+import { RichTooltip, TooltipTrigger, TriggerWrap } from "@tracer/components";
 
 import { AnnotationDetailsContent } from "./AnnotationDetailsContent";
 import type { Annotation } from "./types";

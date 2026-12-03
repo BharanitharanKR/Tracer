@@ -1,7 +1,7 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 
-import { IDBadge, TitleWithID } from "@phoenix/components";
-import type { ComponentSize } from "@phoenix/components/core/types";
+import { IDBadge, TitleWithID } from "@tracer/components";
+import type { ComponentSize } from "@tracer/components/core/types";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

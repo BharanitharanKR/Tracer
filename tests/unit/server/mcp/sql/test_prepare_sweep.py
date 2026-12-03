@@ -21,10 +21,10 @@ from __future__ import annotations
 
 import pytest
 
-from phoenix.server.mcp.sql.allowlist import load_allowlist
-from phoenix.server.mcp.sql.parse import AdmissionOutcome, admit, parse_sql, render
-from phoenix.server.mcp.sql.rewrite import RewriteContext, rewrite
-from phoenix.server.types import DbSessionFactory
+from tracer.server.mcp.sql.allowlist import load_allowlist
+from tracer.server.mcp.sql.parse import AdmissionOutcome, admit, parse_sql, render
+from tracer.server.mcp.sql.rewrite import RewriteContext, rewrite
+from tracer.server.types import DbSessionFactory
 from tests.unit.server.mcp.sql.admission_corpus import CASES, AdmissionCase
 
 _ADMITTED = [case for case in CASES if case.expect is AdmissionOutcome.ADMIT]

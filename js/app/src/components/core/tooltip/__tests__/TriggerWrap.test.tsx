@@ -4,9 +4,9 @@ import { createRoot } from "react-dom/client";
 import { userEvent } from "storybook/test";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { installTestMatchMedia } from "@phoenix/__tests__/installTestMatchMedia";
-import { SessionTokenCosts } from "@phoenix/components/trace/SessionTokenCosts";
-import { ThemeProvider } from "@phoenix/contexts";
+import { installTestMatchMedia } from "@tracer/__tests__/installTestMatchMedia";
+import { SessionTokenCosts } from "@tracer/components/trace/SessionTokenCosts";
+import { ThemeProvider } from "@tracer/contexts";
 
 import { RichTooltip, TooltipTrigger, TriggerWrap } from "..";
 

@@ -17,15 +17,15 @@ from starlette.requests import Request
 from starlette.responses import HTMLResponse, RedirectResponse
 from starlette.types import ASGIApp
 
-from phoenix.auth import (
-    PHOENIX_OAUTH2_CODE_VERIFIER_COOKIE_NAME,
-    PHOENIX_OAUTH2_LOGIN_CONTEXT_COOKIE_NAME,
-    PHOENIX_OAUTH2_NONCE_COOKIE_NAME,
-    PHOENIX_OAUTH2_STATE_COOKIE_NAME,
+from tracer.auth import (
+    TRACER_OAUTH2_CODE_VERIFIER_COOKIE_NAME,
+    TRACER_OAUTH2_LOGIN_CONTEXT_COOKIE_NAME,
+    TRACER_OAUTH2_NONCE_COOKIE_NAME,
+    TRACER_OAUTH2_STATE_COOKIE_NAME,
 )
-from phoenix.config import AssignableUserRoleName
-from phoenix.db import models
-from phoenix.server.api.routers.oauth2 import (
+from tracer.config import AssignableUserRoleName
+from tracer.db import models
+from tracer.server.api.routers.oauth2 import (
     InvalidUserInfo,
     MissingEmailScope,
     SignInNotAllowed,
@@ -43,8 +43,8 @@ from phoenix.server.api.routers.oauth2 import (
     login_rate_limiter,
     router,
 )
-from phoenix.server.oauth2 import OAuth2Client
-from phoenix.server.types import AccessToken, DbSessionFactory, RefreshToken
+from tracer.server.oauth2 import OAuth2Client
+from tracer.server.types import AccessToken, DbSessionFactory, RefreshToken
 
 
 class TestSignInExistingOAuth2User:
@@ -321,7 +321,7 @@ class TestRoleResync:
         """
         client_id = "client-fallback-viewer"
         email = f"{token_hex(8)}@example.com"
-        # Admin assigned manually in the Phoenix UI.
+        # Admin assigned manually in the Tracer UI.
         await self._create_oauth2_user(db, email, "uid-fallback", "ADMIN", client_id)
 
         # Non-strict role mapping: a claim with no role resolves to the VIEWER fail-safe.
@@ -456,7 +456,7 @@ class TestParseUserInfo:
             "given_name": "John",
             "family_name": "Keycloak",
             "resource_access": {
-                "phoenix": {"roles": ["admin", "developer"]},
+                "tracer": {"roles": ["admin", "developer"]},
                 "account": {"roles": ["view-profile"]},
             },
             "realm_access": {"roles": ["offline_access", "uma_authorization"]},
@@ -467,7 +467,7 @@ class TestParseUserInfo:
         assert result.idp_user_id == "f:1234abcd-56ef-78gh-90ij-klmnopqrstuv:john"
         assert result.email == "john@keycloak.local"
         assert result.username == "John Keycloak"
-        assert result.claims["resource_access"]["phoenix"]["roles"] == ["admin", "developer"]
+        assert result.claims["resource_access"]["tracer"]["roles"] == ["admin", "developer"]
 
     def test_aws_cognito_id_token(self) -> None:
         """Test parsing an AWS Cognito ID token."""
@@ -850,7 +850,7 @@ class TestLoginOriginUrl:
                 "path": "/oauth2/dev/login",
                 "root_path": "",
                 "scheme": "http",
-                "server": ("phoenix.internal", 6006),
+                "server": ("tracer.internal", 6006),
                 "query_string": b"",
                 "headers": [
                     (key.lower().encode(), value.encode()) for key, value in (headers or {}).items()
@@ -859,22 +859,22 @@ class TestLoginOriginUrl:
         )
 
     def test_declared_root_url_wins_over_referer(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_ROOT_URL", "http://localhost:18273/phoenix")
-        monkeypatch.setenv("PHOENIX_HOST_ROOT_PATH", "/phoenix")
+        monkeypatch.setenv("TRACER_ROOT_URL", "http://localhost:18273/tracer")
+        monkeypatch.setenv("TRACER_HOST_ROOT_PATH", "/tracer")
         request = self._request({"referer": "http://localhost:6274/"})
-        assert _login_origin_url(request) == "http://localhost:18273/phoenix"
+        assert _login_origin_url(request) == "http://localhost:18273/tracer"
 
     def test_referer_is_used_when_no_root_url_is_declared(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.delenv("PHOENIX_ROOT_URL", raising=False)
+        monkeypatch.delenv("TRACER_ROOT_URL", raising=False)
         request = self._request({"referer": "http://example.com:1234/some/page"})
         assert _login_origin_url(request) == "http://example.com:1234"
 
     def test_base_url_is_the_last_resort(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.delenv("PHOENIX_ROOT_URL", raising=False)
+        monkeypatch.delenv("TRACER_ROOT_URL", raising=False)
         request = self._request()
-        assert _login_origin_url(request) == "http://phoenix.internal:6006/"
+        assert _login_origin_url(request) == "http://tracer.internal:6006/"
 
 
 class TestOAuth2TokensRedirect:
@@ -887,7 +887,7 @@ class TestOAuth2TokensRedirect:
                 "path": "/oauth2/google/tokens",
                 "root_path": root_path,
                 "scheme": "http",
-                "server": ("phoenix.internal", 6006),
+                "server": ("tracer.internal", 6006),
                 "query_string": b"",
                 "headers": [],
             }
@@ -900,7 +900,7 @@ class TestOAuth2TokensRedirect:
             ("", "/projects", "/projects"),
             ("", "/oauth2/consent", "/oauth2/consent"),
             ("", "/oauth2/authorized", "/oauth2/authorized"),
-            ("/phoenix", "/projects", "/phoenix/projects"),
+            ("/tracer", "/projects", "/tracer/projects"),
             ("", "/projects?next=http://127.0.0.1:8765/", "/projects?next=http://127.0.0.1:8765/"),
         ],
     )
@@ -922,9 +922,9 @@ class TestOAuth2TokensRedirect:
                 "/oauth2/authorize?client_id=mcp-gateway&state=xyz&redirect_uri=http://127.0.0.1:8765/",
             ),
             (
-                "/phoenix",
+                "/tracer",
                 "/oauth2/authorize?client_id=mcp-gateway&state=xyz",
-                "/phoenix/oauth2/authorize?client_id=mcp-gateway&state=xyz",
+                "/tracer/oauth2/authorize?client_id=mcp-gateway&state=xyz",
             ),
         ],
     )
@@ -978,10 +978,10 @@ def _redirect_error(response: httpx2.Response) -> str:
 def _assert_oauth2_cookies_deleted(response: httpx2.Response) -> None:
     headers = response.headers.get_list("set-cookie")
     for name in (
-        PHOENIX_OAUTH2_STATE_COOKIE_NAME,
-        PHOENIX_OAUTH2_LOGIN_CONTEXT_COOKIE_NAME,
-        PHOENIX_OAUTH2_NONCE_COOKIE_NAME,
-        PHOENIX_OAUTH2_CODE_VERIFIER_COOKIE_NAME,
+        TRACER_OAUTH2_STATE_COOKIE_NAME,
+        TRACER_OAUTH2_LOGIN_CONTEXT_COOKIE_NAME,
+        TRACER_OAUTH2_NONCE_COOKIE_NAME,
+        TRACER_OAUTH2_CODE_VERIFIER_COOKIE_NAME,
     ):
         assert any(header.startswith(f"{name}=") and "Max-Age=0" in header for header in headers)
 
@@ -1061,11 +1061,11 @@ class TestOAuth2CallbackLoginContext:
         login_context: Optional[str] = None,
     ) -> httpx2.Response:
         cookies = {
-            PHOENIX_OAUTH2_STATE_COOKIE_NAME: stored_state,
-            PHOENIX_OAUTH2_NONCE_COOKIE_NAME: "nonce",
+            TRACER_OAUTH2_STATE_COOKIE_NAME: stored_state,
+            TRACER_OAUTH2_NONCE_COOKIE_NAME: "nonce",
         }
         if login_context is not None:
-            cookies[PHOENIX_OAUTH2_LOGIN_CONTEXT_COOKIE_NAME] = login_context
+            cookies[TRACER_OAUTH2_LOGIN_CONTEXT_COOKIE_NAME] = login_context
         cookie_header = "; ".join(f"{k}={v}" for k, v in cookies.items())
         async with httpx2.AsyncClient(
             transport=httpx2.ASGITransport(app=self._callback_app()),
@@ -1096,14 +1096,14 @@ class TestOAuth2CallbackLoginContext:
         app = self._callback_app()
         monkeypatch.setattr(app.state, "db", _fake_db, raising=False)
         monkeypatch.setattr(
-            "phoenix.server.api.routers.oauth2._process_oauth2_user", _fake_process_user
+            "tracer.server.api.routers.oauth2._process_oauth2_user", _fake_process_user
         )
         monkeypatch.setattr(
-            "phoenix.server.api.routers.oauth2.create_access_and_refresh_tokens",
+            "tracer.server.api.routers.oauth2.create_access_and_refresh_tokens",
             _fake_create_tokens,
         )
         return_url = (
-            "/oauth2/authorize?client_id=phoenix-cli"
+            "/oauth2/authorize?client_id=tracer-cli"
             "&redirect_uri=http%3A%2F%2F127.0.0.1%3A8765%2Fcallback"
         )
         async with httpx2.AsyncClient(
@@ -1304,7 +1304,7 @@ class TestOAuth2CallbackLoginContext:
             "/?tab=traces",
             "/#section",
             "/projects",
-            "/oauth2/authorize?client_id=phoenix-cli&redirect_uri=http%3A%2F%2F127.0.0.1%3A8765%2Fcallback",
+            "/oauth2/authorize?client_id=tracer-cli&redirect_uri=http%3A%2F%2F127.0.0.1%3A8765%2Fcallback",
         ],
     )
     def test_valid_relative_return_url_is_accepted(self, return_url: str) -> None:

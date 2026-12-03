@@ -5,7 +5,7 @@
 #     "PyJWT[crypto]==2.15.1",
 # ]
 # ///
-"""Run one Phoenix issue through the factory.
+"""Run one Tracer issue through the factory.
 
 `start` checks that the issue is ready for the factory, routes it to a lane from its
 triage labels, and creates a Managed Agents session that mounts the repo and grades the
@@ -34,7 +34,7 @@ from security_scan import find_admission_problem as scan_admission
 
 FACTORY_DIR = Path(__file__).resolve().parent
 LOCK_FILE_PATH = FACTORY_DIR / "claude-lock.json"
-ENVIRONMENT_LOCK_KEY = "./environments/phoenix-dev.yaml"
+ENVIRONMENT_LOCK_KEY = "./environments/tracer-dev.yaml"
 VAULT_LOCK_KEY = "./vaults/github.yaml"
 GRAFANA_VAULT_LOCK_KEY = "./vaults/grafana.yaml"
 FACTORY_LABEL = "factory"
@@ -973,7 +973,7 @@ def run_start(*, args: argparse.Namespace) -> None:
     if not factory_login:
         raise SystemExit(
             "Set the FACTORY_GITHUB_LOGIN repository variable, not a secret, to the factory "
-            "app's bot login, such as arize-phoenix-factory[bot]."
+            "app's bot login, such as tracer-factory[bot]."
         )
     assert target_branch is not None
     session_id = start_session(

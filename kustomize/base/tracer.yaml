@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+    name: tracer
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            app: tracer
+    template:
+        metadata:
+            annotations:
+                prometheus.io/path: /metrics
+                prometheus.io/port: "9090"
+                prometheus.io/scrape: "true"
+            labels:
+                app: tracer
+        spec:
+            containers:
+                - args:
+                      - -m
+                      - tracer.server.main
+                      - serve
+                  command:
+                      - python
+                  env:
+                      - name: TRACER_WORKING_DIR
+                        value: /mnt/data
+                      - name: TRACER_PORT
+                        value: "6006"
+                      - name: TRACER_SQL_DATABASE_URL
+                        value: "postgresql://postgres:postgres123@postgres:5432/postgres"
+                  image: tracer/tracer:version-22.1.0
+                  name: tracer
+                  ports:
+                      - containerPort: 6006
+                      - containerPort: 9090
+                      - containerPort: 4317
+                  readinessProbe:
+                      httpGet:
+                          port: 6006 # readiness probe on root of application port to guarantee app is really serving before becoming ready in kubernetes

@@ -3,9 +3,9 @@ import { createRoot, type Root } from "react-dom/client";
 import { userEvent } from "storybook/test";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { installTestMatchMedia } from "@phoenix/__tests__/installTestMatchMedia";
-import { PreferencesProvider } from "@phoenix/contexts/PreferencesContext";
-import { ThemeProvider } from "@phoenix/contexts/ThemeContext";
+import { installTestMatchMedia } from "@tracer/__tests__/installTestMatchMedia";
+import { PreferencesProvider } from "@tracer/contexts/PreferencesContext";
+import { ThemeProvider } from "@tracer/contexts/ThemeContext";
 
 import { TimeRangeSelector } from "../TimeRangeSelector";
 import type { OpenTimeRangeWithKey } from "../types";

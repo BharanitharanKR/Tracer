@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { AuthCard } from "@phoenix/pages/auth/AuthLayout";
-import { OAuth2ConsentCard } from "@phoenix/pages/auth/OAuth2ConsentCard";
+import { AuthCard } from "@tracer/pages/auth/AuthLayout";
+import { OAuth2ConsentCard } from "@tracer/pages/auth/OAuth2ConsentCard";
 
 /**
  * The OAuth2 consent ("handoff") card shown when an application asks for
- * access to the user's Phoenix workspace, framed in the auth page card.
+ * access to the user's Tracer workspace, framed in the auth page card.
  */
 const meta: Meta<typeof OAuth2ConsentCard> = {
   title: "Domains/Auth/OAuth2 Consent Card",
@@ -16,8 +16,8 @@ const meta: Meta<typeof OAuth2ConsentCard> = {
     controls: { expanded: true },
   },
   args: {
-    clientName: "Phoenix CLI",
-    clientId: "phoenix-cli",
+    clientName: "Tracer CLI",
+    clientId: "tracer-cli",
     signedInAs: "testuser@arize.com",
     isFirstParty: true,
     redirectUri: "http://127.0.0.1:50616/callback",
@@ -77,7 +77,7 @@ export const PrivateUseRedirect: Story = {
  */
 export const WithError: Story = {
   args: {
-    errorMessage: "Phoenix could not complete this authorization request.",
+    errorMessage: "Tracer could not complete this authorization request.",
   },
 };
 

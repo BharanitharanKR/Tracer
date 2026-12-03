@@ -1,4 +1,4 @@
-import { SegmentedControl, SegmentedControlItem } from "@phoenix/components";
+import { SegmentedControl, SegmentedControlItem } from "@tracer/components";
 
 import { useMarkdownMode } from "./MarkdownDisplayContext";
 import type { MarkdownDisplayMode } from "./types";

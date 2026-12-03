@@ -10,14 +10,14 @@ import pytest
 from sqlalchemy import insert
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.server.api.types.node import from_global_id_with_expected_type
-from phoenix.server.api.types.pagination import Cursor
-from phoenix.server.api.types.Project import Project as ProjectNodeType
-from phoenix.server.api.types.ProjectSession import ProjectSession as ProjectSessionNodeType
-from phoenix.server.api.types.Span import Span as SpanNodeType
-from phoenix.server.api.types.Trace import Trace as TraceNodeType
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.api.types.node import from_global_id_with_expected_type
+from tracer.server.api.types.pagination import Cursor
+from tracer.server.api.types.Project import Project as ProjectNodeType
+from tracer.server.api.types.ProjectSession import ProjectSession as ProjectSessionNodeType
+from tracer.server.api.types.Span import Span as SpanNodeType
+from tracer.server.api.types.Trace import Trace as TraceNodeType
+from tracer.server.types import DbSessionFactory
 
 
 async def _insert_project_with_traces(

@@ -1,15 +1,15 @@
 {{/*
 Truncate at 63 chars, kuberneteres DNS name limitation.
 */}}
-{{- define "phoenix.name" -}}
-{{- default "phoenix" .Values.nameOverride | trunc 63 | trimSuffix "-" -}}
+{{- define "tracer.name" -}}
+{{- default "tracer" .Values.nameOverride | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
 
-{{- define "phoenix.fullname" -}}
+{{- define "tracer.fullname" -}}
 {{- if .Values.fullnameOverride }}
 {{- .Values.fullnameOverride | trunc 63 | trimSuffix "-" }}
 {{- else }}
-{{- $name := default "phoenix" .Values.nameOverride }}
+{{- $name := default "tracer" .Values.nameOverride }}
 {{- if contains $name .Release.Name }}
 {{- .Release.Name | trunc 63 | trimSuffix "-" }}
 {{- else }}
@@ -18,57 +18,57 @@ Truncate at 63 chars, kuberneteres DNS name limitation.
 {{- end }}
 {{- end }}
 
-{{- define "phoenix.postgres" -}}
+{{- define "tracer.postgres" -}}
   {{- if .Values.database.postgres.host -}}
     {{- .Values.database.postgres.host -}}
   {{- else -}}
     {{- printf "%s-postgresql" .Release.Name -}}
   {{- end -}}
 {{- end -}}
-{{- define "phoenix.postgres-pvc" -}}
-  {{- printf "%s-pvc" (include "phoenix.postgres" .) -}}
+{{- define "tracer.postgres-pvc" -}}
+  {{- printf "%s-pvc" (include "tracer.postgres" .) -}}
 {{- end -}}
-{{- define "phoenix.service" -}}
-  {{- printf "%s-svc" (include "phoenix.fullname" .) -}}
+{{- define "tracer.service" -}}
+  {{- printf "%s-svc" (include "tracer.fullname" .) -}}
 {{- end -}}
-{{- define "phoenix.ingress" -}}
-  {{- printf "%s-ingress" (include "phoenix.fullname" .) -}}
+{{- define "tracer.ingress" -}}
+  {{- printf "%s-ingress" (include "tracer.fullname" .) -}}
 {{- end -}}
 
-{{- define "phoenix.tlsCoreSecretForIngress" -}}
+{{- define "tracer.tlsCoreSecretForIngress" -}}
   {{- if eq .Values.ingress.tls.certSource "none" -}}
     {{- printf "" -}}
   {{- else if eq .Values.ingress.tls.certSource "secret" -}}
     {{- .Values.ingress.tls.secret.secretName -}}
   {{- else -}}
-    {{- include "phoenix.ingress" . -}}
+    {{- include "tracer.ingress" . -}}
   {{- end -}}
 {{- end -}}
 
-{{- define "phoenix.appPortName" -}}
-  {{- printf "%s-app" (include "phoenix.fullname" .) -}}
+{{- define "tracer.appPortName" -}}
+  {{- printf "%s-app" (include "tracer.fullname" .) -}}
 {{- end -}}
-{{- define "phoenix.appPort" -}}
+{{- define "tracer.appPort" -}}
   {{- .Values.server.port | default 6006 }}
 {{- end -}}
-{{- define "phoenix.metricsPortName" -}}
-  {{- printf "%s-metrics" (include "phoenix.fullname" .) -}}
+{{- define "tracer.metricsPortName" -}}
+  {{- printf "%s-metrics" (include "tracer.fullname" .) -}}
 {{- end -}}
-{{- define "phoenix.metricsPort" -}}
+{{- define "tracer.metricsPort" -}}
   {{- printf "9090" -}}
 {{- end -}}
-{{- define "phoenix.grpcPortName" -}}
-  {{- printf "%s-grpc" (include "phoenix.fullname" .) -}}
+{{- define "tracer.grpcPortName" -}}
+  {{- printf "%s-grpc" (include "tracer.fullname" .) -}}
 {{- end -}}
-{{- define "phoenix.grpcPort" -}}
+{{- define "tracer.grpcPort" -}}
   {{- .Values.server.grpcPort | default 4317 }}
 {{- end -}}
 
 {{/*
 Common labels
 */}}
-{{- define "phoenix.labels" -}}
-app.kubernetes.io/name: {{ include "phoenix.name" . }}
+{{- define "tracer.labels" -}}
+app.kubernetes.io/name: {{ include "tracer.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
@@ -77,7 +77,7 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{/*
 Validate persistence configuration to prevent data storage conflicts
 */}}
-{{- define "phoenix.validatePersistence" -}}
+{{- define "tracer.validatePersistence" -}}
 {{- $persistenceEnabled := .Values.persistence.enabled | toString | eq "true" }}
 {{- $postgresqlEnabled := .Values.postgresql.enabled | toString | eq "true" }}
 {{- $databaseUrlConfigured := and .Values.database.url (ne .Values.database.url "") }}
@@ -102,17 +102,17 @@ Validate persistence configuration to prevent data storage conflicts
 {{/*
 Validate external database configuration for consistency
 */}}
-{{- define "phoenix.validateExternalDatabase" -}}
+{{- define "tracer.validateExternalDatabase" -}}
 {{- $postgresqlEnabled := .Values.postgresql.enabled | toString | eq "true" }}
 {{- $persistenceEnabled := .Values.persistence.enabled | toString | eq "true" }}
 {{- $isMemoryDatabase := .Values.persistence.inMemory | toString | eq "true" }}
 {{- $databaseUrlConfigured := and .Values.database.url (ne .Values.database.url "") }}
 {{- /* Skip validation when using in-memory database - custom postgres settings are irrelevant */ -}}
 {{- if and (not $postgresqlEnabled) (not $persistenceEnabled) (not $isMemoryDatabase) }}
-{{- $hasCustomHost := ne .Values.database.postgres.host "phoenix-postgresql" }}
+{{- $hasCustomHost := ne .Values.database.postgres.host "tracer-postgresql" }}
 {{- $hasCustomUser := ne .Values.database.postgres.user "postgres" }}
 {{- $hasCustomPassword := ne .Values.database.postgres.password "postgres" }}
-{{- $hasCustomDb := ne .Values.database.postgres.db "phoenix" }}
+{{- $hasCustomDb := ne .Values.database.postgres.db "tracer" }}
 {{- $hasCustomPort := ne (.Values.database.postgres.port | toString) "5432" }}
 {{- $hasCustomSchema := ne .Values.database.postgres.schema "" }}
 {{- $hasCustomPostgresSettings := or $hasCustomHost $hasCustomUser $hasCustomPassword $hasCustomDb $hasCustomPort $hasCustomSchema }}
@@ -125,9 +125,9 @@ Validate external database configuration for consistency
 {{/*
 Validate LDAP no-email mode configuration
 When attrEmail is "null" (case-insensitive) or empty, attrUniqueId is required and allowSignUp must be true.
-This must match the Python config behavior in src/phoenix/config.py.
+This must match the Python config behavior in src/tracer/config.py.
 */}}
-{{- define "phoenix.validateLdapNoEmail" -}}
+{{- define "tracer.validateLdapNoEmail" -}}
 {{- if .Values.auth.ldap.enabled }}
 {{- $attrEmail := .Values.auth.ldap.attrEmail }}
 {{- $attrUniqueId := .Values.auth.ldap.attrUniqueId }}
@@ -144,7 +144,7 @@ This must match the Python config behavior in src/phoenix/config.py.
 {{- fail "ERROR: LDAP no-email mode requires allowSignUp=true!\n\nWhen auth.ldap.attrEmail is \"null\" (no-email mode), auth.ldap.allowSignUp must be true.\n\nUsers must be auto-provisioned on first login because admin cannot create LDAP users without email.\n\nTo fix this:\n  - Set auth.ldap.allowSignUp: true" }}
 {{- end }}
 {{- if $admins }}
-{{- fail "ERROR: LDAP no-email mode cannot use auth.admins!\n\nWhen auth.ldap.attrEmail is \"null\" (no-email mode), auth.admins cannot be used.\n\nThis is because PHOENIX_ADMINS requires email addresses for pre-provisioning.\n\nTo assign admin roles, use auth.ldap.groupRoleMappings instead:\n  auth.ldap.groupRoleMappings: '[{\"group_dn\":\"CN=Admins,DC=corp,DC=com\",\"role\":\"ADMIN\"}]'" }}
+{{- fail "ERROR: LDAP no-email mode cannot use auth.admins!\n\nWhen auth.ldap.attrEmail is \"null\" (no-email mode), auth.admins cannot be used.\n\nThis is because TRACER_ADMINS requires email addresses for pre-provisioning.\n\nTo assign admin roles, use auth.ldap.groupRoleMappings instead:\n  auth.ldap.groupRoleMappings: '[{\"group_dn\":\"CN=Admins,DC=corp,DC=com\",\"role\":\"ADMIN\"}]'" }}
 {{- end }}
 {{- end }}
 {{- end }}
@@ -153,17 +153,17 @@ This must match the Python config behavior in src/phoenix/config.py.
 {{/*
 Validate database URL format when provided
 */}}
-{{- define "phoenix.validateDatabaseUrl" -}}
+{{- define "tracer.validateDatabaseUrl" -}}
 {{- $databaseUrlConfigured := and .Values.database.url (ne .Values.database.url "") }}
 {{- $persistenceEnabled := .Values.persistence.enabled | toString | eq "true" }}
 {{- $isMemoryDatabase := .Values.persistence.inMemory | toString | eq "true" }}
 {{- if $databaseUrlConfigured }}
 {{- $url := .Values.database.url }}
 {{- if not (or (hasPrefix "postgresql://" $url) (hasPrefix "sqlite://" $url)) }}
-{{- fail (printf "ERROR: Invalid database.url format detected!\n\nThe database.url must start with a valid scheme.\n\nProvided: %s\n\nSupported formats:\n  - PostgreSQL: postgresql://username:password@host:port/database\n  - SQLite: sqlite:///path/to/database.db\n\nExample PostgreSQL URL:\n  database.url: \"postgresql://myuser:mypass@db.example.com:5432/phoenix\"" $url) }}
+{{- fail (printf "ERROR: Invalid database.url format detected!\n\nThe database.url must start with a valid scheme.\n\nProvided: %s\n\nSupported formats:\n  - PostgreSQL: postgresql://username:password@host:port/database\n  - SQLite: sqlite:///path/to/database.db\n\nExample PostgreSQL URL:\n  database.url: \"postgresql://myuser:mypass@db.example.com:5432/tracer\"" $url) }}
 {{- end }}
 {{- if and (hasPrefix "sqlite://" $url) (not $persistenceEnabled) (not $isMemoryDatabase) }}
-{{- fail "ERROR: SQLite database URL provided without persistent storage!\n\nWhen using SQLite with database.url, you must enable persistent storage to prevent data loss.\n\nTo fix this:\n  - Set persistence.enabled=true\n  - Ensure the SQLite file path in database.url points to the persistent volume\n\nAlternatively, for SQLite with persistence, it's recommended to:\n  - Set persistence.enabled=true\n  - Set database.url to empty string (Phoenix will auto-configure SQLite)" }}
+{{- fail "ERROR: SQLite database URL provided without persistent storage!\n\nWhen using SQLite with database.url, you must enable persistent storage to prevent data loss.\n\nTo fix this:\n  - Set persistence.enabled=true\n  - Ensure the SQLite file path in database.url points to the persistent volume\n\nAlternatively, for SQLite with persistence, it's recommended to:\n  - Set persistence.enabled=true\n  - Set database.url to empty string (Tracer will auto-configure SQLite)" }}
 {{- end }}
 {{- if and (not (hasPrefix "sqlite:///:memory:" $url)) (not $persistenceEnabled) ($isMemoryDatabase) }}
 {{- fail "ERROR: Sqlite database URL is using in-memory setting without proper `sqlite:///:memory:` prefix." }}

@@ -4,11 +4,11 @@ import {
   getFlushableClientToolOutputs,
   shouldKeepTurnOpenForPendingToolOutput,
   shouldSendAutomaticallyAfterToolOutput,
-} from "@phoenix/agent/chat/shouldSendAutomatically";
+} from "@tracer/agent/chat/shouldSendAutomatically";
 import {
   EDIT_PROMPT_TOOL_NAME,
   READ_PROMPT_TOOL_NAME,
-} from "@phoenix/agent/tools/playgroundPrompt";
+} from "@tracer/agent/tools/playgroundPrompt";
 
 function createMessage(message: UIMessage): UIMessage {
   return message;
@@ -104,7 +104,7 @@ describe("shouldSendAutomaticallyAfterToolOutput", () => {
             output:
               "The tool call was interrupted before a result was produced.",
             callProviderMetadata: {
-              phoenix: {
+              tracer: {
                 toolExecutionEnvironment: "client",
                 outcome: "interrupted",
               },
@@ -232,7 +232,7 @@ describe("shouldSendAutomaticallyAfterToolOutput", () => {
 
 describe("getFlushableClientToolOutputs", () => {
   const CLIENT_CALL_METADATA = {
-    phoenix: {
+    tracer: {
       toolExecutionEnvironment: "client",
       toolInputEmittedAt: "2026-08-05T20:35:35+00:00",
     },

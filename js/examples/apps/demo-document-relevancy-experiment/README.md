@@ -1,6 +1,6 @@
-# TypeScript Experiments and Evals with Arize Phoenix
+# TypeScript Experiments and Evals with Tracer
 
-This is a demo application that demonstrates how to run experiments and evaluations in TypeScript with Arize Phoenix. The application uses Arize Phoenix to manage datasets, run experiments, and evaluate LLM outputs.
+This is a demo application that demonstrates how to run experiments and evaluations in TypeScript with Tracer. The application uses Tracer to manage datasets, run experiments, and evaluate LLM outputs.
 
 ## Overview
 
@@ -14,7 +14,7 @@ The demo consists of two main files:
 To run this demo, you'll need to install the following packages:
 
 ```bash
-npm install dotenv openai @arizeai/openinference-instrumentation-openai @ai-sdk/openai @arizeai/phoenix-client @arizeai/phoenix-evals
+npm install dotenv openai @arizeai/openinference-instrumentation-openai @ai-sdk/openai tracer-client tracer-evals
 ```
 
 ## Setup
@@ -25,9 +25,9 @@ npm install dotenv openai @arizeai/openinference-instrumentation-openai @ai-sdk/
 
 ```env
 OPENAI_API_KEY=your-openai-api-key
-PHOENIX_ENDPOINT=http://localhost:6006
-# Only needed if auth is enabled on your Phoenix instance
-PHOENIX_API_KEY=your-phoenix-api-key
+TRACER_ENDPOINT=http://localhost:6006
+# Only needed if auth is enabled on your Tracer instance
+TRACER_API_KEY=your-tracer-api-key
 ```
 
 ## Running the Demo
@@ -47,7 +47,7 @@ npx tsx experiment.ts
 2. **experiment.ts**:
    - Creates a dataset with space-related questions
    - Runs the `spaceKnowledgeApplication` function for each question in the dataset
-   - Uses Phoenix Evals to evaluate the retrieved context using the Retrieval Relevance evaluator
-   - Sends the experiment results to Phoenix for analysis
+   - Uses Tracer Evals to evaluate the retrieved context using the Retrieval Relevance evaluator
+   - Sends the experiment results to Tracer for analysis
 
-The experiment results will be available in Phoenix, where you can analyze the performance of your application and view evaluation metrics.
+The experiment results will be available in Tracer, where you can analyze the performance of your application and view evaluation metrics.

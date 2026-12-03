@@ -1,6 +1,6 @@
 import { openai } from "@ai-sdk/openai";
-import { getSpans, logSpanAnnotations } from "@arizeai/phoenix-client/spans";
-import { createCorrectnessEvaluator } from "@arizeai/phoenix-evals";
+import { getSpans, logSpanAnnotations } from "tracer-client/spans";
+import { createCorrectnessEvaluator } from "tracer-evals";
 
 import "dotenv/config";
 
@@ -41,7 +41,7 @@ async function main() {
   });
 
   const projectName =
-    process.env.PHOENIX_PROJECT_NAME || "langchain-travel-agent";
+    process.env.TRACER_PROJECT_NAME || "langchain-travel-agent";
 
   const { spans } = await getSpans({ project: { projectName }, limit: 500 });
 

@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import { useEffect, useMemo, useState } from "react";
 
-import type { TextColorValue, TextSize } from "@phoenix/components/core/types";
+import type { TextColorValue, TextSize } from "@tracer/components/core/types";
 
 import { textSizeCSS } from "../content/styles";
 import { getTextColor } from "../content/textUtils";

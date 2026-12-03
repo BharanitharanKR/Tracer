@@ -13,8 +13,8 @@ import {
 } from "react";
 import { Group, Panel, Separator } from "react-resizable-panels";
 
-import { useAdvertiseAgentContext } from "@phoenix/agent/context/useAdvertiseAgentContext";
-import { createEvaluatorHostSubmit } from "@phoenix/agent/tools/approval";
+import { useAdvertiseAgentContext } from "@tracer/agent/context/useAdvertiseAgentContext";
+import { createEvaluatorHostSubmit } from "@tracer/agent/tools/approval";
 import {
   applyDraftOperations,
   type CodeEvaluatorDraftHost,
@@ -27,13 +27,13 @@ import {
   fromOutputConfigDraft,
   type SandboxConfigIndex,
   toOutputConfigDrafts,
-} from "@phoenix/agent/tools/codeEvaluatorDraft";
-import { registerUIOperations } from "@phoenix/agent/uiOperations/catalog";
+} from "@tracer/agent/tools/codeEvaluatorDraft";
+import { registerUIOperations } from "@tracer/agent/uiOperations/catalog";
 import {
   editCodeEvaluatorDraftOperation,
   readCodeEvaluatorDraftOperation,
   submitCodeEvaluatorDraftOperation,
-} from "@phoenix/agent/uiOperations/operations/codeEvaluatorDraft";
+} from "@tracer/agent/uiOperations/operations/codeEvaluatorDraft";
 import {
   Alert,
   Button,
@@ -53,8 +53,8 @@ import {
   Text,
   TextField,
   View,
-} from "@phoenix/components";
-import { pierreDark, pierreLight } from "@phoenix/components/code";
+} from "@tracer/components";
+import { pierreDark, pierreLight } from "@tracer/components/code";
 import {
   DialogCloseButton,
   DialogContent,
@@ -62,46 +62,46 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
+} from "@tracer/components/core/dialog";
 import {
   Menu,
   MenuContainer,
   MenuItem,
   MenuTrigger,
-} from "@phoenix/components/core/menu";
-import { createEvaluatorAutocompletion } from "@phoenix/components/evaluators/codeEvaluatorAutocomplete";
+} from "@tracer/components/core/menu";
+import { createEvaluatorAutocompletion } from "@tracer/components/evaluators/codeEvaluatorAutocomplete";
 import {
   CodeEvaluatorLanguageField,
   CodeEvaluatorSandboxField,
   type SandboxConfigOption,
-} from "@phoenix/components/evaluators/CodeEvaluatorLanguageSandboxFields";
-import { CODE_EVALUATOR_TEMPLATES } from "@phoenix/components/evaluators/codeEvaluatorTemplates";
-import { CodeEvaluatorTestSection } from "@phoenix/components/evaluators/CodeEvaluatorTestSection";
-import { generateEvaluatorTypes } from "@phoenix/components/evaluators/codeEvaluatorTypeGeneration";
+} from "@tracer/components/evaluators/CodeEvaluatorLanguageSandboxFields";
+import { CODE_EVALUATOR_TEMPLATES } from "@tracer/components/evaluators/codeEvaluatorTemplates";
+import { CodeEvaluatorTestSection } from "@tracer/components/evaluators/CodeEvaluatorTestSection";
+import { generateEvaluatorTypes } from "@tracer/components/evaluators/codeEvaluatorTypeGeneration";
 import {
   extractCodeEvaluatorVariables,
   getAllGeneratedSources,
   getDefaultCodeEvaluatorSource,
-} from "@phoenix/components/evaluators/codeEvaluatorUtils";
-import { EvaluatorDescriptionInput } from "@phoenix/components/evaluators/EvaluatorDescriptionInput";
-import { EvaluatorExampleDataset } from "@phoenix/components/evaluators/EvaluatorExampleDataset";
-import { EvaluatorInputMapping } from "@phoenix/components/evaluators/EvaluatorInputMapping";
-import { EvaluatorInputPreview } from "@phoenix/components/evaluators/EvaluatorInputPreview";
-import { CodeEvaluatorInputVariablesProvider } from "@phoenix/components/evaluators/EvaluatorInputVariablesContext/CodeEvaluatorInputVariablesProvider";
-import { EvaluatorNameInput } from "@phoenix/components/evaluators/EvaluatorNameInput";
-import { OptimizationDirectionField } from "@phoenix/components/evaluators/OptimizationDirectionField";
-import { compactResizeHandleCSS } from "@phoenix/components/resize";
-import { useTheme } from "@phoenix/contexts";
-import { useAgentStore } from "@phoenix/contexts/AgentContext";
+} from "@tracer/components/evaluators/codeEvaluatorUtils";
+import { EvaluatorDescriptionInput } from "@tracer/components/evaluators/EvaluatorDescriptionInput";
+import { EvaluatorExampleDataset } from "@tracer/components/evaluators/EvaluatorExampleDataset";
+import { EvaluatorInputMapping } from "@tracer/components/evaluators/EvaluatorInputMapping";
+import { EvaluatorInputPreview } from "@tracer/components/evaluators/EvaluatorInputPreview";
+import { CodeEvaluatorInputVariablesProvider } from "@tracer/components/evaluators/EvaluatorInputVariablesContext/CodeEvaluatorInputVariablesProvider";
+import { EvaluatorNameInput } from "@tracer/components/evaluators/EvaluatorNameInput";
+import { OptimizationDirectionField } from "@tracer/components/evaluators/OptimizationDirectionField";
+import { compactResizeHandleCSS } from "@tracer/components/resize";
+import { useTheme } from "@tracer/contexts";
+import { useAgentStore } from "@tracer/contexts/AgentContext";
 import {
   useEvaluatorStore,
   useEvaluatorStoreInstance,
-} from "@phoenix/contexts/EvaluatorContext";
-import type { AnnotationConfig } from "@phoenix/store/evaluatorStore";
+} from "@tracer/contexts/EvaluatorContext";
+import type { AnnotationConfig } from "@tracer/store/evaluatorStore";
 import type {
   CodeEvaluatorLanguage,
   FreeformEvaluatorAnnotationConfig,
-} from "@phoenix/types";
+} from "@tracer/types";
 
 export const createDefaultFreeformOutputConfig = (
   name: string

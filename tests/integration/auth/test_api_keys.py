@@ -7,7 +7,7 @@ from typing import Any, Optional
 import pytest
 from strawberry.relay import GlobalID
 
-from phoenix.server.api.input_types.UserRoleInput import UserRoleInput
+from tracer.server.api.input_types.UserRoleInput import UserRoleInput
 
 from .._helpers import (
     _ADMIN,

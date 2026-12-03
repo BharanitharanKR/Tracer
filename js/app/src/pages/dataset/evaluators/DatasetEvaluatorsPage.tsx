@@ -6,24 +6,24 @@ import { graphql } from "relay-runtime";
 import invariant from "tiny-invariant";
 import z from "zod";
 
-import { CreateBuiltInDatasetEvaluatorSlideover } from "@phoenix/components/dataset/CreateBuiltInDatasetEvaluatorSlideover";
+import { CreateBuiltInDatasetEvaluatorSlideover } from "@tracer/components/dataset/CreateBuiltInDatasetEvaluatorSlideover";
 import {
   type CreateLLMDatasetEvaluatorInitialState,
   CreateLLMDatasetEvaluatorSlideover,
-} from "@phoenix/components/dataset/CreateLLMDatasetEvaluatorSlideover";
-import { AddEvaluatorMenu } from "@phoenix/components/evaluators/AddEvaluatorMenu";
-import { TableSkeleton } from "@phoenix/components/table";
-import { useOwnedPreloadedQuery } from "@phoenix/hooks";
-import type { datasetEvaluatorsLoaderQuery } from "@phoenix/pages/dataset/evaluators/__generated__/datasetEvaluatorsLoaderQuery.graphql";
-import type { DatasetEvaluatorsPage_builtInEvaluators$key } from "@phoenix/pages/dataset/evaluators/__generated__/DatasetEvaluatorsPage_builtInEvaluators.graphql";
-import type { datasetEvaluatorsLoader } from "@phoenix/pages/dataset/evaluators/datasetEvaluatorsLoader";
-import { datasetEvaluatorsLoaderGQL } from "@phoenix/pages/dataset/evaluators/datasetEvaluatorsLoader";
+} from "@tracer/components/dataset/CreateLLMDatasetEvaluatorSlideover";
+import { AddEvaluatorMenu } from "@tracer/components/evaluators/AddEvaluatorMenu";
+import { TableSkeleton } from "@tracer/components/table";
+import { useOwnedPreloadedQuery } from "@tracer/hooks";
+import type { datasetEvaluatorsLoaderQuery } from "@tracer/pages/dataset/evaluators/__generated__/datasetEvaluatorsLoaderQuery.graphql";
+import type { DatasetEvaluatorsPage_builtInEvaluators$key } from "@tracer/pages/dataset/evaluators/__generated__/DatasetEvaluatorsPage_builtInEvaluators.graphql";
+import type { datasetEvaluatorsLoader } from "@tracer/pages/dataset/evaluators/datasetEvaluatorsLoader";
+import { datasetEvaluatorsLoaderGQL } from "@tracer/pages/dataset/evaluators/datasetEvaluatorsLoader";
 import {
   DatasetEvaluatorsTable,
   useDatasetEvaluatorsTable,
-} from "@phoenix/pages/dataset/evaluators/DatasetEvaluatorsTable";
-import { DatasetEvaluatorsFilterBar } from "@phoenix/pages/evaluators/DatasetEvaluatorsFilterBar";
-import { DatasetEvaluatorsFilterProvider } from "@phoenix/pages/evaluators/DatasetEvaluatorsFilterProvider";
+} from "@tracer/pages/dataset/evaluators/DatasetEvaluatorsTable";
+import { DatasetEvaluatorsFilterBar } from "@tracer/pages/evaluators/DatasetEvaluatorsFilterBar";
+import { DatasetEvaluatorsFilterProvider } from "@tracer/pages/evaluators/DatasetEvaluatorsFilterProvider";
 
 export function DatasetEvaluatorsPage() {
   return (

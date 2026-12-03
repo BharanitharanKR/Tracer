@@ -3,7 +3,7 @@ from typing import List, Literal
 
 import pytest
 
-from phoenix.datetime_utils import get_timestamp_range, is_timezone_aware
+from tracer.datetime_utils import get_timestamp_range, is_timezone_aware
 
 
 class TestIsTimezoneAware:

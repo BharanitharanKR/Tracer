@@ -8,14 +8,14 @@ import {
   Icons,
   IDBadge,
   Text,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   Tooltip,
   TooltipArrow,
   TooltipTrigger,
-} from "@phoenix/components/core/tooltip";
-import { DynamicContent } from "@phoenix/components/DynamicContent";
-import { CellTop } from "@phoenix/components/table";
+} from "@tracer/components/core/tooltip";
+import { DynamicContent } from "@tracer/components/DynamicContent";
+import { CellTop } from "@tracer/components/table";
 
 const contentCSS = css`
   flex: none;

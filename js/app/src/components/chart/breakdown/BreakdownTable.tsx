@@ -1,9 +1,9 @@
 import { css } from "@emotion/react";
 
-import { ColorSwatch } from "@phoenix/components/color";
-import { Text, VisuallyHidden } from "@phoenix/components/core/content";
-import { Skeleton, TextSkeleton } from "@phoenix/components/core/loading";
-import { formatPercentShort } from "@phoenix/utils/numberFormatUtils";
+import { ColorSwatch } from "@tracer/components/color";
+import { Text, VisuallyHidden } from "@tracer/components/core/content";
+import { Skeleton, TextSkeleton } from "@tracer/components/core/loading";
+import { formatPercentShort } from "@tracer/utils/numberFormatUtils";
 
 import { SegmentChart, SegmentChartSkeleton } from "../SegmentChart";
 import type {

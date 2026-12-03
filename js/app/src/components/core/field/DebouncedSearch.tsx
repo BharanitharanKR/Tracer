@@ -1,6 +1,6 @@
 import { Input } from "react-aria-components";
 
-import { useDebouncedChange } from "@phoenix/hooks/useDebouncedChange";
+import { useDebouncedChange } from "@tracer/hooks/useDebouncedChange";
 
 import type { SearchFieldProps } from "./SearchField";
 import { SearchField, SearchIcon } from "./SearchField";

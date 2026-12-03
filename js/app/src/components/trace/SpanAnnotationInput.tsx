@@ -4,10 +4,10 @@ import { Controller, useFormContext } from "react-hook-form";
 import type {
   Annotation,
   AnnotationConfig,
-} from "@phoenix/components/annotation";
-import { CategoricalAnnotationInput } from "@phoenix/components/annotation/CategoricalAnnotationInput";
-import { ContinuousAnnotationInput } from "@phoenix/components/annotation/ContinuousAnnotationInput";
-import { FreeformAnnotationInput } from "@phoenix/components/annotation/FreeformAnnotationInput";
+} from "@tracer/components/annotation";
+import { CategoricalAnnotationInput } from "@tracer/components/annotation/CategoricalAnnotationInput";
+import { ContinuousAnnotationInput } from "@tracer/components/annotation/ContinuousAnnotationInput";
+import { FreeformAnnotationInput } from "@tracer/components/annotation/FreeformAnnotationInput";
 
 export type AnnotationFormData = {
   name: string;

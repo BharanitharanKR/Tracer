@@ -1,13 +1,13 @@
 import { openai } from "@ai-sdk/openai";
-import { getSpans, logSpanAnnotations } from "@arizeai/phoenix-client/spans";
-import { createClassificationEvaluator } from "@arizeai/phoenix-evals";
+import { getSpans, logSpanAnnotations } from "tracer-client/spans";
+import { createClassificationEvaluator } from "tracer-evals";
 
 import "dotenv/config";
 
 const EVAL_NAME = "custom_correctness";
 const AGENT_SPAN_NAME = "LangGraph";
 const PROJECT_NAME =
-  process.env.PHOENIX_PROJECT_NAME ?? "langchain-travel-agent";
+  process.env.TRACER_PROJECT_NAME ?? "langchain-travel-agent";
 
 const correctnessTemplate = `
 You are an expert evaluator judging whether a travel planner agent's response is correct. The agent is a friendly travel planner that must combine multiple tools to create a trip plan with: (1) essential info, (2) budget breakdown, and (3) local flavor/experiences.

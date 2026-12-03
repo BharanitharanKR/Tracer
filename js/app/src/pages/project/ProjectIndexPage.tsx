@@ -1,6 +1,6 @@
 import { Navigate, useLocation } from "react-router";
 
-import { useProjectContext } from "@phoenix/contexts/ProjectContext";
+import { useProjectContext } from "@tracer/contexts/ProjectContext";
 
 export const ProjectIndexPage = () => {
   const defaultTab = useProjectContext((state) => state.defaultTab);

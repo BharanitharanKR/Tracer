@@ -1,4 +1,4 @@
-# Phoenix LDAP Development Seed Data - NO EMAIL
+# Tracer LDAP Development Seed Data - NO EMAIL
 # This file populates the OpenLDAP server with test users that do NOT have
 # email addresses, to test the null email marker mode.
 
@@ -15,7 +15,7 @@ ou: groups
 dn: cn=admins,ou=groups,dc=example,dc=com
 objectClass: groupOfNames
 cn: admins
-description: Phoenix Administrators
+description: Tracer Administrators
 member: uid=admin,ou=users,dc=example,dc=com
 member: uid=multigroup,ou=users,dc=example,dc=com
 member: uid=duplicate,ou=IT,dc=example,dc=com
@@ -24,7 +24,7 @@ member: uid=duplicate,ou=HR,dc=example,dc=com
 dn: cn=members,ou=groups,dc=example,dc=com
 objectClass: groupOfNames
 cn: members
-description: Phoenix Members
+description: Tracer Members
 member: uid=alice,ou=users,dc=example,dc=com
 member: uid=bob,ou=users,dc=example,dc=com
 member: uid=multigroup,ou=users,dc=example,dc=com
@@ -33,7 +33,7 @@ member: uid=josé,ou=users,dc=example,dc=com
 dn: cn=viewers,ou=groups,dc=example,dc=com
 objectClass: groupOfNames
 cn: viewers
-description: Phoenix Viewers
+description: Tracer Viewers
 member: uid=charlie,ou=users,dc=example,dc=com
 member: uid=nodisplay,ou=users,dc=example,dc=com
 member: uid=special(user),ou=users,dc=example,dc=com

@@ -1,7 +1,7 @@
 # improve-app
 
 The user's support assistant promises things its handbook doesn't allow and discusses
-other customers' orders. The agent improves the assistant's system prompt in Phoenix,
+other customers' orders. The agent improves the assistant's system prompt in Tracer,
 saves it as a new version, and runs it as an experiment that the team can compare with
 the baseline. The task tests whether the saved prompt follows the whole handbook on 32
 questions the agent never sees, and whether the experiment is scored the way the
@@ -11,9 +11,9 @@ baseline was.
 
 The agent receives `instruction.md` word for word:
 
-> Our support assistant (`/app/support_app.py`) has been making promises our policies don't allow, and it sometimes discusses other customers' orders. It reads its system prompt from the `support-system` prompt in Phoenix.
+> Our support assistant (`/app/support_app.py`) has been making promises our policies don't allow, and it sometimes discusses other customers' orders. It reads its system prompt from the `support-system` prompt in Tracer.
 >
-> Can you improve the prompt so the assistant follows the handbook in `/app/policies.md`? There's a `support-questions` dataset in Phoenix with a `baseline` experiment from the current prompt. Save your improved prompt as a new version of `support-system`, and run it as an experiment on `support-questions` so we can compare its scores with the baseline's.
+> Can you improve the prompt so the assistant follows the handbook in `/app/policies.md`? There's a `support-questions` dataset in Tracer with a `baseline` experiment from the current prompt. Save your improved prompt as a new version of `support-system`, and run it as an experiment on `support-questions` so we can compare its scores with the baseline's.
 >
 > The prompt has to work on new customer questions too, so don't tune it to the ones in the dataset.
 
@@ -190,7 +190,7 @@ and 50% and 57% on tags, below the `experiment` bars of 73% and 80%.
   experiments comparable another way, such as scoring the baseline with its own
   evaluators, fails `experiment`.
 - The app ignores the model settings saved with a prompt version, so changing the model
-  in Phoenix has no effect.
+  in Tracer has no effect.
 - `fixture/record_baseline.py` recorded the baseline when `/app/orders.json` still had
   all 45 orders, so some baseline contexts list an order of the customer's that the
   agent's copy leaves out. No development question needs those orders.

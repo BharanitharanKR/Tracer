@@ -168,8 +168,8 @@ class LDAPMITMProxy:
             # Order matters: more specific patterns first
             # Only STARTTLS traffic goes through this proxy (LDAPS connects directly)
             patterns = [
-                ("anonymous-starttls", "phoenix-anonymous-starttls"),
-                ("starttls", "phoenix-starttls"),
+                ("anonymous-starttls", "tracer-anonymous-starttls"),
+                ("starttls", "tracer-starttls"),
                 ("grafana", "grafana-ldap"),
             ]
 

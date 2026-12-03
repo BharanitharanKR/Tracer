@@ -1,9 +1,9 @@
 import { useNavigate, useSearchParams } from "react-router";
 
-import { Flex, Link, View } from "@phoenix/components";
+import { Flex, Link, View } from "@tracer/components";
 
 import { AuthLayout } from "./AuthLayout";
-import { PhoenixLogo } from "./PhoenixLogo";
+import { TracerLogo } from "./TracerLogo";
 import { ResetPasswordWithTokenForm } from "./ResetPasswordWithTokenForm";
 
 export function ResetPasswordWithTokenPage() {
@@ -18,7 +18,7 @@ export function ResetPasswordWithTokenPage() {
     <AuthLayout>
       <Flex direction="column" gap="size-200" alignItems="center">
         <View paddingBottom="size-200">
-          <PhoenixLogo />
+          <TracerLogo />
         </View>
       </Flex>
       <ResetPasswordWithTokenForm resetToken={token} />

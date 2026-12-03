@@ -5,8 +5,8 @@
  * (hallucinated fields, missing required fields, malformed JSON, etc.) and
  * gates the suite on labelling accuracy.
  */
-import * as px from "@arizeai/phoenix-client/vitest";
-import { createToolInvocationEvaluator } from "@arizeai/phoenix-evals";
+import * as px from "tracer-client/vitest";
+import { createToolInvocationEvaluator } from "tracer-evals";
 
 import {
   createLabelAccumulator,
@@ -497,7 +497,7 @@ User: Book the flight - I'm coming from Chicago.`,
     },
     {
       input:
-        "User: I need a flight from Phoenix to Portland on February 1st for 2 people",
+        "User: I need a flight from Tracer to Portland on February 1st for 2 people",
       available_tools: BOOK_FLIGHT_TOOL_READABLE,
       tool_selection: `BookFlightTool(origin="PHX", destination="PDX", date="2024-02-01", passengers=2)`,
       expected_label: "correct" as const,

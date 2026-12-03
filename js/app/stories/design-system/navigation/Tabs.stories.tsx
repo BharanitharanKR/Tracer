@@ -13,7 +13,7 @@ import {
   Tabs,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

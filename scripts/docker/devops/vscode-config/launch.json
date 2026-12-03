@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Debug Phoenix Source",
+      "name": "Debug Tracer Source",
       "type": "python",
       "request": "attach",
       "connect": {
@@ -12,8 +12,8 @@
       "justMyCode": false,
       "pathMappings": [
         {
-          "localRoot": "/phoenix/env/phoenix",
-          "remoteRoot": "/phoenix/env/phoenix"
+          "localRoot": "/tracer/env/tracer",
+          "remoteRoot": "/tracer/env/tracer"
         }
       ]
     }

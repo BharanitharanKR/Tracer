@@ -2,7 +2,7 @@
 
 Answers customer questions about returns, shipping, billing, warranties, and accounts
 from the policy knowledge base. Traced with OpenInference to the `policy-rag` project
-in Phoenix: a `rag-query` chain span wraps a `retrieve_policies` retriever span and the
+in Tracer: a `rag-query` chain span wraps a `retrieve_policies` retriever span and the
 LLM call.
 """
 

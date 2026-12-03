@@ -23,9 +23,9 @@ from asgi_lifespan import LifespanManager
 from pydantic import SecretStr
 from starlette.types import ASGIApp
 
-from phoenix.server.app import create_app
-from phoenix.server.rate_limiters import ServerRateLimiter, UnavailableTokensError
-from phoenix.server.types import DbSessionFactory
+from tracer.server.app import create_app
+from tracer.server.rate_limiters import ServerRateLimiter, UnavailableTokensError
+from tracer.server.types import DbSessionFactory
 from tests.unit.conftest import TestBulkInserter, patch_grpc_server
 
 
@@ -48,7 +48,7 @@ async def _auth_app(db: DbSessionFactory) -> AsyncIterator[ASGIApp]:
     "root_path",
     [
         pytest.param("", id="at-domain-root"),
-        pytest.param("/phoenix", id="under-root-path"),
+        pytest.param("/tracer", id="under-root-path"),
     ],
 )
 async def test_oauth2_register_consults_rate_limiter(

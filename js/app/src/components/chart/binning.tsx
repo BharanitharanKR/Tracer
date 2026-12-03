@@ -1,5 +1,5 @@
-import { assertUnreachable } from "@phoenix/typeUtils";
-import { formatNumber } from "@phoenix/utils/numberFormatUtils";
+import { assertUnreachable } from "@tracer/typeUtils";
+import { formatNumber } from "@tracer/utils/numberFormatUtils";
 
 /**
  * A object type to represent the graphql bin types

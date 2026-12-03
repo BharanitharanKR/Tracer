@@ -1,6 +1,6 @@
-arize-phoenix
-arize-phoenix-evals
-arize-phoenix-otel
+tracer
+tracer-evals
+tracer-otel
 beautifulsoup4==4.12.3
 langchain>=1.0.0
 langchain-anthropic>=1.0.0

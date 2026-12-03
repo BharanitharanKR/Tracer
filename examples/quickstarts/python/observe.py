@@ -1,7 +1,7 @@
-"""Observe Your Agent: send a first trace to Phoenix."""
+"""Observe Your Agent: send a first trace to Tracer."""
 
 # docs:start register
-from phoenix.otel import register
+from tracer.otel import register
 
 register(
     project_name="tracing-quickstart",

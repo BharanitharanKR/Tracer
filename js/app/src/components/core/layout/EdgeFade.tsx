@@ -1,6 +1,6 @@
 import type { HTMLAttributes, Ref } from "react";
 
-import { classNames } from "@phoenix/utils/classNames";
+import { classNames } from "@tracer/utils/classNames";
 
 import type { EdgeFadeEdge } from "./edgeFadeCSS";
 import { edgeFadeCSS } from "./edgeFadeCSS";

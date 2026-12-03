@@ -1,7 +1,7 @@
 import type { UIMessage } from "ai";
 import { describe, expect, it } from "vitest";
 
-import { JSON_RENDER_DATA_PART_TYPE } from "@phoenix/components/agent/generativeUICatalog";
+import { JSON_RENDER_DATA_PART_TYPE } from "@tracer/components/agent/generativeUICatalog";
 
 import { partitionMessageParts } from "../partitionMessageParts";
 

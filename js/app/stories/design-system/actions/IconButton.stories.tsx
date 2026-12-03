@@ -2,9 +2,9 @@ import { css } from "@emotion/react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { fn } from "storybook/test";
 
-import { Button } from "@phoenix/components/core/button/Button";
-import { IconButton } from "@phoenix/components/core/button/IconButton";
-import { Icon } from "@phoenix/components/core/icon/Icon";
+import { Button } from "@tracer/components/core/button/Button";
+import { IconButton } from "@tracer/components/core/button/IconButton";
+import { Icon } from "@tracer/components/core/icon/Icon";
 import {
   AlertTriangle,
   ChevronRight,
@@ -16,7 +16,7 @@ import {
   Search,
   Settings,
   Trash,
-} from "@phoenix/components/core/icon/Icons";
+} from "@tracer/components/core/icon/Icons";
 
 const meta: Meta = {
   title: "Design System/Actions/Icon Button",

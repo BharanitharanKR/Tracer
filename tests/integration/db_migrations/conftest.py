@@ -10,15 +10,15 @@ from pytest import TempPathFactory
 from sqlalchemy import URL, NullPool, event
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
-import phoenix
-from phoenix.db.engines import get_async_db_url
+import tracer
+from tracer.db.engines import get_async_db_url
 
 from .._helpers import _SCHEMA_PREFIX, _random_schema
 
 
 @pytest.fixture
 def _alembic_config() -> Config:
-    root = Path(phoenix.db.__path__[0])
+    root = Path(tracer.db.__path__[0])
     cfg = Config(root / "alembic.ini")
     cfg.set_main_option("script_location", str(root / "migrations"))
     return cfg

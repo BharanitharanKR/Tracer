@@ -5,8 +5,8 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from phoenix.server.sandbox.deno_backend import DenoAdapter, DenoSandboxBackend
-from phoenix.server.sandbox.types import DenoConfig, DenoDeployment, NoCredentials
+from tracer.server.sandbox.deno_backend import DenoAdapter, DenoSandboxBackend
+from tracer.server.sandbox.types import DenoConfig, DenoDeployment, NoCredentials
 
 _DENO_CFG = DenoConfig(language="TYPESCRIPT")
 _DENO_CREDS = NoCredentials()
@@ -33,7 +33,7 @@ class TestDenoAdapter:
     def test_build_backend_requires_deno_on_path(self) -> None:
         adapter = DenoAdapter()
 
-        with patch("phoenix.server.sandbox.deno_backend.shutil.which", return_value=None):
+        with patch("tracer.server.sandbox.deno_backend.shutil.which", return_value=None):
             with pytest.raises(ValueError, match="Deno is not installed"):
                 adapter.build_backend(
                     _DENO_CFG,
@@ -45,7 +45,7 @@ class TestDenoAdapter:
         adapter = DenoAdapter()
 
         with patch(
-            "phoenix.server.sandbox.deno_backend.shutil.which",
+            "tracer.server.sandbox.deno_backend.shutil.which",
             return_value="/opt/homebrew/bin/deno",
         ):
             backend = adapter.build_backend(
@@ -69,7 +69,7 @@ class TestDenoAdapter:
         adapter = DenoAdapter()
 
         with patch(
-            "phoenix.server.sandbox.deno_backend.shutil.which",
+            "tracer.server.sandbox.deno_backend.shutil.which",
             return_value="/opt/homebrew/bin/deno",
         ):
             with pytest.raises(
@@ -108,7 +108,7 @@ class TestDenoSandboxBackend:
         proc = _StubProcess(stdout=b"ok\n", stderr=b"", returncode=0)
 
         with patch(
-            "phoenix.server.sandbox.deno_backend.asyncio.create_subprocess_exec",
+            "tracer.server.sandbox.deno_backend.asyncio.create_subprocess_exec",
             AsyncMock(return_value=proc),
         ) as create_subprocess_exec:
             result = await backend.execute("console.log('ok')", session_key="test", timeout=5)
@@ -135,7 +135,7 @@ class TestDenoSandboxBackend:
         proc = _StubProcess(stderr=b"permission denied\n", returncode=1)
 
         with patch(
-            "phoenix.server.sandbox.deno_backend.asyncio.create_subprocess_exec",
+            "tracer.server.sandbox.deno_backend.asyncio.create_subprocess_exec",
             AsyncMock(return_value=proc),
         ):
             result = await backend.execute("console.log('x')", session_key="test", timeout=5)
@@ -153,7 +153,7 @@ class TestDenoSandboxBackend:
         )
 
         with patch(
-            "phoenix.server.sandbox.deno_backend.asyncio.create_subprocess_exec",
+            "tracer.server.sandbox.deno_backend.asyncio.create_subprocess_exec",
             AsyncMock(return_value=proc),
         ):
             result = await backend.execute("console.log('x')", session_key="test", timeout=5)
@@ -168,7 +168,7 @@ class TestDenoSandboxBackend:
         proc.communicate = AsyncMock(side_effect=asyncio.TimeoutError)
 
         with patch(
-            "phoenix.server.sandbox.deno_backend.asyncio.create_subprocess_exec",
+            "tracer.server.sandbox.deno_backend.asyncio.create_subprocess_exec",
             AsyncMock(return_value=proc),
         ):
             result = await backend.execute("console.log('x')", session_key="test", timeout=7)
@@ -183,7 +183,7 @@ class TestDenoSandboxBackend:
         backend = DenoSandboxBackend(deno_executable="/missing/deno")
 
         with patch(
-            "phoenix.server.sandbox.deno_backend.asyncio.create_subprocess_exec",
+            "tracer.server.sandbox.deno_backend.asyncio.create_subprocess_exec",
             AsyncMock(side_effect=FileNotFoundError),
         ):
             result = await backend.execute("console.log('x')", session_key="test", timeout=5)
@@ -195,7 +195,7 @@ class TestDenoSandboxBackend:
 
     @pytest.mark.asyncio
     async def test_execute_caps_concurrent_subprocesses(self) -> None:
-        from phoenix.server.sandbox import deno_backend
+        from tracer.server.sandbox import deno_backend
 
         cap = deno_backend._MAX_CONCURRENT_DENO_EXECUTIONS
         live = 0
@@ -222,7 +222,7 @@ class TestDenoSandboxBackend:
 
         backend = DenoSandboxBackend(deno_executable="/usr/local/bin/deno")
         with patch(
-            "phoenix.server.sandbox.deno_backend.asyncio.create_subprocess_exec",
+            "tracer.server.sandbox.deno_backend.asyncio.create_subprocess_exec",
             AsyncMock(side_effect=_make_proc),
         ):
             tasks = [
@@ -258,7 +258,7 @@ class TestDenoSandboxBackend:
         proc.communicate = _hang  # type: ignore[assignment]
 
         with patch(
-            "phoenix.server.sandbox.deno_backend.asyncio.create_subprocess_exec",
+            "tracer.server.sandbox.deno_backend.asyncio.create_subprocess_exec",
             AsyncMock(return_value=proc),
         ):
             task = asyncio.create_task(
@@ -279,7 +279,7 @@ class TestDenoSandboxBackend:
         Only proc.kill() is asserted: the cancellation-path finally issues a
         synchronous SIGKILL and does not await proc.wait().
         """
-        from phoenix.server.sandbox import deno_backend
+        from tracer.server.sandbox import deno_backend
 
         cap = deno_backend._MAX_CONCURRENT_DENO_EXECUTIONS
         backend = DenoSandboxBackend(deno_executable="/usr/local/bin/deno")
@@ -319,7 +319,7 @@ class TestDenoSandboxBackend:
             return victim_proc
 
         with patch(
-            "phoenix.server.sandbox.deno_backend.asyncio.create_subprocess_exec",
+            "tracer.server.sandbox.deno_backend.asyncio.create_subprocess_exec",
             AsyncMock(side_effect=_make_proc),
         ):
             blockers = [

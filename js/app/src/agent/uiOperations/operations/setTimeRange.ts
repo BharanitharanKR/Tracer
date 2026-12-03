@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { LAST_N_TIME_RANGES } from "@phoenix/components/datetime/constants";
-import type { TimeRangeKey } from "@phoenix/components/datetime/types";
+import { LAST_N_TIME_RANGES } from "@tracer/components/datetime/constants";
+import type { TimeRangeKey } from "@tracer/components/datetime/types";
 
 import { defineUIOperation } from "../types";
 
@@ -64,7 +64,7 @@ export type SetTimeRangeOperationInput = z.infer<
 export const setTimeRangeOperation = defineUIOperation({
   name: "timeRange.set",
   description:
-    "Set the Phoenix app time range selector. Use preset `timeRangeKey` values " +
+    "Set the Tracer app time range selector. Use preset `timeRangeKey` values " +
     "for standard relative windows (15m, 1h, 12h, 1d, 7d, 30d). Use `custom` " +
     "with `startTime` and optional `endTime` for specific calendar windows. " +
     "Call the `get_current_datetime` tool first to read the current date/time " +

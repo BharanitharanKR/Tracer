@@ -35,38 +35,38 @@ import {
   View,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
-import { MessageActions } from "@phoenix/components/ai/message/MessageActions";
-import { MessageCopyAction } from "@phoenix/components/ai/message/MessageCopyAction";
-import { AnnotationSummaryGroupTokens } from "@phoenix/components/annotation/AnnotationSummaryGroup";
-import type { AnnotationOptimizationConfig } from "@phoenix/components/annotation/optimizationUtils";
-import { TraceAnnotationSummaryGroupTokens } from "@phoenix/components/annotation/TraceAnnotationSummaryGroup";
-import { useProjectAnnotationConfigsByName } from "@phoenix/components/annotation/useProjectAnnotationConfigsByName";
-import { DynamicContent } from "@phoenix/components/DynamicContent";
-import { compactResizeHandleCSS } from "@phoenix/components/resize";
-import { EditSpanAnnotationsDialog } from "@phoenix/components/trace/EditSpanAnnotationsDialog";
-import { LatencyText } from "@phoenix/components/trace/LatencyText";
-import { SpanCumulativeTokenCount } from "@phoenix/components/trace/SpanCumulativeTokenCount";
-import { TokenCosts } from "@phoenix/components/trace/TokenCosts";
-import { TokenCount } from "@phoenix/components/trace/TokenCount";
-import { TraceTokenCosts } from "@phoenix/components/trace/TraceTokenCosts";
+} from "@tracer/components";
+import { MessageActions } from "@tracer/components/ai/message/MessageActions";
+import { MessageCopyAction } from "@tracer/components/ai/message/MessageCopyAction";
+import { AnnotationSummaryGroupTokens } from "@tracer/components/annotation/AnnotationSummaryGroup";
+import type { AnnotationOptimizationConfig } from "@tracer/components/annotation/optimizationUtils";
+import { TraceAnnotationSummaryGroupTokens } from "@tracer/components/annotation/TraceAnnotationSummaryGroup";
+import { useProjectAnnotationConfigsByName } from "@tracer/components/annotation/useProjectAnnotationConfigsByName";
+import { DynamicContent } from "@tracer/components/DynamicContent";
+import { compactResizeHandleCSS } from "@tracer/components/resize";
+import { EditSpanAnnotationsDialog } from "@tracer/components/trace/EditSpanAnnotationsDialog";
+import { LatencyText } from "@tracer/components/trace/LatencyText";
+import { SpanCumulativeTokenCount } from "@tracer/components/trace/SpanCumulativeTokenCount";
+import { TokenCosts } from "@tracer/components/trace/TokenCosts";
+import { TokenCount } from "@tracer/components/trace/TokenCount";
+import { TraceTokenCosts } from "@tracer/components/trace/TraceTokenCosts";
 import {
   SELECTED_SPAN_NODE_ID_PARAM,
   SELECTED_TRACE_ID_PARAM,
   SESSION_VIEW_PARAM,
-} from "@phoenix/constants/searchParams";
-import { QueryRetentionProvider } from "@phoenix/contexts/QueryRetentionContext";
-import { useTimeFormatters } from "@phoenix/hooks";
-import { useChatMessageStyles } from "@phoenix/hooks/useChatMessageStyles";
+} from "@tracer/constants/searchParams";
+import { QueryRetentionProvider } from "@tracer/contexts/QueryRetentionContext";
+import { useTimeFormatters } from "@tracer/hooks";
+import { useChatMessageStyles } from "@tracer/hooks/useChatMessageStyles";
 import type {
   SessionDetailsTraceList_traces$data,
   SessionDetailsTraceList_traces$key,
-} from "@phoenix/pages/trace/__generated__/SessionDetailsTraceList_traces.graphql";
-import type { SessionDetailsTraceListQuery } from "@phoenix/pages/trace/__generated__/SessionDetailsTraceListQuery.graphql";
-import type { SessionDetailsTraceListRefetchQuery } from "@phoenix/pages/trace/__generated__/SessionDetailsTraceListRefetchQuery.graphql";
-import { SESSION_DETAILS_PAGE_SIZE } from "@phoenix/pages/trace/constants";
-import { isStringKeyedObject } from "@phoenix/typeUtils";
-import { safelyParseJSON } from "@phoenix/utils/jsonUtils";
+} from "@tracer/pages/trace/__generated__/SessionDetailsTraceList_traces.graphql";
+import type { SessionDetailsTraceListQuery } from "@tracer/pages/trace/__generated__/SessionDetailsTraceListQuery.graphql";
+import type { SessionDetailsTraceListRefetchQuery } from "@tracer/pages/trace/__generated__/SessionDetailsTraceListRefetchQuery.graphql";
+import { SESSION_DETAILS_PAGE_SIZE } from "@tracer/pages/trace/constants";
+import { isStringKeyedObject } from "@tracer/typeUtils";
+import { safelyParseJSON } from "@tracer/utils/jsonUtils";
 
 import type { SessionTurnPreviewTurn } from "./SessionTurnPreviewCard";
 import type { SessionTurnPreviewTarget } from "./SessionTurnPreviewTooltip";

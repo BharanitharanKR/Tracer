@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 
-import { ColorSwatch, Text, truncateSingleCSS } from "@phoenix/components";
-import { BaselineExperimentBadge } from "@phoenix/components/experiment/BaselineExperimentBadge";
+import { ColorSwatch, Text, truncateSingleCSS } from "@tracer/components";
+import { BaselineExperimentBadge } from "@tracer/components/experiment/BaselineExperimentBadge";
 
 const experimentNameWithColorSwatchCSS = css`
   display: flex;

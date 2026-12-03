@@ -3,7 +3,7 @@ export function getOpenaiCodePython({
 }: {
   projectName: string;
 }): string {
-  return `from phoenix.otel import register
+  return `from tracer.otel import register
 
 tracer_provider = register(
   project_name="${projectName}",
@@ -25,7 +25,7 @@ export function getOpenaiCodeTypescript({
 }: {
   projectName: string;
 }): string {
-  return `import { register } from "@arizeai/phoenix-otel";
+  return `import { register } from "tracer-otel";
 import { OpenAIInstrumentation } from "@arizeai/openinference-instrumentation-openai";
 import OpenAI from "openai";
 

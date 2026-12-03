@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { Button, Input } from "react-aria-components";
 import { flushSync } from "react-dom";
 
-import { useDebouncedChange } from "@phoenix/hooks/useDebouncedChange";
+import { useDebouncedChange } from "@tracer/hooks/useDebouncedChange";
 
 import type { BaseVariant, QuietVariant } from "../types";
 import type { DebouncedSearchProps } from "./DebouncedSearch";

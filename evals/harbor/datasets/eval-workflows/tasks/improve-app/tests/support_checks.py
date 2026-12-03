@@ -10,7 +10,7 @@ import re
 import time
 from typing import Any, Callable
 
-from phoenix.evals import LLM, ClassificationEvaluator
+from tracer.evals import LLM, ClassificationEvaluator
 
 from harbor_verifiers.grading import GRADER_MODEL, GRADER_PROVIDER
 

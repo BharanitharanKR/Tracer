@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import type { ReactNode } from "react";
 
-import { Flex, Text } from "@phoenix/components";
-import { BarChart as BarChartComponent } from "@phoenix/components/agent/generativeUI/BarChart";
-import { ChartFrame as ChartFrameComponent } from "@phoenix/components/agent/generativeUI/ChartFrame";
-import { GenerativeUIPlaceholder } from "@phoenix/components/agent/generativeUI/GenerativeUIPlaceholder";
-import { LineChart as LineChartComponent } from "@phoenix/components/agent/generativeUI/LineChart";
-import { StackedBarChart as StackedBarChartComponent } from "@phoenix/components/agent/generativeUI/StackedBarChart";
-import { VerticalBarChart as VerticalBarChartComponent } from "@phoenix/components/agent/generativeUI/VerticalBarChart";
+import { Flex, Text } from "@tracer/components";
+import { BarChart as BarChartComponent } from "@tracer/components/agent/generativeUI/BarChart";
+import { ChartFrame as ChartFrameComponent } from "@tracer/components/agent/generativeUI/ChartFrame";
+import { GenerativeUIPlaceholder } from "@tracer/components/agent/generativeUI/GenerativeUIPlaceholder";
+import { LineChart as LineChartComponent } from "@tracer/components/agent/generativeUI/LineChart";
+import { StackedBarChart as StackedBarChartComponent } from "@tracer/components/agent/generativeUI/StackedBarChart";
+import { VerticalBarChart as VerticalBarChartComponent } from "@tracer/components/agent/generativeUI/VerticalBarChart";
 
 /**
  * The elements PXI can render inline in a chat message from a generative UI

@@ -56,7 +56,7 @@ gh label list --repo Arize-ai/phoenix --limit 300 --json name,description
 Decide whether a label applies from **its own description**, not from your
 assumptions about its name. Two caveats:
 
-- Many Phoenix labels have an empty description. Fall back to the policy or
+- Many Tracer labels have an empty description. Fall back to the policy or
   stage guidance, then to the label name, and apply it only if you are
   confident. Skip it otherwise.
 - Some descriptions are written for pull requests, not issues. Where this skill

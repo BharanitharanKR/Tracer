@@ -13,12 +13,12 @@ import {
   Popover,
   PopoverArrow,
   View,
-} from "@phoenix/components";
-import type { TagPromptVersionButtonSetTagMutation } from "@phoenix/components/prompt/__generated__/TagPromptVersionButtonSetTagMutation.graphql";
-import type { TagPromptVersionButtonTagsQuery } from "@phoenix/components/prompt/__generated__/TagPromptVersionButtonTagsQuery.graphql";
-import { DEFAULT_PROMPT_VERSION_TAGS } from "@phoenix/constants";
-import { useNotifySuccess } from "@phoenix/contexts";
-import { NewPromptVersionDialog } from "@phoenix/pages/prompt/NewPromptVersionTagDialog";
+} from "@tracer/components";
+import type { TagPromptVersionButtonSetTagMutation } from "@tracer/components/prompt/__generated__/TagPromptVersionButtonSetTagMutation.graphql";
+import type { TagPromptVersionButtonTagsQuery } from "@tracer/components/prompt/__generated__/TagPromptVersionButtonTagsQuery.graphql";
+import { DEFAULT_PROMPT_VERSION_TAGS } from "@tracer/constants";
+import { useNotifySuccess } from "@tracer/contexts";
+import { NewPromptVersionDialog } from "@tracer/pages/prompt/NewPromptVersionTagDialog";
 
 import { movePromptVersionTag } from "./movePromptVersionTag";
 

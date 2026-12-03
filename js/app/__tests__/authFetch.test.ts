@@ -1,5 +1,5 @@
-import { authFetch, isRedirectingToLoginError } from "@phoenix/authFetch";
-vi.mock("@phoenix/config");
+import { authFetch, isRedirectingToLoginError } from "@tracer/authFetch";
+vi.mock("@tracer/config");
 
 describe("authFetch", () => {
   const _fetch = global.fetch;

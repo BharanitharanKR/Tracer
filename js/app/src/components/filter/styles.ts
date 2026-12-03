@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 
-import { validationBadgeGrowIn } from "@phoenix/components/core/alert";
-import { APP_PORTALED_OVERLAY_Z_INDEX } from "@phoenix/components/core/zIndex";
+import { validationBadgeGrowIn } from "@tracer/components/core/alert";
+import { APP_PORTALED_OVERLAY_Z_INDEX } from "@tracer/components/core/zIndex";
 
 /**
  * The popover surface shared by every floating element the filter field

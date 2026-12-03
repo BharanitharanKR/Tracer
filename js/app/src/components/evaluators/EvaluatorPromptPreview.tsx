@@ -8,31 +8,31 @@ import { graphql, useLazyLoadQuery } from "react-relay";
 import invariant from "tiny-invariant";
 import { useShallow } from "zustand/react/shallow";
 
-import { Card, Flex, Icon, Icons, Text, View } from "@phoenix/components";
-import { Skeleton } from "@phoenix/components/core/loading/Skeleton";
+import { Card, Flex, Icon, Icons, Text, View } from "@tracer/components";
+import { Skeleton } from "@tracer/components/core/loading/Skeleton";
 import type {
   ContentPartInput,
   EvaluatorPromptPreviewQuery,
   PromptChatTemplateInput,
   PromptTemplateFormat,
-} from "@phoenix/components/evaluators/__generated__/EvaluatorPromptPreviewQuery.graphql";
-import { ErrorBoundary } from "@phoenix/components/exception";
-import type { ErrorBoundaryFallbackProps } from "@phoenix/components/exception/types";
-import { useEvaluatorStore } from "@phoenix/contexts/EvaluatorContext";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
-import { useChatMessageStyles } from "@phoenix/hooks/useChatMessageStyles";
-import { chatMessageRoleToPromptMessageRole } from "@phoenix/pages/playground/fetchPlaygroundPrompt";
-import { denormalizePlaygroundInstance } from "@phoenix/pages/playground/playgroundUtils";
+} from "@tracer/components/evaluators/__generated__/EvaluatorPromptPreviewQuery.graphql";
+import { ErrorBoundary } from "@tracer/components/exception";
+import type { ErrorBoundaryFallbackProps } from "@tracer/components/exception/types";
+import { useEvaluatorStore } from "@tracer/contexts/EvaluatorContext";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
+import { useChatMessageStyles } from "@tracer/hooks/useChatMessageStyles";
+import { chatMessageRoleToPromptMessageRole } from "@tracer/pages/playground/fetchPlaygroundPrompt";
+import { denormalizePlaygroundInstance } from "@tracer/pages/playground/playgroundUtils";
 import {
   findToolCallArguments,
   findToolCallId,
   findToolCallName,
-} from "@phoenix/schemas/toolCallSchemas";
+} from "@tracer/schemas/toolCallSchemas";
 import type {
   ChatMessage,
   PlaygroundChatTemplate,
-} from "@phoenix/store/playground/types";
-import { safelyStringifyJSON } from "@phoenix/utils/jsonUtils";
+} from "@tracer/store/playground/types";
+import { safelyStringifyJSON } from "@tracer/utils/jsonUtils";
 
 /**
  * Converts a ChatMessage to an array of ContentPartInput.

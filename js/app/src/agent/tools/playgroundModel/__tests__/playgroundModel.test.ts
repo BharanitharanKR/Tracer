@@ -2,12 +2,12 @@ import {
   createSetPlaygroundModelClientAction,
   parseListPlaygroundModelTargetsInput,
   parseSetPlaygroundModelInput,
-} from "@phoenix/agent/tools/playgroundModel";
+} from "@tracer/agent/tools/playgroundModel";
 import {
   _resetInstanceId,
   _resetMessageId,
   createPlaygroundStore,
-} from "@phoenix/store/playground";
+} from "@tracer/store/playground";
 
 const installedBuiltInProviders = new Set<ModelProvider>([
   "OPENAI",
@@ -16,7 +16,7 @@ const installedBuiltInProviders = new Set<ModelProvider>([
 
 describe("playground model agent tools", () => {
   beforeEach(() => {
-    localStorage.removeItem("arize-phoenix-agent");
+    localStorage.removeItem("tracer-agent");
     _resetInstanceId();
     _resetMessageId();
   });

@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 
-import { LinkButton } from "@phoenix/components";
-import { Button } from "@phoenix/components/core/button";
+import { LinkButton } from "@tracer/components";
+import { Button } from "@tracer/components/core/button";
 
 import type { MessageRewindRequest } from "./ChatMessage";
 
@@ -97,7 +97,7 @@ export function ChatErrorMessage({
     <div css={chatErrorMessageCSS} role="alert">
       <div className="chat-error-message__title">
         {isStorageError
-          ? "Phoenix has run out of database storage."
+          ? "Tracer has run out of database storage."
           : isCredentialError
             ? "The model provider rejected your API key."
             : "The assistant response failed."}

@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 
-import { DEFAULT_OPENAI_API_TYPE } from "@phoenix/constants/generativeConstants";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
-import { usePreferencesContext } from "@phoenix/contexts/PreferencesContext";
+import { DEFAULT_OPENAI_API_TYPE } from "@tracer/constants/generativeConstants";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
+import { usePreferencesContext } from "@tracer/contexts/PreferencesContext";
 
 /**
  * Keeps instance invocation parameters aligned with the static spec table when model metadata

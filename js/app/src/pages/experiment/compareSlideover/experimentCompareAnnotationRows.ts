@@ -1,18 +1,18 @@
-import type { Annotation } from "@phoenix/components/annotation";
-import type { AnnotationOptimizationConfig } from "@phoenix/components/annotation/optimizationUtils";
-import { getOptimizationBounds } from "@phoenix/components/annotation/optimizationUtils";
+import type { Annotation } from "@tracer/components/annotation";
+import type { AnnotationOptimizationConfig } from "@tracer/components/annotation/optimizationUtils";
+import { getOptimizationBounds } from "@tracer/components/annotation/optimizationUtils";
 import type {
   LabelDelta,
   MetricDelta,
-} from "@phoenix/components/experiment/experimentDeltaUtils";
+} from "@tracer/components/experiment/experimentDeltaUtils";
 import {
   computeLabelDelta,
   computeMetricDelta,
   MISSING_VALUE_TEXT,
-} from "@phoenix/components/experiment/experimentDeltaUtils";
-import { calculateAnnotationScorePercentile } from "@phoenix/pages/experiment/utils";
-import { floatFormatter } from "@phoenix/utils/numberFormatUtils";
-import { clampNumber } from "@phoenix/utils/numberUtils";
+} from "@tracer/components/experiment/experimentDeltaUtils";
+import { calculateAnnotationScorePercentile } from "@tracer/pages/experiment/utils";
+import { floatFormatter } from "@tracer/utils/numberFormatUtils";
+import { clampNumber } from "@tracer/utils/numberUtils";
 
 const DEFAULT_MAX_VISIBLE_REPETITION_CELLS = 8;
 

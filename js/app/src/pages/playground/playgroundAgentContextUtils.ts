@@ -1,8 +1,8 @@
-import type { AgentContext } from "@phoenix/agent/context/agentContextTypes";
+import type { AgentContext } from "@tracer/agent/context/agentContextTypes";
 import type {
   ExperimentScaffold,
   PlaygroundInstance,
-} from "@phoenix/store/playground";
+} from "@tracer/store/playground";
 
 type PlaygroundAgentContext = Extract<AgentContext, { type: "playground" }>;
 type PlaygroundAgentInstance = NonNullable<
@@ -18,7 +18,7 @@ export function getPlaygroundInstanceForAgent(
   // Surface the experiment id whenever a run produced one, including ephemeral
   // experiments: those persist in the DB for ~24h (the server sweeps them only
   // after EPHEMERAL_EXPERIMENT_TIME_TO_LIVE_HOURS), so they stay queryable via
-  // phoenix-gql within the window the agent reads this context.
+  // tracer-gql within the window the agent reads this context.
   const experimentId = instance.experiment?.id;
   const { modelName } = instance.model;
   if (modelName == null) {

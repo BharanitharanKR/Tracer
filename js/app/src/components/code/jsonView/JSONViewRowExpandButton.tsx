@@ -1,4 +1,4 @@
-import { RowExpandToggleButton } from "@phoenix/components/table";
+import { RowExpandToggleButton } from "@tracer/components/table";
 
 import { useJSONView } from "./JSONViewContext";
 

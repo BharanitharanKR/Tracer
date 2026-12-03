@@ -2,7 +2,7 @@
   "name": "oidc-user-selector",
   "version": "1.0.0",
   "private": true,
-  "description": "User selection interface for Phoenix OIDC server",
+  "description": "User selection interface for Tracer OIDC server",
   "type": "module",
   "scripts": {
     "build": "tsc && vite build",

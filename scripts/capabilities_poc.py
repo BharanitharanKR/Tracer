@@ -86,7 +86,7 @@ class AbstractDynamicCapability(AbstractCapability[AgentDepsT], ABC):
 SET_SPANS_FILTER_INSTRUCTIONS = """\
 <set_spans_filter>
   Use set_spans_filter to narrow the visible spans. The expression uses
-  Phoenix's filter DSL (e.g. status_code == 'OK').
+  Tracer's filter DSL (e.g. status_code == 'OK').
 </set_spans_filter>
 """
 
@@ -179,7 +179,7 @@ class ToolsetWithInstructions(AbstractStaticCapability[Any]):
 
 
 @dataclass
-class PhoenixContext:
+class TracerContext:
     """Stand-in for the PR's GraphQLContext."""
 
     project_id: str | None = None
@@ -188,7 +188,7 @@ class PhoenixContext:
 
 
 @dataclass
-class GraphQLMutationsCapability(AbstractDynamicCapability[PhoenixContext]):
+class GraphQLMutationsCapability(AbstractDynamicCapability[TracerContext]):
     """DYNAMIC — instruction content varies by `deps.graphql_mutations_enabled`.
 
     Always included (the model needs to know whether mutations are available);
@@ -196,23 +196,23 @@ class GraphQLMutationsCapability(AbstractDynamicCapability[PhoenixContext]):
     """
 
     def get_dynamic_instructions(self):
-        def _instructions(ctx: RunContext[PhoenixContext]) -> str:
+        def _instructions(ctx: RunContext[TracerContext]) -> str:
             if ctx.deps.graphql_mutations_enabled:
                 return "<graphql>You may invoke GraphQL mutations.</graphql>"
             return "<graphql>GraphQL mutations are DISABLED this session.</graphql>"
 
         return _instructions
 
-    def include_for_run(self, ctx: RunContext[PhoenixContext]) -> bool:
+    def include_for_run(self, ctx: RunContext[TracerContext]) -> bool:
         return True
 
 
 @dataclass
-class AskUserCapability(AbstractStaticCapability[PhoenixContext]):
+class AskUserCapability(AbstractStaticCapability[TracerContext]):
     """STATIC — generic interaction primitive; instruction is fixed."""
 
-    def get_toolset(self) -> AgentToolset[PhoenixContext] | None:
-        toolset = FunctionToolset[PhoenixContext]()
+    def get_toolset(self) -> AgentToolset[TracerContext] | None:
+        toolset = FunctionToolset[TracerContext]()
 
         @toolset.tool_plain
         def ask_user(question: str) -> str:
@@ -229,42 +229,42 @@ class AskUserCapability(AbstractStaticCapability[PhoenixContext]):
 
 
 @dataclass
-class ProjectContextCapability(AbstractDynamicCapability[PhoenixContext]):
+class ProjectContextCapability(AbstractDynamicCapability[TracerContext]):
     """DYNAMIC — instruction reads ctx.deps per run → OUTSIDE the cache."""
 
     def get_dynamic_instructions(self):
-        def _instructions(ctx: RunContext[PhoenixContext]) -> str:
+        def _instructions(ctx: RunContext[TracerContext]) -> str:
             return f"<active_project>Viewing project {ctx.deps.project_id}.</active_project>"
 
         return _instructions
 
-    def include_for_run(self, ctx: RunContext[PhoenixContext]) -> bool:
+    def include_for_run(self, ctx: RunContext[TracerContext]) -> bool:
         return ctx.deps.project_id is not None
 
 
 @dataclass
-class SpanContextCapability(AbstractDynamicCapability[PhoenixContext]):
+class SpanContextCapability(AbstractDynamicCapability[TracerContext]):
     """DYNAMIC — same pattern as ProjectContextCapability."""
 
     def get_dynamic_instructions(self):
-        def _instructions(ctx: RunContext[PhoenixContext]) -> str:
+        def _instructions(ctx: RunContext[TracerContext]) -> str:
             return f"<active_span>Inspecting span {ctx.deps.span_id}.</active_span>"
 
         return _instructions
 
-    def include_for_run(self, ctx: RunContext[PhoenixContext]) -> bool:
+    def include_for_run(self, ctx: RunContext[TracerContext]) -> bool:
         return ctx.deps.span_id is not None
 
 
 @dataclass
-class WhereAmICapability(AbstractDynamicCapability[PhoenixContext]):
+class WhereAmICapability(AbstractDynamicCapability[TracerContext]):
     """A tool capability gated per-run by `include_for_run`."""
 
-    def get_toolset(self) -> AgentToolset[PhoenixContext] | None:
-        toolset = FunctionToolset[PhoenixContext]()
+    def get_toolset(self) -> AgentToolset[TracerContext] | None:
+        toolset = FunctionToolset[TracerContext]()
 
         @toolset.tool
-        def where_am_i(ctx: RunContext[PhoenixContext]) -> dict[str, Any]:
+        def where_am_i(ctx: RunContext[TracerContext]) -> dict[str, Any]:
             """Report the user's current UI position."""
             return {
                 "project_id": ctx.deps.project_id,
@@ -274,14 +274,14 @@ class WhereAmICapability(AbstractDynamicCapability[PhoenixContext]):
         return toolset
 
     def get_dynamic_instructions(self):
-        def _instructions(ctx: RunContext[PhoenixContext]) -> str:
+        def _instructions(ctx: RunContext[TracerContext]) -> str:
             return (
                 "<where_am_i>Call where_am_i to read the user's current UI position.</where_am_i>"
             )
 
         return _instructions
 
-    def include_for_run(self, ctx: RunContext[PhoenixContext]) -> bool:
+    def include_for_run(self, ctx: RunContext[TracerContext]) -> bool:
         return ctx.deps.project_id is not None or ctx.deps.span_id is not None
 
 
@@ -295,14 +295,14 @@ class WhereAmICapability(AbstractDynamicCapability[PhoenixContext]):
 
 
 def _only_with_project(
-    ctx: RunContext[PhoenixContext],
+    ctx: RunContext[TracerContext],
     tool_def: ToolDefinition,
 ) -> ToolDefinition | None:
     return tool_def if ctx.deps.project_id else None
 
 
 @dataclass
-class ProjectActionsCapability(AbstractDynamicCapability[PhoenixContext]):
+class ProjectActionsCapability(AbstractDynamicCapability[TracerContext]):
     """Dynamic — gated by `include_for_run` (project_id present).
 
     The tool also carries a `prepare` gate; once the capability self-gates
@@ -310,18 +310,18 @@ class ProjectActionsCapability(AbstractDynamicCapability[PhoenixContext]):
     illustrate the tool-level mechanism.
     """
 
-    def get_toolset(self) -> AgentToolset[PhoenixContext] | None:
-        toolset = FunctionToolset[PhoenixContext]()
+    def get_toolset(self) -> AgentToolset[TracerContext] | None:
+        toolset = FunctionToolset[TracerContext]()
 
         @toolset.tool(prepare=_only_with_project)
-        def set_active_project_label(ctx: RunContext[PhoenixContext], label: str) -> str:
+        def set_active_project_label(ctx: RunContext[TracerContext], label: str) -> str:
             """Set a label on the active project."""
             return f"labeled {ctx.deps.project_id}: {label!r}"
 
         return toolset
 
     def get_dynamic_instructions(self):
-        def _instructions(ctx: RunContext[PhoenixContext]) -> str:
+        def _instructions(ctx: RunContext[TracerContext]) -> str:
             return (
                 "<set_active_project_label>"
                 "Use set_active_project_label to label the active project."
@@ -330,23 +330,23 @@ class ProjectActionsCapability(AbstractDynamicCapability[PhoenixContext]):
 
         return _instructions
 
-    def include_for_run(self, ctx: RunContext[PhoenixContext]) -> bool:
+    def include_for_run(self, ctx: RunContext[TracerContext]) -> bool:
         return ctx.deps.project_id is not None
 
 
 def build_capabilities(
-    ctx: RunContext[PhoenixContext],
-) -> AbstractCapability[PhoenixContext]:
+    ctx: RunContext[TracerContext],
+) -> AbstractCapability[TracerContext]:
     """Build the per-run context bundle from deps.
 
     Static capabilities are always included; their content may still depend
     on deps (e.g. `GraphQLMutationsCapability` reads `graphql_mutations_enabled`).
     Dynamic capabilities self-gate via `include_for_run`.
     """
-    static_capabilities: list[AbstractStaticCapability[PhoenixContext]] = [
+    static_capabilities: list[AbstractStaticCapability[TracerContext]] = [
         AskUserCapability(),
     ]
-    dynamic_capabilities: list[AbstractDynamicCapability[PhoenixContext]] = [
+    dynamic_capabilities: list[AbstractDynamicCapability[TracerContext]] = [
         GraphQLMutationsCapability(),
         ProjectContextCapability(),
         SpanContextCapability(),
@@ -367,8 +367,8 @@ def build_capabilities(
 def main() -> None:
     agent = Agent(
         OPENAI_MODEL,
-        deps_type=PhoenixContext,
-        instructions="You help the user navigate the Phoenix UI.",
+        deps_type=TracerContext,
+        instructions="You help the user navigate the Tracer UI.",
         capabilities=[
             SetSpansFilterCapability(),
             SetTimeRangeCapability(),
@@ -380,7 +380,7 @@ def main() -> None:
         ],
     )
 
-    deps = PhoenixContext(
+    deps = TracerContext(
         project_id="proj-42",
         span_id="span-abc",
         graphql_mutations_enabled=True,

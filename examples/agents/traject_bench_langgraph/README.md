@@ -27,7 +27,7 @@ Tools are dynamically created per task from the dataset's definitions, returning
                                            | OTel/OTLP
                                            v
                                   +------------------+
-                                  | Phoenix (local)  |
+                                  | Tracer (local)  |
                                   | localhost:6006   |
                                   +------------------+
 ```
@@ -62,8 +62,8 @@ python -m traject_bench_langgraph
 # Run specific tasks
 python -m traject_bench_langgraph --tasks parallel_simple:0 sequential:1
 
-# Run without Phoenix
-python -m traject_bench_langgraph --no-phoenix
+# Run without Tracer
+python -m traject_bench_langgraph --no-tracer
 ```
 
 > **Note**: The first run downloads the TRAJECT-Bench dataset from HuggingFace (~small download). Subsequent runs use the cached version.
@@ -74,7 +74,7 @@ python -m traject_bench_langgraph --no-phoenix
 |------|---------|
 | `agent.py` | Per-task LangGraph `StateGraph` creation and single-turn execution |
 | `tools.py` | Dynamic mock tool factory — creates LangChain `@tool` functions from dataset definitions |
-| `phoenix_setup.py` | OpenInference `LangChainInstrumentor` + Phoenix OTLP setup |
+| `tracer_setup.py` | OpenInference `LangChainInstrumentor` + Tracer OTLP setup |
 | `tasks.py` / `tasks_scaled.py` | Task loading from HuggingFace dataset (handles field name inconsistencies) |
 | `run.py` | CLI entry point |
 

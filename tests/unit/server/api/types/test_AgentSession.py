@@ -4,12 +4,12 @@ from typing import Any
 from sqlalchemy import select
 from strawberry.relay import GlobalID
 
-from phoenix.config import EPHEMERAL_AGENT_SESSION_TIME_TO_LIVE_HOURS
-from phoenix.db import models
-from phoenix.db.types.data_stream_protocol import PhoenixUIMessage
-from phoenix.db.types.model_provider import ModelProvider
-from phoenix.server.encryption import EncryptionService
-from phoenix.server.types import DbSessionFactory
+from tracer.config import EPHEMERAL_AGENT_SESSION_TIME_TO_LIVE_HOURS
+from tracer.db import models
+from tracer.db.types.data_stream_protocol import TracerUIMessage
+from tracer.db.types.model_provider import ModelProvider
+from tracer.server.encryption import EncryptionService
+from tracer.server.types import DbSessionFactory
 from tests.unit._helpers import _agent_session_model_kwargs, _message_uuid
 from tests.unit.graphql import AsyncGraphQLClient
 
@@ -40,7 +40,7 @@ async def _seed_agent_session(
         session.add_all(
             models.AgentSessionMessage(
                 agent_session_id=agent_session.id,
-                message=PhoenixUIMessage.model_validate(message),
+                message=TracerUIMessage.model_validate(message),
             )
             for message in messages or []
         )
@@ -275,7 +275,7 @@ async def test_agent_session_loads_transcript_by_id(
             "id": _message_uuid("compaction-1"),
             "role": "user",
             "metadata": {
-                "phoenix": {
+                "tracer": {
                     "type": "user",
                     "currentDateTime": "2026-01-01T00:00:00Z",
                     "timeZone": "UTC",

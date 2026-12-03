@@ -12,9 +12,9 @@ import {
   getDefaultAnnotationMetricsView,
   normalizeAnnotationMetrics,
   type TimeSeriesChartType,
-} from "@phoenix/components/chart";
-import { ErrorBoundary } from "@phoenix/components/exception";
-import { EXPERIMENT_METRICS_EXPERIMENT_COUNT } from "@phoenix/pages/dataset/constants";
+} from "@tracer/components/chart";
+import { ErrorBoundary } from "@tracer/components/exception";
+import { EXPERIMENT_METRICS_EXPERIMENT_COUNT } from "@tracer/pages/dataset/constants";
 
 import {
   ExperimentBaselineDistributionSeparator,

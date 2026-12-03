@@ -4,7 +4,7 @@ import type {
   ApprovalSource,
   EvaluatorSubmitResult,
   EvaluatorSubmitToolOutput,
-} from "@phoenix/agent/tools/approval";
+} from "@tracer/agent/tools/approval";
 import type {
   ClassificationEvaluatorAnnotationConfig,
   CodeEvaluatorLanguage,
@@ -12,7 +12,7 @@ import type {
   EvaluatorInputMapping,
   EvaluatorMappingSource,
   FreeformEvaluatorAnnotationConfig,
-} from "@phoenix/types";
+} from "@tracer/types";
 
 export type {
   ApprovalSource,
@@ -20,7 +20,7 @@ export type {
   EvaluatorSubmitToolOutput,
 };
 
-import type { UIOperationResultEmitter } from "@phoenix/agent/uiOperations/types";
+import type { UIOperationResultEmitter } from "@tracer/agent/uiOperations/types";
 
 import type {
   editCodeEvaluatorDraftInputSchema,

@@ -11,11 +11,11 @@ import {
   Tooltip,
   TooltipArrow,
   TooltipTrigger,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   getNeighbors,
   useTracePagination,
-} from "@phoenix/pages/trace/TracePaginationContext";
+} from "@tracer/pages/trace/TracePaginationContext";
 
 export const NEXT_TRACE_HOTKEY = "j";
 export const PREVIOUS_TRACE_HOTKEY = "k";

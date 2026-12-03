@@ -12,11 +12,11 @@ import {
   Minus,
   Record,
   Stop,
-} from "@phoenix/components/core/icon/Icons";
-import { useIsExplainedByMarkerTrigger } from "@phoenix/components/core/markerTrigger";
+} from "@tracer/components/core/icon/Icons";
+import { useIsExplainedByMarkerTrigger } from "@tracer/components/core/markerTrigger";
 
 /**
- * The categories status values in Phoenix map to. The design system owns
+ * The categories status values in Tracer map to. The design system owns
  * each category's glyph and color; a domain owns the words.
  */
 const STATUS_CATEGORIES = [

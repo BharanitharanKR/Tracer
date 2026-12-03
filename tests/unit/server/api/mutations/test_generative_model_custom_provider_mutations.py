@@ -5,14 +5,14 @@ from pydantic import SecretStr
 from sqlalchemy import select
 from strawberry.relay.types import GlobalID
 
-from phoenix.db import models
-from phoenix.db.types import model_provider as mp
-from phoenix.server.api.mutations.generative_model_custom_provider_mutations import (
+from tracer.db import models
+from tracer.db.types import model_provider as mp
+from tracer.server.api.mutations.generative_model_custom_provider_mutations import (
     _redact_provider_error,
 )
-from phoenix.server.encryption import EncryptionService
-from phoenix.server.redaction import Redactor
-from phoenix.server.types import DbSessionFactory
+from tracer.server.encryption import EncryptionService
+from tracer.server.redaction import Redactor
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 _REDACTED_PREFIX = "\ue000REDACTED\ue000"

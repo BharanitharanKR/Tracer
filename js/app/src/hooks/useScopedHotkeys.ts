@@ -1,7 +1,7 @@
 import type { HotkeyCallback, Keys, Options } from "react-hotkeys-hook";
 import { useHotkeys } from "react-hotkeys-hook";
 
-import { useHotkeysEnabled } from "@phoenix/contexts/HotkeysEnabledContext";
+import { useHotkeysEnabled } from "@tracer/contexts/HotkeysEnabledContext";
 
 /**
  * `useHotkeys` that also respects the enclosing {@link HotkeysEnabledProvider}.

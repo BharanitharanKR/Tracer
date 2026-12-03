@@ -10,7 +10,7 @@
 
 import { z } from "zod";
 
-import type { CanonicalResponseFormat } from "@phoenix/store/playground/types";
+import type { CanonicalResponseFormat } from "@tracer/store/playground/types";
 
 import type { PromptInvocationParametersReadableFragment$data } from "../__generated__/PromptInvocationParametersReadableFragment.graphql";
 import type {

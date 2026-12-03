@@ -4,9 +4,9 @@ from typing import cast
 import pandas as pd
 import strawberry
 
-from phoenix.server.api.types.AnnotationSummary import AnnotationSummary
-from phoenix.server.api.types.EvaluationSummary import EvaluationSummary
-from phoenix.server.api.types.LabelFraction import LabelFraction
+from tracer.server.api.types.AnnotationSummary import AnnotationSummary
+from tracer.server.api.types.EvaluationSummary import EvaluationSummary
+from tracer.server.api.types.LabelFraction import LabelFraction
 
 
 def test_summary_counts_serialize_as_graphql_integers() -> None:

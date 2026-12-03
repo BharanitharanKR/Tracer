@@ -34,7 +34,7 @@ const config: StorybookConfig = {
       },
       resolve: {
         alias: {
-          "@phoenix": resolve(import.meta.dirname, "../src"),
+          "@tracer": resolve(import.meta.dirname, "../src"),
         },
       },
     });

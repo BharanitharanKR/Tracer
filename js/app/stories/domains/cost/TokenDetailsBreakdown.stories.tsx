@@ -7,18 +7,18 @@ import {
   Text,
   TooltipArrow,
   TooltipTrigger,
-} from "@phoenix/components";
-import { TokenCosts } from "@phoenix/components/trace/TokenCosts";
-import { TokenCostsDetails } from "@phoenix/components/trace/TokenCostsDetails";
+} from "@tracer/components";
+import { TokenCosts } from "@tracer/components/trace/TokenCosts";
+import { TokenCostsDetails } from "@tracer/components/trace/TokenCostsDetails";
 import type {
   TokenDetailsBreakdownProps,
   TokenDetailTotals,
-} from "@phoenix/components/trace/TokenDetailsBreakdown";
+} from "@tracer/components/trace/TokenDetailsBreakdown";
 import {
   TOKEN_DETAILS_BREAKDOWN_TOOLTIP_WIDTH,
   TokenDetailsBreakdown,
   TokenDetailsBreakdownSkeleton,
-} from "@phoenix/components/trace/TokenDetailsBreakdown";
+} from "@tracer/components/trace/TokenDetailsBreakdown";
 
 /**
  * The body of every token and cost tooltip in the app: the trace tree's row

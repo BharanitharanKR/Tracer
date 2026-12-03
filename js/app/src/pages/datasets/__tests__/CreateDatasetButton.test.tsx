@@ -6,14 +6,14 @@ import { createMockEnvironment, MockPayloadGenerator } from "relay-test-utils";
 import { userEvent } from "storybook/test";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { installTestMatchMedia } from "@phoenix/__tests__/installTestMatchMedia";
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
-import type { NotificationQueue } from "@phoenix/contexts";
+import { installTestMatchMedia } from "@tracer/__tests__/installTestMatchMedia";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
+import type { NotificationQueue } from "@tracer/contexts";
 import {
   createToastQueue,
   ThemeProvider,
   ToastQueueProvider,
-} from "@phoenix/contexts";
+} from "@tracer/contexts";
 
 import { CreateDatasetButton } from "../CreateDatasetButton";
 

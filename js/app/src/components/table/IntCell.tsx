@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 
-import { isNumberOrNull } from "@phoenix/typeUtils";
-import { intFormatter } from "@phoenix/utils/numberFormatUtils";
+import { isNumberOrNull } from "@tracer/typeUtils";
+import { intFormatter } from "@tracer/utils/numberFormatUtils";
 
 import type { CellContext } from "./tableFeatures";
 

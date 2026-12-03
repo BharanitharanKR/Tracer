@@ -11,11 +11,11 @@ import {
   Icons,
   Label,
   Text,
-} from "@phoenix/components";
-import { useNotifySuccess } from "@phoenix/contexts";
-import { useAgentContext, useAgentStore } from "@phoenix/contexts/AgentContext";
-import { useIsAdminOrAuthDisabled } from "@phoenix/contexts/ViewerContext";
-import { GITHUB_PAT_CREDENTIAL_KEY } from "@phoenix/store/agentStore";
+} from "@tracer/components";
+import { useNotifySuccess } from "@tracer/contexts";
+import { useAgentContext, useAgentStore } from "@tracer/contexts/AgentContext";
+import { useIsAdminOrAuthDisabled } from "@tracer/contexts/ViewerContext";
+import { GITHUB_PAT_CREDENTIAL_KEY } from "@tracer/store/agentStore";
 
 import { SystemSettingsWarning } from "./SystemSettingsWarning";
 

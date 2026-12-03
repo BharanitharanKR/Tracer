@@ -13,8 +13,8 @@ import {
   Popover,
   Text,
   View,
-} from "@phoenix/components";
-import { usePreferencesContext } from "@phoenix/contexts/PreferencesContext";
+} from "@tracer/components";
+import { usePreferencesContext } from "@tracer/contexts/PreferencesContext";
 
 import { AIQueryModelPicker } from "./AIQueryModelPicker";
 import { resolveAIQueryModelConfig } from "./types";

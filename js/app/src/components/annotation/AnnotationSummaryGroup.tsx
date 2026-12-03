@@ -1,14 +1,14 @@
 import type { ReactNode } from "react";
 import { graphql, useFragment } from "react-relay";
 
-import { Flex } from "@phoenix/components";
-import type { AnnotationSummaryGroup$key } from "@phoenix/components/annotation/__generated__/AnnotationSummaryGroup.graphql";
+import { Flex } from "@tracer/components";
+import type { AnnotationSummaryGroup$key } from "@tracer/components/annotation/__generated__/AnnotationSummaryGroup.graphql";
 import {
   AnnotationSummaryTokens,
   AnnotationSummaryValueToken,
-} from "@phoenix/components/annotation/AnnotationSummaryTokens";
-import type { Annotation } from "@phoenix/components/annotation/types";
-import { Divider } from "@phoenix/components/core/layout";
+} from "@tracer/components/annotation/AnnotationSummaryTokens";
+import type { Annotation } from "@tracer/components/annotation/types";
+import { Divider } from "@tracer/components/core/layout";
 
 import { groupAnnotationsByName, hasAnnotationValue } from "./annotationUtils";
 import type { AnnotationOptimizationConfig } from "./optimizationUtils";

@@ -2,11 +2,11 @@ import { Suspense } from "react";
 import { graphql, useLazyLoadQuery } from "react-relay";
 import { useShallow } from "zustand/react/shallow";
 
-import { Flex, Icon, Icons, Text } from "@phoenix/components";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import type { EvaluatorExampleDatasetQuery } from "@phoenix/components/evaluators/__generated__/EvaluatorExampleDatasetQuery.graphql";
-import { EvaluatorExampleSelect } from "@phoenix/components/evaluators/EvaluatorExampleSelect";
-import { useEvaluatorStore } from "@phoenix/contexts/EvaluatorContext";
+import { Flex, Icon, Icons, Text } from "@tracer/components";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import type { EvaluatorExampleDatasetQuery } from "@tracer/components/evaluators/__generated__/EvaluatorExampleDatasetQuery.graphql";
+import { EvaluatorExampleSelect } from "@tracer/components/evaluators/EvaluatorExampleSelect";
+import { useEvaluatorStore } from "@tracer/contexts/EvaluatorContext";
 
 export const EvaluatorExampleDataset = () => {
   return (

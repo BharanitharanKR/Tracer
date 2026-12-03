@@ -9,15 +9,15 @@ import {
   View,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
-import { FEATURE_FLAGS_STORAGE_KEY } from "@phoenix/constants/storageConstants";
+} from "@tracer/components/core/dialog";
+import { FEATURE_FLAGS_STORAGE_KEY } from "@tracer/constants/storageConstants";
 
 /**
  * No flags are currently in flight — add new pre-release gates here.

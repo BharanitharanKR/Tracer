@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 
-import { ConnectedMarkdownBlock } from "@phoenix/components/markdown";
-import type { AttributeMessageContent } from "@phoenix/openInference/tracing/types";
-import { formatContentAsString } from "@phoenix/utils/jsonUtils";
+import { ConnectedMarkdownBlock } from "@tracer/components/markdown";
+import type { AttributeMessageContent } from "@tracer/openInference/tracing/types";
+import { formatContentAsString } from "@tracer/utils/jsonUtils";
 
 import { ReasoningMessageContent } from "./ReasoningMessageContent";
 import { SpanImage } from "./SpanImage";

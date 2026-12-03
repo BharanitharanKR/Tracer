@@ -14,7 +14,7 @@ from settings import PreviewSettings, parse_settings
 
 RAILWAY_API_URL = "https://backboard.railway.com/graphql/v2"
 PREVIEW_LABEL = "factory-preview"
-PREVIEW_PROJECT_PREFIX = "phoenix-preview-pr-"
+PREVIEW_PROJECT_PREFIX = "tracer-preview-pr-"
 COMMENT_MARKER_PREFIX = "<!-- factory-preview "
 BUILDING_STATUS = "status=building"
 
@@ -31,7 +31,7 @@ def railway(query: str, **variables: Any) -> dict[str, Any]:
         headers={
             "Content-Type": "application/json",
             "Authorization": f"Bearer {os.environ['RAILWAY_API_TOKEN']}",
-            "User-Agent": "phoenix-factory-preview",
+            "User-Agent": "tracer-factory-preview",
         },
     )
     try:

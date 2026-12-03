@@ -8,15 +8,15 @@ import {
   Text,
   Tooltip,
   TooltipTrigger,
-} from "@phoenix/components";
-import type { AnnotationOptimizationConfig } from "@phoenix/components/annotation";
-import { getOptimizationBounds } from "@phoenix/components/annotation";
-import { dotSeparatedRowCSS } from "@phoenix/components/core/styles";
-import { classNames } from "@phoenix/utils/classNames";
+} from "@tracer/components";
+import type { AnnotationOptimizationConfig } from "@tracer/components/annotation";
+import { getOptimizationBounds } from "@tracer/components/annotation";
+import { dotSeparatedRowCSS } from "@tracer/components/core/styles";
+import { classNames } from "@tracer/utils/classNames";
 import {
   floatFormatter,
   numberFormatter,
-} from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/utils/numberFormatUtils";
 
 import type {
   DeltaDisplay,

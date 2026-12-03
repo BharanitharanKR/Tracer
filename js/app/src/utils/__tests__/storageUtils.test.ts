@@ -20,14 +20,14 @@ describe("scopeStorageKeyToBasename", () => {
   });
 
   it("scopes the key to the deployment root path", () => {
-    window.Config.basename = "/s/phoenix-devs";
+    window.Config.basename = "/s/tracer-devs";
     expect(scopeStorageKeyToBasename("some-key")).toBe(
-      "some-key:/s/phoenix-devs"
+      "some-key:/s/tracer-devs"
     );
     // Trailing slashes are normalized so the key is stable.
-    window.Config.basename = "/s/phoenix-devs/";
+    window.Config.basename = "/s/tracer-devs/";
     expect(scopeStorageKeyToBasename("some-key")).toBe(
-      "some-key:/s/phoenix-devs"
+      "some-key:/s/tracer-devs"
     );
   });
 });
@@ -58,10 +58,10 @@ describe("createScopedStorageItem", () => {
     expect(item.get()).toBeNull();
   });
 
-  // Phoenix Cloud serves multiple workspaces at distinct root paths on one
+  // Tracer Cloud serves multiple workspaces at distinct root paths on one
   // origin — persisted state must not leak across them.
   it("isolates values between deployment root paths", () => {
-    window.Config.basename = "/s/phoenix-devs";
+    window.Config.basename = "/s/tracer-devs";
     item.set({ value: 1 });
     expect(item.get()).toEqual({ value: 1 });
     window.Config.basename = "/s/other-workspace";

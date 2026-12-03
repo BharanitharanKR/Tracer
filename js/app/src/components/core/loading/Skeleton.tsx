@@ -1,7 +1,7 @@
 import { css, keyframes } from "@emotion/react";
 import type { HTMLAttributes, Ref } from "react";
 
-import { classNames } from "@phoenix/utils/classNames";
+import { classNames } from "@tracer/utils/classNames";
 
 import type { BorderRadiusValue } from "../types/style";
 

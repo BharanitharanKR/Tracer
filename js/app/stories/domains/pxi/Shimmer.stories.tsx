@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { Flex, Shimmer } from "@phoenix/components";
+import { Flex, Shimmer } from "@tracer/components";
 
 const meta: Meta<typeof Shimmer> = {
   title: "Domains/PXI/Shimmer",

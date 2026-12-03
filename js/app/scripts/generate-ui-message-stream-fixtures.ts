@@ -26,7 +26,7 @@ type FixtureError = {
 
 type Fixture = {
   upstreamTag: string;
-  source: "upstream" | "phoenix";
+  source: "upstream" | "tracer";
   name: string;
   input: FixtureInput;
   writes: JsonValue[];
@@ -58,13 +58,13 @@ const UPSTREAM_SOURCE_PATH = join(
 const FIXTURES_PATH = join(FIXTURE_DIRECTORY, "fixtures.json");
 const EXPECTED_MINIMUM_UPSTREAM_CASES = 59;
 
-const PHOENIX_CASES: ExtractedCase[] = [
+const TRACER_CASES: ExtractedCase[] = [
   {
-    name: "Phoenix custom chunks > durable error part and standard error",
-    messageId: "phoenix-error-message",
+    name: "Tracer custom chunks > durable error part and standard error",
+    messageId: "tracer-error-message",
     lastMessage: undefined,
     chunks: [
-      { type: "start", messageId: "phoenix-error-message" },
+      { type: "start", messageId: "tracer-error-message" },
       {
         type: "data-error",
         data: { errorText: "model failed" },
@@ -73,11 +73,11 @@ const PHOENIX_CASES: ExtractedCase[] = [
     ],
   },
   {
-    name: "Phoenix custom chunks > transient session and persistence events",
-    messageId: "phoenix-transient-message",
+    name: "Tracer custom chunks > transient session and persistence events",
+    messageId: "tracer-transient-message",
     lastMessage: undefined,
     chunks: [
-      { type: "start", messageId: "phoenix-transient-message" },
+      { type: "start", messageId: "tracer-transient-message" },
       {
         type: "data-session-summary",
         data: "A generated title",
@@ -85,24 +85,24 @@ const PHOENIX_CASES: ExtractedCase[] = [
       },
       {
         type: "data-transcript-persisted",
-        data: { messageId: "phoenix-transient-message" },
+        data: { messageId: "tracer-transient-message" },
         transient: true,
       },
     ],
   },
   {
-    name: "Phoenix protocol passthrough > abort and done do not change the message",
-    messageId: "phoenix-passthrough-message",
+    name: "Tracer protocol passthrough > abort and done do not change the message",
+    messageId: "tracer-passthrough-message",
     lastMessage: undefined,
     chunks: [
-      { type: "start", messageId: "phoenix-passthrough-message" },
+      { type: "start", messageId: "tracer-passthrough-message" },
       { type: "abort", reason: "cancelled" },
       { type: "done" },
     ] as unknown as UIMessageChunk[],
   },
   {
-    name: "Phoenix protocol coverage > source document",
-    messageId: "phoenix-source-document-message",
+    name: "Tracer protocol coverage > source document",
+    messageId: "tracer-source-document-message",
     lastMessage: undefined,
     chunks: [
       {
@@ -115,17 +115,17 @@ const PHOENIX_CASES: ExtractedCase[] = [
     ],
   },
   {
-    name: "Phoenix stream > interleaved preliminary subagent output",
-    messageId: "phoenix-subagent-message",
+    name: "Tracer stream > interleaved preliminary subagent output",
+    messageId: "tracer-subagent-message",
     lastMessage: undefined,
     chunks: [
-      { type: "start", messageId: "phoenix-subagent-message" },
+      { type: "start", messageId: "tracer-subagent-message" },
       { type: "start-step" },
       {
         type: "tool-input-available",
         toolCallId: "call-subagent-1",
         toolName: "call_subagent",
-        input: { name: "Phoenix data", task: "Summarize latency" },
+        input: { name: "Tracer data", task: "Summarize latency" },
       },
       {
         type: "tool-output-available",
@@ -151,11 +151,11 @@ const PHOENIX_CASES: ExtractedCase[] = [
     ],
   },
   {
-    name: "Phoenix stream > forced skill step before model output",
-    messageId: "phoenix-forced-skill-message",
+    name: "Tracer stream > forced skill step before model output",
+    messageId: "tracer-forced-skill-message",
     lastMessage: undefined,
     chunks: [
-      { type: "start", messageId: "phoenix-forced-skill-message" },
+      { type: "start", messageId: "tracer-forced-skill-message" },
       { type: "start-step" },
       {
         type: "tool-input-available",
@@ -177,15 +177,15 @@ const PHOENIX_CASES: ExtractedCase[] = [
     ],
   },
   {
-    name: "Phoenix stream > typed assistant metadata",
-    messageId: "phoenix-metadata-message",
+    name: "Tracer stream > typed assistant metadata",
+    messageId: "tracer-metadata-message",
     lastMessage: undefined,
     chunks: [
-      { type: "start", messageId: "phoenix-metadata-message" },
+      { type: "start", messageId: "tracer-metadata-message" },
       {
         type: "message-metadata",
         messageMetadata: {
-          phoenix: {
+          tracer: {
             type: "assistant",
             sessionId: "session-1",
             usage: { requests: 1 },
@@ -195,10 +195,10 @@ const PHOENIX_CASES: ExtractedCase[] = [
     ],
   },
   {
-    name: "Phoenix stream > client tool continuation",
-    messageId: "phoenix-continuation-message",
+    name: "Tracer stream > client tool continuation",
+    messageId: "tracer-continuation-message",
     lastMessage: {
-      id: "phoenix-continuation-message",
+      id: "tracer-continuation-message",
       role: "assistant",
       parts: [
         {
@@ -210,7 +210,7 @@ const PHOENIX_CASES: ExtractedCase[] = [
       ],
     },
     chunks: [
-      { type: "start", messageId: "phoenix-continuation-message" },
+      { type: "start", messageId: "tracer-continuation-message" },
       {
         type: "tool-output-available",
         toolCallId: "client-tool-1",
@@ -865,10 +865,10 @@ async function main(): Promise<void> {
         upstreamTag,
       })
     ),
-    ...PHOENIX_CASES.map((extractedCase) =>
+    ...TRACER_CASES.map((extractedCase) =>
       generateFixture({
         extractedCase,
-        source: "phoenix",
+        source: "tracer",
         upstreamTag,
       })
     ),
@@ -877,8 +877,8 @@ async function main(): Promise<void> {
     encoding: "utf8",
   });
   process.stdout.write(
-    `Generated ${upstreamCases.length} upstream and ${PHOENIX_CASES.length} ` +
-      `Phoenix fixtures for ${upstreamTag}\n`
+    `Generated ${upstreamCases.length} upstream and ${TRACER_CASES.length} ` +
+      `Tracer fixtures for ${upstreamTag}\n`
   );
 }
 

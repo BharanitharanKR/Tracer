@@ -1,11 +1,11 @@
 import {
   COMPARE_TRACE_ID_PARAM,
   SELECTED_SPAN_NODE_ID_PARAM,
-} from "@phoenix/constants/searchParams";
+} from "@tracer/constants/searchParams";
 import {
   clearSelectionScopedParams,
   withSearchParams,
-} from "@phoenix/utils/urlUtils";
+} from "@tracer/utils/urlUtils";
 
 /**
  * A trace whose details are shown, along with the span selected within it.

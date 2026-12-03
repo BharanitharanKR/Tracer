@@ -1,11 +1,11 @@
-import type { AnnotationConfig } from "@phoenix/pages/settings/types";
+import type { AnnotationConfig } from "@tracer/pages/settings/types";
 
 export type {
   AnnotationConfig,
   AnnotationConfigCategorical,
   AnnotationConfigContinuous,
   AnnotationConfigFreeform,
-} from "@phoenix/pages/settings/types";
+} from "@tracer/pages/settings/types";
 
 export interface Annotation {
   id?: string;

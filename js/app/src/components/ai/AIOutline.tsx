@@ -10,9 +10,9 @@ import {
   aiGlowWipe,
   aiGlowWipeContinuousCSS,
   aiGlowWipeMaskCSS,
-} from "@phoenix/components/ai/glow";
-import type { StylableProps } from "@phoenix/components/core/types";
-import { classNames } from "@phoenix/utils/classNames";
+} from "@tracer/components/ai/glow";
+import type { StylableProps } from "@tracer/components/core/types";
+import { classNames } from "@tracer/utils/classNames";
 
 export type AIOutlineState = "idle" | "eligible" | "active";
 export type AIOutlineRadius = "small" | "medium";

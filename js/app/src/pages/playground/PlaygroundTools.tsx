@@ -1,11 +1,11 @@
 import { useMemo } from "react";
 
-import { Card, Counter, Flex, View } from "@phoenix/components";
+import { Card, Counter, Flex, View } from "@tracer/components";
 import {
   isSupportedToolChoiceProvider,
   ToolChoiceSelector,
-} from "@phoenix/components/generative";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
+} from "@tracer/components/generative";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
 
 import { PlaygroundTool } from "./PlaygroundTool";
 import { isFunctionTool } from "./playgroundUtils";

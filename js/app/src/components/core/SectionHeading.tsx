@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import type { PropsWithChildren } from "react";
 
-import { Heading } from "@phoenix/components/core/content";
+import { Heading } from "@tracer/components/core/content";
 
 /**
  * A SectionHeading is a component that displays a heading with borders.

@@ -5,7 +5,7 @@ import base64
 import pytest
 from pydantic import SecretStr
 
-from phoenix.server.encryption import EncryptionService, is_encrypted
+from tracer.server.encryption import EncryptionService, is_encrypted
 
 
 class TestEncryptionService:

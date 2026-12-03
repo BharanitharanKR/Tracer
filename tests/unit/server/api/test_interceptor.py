@@ -3,7 +3,7 @@ from typing import Optional
 import numpy as np
 import strawberry
 
-from phoenix.server.api.interceptor import GqlValueMediator
+from tracer.server.api.interceptor import GqlValueMediator
 
 
 @strawberry.type

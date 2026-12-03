@@ -3,12 +3,12 @@ services:
     deploy:
       replicas: 0  # Disable PostgreSQL (not needed for SQLite)
     
-  phoenix:
+  tracer:
     environment:
-      - "PHOENIX_SQL_DATABASE_URL=sqlite:///:memory:"
+      - "TRACER_SQL_DATABASE_URL=sqlite:///:memory:"
     labels:
-      - "phoenix.database.type=sqlite"
-      - "phoenix.database.mode=in-memory"
+      - "tracer.database.type=sqlite"
+      - "tracer.database.mode=in-memory"
     depends_on:
       oidc-dev:
         condition: service_started

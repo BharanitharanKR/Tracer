@@ -1,6 +1,6 @@
-import type { AgentFabPlacement } from "@phoenix/store/agentStore";
-import type { Bounds, Inset, Point, Size } from "@phoenix/types/geometry";
-import { clampNumber } from "@phoenix/utils/numberUtils";
+import type { AgentFabPlacement } from "@tracer/store/agentStore";
+import type { Bounds, Inset, Point, Size } from "@tracer/types/geometry";
+import { clampNumber } from "@tracer/utils/numberUtils";
 
 // FAB dimensions derived from the animated motion.div in AgentChatWidget's
 // `AgentChatWidgetButton`. Both axes are content-box width plus horizontal

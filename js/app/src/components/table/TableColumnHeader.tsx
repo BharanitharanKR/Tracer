@@ -2,7 +2,7 @@ import type { CellData, RowData, SortDirection } from "@tanstack/react-table";
 import { flexRender, Subscribe } from "@tanstack/react-table";
 import type { CSSProperties } from "react";
 
-import { Icon, Icons } from "@phoenix/components";
+import { Icon, Icons } from "@tracer/components";
 
 import type { Header } from "./tableFeatures";
 

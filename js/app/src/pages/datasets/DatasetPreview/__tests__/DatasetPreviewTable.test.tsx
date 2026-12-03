@@ -12,15 +12,15 @@ const deletePollutedValue = () => {
   delete (Object.prototype as Record<string, unknown>).polluted;
 };
 
-vi.mock("@phoenix/components", () => ({
+vi.mock("@tracer/components", () => ({
   Text: ({ children }: { children: ReactNode }) => <span>{children}</span>,
 }));
 
-vi.mock("@phoenix/components/core/counter", () => ({
+vi.mock("@tracer/components/core/counter", () => ({
   Counter: ({ count }: { count: number | null }) => <span>{count}</span>,
 }));
 
-vi.mock("@phoenix/components/table", () => ({
+vi.mock("@tracer/components/table", () => ({
   CompactJSONCell: ({ getValue }: { getValue: () => unknown }) => (
     <span>{JSON.stringify(getValue())}</span>
   ),

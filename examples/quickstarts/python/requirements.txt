@@ -1,5 +1,5 @@
-arize-phoenix-otel
-arize-phoenix-client
-arize-phoenix-evals
+tracer-otel
+tracer-client
+tracer-evals
 openai
 openinference-instrumentation-openai

@@ -25,8 +25,8 @@ import {
   Text,
   TextField,
   View,
-} from "@phoenix/components";
-import { formatInt } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/components";
+import { formatInt } from "@tracer/utils/numberFormatUtils";
 
 import {
   downloadSpanCollection,

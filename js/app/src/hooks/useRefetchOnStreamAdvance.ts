@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent } from "react";
 
-import { useStreamState } from "@phoenix/contexts/StreamStateContext";
+import { useStreamState } from "@tracer/contexts/StreamStateContext";
 
 /**
  * Run `refetch` whenever live streaming detects new data, and once on mount.

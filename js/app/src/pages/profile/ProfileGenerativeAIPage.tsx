@@ -1,8 +1,8 @@
-import { Flex } from "@phoenix/components";
+import { Flex } from "@tracer/components";
 import {
   AIQuerySettingsCard,
   BrowserModelCard,
-} from "@phoenix/components/filter";
+} from "@tracer/components/filter";
 
 export function ProfileGenerativeAIPage() {
   return (

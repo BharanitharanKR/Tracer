@@ -4,7 +4,7 @@ import {
 } from "@arizeai/openinference-semantic-conventions";
 import { css } from "@emotion/react";
 
-import type { CardProps } from "@phoenix/components";
+import type { CardProps } from "@tracer/components";
 import {
   Card,
   CardCollapsedPreview,
@@ -17,18 +17,18 @@ import {
   Flex,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   ConnectedMarkdownBlock,
   ConnectedMarkdownModeSelect,
   MarkdownDisplayProvider,
-} from "@phoenix/components/markdown";
-import { useChatMessageStyles } from "@phoenix/hooks/useChatMessageStyles";
-import type { AttributeMessage } from "@phoenix/openInference/tracing/types";
+} from "@tracer/components/markdown";
+import { useChatMessageStyles } from "@tracer/hooks/useChatMessageStyles";
+import type { AttributeMessage } from "@tracer/openInference/tracing/types";
 import {
   formatContentAsString,
   safelyParseJSON,
-} from "@phoenix/utils/jsonUtils";
+} from "@tracer/utils/jsonUtils";
 
 import { defaultCardProps } from "./constants";
 import {

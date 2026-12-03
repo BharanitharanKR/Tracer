@@ -3,7 +3,7 @@ import { Controller, useForm } from "react-hook-form";
 import { graphql, useMutation } from "react-relay";
 import { useNavigate } from "react-router";
 
-import type { ButtonProps } from "@phoenix/components";
+import type { ButtonProps } from "@tracer/components";
 import {
   Alert,
   Button,
@@ -33,22 +33,22 @@ import {
   TextArea,
   TextField,
   View,
-} from "@phoenix/components";
-import { SelectChevronUpDownIcon } from "@phoenix/components/core/icon";
-import { GradientCircle } from "@phoenix/components/project/GradientCircle";
+} from "@tracer/components";
+import { SelectChevronUpDownIcon } from "@tracer/components/core/icon";
+import { GradientCircle } from "@tracer/components/project/GradientCircle";
 import {
   PROJECT_NAME_DESCRIPTION,
   URI_SAFE_LEADING_AND_TRAILING_MESSAGE,
   URI_SAFE_LEADING_AND_TRAILING_PATTERN,
   URI_SAFE_PATTERN,
-} from "@phoenix/constants";
-import { useNotifySuccess } from "@phoenix/contexts";
-import { TransformingInputController } from "@phoenix/hooks/useTransformingInput";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/constants";
+import { useNotifySuccess } from "@tracer/contexts";
+import { TransformingInputController } from "@tracer/hooks/useTransformingInput";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 import {
   transformURISafeInput,
   trimURISafeSeparators,
-} from "@phoenix/utils/uriUtils";
+} from "@tracer/utils/uriUtils";
 
 import type { NewProjectButtonCreateProjectMutation } from "./__generated__/NewProjectButtonCreateProjectMutation.graphql";
 import { GRADIENT_PRESETS } from "./ProjectForm";

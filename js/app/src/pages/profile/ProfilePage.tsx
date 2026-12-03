@@ -4,16 +4,16 @@ import type { Key } from "react-aria-components";
 import { Collection } from "react-aria-components";
 import { Navigate, Outlet, useMatches, useNavigate } from "react-router";
 
-import { Loading, Tab, TabList, TabPanel, Tabs } from "@phoenix/components";
-import { useViewer } from "@phoenix/contexts/ViewerContext";
-import { useMediaQuery } from "@phoenix/hooks";
+import { Loading, Tab, TabList, TabPanel, Tabs } from "@tracer/components";
+import { useViewer } from "@tracer/contexts/ViewerContext";
+import { useMediaQuery } from "@tracer/hooks";
 import {
   getRegisteredRouteNavigationCatalog,
   getRouteNavigationMetadata,
   isRouteNavigationEntryVisible,
-} from "@phoenix/routing/routeNavigation";
-import { RouteNavigationIcon } from "@phoenix/routing/RouteNavigationIcon";
-import { normalizePath } from "@phoenix/routing/routeObjects";
+} from "@tracer/routing/routeNavigation";
+import { RouteNavigationIcon } from "@tracer/routing/RouteNavigationIcon";
+import { normalizePath } from "@tracer/routing/routeObjects";
 
 const VERTICAL_TABS_MEDIA_QUERY = "(min-width: 900px)";
 

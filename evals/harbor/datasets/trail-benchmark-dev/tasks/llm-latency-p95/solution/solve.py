@@ -4,7 +4,7 @@
 import statistics
 from datetime import datetime
 
-from harbor_verifiers.phoenix_api import project_spans, write_answer
+from harbor_verifiers.tracer_api import project_spans, write_answer
 
 durations = [
     (

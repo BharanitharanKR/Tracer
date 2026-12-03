@@ -41,56 +41,56 @@ import {
   View,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   AnnotationColorSwatch,
   type AnnotationConfig,
   AnnotationScoreText,
   getAnnotationScoreColorProps,
   getOptimizationValueFromConfig,
-} from "@phoenix/components/annotation";
-import type { AnnotationOptimizationConfig } from "@phoenix/components/annotation/optimizationUtils";
-import { JSONText } from "@phoenix/components/code/JSONText";
+} from "@tracer/components/annotation";
+import type { AnnotationOptimizationConfig } from "@tracer/components/annotation/optimizationUtils";
+import { JSONText } from "@tracer/components/code/JSONText";
 import {
   RichTooltip,
   Tooltip,
   TooltipArrow,
   TooltipTrigger,
   TriggerWrap,
-} from "@phoenix/components/core/tooltip";
-import { LineClamp } from "@phoenix/components/core/utility/LineClamp";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { useExperimentColors } from "@phoenix/components/experiment";
-import { borderedTableCSS, tableCSS } from "@phoenix/components/table/styles";
+} from "@tracer/components/core/tooltip";
+import { LineClamp } from "@tracer/components/core/utility/LineClamp";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { useExperimentColors } from "@tracer/components/experiment";
+import { borderedTableCSS, tableCSS } from "@tracer/components/table/styles";
 import type {
   AppTableFeatures,
   HeaderContext,
   Table,
-} from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { SELECTED_SPAN_NODE_ID_PARAM } from "@phoenix/constants/searchParams";
-import { useStableSearchParams } from "@phoenix/hooks";
-import type { ExperimentCompareListPageQuery } from "@phoenix/pages/experiment/__generated__/ExperimentCompareListPageQuery.graphql";
-import type { ExperimentComparePageQueriesCompareListQuery as ExperimentComparePageQueriesCompareListQueryType } from "@phoenix/pages/experiment/__generated__/ExperimentComparePageQueriesCompareListQuery.graphql";
+} from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { SELECTED_SPAN_NODE_ID_PARAM } from "@tracer/constants/searchParams";
+import { useStableSearchParams } from "@tracer/hooks";
+import type { ExperimentCompareListPageQuery } from "@tracer/pages/experiment/__generated__/ExperimentCompareListPageQuery.graphql";
+import type { ExperimentComparePageQueriesCompareListQuery as ExperimentComparePageQueriesCompareListQueryType } from "@tracer/pages/experiment/__generated__/ExperimentComparePageQueriesCompareListQuery.graphql";
 import {
   ExperimentCompareSlideover,
   findNavigationItemIndex,
   getCompareRowProps,
   useExperimentCompareSlideoverState,
-} from "@phoenix/pages/experiment/compareSlideover";
-import { ExperimentComparePageQueriesCompareListQuery } from "@phoenix/pages/experiment/ExperimentComparePageQueries";
-import { TraceDetailsDialog } from "@phoenix/pages/experiment/TraceDetailsDialog";
-import type { SelectedTraceDetails } from "@phoenix/pages/experiment/TraceDetailsDrawer";
-import { isObject } from "@phoenix/typeUtils";
-import { datasetEvaluatorsToAnnotationConfigs } from "@phoenix/utils/datasetEvaluatorUtils";
+} from "@tracer/pages/experiment/compareSlideover";
+import { ExperimentComparePageQueriesCompareListQuery } from "@tracer/pages/experiment/ExperimentComparePageQueries";
+import { TraceDetailsDialog } from "@tracer/pages/experiment/TraceDetailsDialog";
+import type { SelectedTraceDetails } from "@tracer/pages/experiment/TraceDetailsDrawer";
+import { isObject } from "@tracer/typeUtils";
+import { datasetEvaluatorsToAnnotationConfigs } from "@tracer/utils/datasetEvaluatorUtils";
 import {
   costFormatter,
   floatFormatter,
   intFormatter,
   latencyMsFormatter,
   numberFormatter,
-} from "@phoenix/utils/numberFormatUtils";
-import { makeSafeColumnId } from "@phoenix/utils/tableUtils";
+} from "@tracer/utils/numberFormatUtils";
+import { makeSafeColumnId } from "@tracer/utils/tableUtils";
 
 import type {
   ExperimentCompareListPage_aggregateData$data,

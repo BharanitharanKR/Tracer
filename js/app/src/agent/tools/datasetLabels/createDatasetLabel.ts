@@ -1,10 +1,10 @@
 import { graphql } from "react-relay";
 
-import { emitAgentDataChange } from "@phoenix/agent/shared/agentDataChanges";
+import { emitAgentDataChange } from "@tracer/agent/shared/agentDataChanges";
 import {
   runDatasetMutation,
   type DatasetWriteApplyResult,
-} from "@phoenix/agent/shared/pendingDatasetWrite";
+} from "@tracer/agent/shared/pendingDatasetWrite";
 
 import type { createDatasetLabelToolMutation } from "./__generated__/createDatasetLabelToolMutation.graphql";
 import { DEFAULT_DATASET_LABEL_COLOR } from "./constants";

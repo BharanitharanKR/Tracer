@@ -13,8 +13,8 @@ import {
   Flex,
   Text,
   View,
-} from "@phoenix/components";
-import { useNotifySuccess } from "@phoenix/contexts";
+} from "@tracer/components";
+import { useNotifySuccess } from "@tracer/contexts";
 
 import type { DeletePromptDialogMutation } from "./__generated__/DeletePromptDialogMutation.graphql";
 

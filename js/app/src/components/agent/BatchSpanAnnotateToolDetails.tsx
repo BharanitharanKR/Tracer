@@ -6,13 +6,13 @@ import {
   BATCH_SPAN_ANNOTATE_TOOL_NAME,
   parseBatchSpanAnnotateInput,
   type PendingBatchSpanAnnotate,
-} from "@phoenix/agent/tools/batchSpanAnnotate";
-import { Button, ExternalLink, Flex, Text } from "@phoenix/components";
-import { baseAnnotationLabelCSS } from "@phoenix/components/annotation/AnnotationLabel";
-import { AnnotationNameAndValue } from "@phoenix/components/annotation/AnnotationNameAndValue";
-import { AnnotationTooltip } from "@phoenix/components/annotation/AnnotationTooltip";
-import type { Annotation } from "@phoenix/components/annotation/types";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
+} from "@tracer/agent/tools/batchSpanAnnotate";
+import { Button, ExternalLink, Flex, Text } from "@tracer/components";
+import { baseAnnotationLabelCSS } from "@tracer/components/annotation/AnnotationLabel";
+import { AnnotationNameAndValue } from "@tracer/components/annotation/AnnotationNameAndValue";
+import { AnnotationTooltip } from "@tracer/components/annotation/AnnotationTooltip";
+import type { Annotation } from "@tracer/components/annotation/types";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
 
 import {
   ToolPartApprovalActions,

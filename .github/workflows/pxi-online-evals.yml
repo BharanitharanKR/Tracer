@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       project:
-        description: Phoenix project containing PXI traces
+        description: Tracer project containing PXI traces
         required: true
         default: pxi_dev
         type: choice
@@ -26,7 +26,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PHOENIX_PROJECT: ${{ inputs.project || 'pxi_dev' }}
+  TRACER_PROJECT: ${{ inputs.project || 'pxi_dev' }}
 
 jobs:
   evaluate:
@@ -49,15 +49,15 @@ jobs:
         run: uv sync --frozen
       - name: Evaluate and annotate recent turns
         env:
-          PHOENIX_COLLECTOR_ENDPOINT: ${{ secrets.PHOENIX_COLLECTOR_ENDPOINT }}
-          PHOENIX_API_KEY: ${{ secrets.PHOENIX_API_KEY }}
-          PHOENIX_AGENTS_EVALS_PROVIDER: ${{ vars.PHOENIX_AGENTS_EVALS_PROVIDER || 'openai' }}
-          PHOENIX_AGENTS_EVALS_MODEL: ${{ vars.PHOENIX_AGENTS_EVALS_MODEL || 'gpt-5.5' }}
+          TRACER_COLLECTOR_ENDPOINT: ${{ secrets.TRACER_COLLECTOR_ENDPOINT }}
+          TRACER_API_KEY: ${{ secrets.TRACER_API_KEY }}
+          TRACER_AGENTS_EVALS_PROVIDER: ${{ vars.TRACER_AGENTS_EVALS_PROVIDER || 'openai' }}
+          TRACER_AGENTS_EVALS_MODEL: ${{ vars.TRACER_AGENTS_EVALS_MODEL || 'gpt-5.5' }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PXI_DRY_RUN: ${{ inputs.dry_run || false }}
         run: |
-          args=(--project "${PHOENIX_PROJECT}")
+          args=(--project "${TRACER_PROJECT}")
           if [[ "${PXI_DRY_RUN}" == "true" ]]; then
             args+=(--dry-run)
           fi
@@ -86,5 +86,5 @@ jobs:
           payload: |
             {
               "channel": "${{ vars.SLACK_CHANNEL_ID }}",
-              "text": ":x: PXI Online Evals failed for `${{ env.PHOENIX_PROJECT }}`\n${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+              "text": ":x: PXI Online Evals failed for `${{ env.TRACER_PROJECT }}`\n${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             }

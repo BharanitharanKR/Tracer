@@ -1,4 +1,4 @@
-import { EmptyState, EmptyStateGraphic } from "@phoenix/components/core/empty";
+import { EmptyState, EmptyStateGraphic } from "@tracer/components/core/empty";
 
 export function DatasetsEmpty() {
   return (

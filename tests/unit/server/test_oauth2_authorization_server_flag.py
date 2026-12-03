@@ -1,4 +1,4 @@
-"""Tests for PHOENIX_ENABLE_OAUTH2_AUTHORIZATION_SERVER.
+"""Tests for TRACER_ENABLE_OAUTH2_AUTHORIZATION_SERVER.
 
 The flag (default on) lets an operator run an auth-enabled deployment without
 serving the built-in OAuth2 authorization server. Disabling it must do three
@@ -19,8 +19,8 @@ from asgi_lifespan import LifespanManager
 from pydantic import SecretStr
 from starlette.types import ASGIApp
 
-from phoenix.server.app import create_app
-from phoenix.server.types import DbSessionFactory
+from tracer.server.app import create_app
+from tracer.server.types import DbSessionFactory
 from tests.unit.conftest import TestBulkInserter, patch_grpc_server
 
 
@@ -99,7 +99,7 @@ async def test_env_var_disables_the_flag(
     db: DbSessionFactory,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("PHOENIX_ENABLE_OAUTH2_AUTHORIZATION_SERVER", "false")
+    monkeypatch.setenv("TRACER_ENABLE_OAUTH2_AUTHORIZATION_SERVER", "false")
     async with contextlib.AsyncExitStack() as stack:
         await stack.enter_async_context(patch_grpc_server())
         app = create_app(
@@ -138,6 +138,6 @@ class TestAuthorizationServerEnabledByDefault:
         assert prm.json()["authorization_servers"] == ["http://test"]
         # The OIDC discovery location is an alias: under a root path it is the
         # only metadata URL in the MCP client discovery order that reaches
-        # Phoenix without reverse-proxy configuration.
+        # Tracer without reverse-proxy configuration.
         assert oidc.status_code == 200
         assert oidc.json() == discovery.json()

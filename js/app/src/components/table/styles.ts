@@ -2,7 +2,7 @@ import { css } from "@emotion/react";
 import type { RowData } from "@tanstack/react-table";
 import type { CSSProperties } from "react";
 
-import { truncateSingleCSS } from "@phoenix/components/core/utility/Truncate";
+import { truncateSingleCSS } from "@tracer/components/core/utility/Truncate";
 
 import type { Column } from "./tableFeatures";
 

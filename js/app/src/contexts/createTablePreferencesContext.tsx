@@ -5,8 +5,8 @@ import { useZustand } from "use-zustand";
 import type {
   TablePreferencesState,
   TablePreferencesStore,
-} from "@phoenix/store/tablePreferencesStore";
-import { createTablePreferencesStore } from "@phoenix/store/tablePreferencesStore";
+} from "@tracer/store/tablePreferencesStore";
+import { createTablePreferencesStore } from "@tracer/store/tablePreferencesStore";
 
 /**
  * Creates a provider and selector hook for one table's persisted column

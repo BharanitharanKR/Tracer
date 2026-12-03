@@ -20,10 +20,10 @@ from pathlib import Path
 from typing import Any, Hashable, TypeVar, cast
 
 from harbor_verifiers import evals_state
-from harbor_verifiers.phoenix_api import PHOENIX_URL
+from harbor_verifiers.tracer_api import TRACER_URL
 
-GRADER_PROVIDER = os.environ.get("PHOENIX_EVAL_JUDGE_PROVIDER", "openai")
-GRADER_MODEL = os.environ.get("PHOENIX_EVAL_JUDGE_MODEL", "gpt-6-luna")
+GRADER_PROVIDER = os.environ.get("TRACER_EVAL_JUDGE_PROVIDER", "openai")
+GRADER_MODEL = os.environ.get("TRACER_EVAL_JUDGE_MODEL", "gpt-6-luna")
 """The cheapest model that matched `gpt-5.6-luna` on every saved reply; `gpt-5-nano`
 misread plain decisions."""
 
@@ -212,7 +212,7 @@ def _graphql(query: str, variables: Mapping[str, Any]) -> Any:
     import urllib.request
 
     request = urllib.request.Request(
-        f"{PHOENIX_URL}/graphql",
+        f"{TRACER_URL}/graphql",
         data=json.dumps({"query": query, "variables": dict(variables)}).encode(),
         headers={"Content-Type": "application/json"},
     )
@@ -386,10 +386,10 @@ def shift_to_now(
 
 def inject_spans(project: str, spans: list[dict[str, Any]], timeout: float = 120) -> None:
     """Logs the spans to the project as recent traffic and waits until all are stored."""
-    from phoenix.client import Client
-    from phoenix.client.__generated__ import v1
+    from tracer.client import Client
+    from tracer.client.__generated__ import v1
 
-    client = Client(base_url=PHOENIX_URL)
+    client = Client(base_url=TRACER_URL)
     shifted = shift_to_now(spans)
     for start in range(0, len(shifted), 200):
         batch = cast(list[v1.Span], shifted[start : start + 200])
@@ -405,7 +405,7 @@ def inject_spans(project: str, spans: list[dict[str, Any]], timeout: float = 120
         time.sleep(1)
 
 
-# Phoenix queues annotations that the client logs with its default `sync=False`, so
+# Tracer queues annotations that the client logs with its default `sync=False`, so
 # grading waits this long after a rerun for its insert loop to store them.
 ANNOTATION_SETTLE_SECONDS = 2.0
 
@@ -432,8 +432,8 @@ def run_as_agent(
 ) -> RunResult:
     """Runs a shell command as the agent user, so the rerun can't read the hidden labels."""
     env = {
-        "PHOENIX_ENDPOINT": PHOENIX_URL,
-        **{k: v for k, v in os.environ.items() if not k.startswith("PHOENIX_EVAL_")},
+        "TRACER_ENDPOINT": TRACER_URL,
+        **{k: v for k, v in os.environ.items() if not k.startswith("TRACER_EVAL_")},
         **(env or {}),
     }
     argv = ["sh", "-c", command]
@@ -477,7 +477,7 @@ def _clip(output: str, keep: int = 1500) -> str:
 
 def extract_report_claims(reply: str, fields: Mapping[str, str]) -> dict[str, Any]:
     """Extracts each field's stated value and a verbatim quote, without seeing expected values."""
-    from phoenix.evals import LLM
+    from tracer.evals import LLM
 
     schema = {
         "type": "object",
@@ -639,13 +639,13 @@ def stated_number(claim: Mapping[str, Any] | None, reply: str, want: float) -> f
     return _as_number(claim.get("value"), want)
 
 
-PHOENIX_SKILLS = (
-    "phoenix-cli",
-    "phoenix-error-analysis",
-    "phoenix-evals",
-    "phoenix-experiments",
-    "phoenix-judge-alignment",
-    "phoenix-tracing",
+TRACER_SKILLS = (
+    "tracer-cli",
+    "tracer-error-analysis",
+    "tracer-evals",
+    "tracer-experiments",
+    "tracer-judge-alignment",
+    "tracer-tracing",
 )
 """Always reported as `loaded_<skill>`, so every trial has the same keys."""
 
@@ -671,7 +671,7 @@ def finish(
     components: dict[str, Any] = {_key(k): v for k, v in checks.items()}
     components.update(measures or {})
     loaded = skills.loaded_skills(read_trajectory(TRAJECTORY_PATH))
-    for skill in sorted(set(PHOENIX_SKILLS) | set(loaded)):
+    for skill in sorted(set(TRACER_SKILLS) | set(loaded)):
         components[f"loaded_{_key(skill)}"] = float(skill in loaded)
     write_reward(reward, {**details, "checks": dict(checks), "skills_loaded": loaded}, **components)
     print(json.dumps({"reward": reward, "checks": dict(checks), **(measures or {})}, indent=1))

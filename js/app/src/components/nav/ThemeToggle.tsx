@@ -4,8 +4,8 @@ import {
   SegmentedControl,
   SegmentedControlItem,
   Text,
-} from "@phoenix/components";
-import { isProviderThemeMode, useTheme } from "@phoenix/contexts";
+} from "@tracer/components";
+import { isProviderThemeMode, useTheme } from "@tracer/contexts";
 
 /**
  * A compact segmented control for picking the theme mode: light, dark, or

@@ -1,5 +1,5 @@
-import type { StatusCategory } from "@phoenix/components";
-import { StatusIndicator } from "@phoenix/components";
+import type { StatusCategory } from "@tracer/components";
+import { StatusIndicator } from "@tracer/components";
 
 import type { SpanStatusCodeType } from "./types";
 

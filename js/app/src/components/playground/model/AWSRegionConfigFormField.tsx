@@ -1,5 +1,5 @@
-import { ComboBox, ComboBoxItem } from "@phoenix/components/core/combobox";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
+import { ComboBox, ComboBoxItem } from "@tracer/components/core/combobox";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
 
 const AWS_REGIONS = [
   { id: "us-east-1", label: "N. Virginia (us-east-1)" },

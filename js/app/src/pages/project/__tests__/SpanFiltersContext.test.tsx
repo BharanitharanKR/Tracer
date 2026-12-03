@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // The provider registers the agent's `set_spans_filter` action and reads the
 // project id; neither is under test here.
-vi.mock("@phoenix/contexts/AgentContext", () => ({
+vi.mock("@tracer/contexts/AgentContext", () => ({
   useAgentStore: () => ({
     getState: () => ({
       registerClientAction: vi.fn(),
@@ -14,7 +14,7 @@ vi.mock("@phoenix/contexts/AgentContext", () => ({
   }),
 }));
 
-vi.mock("@phoenix/contexts/TracingContext", () => ({
+vi.mock("@tracer/contexts/TracingContext", () => ({
   useTracingContext: (selector: (state: { projectId: string }) => unknown) =>
     selector({ projectId: "UHJvamVjdDox" }),
 }));

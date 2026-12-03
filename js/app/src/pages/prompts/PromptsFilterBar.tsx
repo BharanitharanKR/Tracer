@@ -5,12 +5,12 @@ import {
   Icons,
   LinkButton,
   View,
-} from "@phoenix/components";
-import { CanModify } from "@phoenix/components/auth";
-import { ColumnSelector, orderColumns } from "@phoenix/components/table";
-import { usePromptsTableContext } from "@phoenix/contexts/PromptsTableContext";
-import { usePromptsFilterContext } from "@phoenix/pages/prompts/PromptsFilterProvider";
-import { PromptsLabelMenu } from "@phoenix/pages/prompts/PromptsLabelMenu";
+} from "@tracer/components";
+import { CanModify } from "@tracer/components/auth";
+import { ColumnSelector, orderColumns } from "@tracer/components/table";
+import { usePromptsTableContext } from "@tracer/contexts/PromptsTableContext";
+import { usePromptsFilterContext } from "@tracer/pages/prompts/PromptsFilterProvider";
+import { PromptsLabelMenu } from "@tracer/pages/prompts/PromptsLabelMenu";
 
 const PROMPT_COLUMNS = [
   { id: "name", label: "name", isVisibilityToggleDisabled: true },

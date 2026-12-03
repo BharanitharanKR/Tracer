@@ -6,16 +6,16 @@ import {
   IconButton,
   Icons,
   Text,
-} from "@phoenix/components";
-import { VERSION } from "@phoenix/config";
-import { DISMISSED_UPDATE_VERSION_STORAGE_KEY } from "@phoenix/constants/storageConstants";
-import { useViewerCanSeeVersionUpdates } from "@phoenix/contexts";
-import { useLatestPhoenixVersion, usePersistedState } from "@phoenix/hooks";
+} from "@tracer/components";
+import { VERSION } from "@tracer/config";
+import { DISMISSED_UPDATE_VERSION_STORAGE_KEY } from "@tracer/constants/storageConstants";
+import { useViewerCanSeeVersionUpdates } from "@tracer/contexts";
+import { useLatestTracerVersion, usePersistedState } from "@tracer/hooks";
 import {
-  getPhoenixReleaseNotesUrl,
+  getTracerReleaseNotesUrl,
   isVersionNewer,
   isVersionNewerBy,
-} from "@phoenix/utils/versionUtils";
+} from "@tracer/utils/versionUtils";
 
 /**
  * How many minor versions behind the latest release the running server must
@@ -25,7 +25,7 @@ import {
 const MINOR_VERSIONS_BEHIND_THRESHOLD = 2;
 
 /**
- * Whether this Phoenix instance is a managed/hosted deployment (e.g. Phoenix
+ * Whether this Tracer instance is a managed/hosted deployment (e.g. Tracer
  * Cloud). Managed deployments inject `window.Config.managementUrl` and upgrade
  * on their own cadence, which users cannot control — so surfacing an upgrade
  * notice there is misleading and actionable only by the operator, not the
@@ -118,7 +118,7 @@ const versionUpdateNoticeCSS = css`
 
 export type VersionUpdateNoticeItemProps = {
   /**
-   * The newer Phoenix version that is available
+   * The newer Tracer version that is available
    */
   latestVersion: string;
   /**
@@ -139,7 +139,7 @@ export function VersionUpdateNoticeItem({
     <li
       css={versionUpdateNoticeCSS}
       className="version-update-notice"
-      aria-label="Phoenix update available"
+      aria-label="Tracer update available"
       data-testid="version-update-notice"
     >
       <div className="version-update-notice__icon">
@@ -154,12 +154,12 @@ export function VersionUpdateNoticeItem({
           color="text-700"
           className="version-update-notice__description"
         >
-          Phoenix v{latestVersion} is now available with new features and
+          Tracer v{latestVersion} is now available with new features and
           improvements.
         </Text>
       </div>
       <span className="version-update-notice__link">
-        <ExternalLink href={getPhoenixReleaseNotesUrl(latestVersion)}>
+        <ExternalLink href={getTracerReleaseNotesUrl(latestVersion)}>
           View release notes
         </ExternalLink>
       </span>
@@ -176,7 +176,7 @@ export function VersionUpdateNoticeItem({
 }
 
 /**
- * A dismissable notice shown in the side nav when the running Phoenix server
+ * A dismissable notice shown in the side nav when the running Tracer server
  * has fallen meaningfully behind the latest release on PyPI — at least
  * {@link MINOR_VERSIONS_BEHIND_THRESHOLD} minor versions, or any new major
  * version. Only admins see the notice, since they are the ones who can act on
@@ -189,7 +189,7 @@ export function VersionUpdateNoticeItem({
  */
 export function VersionUpdateNotice({ isExpanded }: { isExpanded: boolean }) {
   const canSeeVersionUpdates = useViewerCanSeeVersionUpdates();
-  const latestVersion = useLatestPhoenixVersion();
+  const latestVersion = useLatestTracerVersion();
   const [dismissedVersion, setDismissedVersion] = usePersistedState<
     string | null
   >(DISMISSED_UPDATE_VERSION_STORAGE_KEY, null);
@@ -242,7 +242,7 @@ export function VersionUpdateNotice({ isExpanded }: { isExpanded: boolean }) {
  */
 export function PlatformVersionStatus() {
   const canSeeVersionUpdates = useViewerCanSeeVersionUpdates();
-  const latestVersion = useLatestPhoenixVersion();
+  const latestVersion = useLatestTracerVersion();
   const isLagging =
     latestVersion != null &&
     isVersionNewer({ current: VERSION, latest: latestVersion });
@@ -251,8 +251,8 @@ export function PlatformVersionStatus() {
   }
   return (
     <Text color="warning" size="XS" data-testid="platform-version-status">
-      A newer version of Phoenix is available (v{latestVersion}).{" "}
-      <ExternalLink href={getPhoenixReleaseNotesUrl(latestVersion)}>
+      A newer version of Tracer is available (v{latestVersion}).{" "}
+      <ExternalLink href={getTracerReleaseNotesUrl(latestVersion)}>
         View release notes
       </ExternalLink>
     </Text>

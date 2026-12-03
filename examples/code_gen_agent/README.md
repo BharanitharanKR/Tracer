@@ -11,7 +11,7 @@ This agent is designed to generate, refine, and validate code using OpenAI model
 * Integration with OpenAI models for generating and refining code
 * Example usage of tools such as code analysis, execution, and generation
 * Auto-instrumentation with OpenInference decorators to fully instrument the agent
-* End-to-end tracing with Phoenix to track agent performance
+* End-to-end tracing with Tracer to track agent performance
 
 ## Requirements
 
@@ -23,7 +23,7 @@ This agent is designed to generate, refine, and validate code using OpenAI model
 
 ## Installation
 
-If you are running this code from inside the `phoenix` repository, we recommend
+If you are running this code from inside the `tracer` repository, we recommend
 running it with `uv` to avoid dependency issues.
 
 1. Install `uv`

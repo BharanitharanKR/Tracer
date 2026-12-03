@@ -1,4 +1,4 @@
-import type { ProjectMetricViewProps } from "@phoenix/pages/project/metrics/types";
+import type { ProjectMetricViewProps } from "@tracer/pages/project/metrics/types";
 
 import { SpanErrorsTimeSeries } from "./SpanErrorsTimeSeries";
 

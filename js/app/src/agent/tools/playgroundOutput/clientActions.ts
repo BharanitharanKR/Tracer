@@ -1,8 +1,8 @@
-import type { AgentClientActionResult } from "@phoenix/store/agentStore";
+import type { AgentClientActionResult } from "@tracer/store/agentStore";
 import type {
   PlaygroundNormalizedInstance,
   PlaygroundStore,
-} from "@phoenix/store/playground";
+} from "@tracer/store/playground";
 
 import { getInstanceLabel } from "../playgroundPrompt";
 import { parseReadPlaygroundOutputInput } from "./parsers";

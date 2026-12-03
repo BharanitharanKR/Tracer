@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Phoenix Development Environment with Native Docker Compose Profiles
+# Tracer Development Environment with Native Docker Compose Profiles
 # Usage: ./dev.sh [command] [options]
 
 set -e
@@ -10,7 +10,7 @@ cd "$DEV_DIR"
 
 # Constants
 readonly PROJECT_NAME="devops"
-readonly HEALTH_URL="http://localhost:18273/phoenix/healthz"
+readonly HEALTH_URL="http://localhost:18273/tracer/healthz"
 readonly HEALTH_TIMEOUT=60
 readonly HEALTH_LOG_CHECK=15
 
@@ -167,13 +167,13 @@ generate_schema_override() {
         exit 1
     fi
     
-    local temp_override="/tmp/phoenix-schema-override-$$.yml"
+    local temp_override="/tmp/tracer-schema-override-$$.yml"
     
     cat > "$temp_override" << EOF
 services:
-  phoenix:
+  tracer:
     environment:
-      - PHOENIX_SQL_DATABASE_SCHEMA=$schema_name
+      - TRACER_SQL_DATABASE_SCHEMA=$schema_name
   
   db:
     deploy:
@@ -185,7 +185,7 @@ EOF
 
 # Cleanup function for temporary files
 cleanup() {
-    rm -f /tmp/phoenix-schema-override-*.yml 2>/dev/null || true
+    rm -f /tmp/tracer-schema-override-*.yml 2>/dev/null || true
 }
 trap cleanup EXIT
 
@@ -281,15 +281,15 @@ compose_cmd_str() {
     echo "docker-compose $COMPOSE_FILES $PROFILE_FLAGS"
 }
 
-# Wait for Phoenix health check
-wait_for_phoenix() {
-    echo "⏳ Waiting for Phoenix to be ready..."
+# Wait for Tracer health check
+wait_for_tracer() {
+    echo "⏳ Waiting for Tracer to be ready..."
     local attempt=1
     
     while [ $attempt -le $HEALTH_TIMEOUT ]; do
         if curl -s -f "$HEALTH_URL" > /dev/null 2>&1; then
             echo ""
-            log_success "Phoenix is ready!"
+            log_success "Tracer is ready!"
             return 0
         fi
         
@@ -300,17 +300,17 @@ wait_for_phoenix() {
 
         if [ $attempt -eq $HEALTH_LOG_CHECK ]; then
             echo ""
-            echo "💡 Phoenix is taking longer than expected. Recent logs:"
+            echo "💡 Tracer is taking longer than expected. Recent logs:"
             echo "────────────────────────────────────────────────────────"
             local logs
-            logs=$(compose_cmd logs phoenix --tail=100 2>&1)
+            logs=$(compose_cmd logs tracer --tail=100 2>&1)
             echo "$logs"
             echo "────────────────────────────────────────────────────────"
             
-            if echo "$logs" | grep -qi -E "(exception|traceback|phoenix\.exceptions)"; then
+            if echo "$logs" | grep -qi -E "(exception|traceback|tracer\.exceptions)"; then
                 echo ""
-                log_error "Exception detected in Phoenix logs - stopping wait"
-                echo "   Phoenix appears to have crashed. Try: ./dev.sh destroy && ./dev.sh up"
+                log_error "Exception detected in Tracer logs - stopping wait"
+                echo "   Tracer appears to have crashed. Try: ./dev.sh destroy && ./dev.sh up"
                 return 1
             fi
             
@@ -322,15 +322,15 @@ wait_for_phoenix() {
     done
     
     echo ""
-    log_error "Phoenix health check failed after ${HEALTH_TIMEOUT} seconds"
-    echo "   Check logs: $(compose_cmd_str) logs phoenix"
+    log_error "Tracer health check failed after ${HEALTH_TIMEOUT} seconds"
+    echo "   Check logs: $(compose_cmd_str) logs tracer"
     return 1
 }
 
 # Show available services
 show_services() {
     echo "🌐 Web Services:"
-    echo "  Phoenix:    http://localhost:18273/phoenix"
+    echo "  Tracer:    http://localhost:18273/tracer"
     echo "  Mail:       http://localhost:18273/mail"
     echo ""
     echo "📊 Direct Access:"
@@ -449,9 +449,9 @@ parse_args "$@"
 case "${COMMAND:-help}" in
     "up")
         if [[ -n "$CURRENT_PROFILES" ]]; then
-            log_info "Starting Phoenix development environment with profiles: $CURRENT_PROFILES"
+            log_info "Starting Tracer development environment with profiles: $CURRENT_PROFILES"
         else
-            log_info "Starting Phoenix development environment (standard mode)"
+            log_info "Starting Tracer development environment (standard mode)"
         fi
         
         echo "📦 Starting all services..."
@@ -461,31 +461,31 @@ case "${COMMAND:-help}" in
             compose_cmd up -d
         fi
         
-        if wait_for_phoenix; then
+        if wait_for_tracer; then
             log_success "Environment ready!"
             show_services
         else
-            log_error "Failed to start Phoenix environment"
+            log_error "Failed to start Tracer environment"
             exit 1
         fi
         ;;
     
     "rebuild")
         if [[ -n "$CURRENT_PROFILES" ]]; then
-            log_info "Force rebuilding Phoenix with profiles: $CURRENT_PROFILES"
+            log_info "Force rebuilding Tracer with profiles: $CURRENT_PROFILES"
         else
-            log_info "Force rebuilding Phoenix (standard mode)"
+            log_info "Force rebuilding Tracer (standard mode)"
         fi
         
         DOCKER_BUILDKIT=1 compose_cmd build --no-cache
         echo "📦 Starting all services..."
         compose_cmd up -d --force-recreate
         
-        if wait_for_phoenix; then
+        if wait_for_tracer; then
             log_success "Environment ready!"
             show_services
         else
-            log_error "Failed to start Phoenix environment"
+            log_error "Failed to start Tracer environment"
             exit 1
         fi
         ;;
@@ -580,33 +580,33 @@ case "${COMMAND:-help}" in
         ;;
 
     "env")
-        # Check if Phoenix container is running
-        if ! compose_cmd ps phoenix | grep -q "Up"; then
-            log_error "Phoenix container is not running" >&2
-            echo "Use './dev.sh up' to start the Phoenix container first" >&2
+        # Check if Tracer container is running
+        if ! compose_cmd ps tracer | grep -q "Up"; then
+            log_error "Tracer container is not running" >&2
+            echo "Use './dev.sh up' to start the Tracer container first" >&2
             exit 1
         fi
         
         # Get container name
-        container_name=$(compose_cmd ps -q phoenix)
+        container_name=$(compose_cmd ps -q tracer)
         if [[ -z "$container_name" ]]; then
-            log_error "Could not find Phoenix container" >&2
+            log_error "Could not find Tracer container" >&2
             exit 1
         fi
         
-        # Extract environment variables with PHOENIX_ prefix
-        env_vars=$(docker exec "$container_name" env | grep '^PHOENIX_' | sort)
+        # Extract environment variables with TRACER_ prefix
+        env_vars=$(docker exec "$container_name" env | grep '^TRACER_' | sort)
         
         if [[ -n "$env_vars" ]]; then
             echo "$env_vars"
         else
-            log_warning "No environment variables found in Phoenix container" >&2
+            log_warning "No environment variables found in Tracer container" >&2
         fi
         ;;
 
     "help"|""|*)
         cat << 'EOF'
-Phoenix Development Environment
+Tracer Development Environment
 
 🚀 Commands:
   up [--profile NAME] [-b|--build]  Start services (pass --build to rebuild changed layers)
@@ -618,7 +618,7 @@ Phoenix Development Environment
   clean                    Full Docker cleanup (WARNING: removes everything)
   status                   Show running services and current profile
   profiles                 List available profiles
-  env                      Extract environment variables from Phoenix container
+  env                      Extract environment variables from Tracer container
 
 🏷️  Profiles:
   --profile NAME               Single profile
@@ -646,7 +646,7 @@ Phoenix Development Environment
   Test PKCE?              → up --profile pkce-public
 
 🌐 Access:
-  Phoenix:       http://localhost:18273/phoenix/
+  Tracer:       http://localhost:18273/tracer/
   Mail:          http://localhost:18273/mail/
   Database:      localhost:5433 (postgres/postgres)
 

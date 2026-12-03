@@ -1,4 +1,4 @@
-import type { IconKey } from "@phoenix/components";
+import type { IconKey } from "@tracer/components";
 
 /**
  * Broad semantic categories used to keep PXI tool-call iconography consistent.
@@ -126,8 +126,8 @@ const TOOL_ICON_CATEGORY_BY_NAME: Partial<Record<string, ToolIconCategory>> = {
   cancel_playground_run: "run",
 
   // Search
-  query_docs_filesystem_phoenix: "search",
-  search_phoenix: "search",
+  query_docs_filesystem_tracer: "search",
+  search_tracer: "search",
 
   // Skills
   load_skill: "skill",

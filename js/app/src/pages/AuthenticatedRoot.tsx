@@ -2,19 +2,19 @@ import { useEffect } from "react";
 import { Navigate, Outlet, useLoaderData } from "react-router";
 import invariant from "tiny-invariant";
 
-import { AgentContextSync } from "@phoenix/agent/context/AgentContextSync";
-import { RootUIOperationsRegistration } from "@phoenix/agent/uiOperations/RootUIOperationsRegistration";
-import { isFullStoryEnabled, setIdentity } from "@phoenix/analytics/fullstory";
-import { AgentChatRuntimeProvider } from "@phoenix/contexts/AgentChatRuntimeContext";
-import { AgentProvider } from "@phoenix/contexts/AgentContext";
-import { ViewerProvider } from "@phoenix/contexts/ViewerContext";
-import { useOwnedPreloadedQuery } from "@phoenix/hooks";
-import type { authenticatedRootLoaderQuery } from "@phoenix/pages/__generated__/authenticatedRootLoaderQuery.graphql";
+import { AgentContextSync } from "@tracer/agent/context/AgentContextSync";
+import { RootUIOperationsRegistration } from "@tracer/agent/uiOperations/RootUIOperationsRegistration";
+import { isFullStoryEnabled, setIdentity } from "@tracer/analytics/fullstory";
+import { AgentChatRuntimeProvider } from "@tracer/contexts/AgentChatRuntimeContext";
+import { AgentProvider } from "@tracer/contexts/AgentContext";
+import { ViewerProvider } from "@tracer/contexts/ViewerContext";
+import { useOwnedPreloadedQuery } from "@tracer/hooks";
+import type { authenticatedRootLoaderQuery } from "@tracer/pages/__generated__/authenticatedRootLoaderQuery.graphql";
 import {
   authenticatedRootLoaderQueryNode,
   type AuthenticatedRootLoaderData,
-} from "@phoenix/pages/authenticatedRootLoader";
-import { createRedirectUrlWithReturn } from "@phoenix/utils/routingUtils";
+} from "@tracer/pages/authenticatedRootLoader";
+import { createRedirectUrlWithReturn } from "@tracer/utils/routingUtils";
 
 import { AppAlerts } from "./AppAlerts";
 

@@ -13,12 +13,12 @@ import {
   View,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
-import { EditSpanAnnotationsDialog } from "@phoenix/components/trace/EditSpanAnnotationsDialog";
-import { LatencyText } from "@phoenix/components/trace/LatencyText";
-import { SpanTokenCosts } from "@phoenix/components/trace/SpanTokenCosts";
-import { SpanTokenCount } from "@phoenix/components/trace/SpanTokenCount";
-import { SELECTED_SPAN_NODE_ID_PARAM } from "@phoenix/constants/searchParams";
+} from "@tracer/components";
+import { EditSpanAnnotationsDialog } from "@tracer/components/trace/EditSpanAnnotationsDialog";
+import { LatencyText } from "@tracer/components/trace/LatencyText";
+import { SpanTokenCosts } from "@tracer/components/trace/SpanTokenCosts";
+import { SpanTokenCount } from "@tracer/components/trace/SpanTokenCount";
+import { SELECTED_SPAN_NODE_ID_PARAM } from "@tracer/constants/searchParams";
 
 import type { RunMetadataFooterQuery } from "./__generated__/RunMetadataFooterQuery.graphql";
 import { PlaygroundRunTraceDetailsDialog } from "./PlaygroundRunTraceDialog";

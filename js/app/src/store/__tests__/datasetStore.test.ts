@@ -1,12 +1,12 @@
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
-import { DEFAULT_EXPERIMENT_METRIC_CHART_KEYS } from "@phoenix/pages/dataset/constants";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
+import { DEFAULT_EXPERIMENT_METRIC_CHART_KEYS } from "@tracer/pages/dataset/constants";
 
 import { createDatasetStore } from "../datasetStore";
 
 installTestStorage();
 
 const DATASET_ID = "RGF0YXNldDox";
-const STORAGE_KEY = `arize-phoenix-dataset-${DATASET_ID}`;
+const STORAGE_KEY = `tracer-dataset-${DATASET_ID}`;
 
 const createStore = () =>
   createDatasetStore({

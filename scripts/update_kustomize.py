@@ -1,8 +1,8 @@
 """
-Updates the Kustomize template with a new Phoenix Docker image version.
+Updates the Kustomize template with a new Tracer Docker image version.
 
 Usage:
-    python scripts/update_kustomize.py <new_phoenix_version>
+    python scripts/update_kustomize.py <new_tracer_version>
 
 Example:
     python scripts/update_kustomize.py 13.0.0
@@ -13,16 +13,16 @@ import re
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-KUSTOMIZE_PATH = REPO_ROOT / "kustomize" / "base" / "phoenix.yaml"
+KUSTOMIZE_PATH = REPO_ROOT / "kustomize" / "base" / "tracer.yaml"
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Update the Kustomize template with a new Phoenix Docker image version.",
+        description="Update the Kustomize template with a new Tracer Docker image version.",
     )
     parser.add_argument(
         "version",
-        help="New Phoenix version (e.g. 13.0.0)",
+        help="New Tracer version (e.g. 13.0.0)",
     )
     args = parser.parse_args()
 
@@ -31,8 +31,8 @@ def main() -> None:
 
     text = KUSTOMIZE_PATH.read_text()
     updated = re.sub(
-        r"arizephoenix/phoenix:version-\S+",
-        f"arizephoenix/phoenix:version-{args.version}",
+        r"tracer/tracer:version-\S+",
+        f"tracer/tracer:version-{args.version}",
         text,
     )
     KUSTOMIZE_PATH.write_text(updated)

@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 
-import { THEME_STORAGE_KEY } from "@phoenix/constants/storageConstants";
+import { THEME_STORAGE_KEY } from "@tracer/constants/storageConstants";
 
 export type ProviderTheme = "light" | "dark";
 /**

@@ -17,8 +17,8 @@ import {
   Icons,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
-import { CanManageRetentionPolicy } from "@phoenix/components/auth";
+} from "@tracer/components";
+import { CanManageRetentionPolicy } from "@tracer/components/auth";
 
 import type { settingsDataPageLoaderQuery } from "./__generated__/settingsDataPageLoaderQuery.graphql";
 import { CreateRetentionPolicy } from "./CreateRetentionPolicy";

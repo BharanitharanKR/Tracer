@@ -12,12 +12,12 @@ vi.mock("react-relay", () => ({
   graphql: relayMocks.graphql,
 }));
 
-vi.mock("@phoenix/RelayEnvironment", () => ({ default: {} }));
+vi.mock("@tracer/RelayEnvironment", () => ({ default: {} }));
 
 import {
   applySpanAnnotations,
   parseBatchSpanAnnotateInput,
-} from "@phoenix/agent/tools/batchSpanAnnotate";
+} from "@tracer/agent/tools/batchSpanAnnotate";
 
 function getValidSpanNodeId(rowId: string): string {
   return globalThis.btoa(`Span:${rowId}`);

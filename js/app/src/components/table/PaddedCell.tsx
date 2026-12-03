@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { View } from "@phoenix/components/core/view";
+import { View } from "@tracer/components/core/view";
 
 export function PaddedCell({ children }: { children: ReactNode }) {
   return (

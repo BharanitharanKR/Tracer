@@ -7,10 +7,10 @@ import {
   Tooltip,
   TooltipTrigger,
   TriggerWrap,
-} from "@phoenix/components";
-import { baseAnnotationLabelCSS } from "@phoenix/components/annotation";
-import { ColorSwatch } from "@phoenix/components/color/ColorSwatch";
-import { formatFloat } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/components";
+import { baseAnnotationLabelCSS } from "@tracer/components/annotation";
+import { ColorSwatch } from "@tracer/components/color/ColorSwatch";
+import { formatFloat } from "@tracer/utils/numberFormatUtils";
 
 interface RetrievalEvaluation {
   name?: string;

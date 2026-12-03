@@ -11,16 +11,16 @@ import {
   useRelayEnvironment,
 } from "react-relay";
 
-import type { AgentUIMessage } from "@phoenix/agent/chat/types";
-import { Alert, Button, Flex, Text } from "@phoenix/components";
-import { ChatSessionUsage } from "@phoenix/components/agent/ChatSessionUsage";
-import { Loading } from "@phoenix/components/core";
-import { useAgentChatRuntime } from "@phoenix/contexts/AgentChatRuntimeContext";
-import { useAgentContext, useAgentStore } from "@phoenix/contexts/AgentContext";
-import type { AgentPosition } from "@phoenix/store/agentStore";
-import { DRAFT_SESSION_ID } from "@phoenix/store/agentStore";
-import type { ModelConfig } from "@phoenix/store/playground/types";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+import type { AgentUIMessage } from "@tracer/agent/chat/types";
+import { Alert, Button, Flex, Text } from "@tracer/components";
+import { ChatSessionUsage } from "@tracer/components/agent/ChatSessionUsage";
+import { Loading } from "@tracer/components/core";
+import { useAgentChatRuntime } from "@tracer/contexts/AgentChatRuntimeContext";
+import { useAgentContext, useAgentStore } from "@tracer/contexts/AgentContext";
+import type { AgentPosition } from "@tracer/store/agentStore";
+import { DRAFT_SESSION_ID } from "@tracer/store/agentStore";
+import type { ModelConfig } from "@tracer/store/playground/types";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { agentSessionModelSessionQuery } from "./__generated__/agentSessionModelSessionQuery.graphql";
 import type { agentSessionRelaySessionQuery } from "./__generated__/agentSessionRelaySessionQuery.graphql";

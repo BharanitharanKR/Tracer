@@ -2,13 +2,13 @@ import { css } from "@emotion/react";
 import { useFragment } from "react-relay";
 import { graphql } from "relay-runtime";
 
-import { Flex, Heading, Text } from "@phoenix/components";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { inferIncludeExplanationFromPrompt } from "@phoenix/components/evaluators/utils";
-import { GenerativeProviderIcon } from "@phoenix/components/generative/GenerativeProviderIcon";
-import { PromptChatMessages } from "@phoenix/components/prompt/PromptChatMessagesCard";
-import type { LLMDatasetEvaluatorDetails_datasetEvaluator$key } from "@phoenix/pages/dataset/evaluators/__generated__/LLMDatasetEvaluatorDetails_datasetEvaluator.graphql";
-import { PromptLink } from "@phoenix/pages/evaluators/PromptCell";
+import { Flex, Heading, Text } from "@tracer/components";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { inferIncludeExplanationFromPrompt } from "@tracer/components/evaluators/utils";
+import { GenerativeProviderIcon } from "@tracer/components/generative/GenerativeProviderIcon";
+import { PromptChatMessages } from "@tracer/components/prompt/PromptChatMessagesCard";
+import type { LLMDatasetEvaluatorDetails_datasetEvaluator$key } from "@tracer/pages/dataset/evaluators/__generated__/LLMDatasetEvaluatorDetails_datasetEvaluator.graphql";
+import { PromptLink } from "@tracer/pages/evaluators/PromptCell";
 
 export function LLMDatasetEvaluatorDetails({
   datasetEvaluatorRef,

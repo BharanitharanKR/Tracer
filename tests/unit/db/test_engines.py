@@ -9,8 +9,8 @@ from alembic.config import Config
 from sqlalchemy import make_url, text
 from sqlalchemy.ext.asyncio import AsyncEngine, async_sessionmaker
 
-import phoenix.db
-from phoenix.db.engines import (
+import tracer.db
+from tracer.db.engines import (
     aio_sqlite_engine,
     aio_sqlite_read_engine,
     get_async_db_url,
@@ -20,28 +20,28 @@ from phoenix.db.engines import (
 
 
 def test_get_async_sqlite_db_url() -> None:
-    connection_str = "sqlite:///phoenix.db"
+    connection_str = "sqlite:///tracer.db"
     url = get_async_db_url(connection_str)
     assert url.drivername == "sqlite+aiosqlite"
-    assert url.database == "phoenix.db"
+    assert url.database == "tracer.db"
 
 
 def test_get_async_postgresql_db_url() -> None:
     # Test credentials as url params
-    connection_str = "postgresql://user:password@localhost:5432/phoenix?ssl=require"
+    connection_str = "postgresql://user:password@localhost:5432/tracer?ssl=require"
     url = get_async_db_url(connection_str)
     assert url.drivername == "postgresql+asyncpg"
-    assert url.database == "phoenix"
+    assert url.database == "tracer"
     assert url.host == "localhost"
     assert url.query["user"] == "user"
     assert url.query["password"] == "password"
     assert url.query["ssl"] == "require"
 
     # Test credentials as part of the url
-    connection_str = "postgresql://user:password@localhost:5432/phoenix"
+    connection_str = "postgresql://user:password@localhost:5432/tracer"
     url = get_async_db_url(connection_str)
     assert url.drivername == "postgresql+asyncpg"
-    assert url.database == "phoenix"
+    assert url.database == "tracer"
     assert url.host == "localhost"
     # NB(mikeldking): No idea why this fails to authenticate
     assert url.query["user"] == "user"
@@ -65,7 +65,7 @@ async def test_memory_sqlite_init_failure_propagates_to_caller() -> None:
     async def fail(_engine: object) -> None:
         raise RuntimeError("init failed")
 
-    with mock.patch("phoenix.db.engines.init_models", fail):
+    with mock.patch("tracer.db.engines.init_models", fail):
         with pytest.raises(RuntimeError, match="init failed"):
             aio_sqlite_engine(get_async_db_url("sqlite:///:memory:"), migrate=True)
 
@@ -83,7 +83,7 @@ def test_migration_pragma_leaves_foreign_keys_off() -> None:
 
 
 async def test_migrated_sqlite_file_is_in_wal_mode(tmp_path: Path) -> None:
-    path = tmp_path / "phoenix.db"
+    path = tmp_path / "tracer.db"
     engine = aio_sqlite_engine(
         get_async_db_url(f"sqlite:///{path}"), migrate=True, log_migrations=False
     )
@@ -100,7 +100,7 @@ async def test_migrated_sqlite_file_is_in_wal_mode(tmp_path: Path) -> None:
 
 
 async def test_sqlite_read_session_holds_one_snapshot(tmp_path: Path) -> None:
-    path = tmp_path / "phoenix.db"
+    path = tmp_path / "tracer.db"
     setup = sqlean.connect(str(path))
     setup.execute("PRAGMA journal_mode = WAL")
     setup.execute("create table t (x int)")
@@ -181,7 +181,7 @@ async def test_sqlite_savepoint_release_keeps_writes_private_until_outer_commit(
 
 
 async def test_sqlite_migration_rollback_undoes_schema_changes(tmp_path: Path) -> None:
-    path = tmp_path / "phoenix.db"
+    path = tmp_path / "tracer.db"
     setup = sqlean.connect(str(path))
     setup.execute("CREATE TABLE t (x INTEGER)")
     setup.execute("CREATE INDEX ix_t ON t (x)")
@@ -208,8 +208,8 @@ async def test_sqlite_migration_rollback_undoes_schema_changes(tmp_path: Path) -
 
 def test_standalone_alembic_sqlite_url_migrates_via_sqlean(tmp_path: Path) -> None:
     path = tmp_path / "standalone.db"
-    assert phoenix.db.__file__ is not None
-    root = Path(phoenix.db.__file__).parent
+    assert tracer.db.__file__ is not None
+    root = Path(tracer.db.__file__).parent
     cfg = Config(root / "alembic.ini")
     cfg.set_main_option("script_location", str(root / "migrations"))
     cfg.set_main_option("sqlalchemy.url", f"sqlite:///{path}")

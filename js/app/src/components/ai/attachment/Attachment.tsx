@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { useTheme } from "@phoenix/contexts/ThemeContext";
+import { useTheme } from "@tracer/contexts/ThemeContext";
 
 import { AttachmentContext } from "./AttachmentContext";
 import { useAttachmentsContext } from "./AttachmentsContext";

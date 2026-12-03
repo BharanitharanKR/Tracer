@@ -1,6 +1,6 @@
 import pytest
 
-from phoenix.trace.dsl import TraceFilter
+from tracer.trace.dsl import TraceFilter
 from tests.unit.trace.dsl.trace_filter_reference import FIXTURE_TRACES, matching_trace_ids
 
 OUT_OF_GRAMMAR_CONDITIONS = (

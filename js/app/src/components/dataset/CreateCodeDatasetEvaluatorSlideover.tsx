@@ -9,34 +9,34 @@ import {
 import { graphql, useLazyLoadQuery, useMutation } from "react-relay";
 import invariant from "tiny-invariant";
 
-import type { EvaluatorSubmitResult } from "@phoenix/agent/tools/codeEvaluatorDraft";
-import { Dialog } from "@phoenix/components/core/dialog";
-import { Loading } from "@phoenix/components/core/loading";
-import type { ViewportModalOverlayProps } from "@phoenix/components/core/overlay";
+import type { EvaluatorSubmitResult } from "@tracer/agent/tools/codeEvaluatorDraft";
+import { Dialog } from "@tracer/components/core/dialog";
+import { Loading } from "@tracer/components/core/loading";
+import type { ViewportModalOverlayProps } from "@tracer/components/core/overlay";
 import {
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components/core/overlay";
-import type { CreateCodeDatasetEvaluatorSlideover_createDatasetCodeEvaluatorMutation } from "@phoenix/components/dataset/__generated__/CreateCodeDatasetEvaluatorSlideover_createDatasetCodeEvaluatorMutation.graphql";
-import type { CreateCodeDatasetEvaluatorSlideoverQuery } from "@phoenix/components/dataset/__generated__/CreateCodeDatasetEvaluatorSlideoverQuery.graphql";
-import { mapSandboxConfigOptions } from "@phoenix/components/evaluators/CodeEvaluatorLanguageSandboxFields";
-import { getDefaultCodeEvaluatorSource } from "@phoenix/components/evaluators/codeEvaluatorUtils";
+} from "@tracer/components/core/overlay";
+import type { CreateCodeDatasetEvaluatorSlideover_createDatasetCodeEvaluatorMutation } from "@tracer/components/dataset/__generated__/CreateCodeDatasetEvaluatorSlideover_createDatasetCodeEvaluatorMutation.graphql";
+import type { CreateCodeDatasetEvaluatorSlideoverQuery } from "@tracer/components/dataset/__generated__/CreateCodeDatasetEvaluatorSlideoverQuery.graphql";
+import { mapSandboxConfigOptions } from "@tracer/components/evaluators/CodeEvaluatorLanguageSandboxFields";
+import { getDefaultCodeEvaluatorSource } from "@tracer/components/evaluators/codeEvaluatorUtils";
 import {
   createDefaultFreeformOutputConfig,
   EditCodeEvaluatorDialogContent,
-} from "@phoenix/components/evaluators/EditCodeEvaluatorDialogContent";
+} from "@tracer/components/evaluators/EditCodeEvaluatorDialogContent";
 import {
   buildOutputConfigsInput,
   normalizeInputMapping,
-} from "@phoenix/components/evaluators/utils";
-import { EvaluatorStoreProvider } from "@phoenix/contexts/EvaluatorContext";
-import { useNotifySuccess } from "@phoenix/contexts/NotificationContext";
+} from "@tracer/components/evaluators/utils";
+import { EvaluatorStoreProvider } from "@tracer/contexts/EvaluatorContext";
+import { useNotifySuccess } from "@tracer/contexts/NotificationContext";
 import {
   EVALUATOR_MAPPING_SOURCE_DEFAULT,
   type EvaluatorStoreInstance,
   type EvaluatorStoreProps,
-} from "@phoenix/store/evaluatorStore";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/store/evaluatorStore";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 export const CreateCodeDatasetEvaluatorSlideover = ({
   datasetId,

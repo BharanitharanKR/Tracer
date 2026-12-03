@@ -2,7 +2,7 @@
     <a target="_blank" href="https://phoenix.arize.com" style="background:none">
         <picture>
             <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arize-ai/phoenix/main/assets/brand/arize-phoenix-banner-dark.svg">
-            <img alt="phoenix banner" src="https://raw.githubusercontent.com/Arize-ai/phoenix/main/assets/brand/arize-phoenix-banner-light.svg" width="100%">
+            <img alt="tracer banner" src="https://raw.githubusercontent.com/Arize-ai/phoenix/main/assets/brand/arize-phoenix-banner-light.svg" width="100%">
         </picture>
     </a>
     <br/>
@@ -40,13 +40,13 @@
     <a target="_blank" href="https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server">
         <img src="https://badge.mcpx.dev?status=on" title="MCP Enabled"/>
     </a>
-    <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=phoenix&config=eyJ1cmwiOiJodHRwOi8vbG9jYWxob3N0OjYwMDYvbWNwIn0%3D"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Arize Phoenix MCP server to Cursor" height=20 /></a>
+    <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=tracer&config=eyJ1cmwiOiJodHRwOi8vbG9jYWxob3N0OjYwMDYvbWNwIn0%3D"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Tracer MCP server to Cursor" height=20 /></a>
     <img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=8e8e8b34-7900-43fa-a38f-1f070bd48c64&page=README.ro.md" />
 </p>
 
 <p align="center">
     <a target="_blank" href="https://github.com/Arize-ai/phoenix/stargazers">
-        <img alt="Star Arize Phoenix on GitHub" src="https://img.shields.io/github/stars/Arize-ai/phoenix?style=social&label=Star%20on%20GitHub" />
+        <img alt="Star Tracer on GitHub" src="https://img.shields.io/github/stars/Arize-ai/phoenix?style=social&label=Star%20on%20GitHub" />
     </a>
 </p>
 
@@ -64,16 +64,16 @@ Arize Phoenix este platforma open-source de observabilitate AI a Arize, conceput
 - [**_Experimente_**](https://arize.com/docs/phoenix/datasets-and-experiments/overview-datasets#experiments) - Urmăriți și evaluați modificările aduse prompturilor, LLM-urilor și regăsirii.
 - [**_Playground_**](https://arize.com/docs/phoenix/prompt-engineering/overview-prompts)- Optimizați prompturi, comparați modele, ajustați parametri și reluați apeluri LLM urmărite.
 - [**_Gestionarea prompturilor_**](https://arize.com/docs/phoenix/prompt-engineering/overview-prompts/prompt-management)- Gestionați și testați sistematic modificările prompturilor folosind controlul versiunilor, etichetarea și experimentarea.
-- [**_PXI (Phoenix Intelligence)_**](https://arize.com/docs/phoenix/pxi) - Un agent de inginerie AI integrat în Phoenix pentru depanarea trace-urilor, iterarea pe prompturi și navigarea în produs.
-- [**_Server MCP la distanță_**](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server) - Conectați Claude Code, Cursor și alți clienți MCP direct la endpointul `/mcp` al instanței dumneavoastră Phoenix pentru a interoga trace-uri, dataseturi, experimente și multe altele.
+- [**_PXI (Tracer Intelligence)_**](https://arize.com/docs/phoenix/pxi) - Un agent de inginerie AI integrat în Tracer pentru depanarea trace-urilor, iterarea pe prompturi și navigarea în produs.
+- [**_Server MCP la distanță_**](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server) - Conectați Claude Code, Cursor și alți clienți MCP direct la endpointul `/mcp` al instanței dumneavoastră Tracer pentru a interoga trace-uri, dataseturi, experimente și multe altele.
 
 <p align="center">
     <video src="https://storage.googleapis.com/arize-phoenix-assets/assets/videos/tracing_realtime.mp4" controls muted loop playsinline width="800"></video>
 </p>
 
-Phoenix este independent de furnizor și de limbaj, cu suport nativ pentru framework-uri populare ([OpenAI Agents SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai-agents-sdk), [Claude Agent SDK](https://arize.com/docs/phoenix/integrations/python/claude-agent-sdk), [LangGraph](https://arize.com/docs/phoenix/tracing/integrations-tracing/langchain), [Vercel AI SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/vercel-ai-sdk), [Mastra](https://arize.com/docs/phoenix/integrations/typescript/mastra), [CrewAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/crewai), [LlamaIndex](https://arize.com/docs/phoenix/tracing/integrations-tracing/llamaindex), [DSPy](https://arize.com/docs/phoenix/tracing/integrations-tracing/dspy)) și furnizori de LLM ([OpenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai), [Anthropic](https://arize.com/docs/phoenix/tracing/integrations-tracing/anthropic), [Google GenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/google-genai), [Google ADK](https://arize.com/docs/phoenix/integrations/llm-providers/google-gen-ai/google-adk-tracing), [AWS Bedrock](https://arize.com/docs/phoenix/tracing/integrations-tracing/bedrock), [OpenRouter](https://arize.com/docs/phoenix/integrations/python/openrouter), [LiteLLM](https://arize.com/docs/phoenix/tracing/integrations-tracing/litellm) și alții). Pentru detalii despre auto-instrumentare, consultați proiectul [OpenInference](https://github.com/Arize-ai/openinference).
+Tracer este independent de furnizor și de limbaj, cu suport nativ pentru framework-uri populare ([OpenAI Agents SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai-agents-sdk), [Claude Agent SDK](https://arize.com/docs/phoenix/integrations/python/claude-agent-sdk), [LangGraph](https://arize.com/docs/phoenix/tracing/integrations-tracing/langchain), [Vercel AI SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/vercel-ai-sdk), [Mastra](https://arize.com/docs/phoenix/integrations/typescript/mastra), [CrewAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/crewai), [LlamaIndex](https://arize.com/docs/phoenix/tracing/integrations-tracing/llamaindex), [DSPy](https://arize.com/docs/phoenix/tracing/integrations-tracing/dspy)) și furnizori de LLM ([OpenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai), [Anthropic](https://arize.com/docs/phoenix/tracing/integrations-tracing/anthropic), [Google GenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/google-genai), [Google ADK](https://arize.com/docs/phoenix/integrations/llm-providers/google-gen-ai/google-adk-tracing), [AWS Bedrock](https://arize.com/docs/phoenix/tracing/integrations-tracing/bedrock), [OpenRouter](https://arize.com/docs/phoenix/integrations/python/openrouter), [LiteLLM](https://arize.com/docs/phoenix/tracing/integrations-tracing/litellm) și alții). Pentru detalii despre auto-instrumentare, consultați proiectul [OpenInference](https://github.com/Arize-ai/openinference).
 
-Phoenix rulează practic oriunde, inclusiv pe mașina dumneavoastră locală, într-o implementare containerizată sau în cloud. Consultați [Medii](https://arize.com/docs/phoenix/self-hosting) pentru o prezentare a fiecărei opțiuni sau treceți direct la [Ghidul rapid de tracing](https://arize.com/docs/phoenix/get-started/get-started-tracing).
+Tracer rulează practic oriunde, inclusiv pe mașina dumneavoastră locală, într-o implementare containerizată sau în cloud. Consultați [Medii](https://arize.com/docs/phoenix/self-hosting) pentru o prezentare a fiecărei opțiuni sau treceți direct la [Ghidul rapid de tracing](https://arize.com/docs/phoenix/get-started/get-started-tracing).
 
 > [!NOTE]
 > Phoenix este open-source și găzduit de dumneavoastră (self-hosted). Pentru o platformă gestionată, Arize oferă [Arize AX](https://arize.com/products/ax/?utm_source=github&utm_medium=community&utm_campaign=px-to-ax&utm_content=readme-ro) — aceeași instrumentare OpenTelemetry/OpenInference funcționează cu ambele. Consultați [comparația completă](https://arize.com/docs/phoenix/resources/frequently-asked-questions/what-is-the-difference-between-phoenix-and-arize).
@@ -92,17 +92,17 @@ Phoenix rulează practic oriunde, inclusiv pe mașina dumneavoastră locală, î
 
 ## Rulare locală
 
-Instalați Phoenix prin `pip` sau `conda` și veți avea un Phoenix complet funcțional. Pentru toate opțiunile de instalare și găzduire, consultați [ghidul de instalare](https://arize.com/docs/phoenix).
+Instalați Tracer prin `pip` sau `conda` și veți avea un Tracer complet funcțional. Pentru toate opțiunile de instalare și găzduire, consultați [ghidul de instalare](https://arize.com/docs/phoenix).
 
 ```shell
-pip install arize-phoenix
-phoenix serve
+pip install tracer
+tracer serve
 ```
 
 Sau rulați-l fără instalare folosind [`uvx`](https://docs.astral.sh/uv/):
 
 ```shell
-uvx arize-phoenix serve
+uvx tracer serve
 ```
 
 ## Tracing pentru aplicația dumneavoastră
@@ -110,15 +110,15 @@ uvx arize-phoenix serve
 Cea mai rapidă modalitate de a trimite trace-uri este să lăsați [agentul dumneavoastră de programare](https://arize.com/docs/phoenix/integrations/developer-tools/coding-agents) (Claude Code, Codex, Cursor și alții) să vă instrumenteze aplicația. Din directorul proiectului, rulați:
 
 ```shell
-npx @arizeai/phoenix-cli setup
-# sau, cu Phoenix instalat: px setup
+npx tracer-cli setup
+# sau, cu Tracer instalat: px setup
 ```
 
 Configurarea detectează framework-ul și furnizorul de LLM, instalează instrumentarea [OpenInference](https://github.com/Arize-ai/openinference) potrivită și configurează exportul de trace-uri. Preferați să o configurați în cod? Consultați [documentația de tracing](https://arize.com/docs/phoenix/tracing/llm-traces).
 
 ## Implementare
 
-Imaginile de container Phoenix sunt disponibile pe [Docker Hub](https://hub.docker.com/r/arizephoenix/phoenix) și pot fi implementate folosind Docker sau Kubernetes prin [chart-ul Helm](https://github.com/Arize-ai/phoenix/tree/main/helm).
+Imaginile de container Tracer sunt disponibile pe [Docker Hub](https://hub.docker.com/r/arizephoenix/phoenix) și pot fi implementate folosind Docker sau Kubernetes prin [chart-ul Helm](https://github.com/Arize-ai/phoenix/tree/main/helm).
 
 Pentru Docker Compose, Kubernetes/Helm și alte opțiuni de implementare, consultați [documentația de self-hosting](https://arize.com/docs/phoenix/self-hosting).
 
@@ -135,32 +135,32 @@ Pentru Docker Compose, Kubernetes/Helm și alte opțiuni de implementare, consul
 </p>
 
 > [!NOTE]
-> Butonul Google Cloud construiește Phoenix din sursă în Cloud Shell, în loc să implementeze imaginea Docker Hub precompilată. Șablonul Azure servește HTTP simplu (Azure Container Instances nu termină TLS) — plasați în fața lui un proxy TLS, cum ar fi un Application Gateway, înainte de utilizarea în producție.
+> Butonul Google Cloud construiește Tracer din sursă în Cloud Shell, în loc să implementeze imaginea Docker Hub precompilată. Șablonul Azure servește HTTP simplu (Azure Container Instances nu termină TLS) — plasați în fața lui un proxy TLS, cum ar fi un Application Gateway, înainte de utilizarea în producție.
 
 ## Pachete
 
-Pachetul `arize-phoenix` include întreaga platformă Phoenix. Totuși, dacă ați implementat deja platforma Phoenix, există subpachete Python și pachete TypeScript ușoare care pot fi folosite împreună cu platforma.
+Pachetul `tracer` include întreaga platformă Tracer. Totuși, dacă ați implementat deja platforma Tracer, există subpachete Python și pachete TypeScript ușoare care pot fi folosite împreună cu platforma.
 
 ### Subpachete Python
 
 | Pachet | Versiune și documentație | Descriere |
 | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| [arize-phoenix-otel](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-otel) | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-otel)](https://pypi.org/project/arize-phoenix-otel/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/otel/en/latest/index.html) | Oferă un wrapper ușor peste primitivele OpenTelemetry, cu valori implicite adaptate pentru Phoenix |
-| [arize-phoenix-client](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-client) | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-client)](https://pypi.org/project/arize-phoenix-client/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/client/en/latest/index.html) | Client ușor pentru interacțiunea cu serverul Phoenix prin interfața sa REST OpenAPI |
-| [arize-phoenix-evals](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-evals) | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-evals)](https://pypi.org/project/arize-phoenix-evals/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/evals/en/latest/index.html) | Instrumente pentru evaluarea aplicațiilor LLM, inclusiv relevanța RAG, relevanța răspunsurilor și altele |
+| [tracer-otel](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-otel) | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-otel)](https://pypi.org/project/arize-phoenix-otel/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/otel/en/latest/index.html) | Oferă un wrapper ușor peste primitivele OpenTelemetry, cu valori implicite adaptate pentru Tracer |
+| [tracer-client](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-client) | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-client)](https://pypi.org/project/arize-phoenix-client/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/client/en/latest/index.html) | Client ușor pentru interacțiunea cu serverul Tracer prin interfața sa REST OpenAPI |
+| [tracer-evals](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-evals) | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-evals)](https://pypi.org/project/arize-phoenix-evals/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/evals/en/latest/index.html) | Instrumente pentru evaluarea aplicațiilor LLM, inclusiv relevanța RAG, relevanța răspunsurilor și altele |
 
 ### Subpachete TypeScript
 
 | Pachet | Versiune și documentație | Descriere |
 | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| [@arizeai/phoenix-otel](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-otel) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-otel)](https://www.npmjs.com/package/@arizeai/phoenix-otel) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/) | Oferă un wrapper ușor peste primitivele OpenTelemetry, cu valori implicite adaptate pentru Phoenix |
-| [@arizeai/phoenix-client](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-client) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-client)](https://www.npmjs.com/package/@arizeai/phoenix-client) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/) | Client pentru API-ul Arize Phoenix |
-| [@arizeai/phoenix-evals](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-evals) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-evals)](https://www.npmjs.com/package/@arizeai/phoenix-evals) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/) | Bibliotecă TypeScript de evaluare pentru aplicații LLM (versiune alpha) |
-| [@arizeai/phoenix-cli](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-cli) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-cli)](https://www.npmjs.com/package/@arizeai/phoenix-cli) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli) | CLI pentru preluarea trace-urilor, dataseturilor și experimentelor, pentru utilizare cu Claude Code, Cursor și alți agenți de programare |
+| [tracer-otel](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-otel) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-otel)](https://www.npmjs.com/package/@arizeai/phoenix-otel) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/) | Oferă un wrapper ușor peste primitivele OpenTelemetry, cu valori implicite adaptate pentru Tracer |
+| [tracer-client](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-client) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-client)](https://www.npmjs.com/package/@arizeai/phoenix-client) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/) | Client pentru API-ul Tracer |
+| [tracer-evals](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-evals) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-evals)](https://www.npmjs.com/package/@arizeai/phoenix-evals) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/) | Bibliotecă TypeScript de evaluare pentru aplicații LLM (versiune alpha) |
+| [tracer-cli](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-cli) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-cli)](https://www.npmjs.com/package/@arizeai/phoenix-cli) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli) | CLI pentru preluarea trace-urilor, dataseturilor și experimentelor, pentru utilizare cu Claude Code, Cursor și alți agenți de programare |
 
 ## Integrări de tracing
 
-Phoenix este construit pe OpenTelemetry și este independent de furnizor, limbaj și framework. Pentru detalii despre integrările de tracing și aplicații de exemplu, consultați proiectul [OpenInference](https://github.com/Arize-ai/openinference) și [documentația integrărilor](https://arize.com/docs/phoenix/integrations).
+Tracer este construit pe OpenTelemetry și este independent de furnizor, limbaj și framework. Pentru detalii despre integrările de tracing și aplicații de exemplu, consultați proiectul [OpenInference](https://github.com/Arize-ai/openinference) și [documentația integrărilor](https://arize.com/docs/phoenix/integrations).
 
 **Integrări Python**
 | | Integrare | Pachet | Versiune |
@@ -264,7 +264,7 @@ Normalizați și convertiți datele provenite din alte biblioteci de instrumenta
 
 ## Sandbox-uri
 
-Rulați [evaluatoarele de cod](https://arize.com/docs/phoenix/evaluation/server-evals/code-evaluators) Phoenix în furnizori de sandbox găzduiți, pentru izolare la nivel de kernel și instalarea dependențelor la runtime.
+Rulați [evaluatoarele de cod](https://arize.com/docs/phoenix/evaluation/server-evals/code-evaluators) Tracer în furnizori de sandbox găzduiți, pentru izolare la nivel de kernel și instalarea dependențelor la runtime.
 
 | Integrare | Descriere | Documentație |
 | --------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -276,19 +276,19 @@ Rulați [evaluatoarele de cod](https://arize.com/docs/phoenix/evaluation/server-
 
 ## Pentru oameni și agenți de programare
 
-Phoenix este conceput pentru a fi utilizat atât de oameni, cât și de agenți AI de programare. Trei interfețe permit agenților (Claude Code, Codex, Cursor și alții) să lucreze cu trace-urile, dataseturile și experimentele dumneavoastră:
+Tracer este conceput pentru a fi utilizat atât de oameni, cât și de agenți AI de programare. Trei interfețe permit agenților (Claude Code, Codex, Cursor și alții) să lucreze cu trace-urile, dataseturile și experimentele dumneavoastră:
 
-- **[CLI](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli)** — `npx @arizeai/phoenix-cli` preia trace-uri, dataseturi și experimente și vă instrumentează aplicația (`setup`), astfel încât un agent poate obține context și poate acționa pe baza lui din terminal.
-- **[Skills](https://docs.anthropic.com/en/docs/claude-code/skills)** — [`skills/`](../../skills/) împachetează fluxuri de lucru care îi învață pe agenți cum să depaneze, să evalueze și să facă tracing cu Phoenix.
-- **[Server MCP la distanță](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server)** — conectați orice client MCP la endpointul `/mcp` al instanței dumneavoastră pentru a interoga Phoenix direct.
+- **[CLI](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli)** — `npx tracer-cli` preia trace-uri, dataseturi și experimente și vă instrumentează aplicația (`setup`), astfel încât un agent poate obține context și poate acționa pe baza lui din terminal.
+- **[Skills](https://docs.anthropic.com/en/docs/claude-code/skills)** — [`skills/`](../../skills/) împachetează fluxuri de lucru care îi învață pe agenți cum să depaneze, să evalueze și să facă tracing cu Tracer.
+- **[Server MCP la distanță](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server)** — conectați orice client MCP la endpointul `/mcp` al instanței dumneavoastră pentru a interoga Tracer direct.
 
 Consultați [documentația pentru agenți de programare](https://arize.com/docs/phoenix/integrations/developer-tools/coding-agents) pentru configurare și utilizare.
 
 | Skill | Descriere |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| [phoenix-cli](../../skills/phoenix-cli/) | Depanați aplicații LLM folosind Phoenix CLI — preluați trace-uri, analizați erori, examinați experimente și interogați API-ul GraphQL |
-| [phoenix-evals](../../skills/phoenix-evals/) | Construiți și rulați evaluatoare pentru aplicații AI/LLM folosind Phoenix |
-| [phoenix-tracing](../../skills/phoenix-tracing/) | Convenții semantice și instrumentare OpenInference pentru tracing-ul aplicațiilor LLM |
+| [tracer-cli](../../skills/tracer-cli/) | Depanați aplicații LLM folosind Tracer CLI — preluați trace-uri, analizați erori, examinați experimente și interogați API-ul GraphQL |
+| [tracer-evals](../../skills/tracer-evals/) | Construiți și rulați evaluatoare pentru aplicații AI/LLM folosind Tracer |
+| [tracer-tracing](../../skills/tracer-tracing/) | Convenții semantice și instrumentare OpenInference pentru tracing-ul aplicațiilor LLM |
 
 ## Securitate și confidențialitate
 
@@ -296,9 +296,9 @@ Tratăm foarte serios securitatea și confidențialitatea datelor. Pentru mai mu
 
 ### Telemetrie
 
-În mod implicit, Phoenix colectează date analitice web de bază (de ex., vizualizări de pagini, interacțiuni cu interfața) pentru a ne ajuta să înțelegem cum este folosit Phoenix și să îmbunătățim produsul. **Niciuna dintre datele dumneavoastră de trace, rezultatele evaluărilor sau orice informație sensibilă nu este colectată vreodată.**
+În mod implicit, Tracer colectează date analitice web de bază (de ex., vizualizări de pagini, interacțiuni cu interfața) pentru a ne ajuta să înțelegem cum este folosit Tracer și să îmbunătățim produsul. **Niciuna dintre datele dumneavoastră de trace, rezultatele evaluărilor sau orice informație sensibilă nu este colectată vreodată.**
 
-Puteți renunța la telemetrie setând variabila de mediu: `PHOENIX_TELEMETRY_ENABLED=false`
+Puteți renunța la telemetrie setând variabila de mediu: `TRACER_TELEMETRY_ENABLED=false`
 
 ## Comunitate
 
@@ -326,7 +326,7 @@ Acest software este licențiat în conformitate cu termenii Elastic License 2.0 
 
 ## Star History
 
-Phoenix is fully open source and built in the open. If it helps you, please [⭐ star the repo](https://github.com/Arize-ai/phoenix) to support the project.
+Tracer is fully open source and built in the open. If it helps you, please [⭐ star the repo](https://github.com/Arize-ai/phoenix) to support the project.
 
 <a href="https://www.star-history.com/?repos=arize-ai%2Fphoenix&type=date&legend=top-left">
  <picture>

@@ -38,7 +38,7 @@ def _build(messages: list[dict[str, Any]], spans: list[dict[str, Any]] | None) -
     return trajectory_from_ui_messages(
         messages,
         session_id="QWdlbnRTZXNzaW9uOjE=",
-        agent_name="phoenix-chat-agent",
+        agent_name="tracer-chat-agent",
         agent_version="20.12.0",
         model_name="anthropic/claude-fable-5-1",
         spans=spans,

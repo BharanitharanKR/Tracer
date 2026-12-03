@@ -36,7 +36,7 @@ function getJudgeProvider() {
 
 function getAssistantProjectName() {
   return (
-    process.env.PHOENIX_AGENTS_ASSISTANT_PROJECT_NAME ??
+    process.env.TRACER_AGENTS_ASSISTANT_PROJECT_NAME ??
     DEFAULT_ASSISTANT_PROJECT_NAME
   );
 }
@@ -48,7 +48,7 @@ async function installAgentDefaults({ page }: { page: Page }) {
     ({ provider, modelName }) => {
       localStorage.clear();
       localStorage.setItem(
-        "arize-phoenix-feature-flags",
+        "tracer-feature-flags",
         JSON.stringify({ agents: true, tracing_ux: false })
       );
       // Write the canonical v0 partialize shape directly so the fixture does
@@ -58,7 +58,7 @@ async function installAgentDefaults({ page }: { page: Page }) {
       // migrate-forced field values silently override what the fixture
       // intends to set.
       localStorage.setItem(
-        "arize-phoenix-assistant",
+        "tracer-assistant",
         JSON.stringify({
           state: {
             isOpen: false,
@@ -225,7 +225,7 @@ export class PxiDriver {
     await this.page.getByRole("button", { name: "Open assistant" }).click();
     await expect(
       this.page.getByRole("heading", {
-        name: "Meet PXI, your Phoenix assistant",
+        name: "Meet PXI, your Tracer assistant",
       })
     ).toBeVisible();
   }
@@ -310,7 +310,7 @@ export class PxiDriver {
       hasCalledDocsTool,
       `Expected the PXI trace to include a documentation tool call (${DOCS_TOOL_NAMES.join(
         ", "
-      )}). This assertion is intentionally coupled to Phoenix's current docs tool prompt contract; if those tool names change, update the smoke test alongside the prompt. Called tools: ${turn.calledTools.join(
+      )}). This assertion is intentionally coupled to Tracer's current docs tool prompt contract; if those tool names change, update the smoke test alongside the prompt. Called tools: ${turn.calledTools.join(
         ", "
       )}`
     ).toBe(true);

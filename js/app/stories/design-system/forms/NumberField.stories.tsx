@@ -1,13 +1,13 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 
-import type { NumberFieldProps } from "@phoenix/components";
+import type { NumberFieldProps } from "@tracer/components";
 import {
   FieldError,
   Input,
   Label,
   NumberField,
   Text,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

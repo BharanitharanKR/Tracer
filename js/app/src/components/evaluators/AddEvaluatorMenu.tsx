@@ -8,31 +8,31 @@ import { graphql, useFragment } from "react-relay";
 import { useSearchParams } from "react-router";
 import z from "zod";
 
-import type { ButtonProps } from "@phoenix/components/core/button";
-import { Button } from "@phoenix/components/core/button";
-import { Text } from "@phoenix/components/core/content";
-import { Icon, Icons } from "@phoenix/components/core/icon";
-import { Flex } from "@phoenix/components/core/layout";
+import type { ButtonProps } from "@tracer/components/core/button";
+import { Button } from "@tracer/components/core/button";
+import { Text } from "@tracer/components/core/content";
+import { Icon, Icons } from "@tracer/components/core/icon";
+import { Flex } from "@tracer/components/core/layout";
 import {
   Menu,
   MenuContainer,
   MenuItem,
   MenuSectionTitle,
   MenuTrigger,
-} from "@phoenix/components/core/menu";
-import { CreateBuiltInDatasetEvaluatorSlideover } from "@phoenix/components/dataset/CreateBuiltInDatasetEvaluatorSlideover";
-import { CreateCodeDatasetEvaluatorSlideover } from "@phoenix/components/dataset/CreateCodeDatasetEvaluatorSlideover";
+} from "@tracer/components/core/menu";
+import { CreateBuiltInDatasetEvaluatorSlideover } from "@tracer/components/dataset/CreateBuiltInDatasetEvaluatorSlideover";
+import { CreateCodeDatasetEvaluatorSlideover } from "@tracer/components/dataset/CreateCodeDatasetEvaluatorSlideover";
 import {
   type CreateLLMDatasetEvaluatorInitialState,
   CreateLLMDatasetEvaluatorSlideover,
-} from "@phoenix/components/dataset/CreateLLMDatasetEvaluatorSlideover";
-import type { AddEvaluatorMenu_codeEvaluatorTemplates$key } from "@phoenix/components/evaluators/__generated__/AddEvaluatorMenu_codeEvaluatorTemplates.graphql";
-import type { AddEvaluatorMenu_llmEvaluatorTemplates$key } from "@phoenix/components/evaluators/__generated__/AddEvaluatorMenu_llmEvaluatorTemplates.graphql";
-import type { AddEvaluatorMenu_query$key } from "@phoenix/components/evaluators/__generated__/AddEvaluatorMenu_query.graphql";
+} from "@tracer/components/dataset/CreateLLMDatasetEvaluatorSlideover";
+import type { AddEvaluatorMenu_codeEvaluatorTemplates$key } from "@tracer/components/evaluators/__generated__/AddEvaluatorMenu_codeEvaluatorTemplates.graphql";
+import type { AddEvaluatorMenu_llmEvaluatorTemplates$key } from "@tracer/components/evaluators/__generated__/AddEvaluatorMenu_llmEvaluatorTemplates.graphql";
+import type { AddEvaluatorMenu_query$key } from "@tracer/components/evaluators/__generated__/AddEvaluatorMenu_query.graphql";
 import {
   CREATE_CODE_EVALUATOR_PARAM,
   CREATE_LLM_EVALUATOR_PARAM,
-} from "@phoenix/constants/searchParams";
+} from "@tracer/constants/searchParams";
 
 export const AddEvaluatorMenu = ({
   size,

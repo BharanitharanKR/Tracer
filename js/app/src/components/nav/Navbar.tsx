@@ -10,9 +10,9 @@ import {
   Text,
   Tooltip,
   TooltipTrigger,
-} from "@phoenix/components";
-import { revealOnHoverCSS } from "@phoenix/components/core/styles";
-import { GitHubStarCount } from "@phoenix/components/nav/GitHubStarCount";
+} from "@tracer/components";
+import { revealOnHoverCSS } from "@tracer/components/core/styles";
+import { GitHubStarCount } from "@tracer/components/nav/GitHubStarCount";
 
 import { Logo, LogoText } from "./Logo";
 

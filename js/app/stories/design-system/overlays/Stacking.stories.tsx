@@ -16,14 +16,14 @@ import {
   Popover,
   Text,
   View,
-} from "@phoenix/components";
-import { Heading } from "@phoenix/components/core/content";
+} from "@tracer/components";
+import { Heading } from "@tracer/components/core/content";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@phoenix/components/core/dialog";
+} from "@tracer/components/core/dialog";
 
 /**
  * Educational compositions for the overlay stacking docs. Every overlay here

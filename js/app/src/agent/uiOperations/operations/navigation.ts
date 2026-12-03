@@ -1,4 +1,4 @@
-import { navigationGoToInputSchema } from "@phoenix/agent/tools/navigation/schemas";
+import { navigationGoToInputSchema } from "@tracer/agent/tools/navigation/schemas";
 
 import type { UIOperationDescriptor } from "../types";
 import { defineUIOperation } from "../types";
@@ -16,7 +16,7 @@ import { defineUIOperation } from "../types";
 export const navigationGoToOperation = defineUIOperation({
   name: "navigation.goTo",
   description:
-    "Navigate the user to another Phoenix page. The promise resolves after the route change " +
+    "Navigate the user to another Tracer page. The promise resolves after the route change " +
     "commits, so the destination page's operations can register. `path` must match a route " +
     "from get_route_info — a path outside the route catalog is rejected. Use this when an " +
     "operation you need is not available on the current page, then retry that operation. " +

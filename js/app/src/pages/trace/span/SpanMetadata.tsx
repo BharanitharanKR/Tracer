@@ -1,4 +1,4 @@
-import { Card, CopyToClipboardButton } from "@phoenix/components";
+import { Card, CopyToClipboardButton } from "@tracer/components";
 
 import { ReadonlyJSONBlock } from "../ReadonlyJSONBlock";
 import { useSpanInfoCardProps } from "../SpanInfoCardsContext";

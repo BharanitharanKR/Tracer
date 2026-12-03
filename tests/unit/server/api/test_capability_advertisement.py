@@ -3,10 +3,10 @@ from __future__ import annotations
 import pytest
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.db.models import SandboxBackendType
-from phoenix.server.sandbox import SANDBOX_ADAPTER_METADATA
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.db.models import SandboxBackendType
+from tracer.server.sandbox import SANDBOX_ADAPTER_METADATA
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 _SANDBOX_BACKENDS_QUERY = """

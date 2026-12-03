@@ -11,7 +11,7 @@ from pydantic_ai.mcp import MCPToolset
 from pydantic_ai.tools import ToolDefinition
 from pydantic_ai.toolsets import ApprovalRequiredToolset, FilteredToolset
 
-from phoenix.server.agents.capabilities.github_mcp import (
+from tracer.server.agents.capabilities.github_mcp import (
     GITHUB_READ_TOOLS,
     GITHUB_TOOL_ALLOWLIST,
     GITHUB_WRITE_TOOLS,
@@ -19,8 +19,8 @@ from phoenix.server.agents.capabilities.github_mcp import (
     _call_tool_with_sanitized_errors,
     build_github_mcp_capability,
 )
-from phoenix.server.agents.github import GitHubMCPConfig
-from phoenix.server.agents.prompts import AgentPrompts
+from tracer.server.agents.github import GitHubMCPConfig
+from tracer.server.agents.prompts import AgentPrompts
 
 _TOKEN = "ghp_secret_token_value"  # noqa: S105
 

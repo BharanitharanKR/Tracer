@@ -1,4 +1,4 @@
-import type { EvaluatorKind } from "@phoenix/types";
+import type { EvaluatorKind } from "@tracer/types";
 
 export type EditingEvaluator = {
   datasetEvaluatorId: string;

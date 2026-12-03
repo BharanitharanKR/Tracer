@@ -1,7 +1,7 @@
 import type { PropsWithChildren } from "react";
 import { createContext, useContext, useState } from "react";
 
-import type { AttributeMessage } from "@phoenix/openInference/tracing/types";
+import type { AttributeMessage } from "@tracer/openInference/tracing/types";
 
 import { getMessagePreview } from "./utils";
 

@@ -1,0 +1,22 @@
+import LaunchTracerTerminal from "./launch-tracer-terminal.mdx";
+import LaunchTracerDocker from "./launch-tracer-docker.mdx";
+import LaunchTracerSelfHost from "./launch-tracer-self-host.mdx";
+
+<Card>
+  <Tabs>
+    <Tab title="Local">
+      <LaunchTracerTerminal />
+    </Tab>
+
+    <Tab title="Container">
+      <LaunchTracerDocker />
+    </Tab>
+
+    <Tab title="Self-Host">
+      <LaunchTracerSelfHost />
+    </Tab>
+
+  </Tabs>
+
+  Tracer serves its UI and OTLP HTTP on port **6006**, and OTLP gRPC on port **4317**. For a local instance that's [http://localhost:6006](http://localhost:6006). Leave it running while you work.
+</Card>

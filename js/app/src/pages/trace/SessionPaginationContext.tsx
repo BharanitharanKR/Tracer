@@ -2,7 +2,7 @@ import type { PropsWithChildren } from "react";
 import { createContext, useCallback, useContext, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
-import { clearSelectionScopedParams } from "@phoenix/utils/urlUtils";
+import { clearSelectionScopedParams } from "@tracer/utils/urlUtils";
 
 /**
  * A sequence of session node IDs used to navigate between sessions.

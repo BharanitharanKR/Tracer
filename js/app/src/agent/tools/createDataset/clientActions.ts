@@ -1,7 +1,7 @@
-import { stageDatasetWriteOperation } from "@phoenix/agent/shared/pendingDatasetWrite";
-import { createDatasetOperation } from "@phoenix/agent/uiOperations/operations/datasetWrites";
-import type { UIOperationHandler } from "@phoenix/agent/uiOperations/types";
-import type { AgentStore } from "@phoenix/store/agentStore";
+import { stageDatasetWriteOperation } from "@tracer/agent/shared/pendingDatasetWrite";
+import { createDatasetOperation } from "@tracer/agent/uiOperations/operations/datasetWrites";
+import type { UIOperationHandler } from "@tracer/agent/uiOperations/types";
+import type { AgentStore } from "@tracer/store/agentStore";
 
 import { commitCreateDataset } from "./createDataset";
 import type { CreateDatasetInput } from "./types";

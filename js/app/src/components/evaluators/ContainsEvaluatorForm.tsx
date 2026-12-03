@@ -2,15 +2,15 @@ import { useCallback, useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useShallow } from "zustand/react/shallow";
 
-import { Flex, Label, Switch, Text } from "@phoenix/components";
-import { BuiltInEvaluatorOutputConfig } from "@phoenix/components/evaluators/BuiltInEvaluatorOutputConfig";
-import { ContainsEvaluatorCodeBlock } from "@phoenix/components/evaluators/ContainsEvaluatorCodeBlock";
-import { useFlattenedEvaluatorInputKeys } from "@phoenix/components/evaluators/EvaluatorInputMapping";
-import { SwitchableEvaluatorInput } from "@phoenix/components/evaluators/SwitchableEvaluatorInput";
+import { Flex, Label, Switch, Text } from "@tracer/components";
+import { BuiltInEvaluatorOutputConfig } from "@tracer/components/evaluators/BuiltInEvaluatorOutputConfig";
+import { ContainsEvaluatorCodeBlock } from "@tracer/components/evaluators/ContainsEvaluatorCodeBlock";
+import { useFlattenedEvaluatorInputKeys } from "@tracer/components/evaluators/EvaluatorInputMapping";
+import { SwitchableEvaluatorInput } from "@tracer/components/evaluators/SwitchableEvaluatorInput";
 import {
   useEvaluatorStore,
   useEvaluatorStoreInstance,
-} from "@phoenix/contexts/EvaluatorContext/useEvaluatorStore";
+} from "@tracer/contexts/EvaluatorContext/useEvaluatorStore";
 
 const useContainsEvaluatorForm = () => {
   const store = useEvaluatorStoreInstance();

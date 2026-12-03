@@ -2,9 +2,9 @@ import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 import { useState } from "react";
 
-import { Button, Icon, Icons } from "@phoenix/components";
-import { revealOnHoverCSS } from "@phoenix/components/core/styles";
-import { classNames } from "@phoenix/utils/classNames";
+import { Button, Icon, Icons } from "@tracer/components";
+import { revealOnHoverCSS } from "@tracer/components/core/styles";
+import { classNames } from "@tracer/utils/classNames";
 
 type SpanImageProps = {
   /**

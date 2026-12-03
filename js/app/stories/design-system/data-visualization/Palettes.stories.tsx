@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { Flex, Text, View } from "@phoenix/components";
-import { useSequentialChartColors } from "@phoenix/components/chart";
+import { Flex, Text, View } from "@tracer/components";
+import { useSequentialChartColors } from "@tracer/components/chart";
 import {
   CATEGORICAL_CHART_COLORS,
   GRAYSCALE_CATEGORICAL_COLORS,
@@ -10,12 +10,12 @@ import {
   useCategoryChartColors,
   useGrayscaleCategoricalColors,
   useSemanticChartColors,
-} from "@phoenix/components/chart/colors";
+} from "@tracer/components/chart/colors";
 import {
   Tooltip,
   TooltipTrigger,
   TriggerWrap,
-} from "@phoenix/components/core/tooltip";
+} from "@tracer/components/core/tooltip";
 
 const colorGridCSS = css`
   display: grid;
@@ -190,7 +190,7 @@ function SequentialChartColors({
 }
 
 /**
- * The three color palettes Phoenix charts draw with, each from its own hook:
+ * The three color palettes Tracer charts draw with, each from its own hook:
  * sequential ramps (`useSequentialChartColors`) for shaded scales, categorical
  * colors (`useCategoryChartColors`, plus a grayscale set from
  * `useGrayscaleCategoricalColors`) for distinguishing series, and semantic
@@ -205,7 +205,7 @@ const meta: Meta<typeof SequentialChartColors> = {
     docs: {
       description: {
         component: `
-Chart colors come from hooks in \`@phoenix/components/chart\` and are used consistently across all chart components in Phoenix.
+Chart colors come from hooks in \`@tracer/components/chart\` and are used consistently across all chart components in Tracer.
 These colors are designed to be accessible and provide good contrast for data visualization.
 
 - **Sequential** — \`useSequentialChartColors\`: ramps of lighter and darker shades per hue.
@@ -215,7 +215,7 @@ These colors are designed to be accessible and provide good contrast for data vi
 ## Usage
 
 \`\`\`tsx
-import { useSequentialChartColors } from "@phoenix/components/chart";
+import { useSequentialChartColors } from "@tracer/components/chart";
 
 function MyChart() {
   const colors = useSequentialChartColors();

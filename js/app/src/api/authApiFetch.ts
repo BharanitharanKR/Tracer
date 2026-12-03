@@ -1,12 +1,12 @@
 import createClient from "openapi-fetch";
 
-import { authFetch } from "@phoenix/authFetch";
-import { BASE_URL } from "@phoenix/config";
+import { authFetch } from "@tracer/authFetch";
+import { BASE_URL } from "@tracer/config";
 
 import type { paths } from "./__generated__/v1";
 
 /**
- * Auth-aware `openapi-fetch` client for the Phoenix REST API.
+ * Auth-aware `openapi-fetch` client for the Tracer REST API.
  *
  * Use this for any call to a route described by the generated OpenAPI schema
  * (`js/app/src/api/__generated__/v1.ts`) — paths, query params, request bodies,

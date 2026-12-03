@@ -4,7 +4,7 @@
  * charts, the time series, and the cost/token tooltips.
  */
 
-import type { useCategoryChartColors } from "@phoenix/components/chart";
+import type { useCategoryChartColors } from "@tracer/components/chart";
 
 import { isPositiveNumber } from "./numberUtils";
 
@@ -74,7 +74,7 @@ export function getTokenKind({ isPrompt }: { isPrompt: boolean }): TokenKind {
 }
 
 /**
- * The user-facing name of a side, "Prompt" or "Completion": Phoenix's terms
+ * The user-facing name of a side, "Prompt" or "Completion": Tracer's terms
  * for the split wherever it appears.
  */
 export function getTokenKindLabel({ isPrompt }: { isPrompt: boolean }) {

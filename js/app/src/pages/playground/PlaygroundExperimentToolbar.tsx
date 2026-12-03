@@ -7,17 +7,17 @@ import {
   Icons,
   StatusIndicator,
   Timer,
-} from "@phoenix/components";
-import { Switch } from "@phoenix/components/core/switch";
-import type { EvaluatorItem } from "@phoenix/components/evaluators/EvaluatorSelectMenuItem";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
-import type { PlaygroundDatasetSection_evaluator$data } from "@phoenix/pages/playground/__generated__/PlaygroundDatasetSection_evaluator.graphql";
-import type { PlaygroundEvaluatorSelect_query$key } from "@phoenix/pages/playground/__generated__/PlaygroundEvaluatorSelect_query.graphql";
-import { PlaygroundDatasetSelect } from "@phoenix/pages/playground/PlaygroundDatasetSelect";
-import type { EditingEvaluator } from "@phoenix/pages/playground/playgroundEvaluatorEditing";
-import { PlaygroundEvaluatorSelect } from "@phoenix/pages/playground/PlaygroundEvaluatorSelect";
-import { PlaygroundExperimentSettingsButton } from "@phoenix/pages/playground/PlaygroundExperimentSettingsButton";
-import { prependBasename } from "@phoenix/utils/routingUtils";
+} from "@tracer/components";
+import { Switch } from "@tracer/components/core/switch";
+import type { EvaluatorItem } from "@tracer/components/evaluators/EvaluatorSelectMenuItem";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
+import type { PlaygroundDatasetSection_evaluator$data } from "@tracer/pages/playground/__generated__/PlaygroundDatasetSection_evaluator.graphql";
+import type { PlaygroundEvaluatorSelect_query$key } from "@tracer/pages/playground/__generated__/PlaygroundEvaluatorSelect_query.graphql";
+import { PlaygroundDatasetSelect } from "@tracer/pages/playground/PlaygroundDatasetSelect";
+import type { EditingEvaluator } from "@tracer/pages/playground/playgroundEvaluatorEditing";
+import { PlaygroundEvaluatorSelect } from "@tracer/pages/playground/PlaygroundEvaluatorSelect";
+import { PlaygroundExperimentSettingsButton } from "@tracer/pages/playground/PlaygroundExperimentSettingsButton";
+import { prependBasename } from "@tracer/utils/routingUtils";
 
 type DatasetEvaluatorNode = PlaygroundDatasetSection_evaluator$data;
 

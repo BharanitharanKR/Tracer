@@ -1,4 +1,4 @@
-import type { ButtonProps } from "@phoenix/components";
+import type { ButtonProps } from "@tracer/components";
 import {
   Button,
   DialogTrigger,
@@ -6,8 +6,8 @@ import {
   Icons,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
-import { EditSpanAnnotationsDialog } from "@phoenix/components/trace/EditSpanAnnotationsDialog";
+} from "@tracer/components";
+import { EditSpanAnnotationsDialog } from "@tracer/components/trace/EditSpanAnnotationsDialog";
 
 export function EditSpanAnnotationsButton({
   spanNodeId,

@@ -1,18 +1,18 @@
 import { fetchQuery, graphql, readInlineData } from "react-relay";
 
-import { DEFAULT_MODEL_NAME } from "@phoenix/constants/generativeConstants";
-import type { fetchPlaygroundPrompt_promptVersionToInstance_promptVersion$key } from "@phoenix/pages/playground/__generated__/fetchPlaygroundPrompt_promptVersionToInstance_promptVersion.graphql";
-import type { ChatPromptVersionInput } from "@phoenix/pages/playground/__generated__/UpsertPromptFromTemplateDialogCreateMutation.graphql";
-import { buildPromptVersionInput } from "@phoenix/pages/playground/playgroundUtils";
-import { buildPlaygroundInstanceFieldsFromPromptConfig } from "@phoenix/pages/playground/promptConfigToPlaygroundInstance";
-import RelayEnvironment from "@phoenix/RelayEnvironment";
-import type { PlaygroundInstance } from "@phoenix/store/playground";
-import { DEFAULT_INSTANCE_PARAMS } from "@phoenix/store/playground";
+import { DEFAULT_MODEL_NAME } from "@tracer/constants/generativeConstants";
+import type { fetchPlaygroundPrompt_promptVersionToInstance_promptVersion$key } from "@tracer/pages/playground/__generated__/fetchPlaygroundPrompt_promptVersionToInstance_promptVersion.graphql";
+import type { ChatPromptVersionInput } from "@tracer/pages/playground/__generated__/UpsertPromptFromTemplateDialogCreateMutation.graphql";
+import { buildPromptVersionInput } from "@tracer/pages/playground/playgroundUtils";
+import { buildPlaygroundInstanceFieldsFromPromptConfig } from "@tracer/pages/playground/promptConfigToPlaygroundInstance";
+import RelayEnvironment from "@tracer/RelayEnvironment";
+import type { PlaygroundInstance } from "@tracer/store/playground";
+import { DEFAULT_INSTANCE_PARAMS } from "@tracer/store/playground";
 import {
   makeTextPart,
   makeToolCallPart,
   makeToolResultPart,
-} from "@phoenix/utils/promptUtils";
+} from "@tracer/utils/promptUtils";
 
 import type {
   fetchPlaygroundPromptQuery as fetchPlaygroundPromptQueryType,

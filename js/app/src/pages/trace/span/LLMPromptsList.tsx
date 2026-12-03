@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
 
-import { Card, CopyToClipboardButton, Text } from "@phoenix/components";
+import { Card, CopyToClipboardButton, Text } from "@tracer/components";
 
 import { defaultCardProps } from "./constants";
 import { MimeTypeCodeBlock } from "./MimeTypeCodeBlock";

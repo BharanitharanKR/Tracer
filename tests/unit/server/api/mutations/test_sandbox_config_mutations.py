@@ -6,15 +6,15 @@ from unittest.mock import patch
 import pytest
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.db.models import LanguageName
-from phoenix.db.types.identifier import Identifier
-from phoenix.server import sandbox as sandbox_module
-from phoenix.server.sandbox import SANDBOX_ADAPTER_METADATA
-from phoenix.server.sandbox.deno_backend import DenoAdapter
-from phoenix.server.sandbox.e2b_backend import E2BAdapter
-from phoenix.server.sandbox.wasm_backend import WASMAdapter
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.db.models import LanguageName
+from tracer.db.types.identifier import Identifier
+from tracer.server import sandbox as sandbox_module
+from tracer.server.sandbox import SANDBOX_ADAPTER_METADATA
+from tracer.server.sandbox.deno_backend import DenoAdapter
+from tracer.server.sandbox.e2b_backend import E2BAdapter
+from tracer.server.sandbox.wasm_backend import WASMAdapter
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 _e2b_adapter = E2BAdapter()
@@ -255,7 +255,7 @@ class TestPackageSpecValidationThroughGraphQL:
         gql_client: AsyncGraphQLClient,
         seed_sandbox_providers: None,
     ) -> None:
-        from phoenix.server.sandbox.daytona_backend import DaytonaAdapter
+        from tracer.server.sandbox.daytona_backend import DaytonaAdapter
 
         daytona_adapter = DaytonaAdapter()
         with patch.dict(sandbox_module._SANDBOX_ADAPTERS, {"DAYTONA": daytona_adapter}):

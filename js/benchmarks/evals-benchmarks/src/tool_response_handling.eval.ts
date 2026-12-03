@@ -5,8 +5,8 @@
  * transformation, summarization, error handling, hallucination, and disclosure
  * cases, and gates the suite on labelling accuracy.
  */
-import * as px from "@arizeai/phoenix-client/vitest";
-import { createToolResponseHandlingEvaluator } from "@arizeai/phoenix-evals";
+import * as px from "tracer-client/vitest";
+import { createToolResponseHandlingEvaluator } from "tracer-evals";
 
 import {
   createLabelAccumulator,

@@ -23,12 +23,12 @@ import {
   Switch,
   Text,
   TextField,
-} from "@phoenix/components";
-import { optimizationDirectionOptions } from "@phoenix/components/evaluators/OptimizationDirectionField";
+} from "@tracer/components";
+import { optimizationDirectionOptions } from "@tracer/components/evaluators/OptimizationDirectionField";
 import {
   useEvaluatorStore,
   useEvaluatorStoreInstance,
-} from "@phoenix/contexts/EvaluatorContext";
+} from "@tracer/contexts/EvaluatorContext";
 
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 

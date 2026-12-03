@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { renderGenerativeUISpecSchema } from "@phoenix/components/agent/generativeUICatalog";
+import { renderGenerativeUISpecSchema } from "@tracer/components/agent/generativeUICatalog";
 
 function buildSpec(element: Record<string, unknown>) {
   return {

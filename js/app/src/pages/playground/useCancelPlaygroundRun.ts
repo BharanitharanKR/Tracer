@@ -1,8 +1,8 @@
 import { useCallback } from "react";
 import { graphql, useMutation } from "react-relay";
 
-import { cancelPlaygroundRun } from "@phoenix/agent/tools/playgroundRun";
-import type { PlaygroundNormalizedInstance } from "@phoenix/store/playground";
+import { cancelPlaygroundRun } from "@tracer/agent/tools/playgroundRun";
+import type { PlaygroundNormalizedInstance } from "@tracer/store/playground";
 
 import type { useCancelPlaygroundRunDismissMutation } from "./__generated__/useCancelPlaygroundRunDismissMutation.graphql";
 import type { useCancelPlaygroundRunStopMutation } from "./__generated__/useCancelPlaygroundRunStopMutation.graphql";

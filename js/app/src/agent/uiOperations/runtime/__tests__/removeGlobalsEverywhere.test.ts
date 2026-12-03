@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   BLOCKED_GLOBAL_NAMES,
   removeGlobalsEverywhere,
-} from "@phoenix/agent/uiOperations/runtime/jsSandboxWorker";
+} from "@tracer/agent/uiOperations/runtime/jsSandboxWorker";
 
 // oxlint-disable-next-line import/default -- Vite `?raw` import; the resolver can't see the synthesized default export
 import workerSource from "../jsSandboxWorker.ts?raw";

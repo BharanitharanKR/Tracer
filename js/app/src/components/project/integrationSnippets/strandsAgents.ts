@@ -3,16 +3,16 @@ export function getStrandsAgentsCodePython({
 }: {
   projectName: string;
 }): string {
-  return `from phoenix.otel import HTTPSpanExporter, SimpleSpanProcessor, register
+  return `from tracer.otel import HTTPSpanExporter, SimpleSpanProcessor, register
 from openinference.instrumentation.strands_agents import StrandsAgentsToOpenInferenceProcessor
 
 # Strands reads the global tracer provider, so start with register() to make
-# Phoenix's provider the process-wide default.
+# Tracer's provider the process-wide default.
 tracer_provider = register(
   project_name="${projectName}",
 )
 # This processor rewrites Strands' native spans into OpenInference spans, so it
-# must run before the Phoenix exporter that sends spans to your collector.
+# must run before the Tracer exporter that sends spans to your collector.
 tracer_provider.add_span_processor(StrandsAgentsToOpenInferenceProcessor())
 tracer_provider.add_span_processor(
   SimpleSpanProcessor(HTTPSpanExporter()),

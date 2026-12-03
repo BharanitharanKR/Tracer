@@ -11,7 +11,7 @@ import {
   Tooltip,
   TooltipTrigger,
   TriggerWrap,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 export function ExperimentRepetitionSelector({
   repetitionNumber,

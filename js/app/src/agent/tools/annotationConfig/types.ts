@@ -3,14 +3,14 @@ import type { z } from "zod";
 import type {
   ApprovalApplyResult,
   PendingApproval,
-} from "@phoenix/agent/shared/pendingApproval";
+} from "@tracer/agent/shared/pendingApproval";
 
 import type {
   createAnnotationConfigInputSchema,
   updateAnnotationConfigInputSchema,
 } from "./schemas";
 
-export type { ApprovalSource } from "@phoenix/agent/shared/pendingApproval";
+export type { ApprovalSource } from "@tracer/agent/shared/pendingApproval";
 
 export type CreateAnnotationConfigInput = z.infer<
   typeof createAnnotationConfigInputSchema

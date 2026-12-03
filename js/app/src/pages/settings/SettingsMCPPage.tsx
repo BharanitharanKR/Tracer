@@ -18,12 +18,12 @@ import {
   StatusIndicator,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   BashBlockWithCopy,
   JSONBlockWithCopy,
   TomlBlockWithCopy,
-} from "@phoenix/components/code";
+} from "@tracer/components/code";
 import {
   AntigravitySVG,
   ClaudeSVG,
@@ -32,9 +32,9 @@ import {
   OpenAISVG,
   OpenCodeSVG,
   VSCodeSVG,
-} from "@phoenix/components/project/IntegrationIcons";
-import { BASE_URL } from "@phoenix/config";
-import { PHOENIX_DOCUMENTATION_LINKS } from "@phoenix/constants";
+} from "@tracer/components/project/IntegrationIcons";
+import { BASE_URL } from "@tracer/config";
+import { TRACER_DOCUMENTATION_LINKS } from "@tracer/constants";
 
 /**
  * A compact enabled/disabled indicator shown in the card header so the state
@@ -70,12 +70,12 @@ const panelContentCSS = css`
 const mcpUrl = `${BASE_URL}/mcp`;
 
 const cursorConfig = JSON.stringify(
-  { mcpServers: { phoenix: { url: mcpUrl } } },
+  { mcpServers: { tracer: { url: mcpUrl } } },
   null,
   2
 );
 const vsCodeConfig = JSON.stringify(
-  { servers: { phoenix: { type: "http", url: mcpUrl } } },
+  { servers: { tracer: { type: "http", url: mcpUrl } } },
   null,
   2
 );
@@ -83,7 +83,7 @@ const vsCodeConfig = JSON.stringify(
 const opencodeConfig = JSON.stringify(
   {
     $schema: "https://opencode.ai/config.json",
-    mcp: { phoenix: { type: "remote", url: mcpUrl, enabled: true } },
+    mcp: { tracer: { type: "remote", url: mcpUrl, enabled: true } },
   },
   null,
   2
@@ -91,7 +91,7 @@ const opencodeConfig = JSON.stringify(
 const apiKeyConfig = JSON.stringify(
   {
     mcpServers: {
-      phoenix: {
+      tracer: {
         url: mcpUrl,
         headers: { Authorization: "Bearer <your-api-key>" },
       },
@@ -106,16 +106,16 @@ const apiKeyConfig = JSON.stringify(
 // through its login flow; without auth the URL alone is a complete config.
 function getClients({ isAuthEnabled }: { isAuthEnabled: boolean }) {
   const codexConfig = [
-    "[mcp_servers.phoenix]",
+    "[mcp_servers.tracer]",
     `url = "${mcpUrl}"`,
-    ...(isAuthEnabled ? ['bearer_token_env_var = "PHOENIX_API_KEY"'] : []),
+    ...(isAuthEnabled ? ['bearer_token_env_var = "TRACER_API_KEY"'] : []),
   ].join("\n");
   // Antigravity has no OAuth flow for third-party MCP servers — remote servers
   // use `serverUrl` plus a Bearer header when the deployment requires auth.
   const antigravityConfig = JSON.stringify(
     {
       mcpServers: {
-        phoenix: {
+        tracer: {
           serverUrl: mcpUrl,
           ...(isAuthEnabled
             ? { headers: { Authorization: "Bearer <your-api-key>" } }
@@ -134,12 +134,12 @@ function getClients({ isAuthEnabled }: { isAuthEnabled: boolean }) {
       content: (
         <>
           <BashBlockWithCopy
-            value={`claude mcp add --transport http phoenix ${mcpUrl}`}
+            value={`claude mcp add --transport http tracer ${mcpUrl}`}
           />
           <Text size="S" color="text-700">
             {isAuthEnabled
-              ? "Then run /mcp inside Claude Code, select phoenix, and complete the browser login."
-              : "Then run /mcp inside Claude Code and select phoenix to verify the connection."}
+              ? "Then run /mcp inside Claude Code, select tracer, and complete the browser login."
+              : "Then run /mcp inside Claude Code and select tracer to verify the connection."}
           </Text>
         </>
       ),
@@ -152,11 +152,11 @@ function getClients({ isAuthEnabled }: { isAuthEnabled: boolean }) {
         <>
           <Text size="S" color="text-700">
             Go to Settings → Connectors → Add custom connector and enter the
-            name Phoenix with the URL below.
+            name Tracer with the URL below.
             {isAuthEnabled &&
               " Claude Desktop opens the browser login the first time you use the connector."}
           </Text>
-          <CopyField value={mcpUrl} aria-label="Phoenix MCP URL">
+          <CopyField value={mcpUrl} aria-label="Tracer MCP URL">
             <CopyInput />
           </CopyField>
         </>
@@ -170,7 +170,7 @@ function getClients({ isAuthEnabled }: { isAuthEnabled: boolean }) {
         <>
           <Text size="S" color="text-700">
             {isAuthEnabled
-              ? "Antigravity authenticates with an API key. Create a Phoenix API key and add to ~/.gemini/config/mcp_config.json:"
+              ? "Antigravity authenticates with an API key. Create a Tracer API key and add to ~/.gemini/config/mcp_config.json:"
               : "Add to ~/.gemini/config/mcp_config.json:"}
           </Text>
           <JSONBlockWithCopy value={antigravityConfig} />
@@ -188,7 +188,7 @@ function getClients({ isAuthEnabled }: { isAuthEnabled: boolean }) {
         <>
           <Text size="S" color="text-700">
             {isAuthEnabled
-              ? "Codex authenticates with an API key. Create a Phoenix API key, export it as PHOENIX_API_KEY, and add to ~/.codex/config.toml:"
+              ? "Codex authenticates with an API key. Create a Tracer API key, export it as TRACER_API_KEY, and add to ~/.codex/config.toml:"
               : "Add to ~/.codex/config.toml:"}
           </Text>
           <TomlBlockWithCopy value={codexConfig} />
@@ -252,7 +252,7 @@ function getClients({ isAuthEnabled }: { isAuthEnabled: boolean }) {
             Any client that supports streamable HTTP and OAuth works — configure
             the URL above and complete the login prompt on first use. For
             headless environments or clients that can&apos;t complete a browser
-            login, pass a Phoenix API key as a Bearer header instead:
+            login, pass a Tracer API key as a Bearer header instead:
           </Text>
           <JSONBlockWithCopy value={apiKeyConfig} />
         </>
@@ -279,7 +279,7 @@ export function SettingsMCPPage() {
       {!mcpServerEnabled && (
         <Alert variant="warning" banner>
           The MCP server is disabled on this deployment. Set
-          PHOENIX_ENABLE_MCP_SERVER=true on the Phoenix server and restart it to
+          TRACER_ENABLE_MCP_SERVER=true on the Tracer server and restart it to
           serve the /mcp endpoint.
         </Alert>
       )}
@@ -297,14 +297,14 @@ export function SettingsMCPPage() {
             <Text size="S" color="text-700">
               Point any MCP-compatible client at this URL.{" "}
               {authenticationEnabled
-                ? "Clients authenticate with OAuth or a Phoenix API key. "
+                ? "Clients authenticate with OAuth or a Tracer API key. "
                 : "Authentication is disabled on this deployment, so clients connect without credentials. "}
               {mcpServerEnabled
                 ? mcpCodeModeEnabled
-                  ? "Code mode is enabled: clients see a compact set of discovery tools plus a sandboxed execute tool that composes Phoenix operations in one step. "
-                  : "Code mode is disabled: Phoenix operations are exposed as plain MCP tools, grouped by category and revealed on demand. "
+                  ? "Code mode is enabled: clients see a compact set of discovery tools plus a sandboxed execute tool that composes Tracer operations in one step. "
+                  : "Code mode is disabled: Tracer operations are exposed as plain MCP tools, grouped by category and revealed on demand. "
                 : null}
-              <ExternalLink href={PHOENIX_DOCUMENTATION_LINKS.remoteMcpServer}>
+              <ExternalLink href={TRACER_DOCUMENTATION_LINKS.remoteMcpServer}>
                 Learn more in the docs
               </ExternalLink>
             </Text>
@@ -314,11 +314,11 @@ export function SettingsMCPPage() {
               Claude Code and Codex
             </Heading>
             <Text size="S" color="text-700">
-              Install the Arize Phoenix plugin. It registers this server and
-              installs the Phoenix skills in one step. Set its endpoint to{" "}
+              Install the Tracer plugin. It registers this server and
+              installs the Tracer skills in one step. Set its endpoint to{" "}
               {BASE_URL}.{" "}
               <ExternalLink
-                href={PHOENIX_DOCUMENTATION_LINKS.codingAgentPlugins}
+                href={TRACER_DOCUMENTATION_LINKS.codingAgentPlugins}
               >
                 Plugin setup
               </ExternalLink>

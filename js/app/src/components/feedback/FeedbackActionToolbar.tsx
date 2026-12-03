@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
-import { MessageAction } from "@phoenix/components/ai/message/MessageAction";
-import { MessageActions } from "@phoenix/components/ai/message/MessageActions";
-import { Icon, Icons } from "@phoenix/components/core/icon";
+import { MessageAction } from "@tracer/components/ai/message/MessageAction";
+import { MessageActions } from "@tracer/components/ai/message/MessageActions";
+import { Icon, Icons } from "@tracer/components/core/icon";
 
 export type FeedbackValue = "positive" | "negative";
 

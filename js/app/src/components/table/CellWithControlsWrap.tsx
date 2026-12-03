@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 import type { PropsWithChildren, ReactNode } from "react";
 
-import { embeddedCopyButtonSizeCSS } from "@phoenix/components/core/copy/styles";
-import { revealOnHoverCSS } from "@phoenix/components/core/styles";
+import { embeddedCopyButtonSizeCSS } from "@tracer/components/core/copy/styles";
+import { revealOnHoverCSS } from "@tracer/components/core/styles";
 
 const cellWithControlsWrapCSS = css`
   position: relative;

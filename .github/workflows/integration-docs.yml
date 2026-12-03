@@ -6,7 +6,7 @@ on:
     # Superset of what classify_changes.py routes. Keep the snippet list in
     # sync with SHARED_DOC_SCOPES so unrelated PRs never start this workflow.
     paths:
-      - "docs/phoenix/integrations/**"
+      - "docs/tracer/integrations/**"
       - "docs/snippets/register-tracer-python.mdx"
       - "scripts/testing/integration_docs/**"
       - "!scripts/testing/integration_docs/**/*.md"
@@ -107,7 +107,7 @@ jobs:
         uses: gradle/actions/setup-gradle@017a9effdb900e5b5b2fddfb590a105619dca3c3 # v4.4.2
         with:
           gradle-version: "8.14.3"
-      - name: Install Phoenix
+      - name: Install Tracer
         run: uv sync --frozen
       - name: Prepare selected docs and local services
         shell: bash
@@ -123,10 +123,10 @@ jobs:
           python scripts/testing/integration_docs/prepare_services.py \
             --docs-file "${REPORT_DIR}/docs.json" \
             --shard "${SHARD}/${SHARD_TOTAL}"
-      - name: Start authenticated Phoenix and create an API key
+      - name: Start authenticated Tracer and create an API key
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         env:
-          PHOENIX_ENDPOINT: http://127.0.0.1:6006
+          TRACER_ENDPOINT: http://127.0.0.1:6006
           RUNNER_TEMP: ${{ runner.temp }}
         with:
           script: |
@@ -134,39 +134,39 @@ jobs:
             const fs = require('fs');
             const { spawn } = require('child_process');
 
-            const endpoint = process.env.PHOENIX_ENDPOINT;
-            const phoenixSecret = crypto.randomBytes(32).toString('hex');
+            const endpoint = process.env.TRACER_ENDPOINT;
+            const tracerSecret = crypto.randomBytes(32).toString('hex');
             const adminSecret = crypto.randomBytes(32).toString('hex');
-            core.setSecret(phoenixSecret);
+            core.setSecret(tracerSecret);
             core.setSecret(adminSecret);
 
-            const logFd = fs.openSync(`${process.env.RUNNER_TEMP}/phoenix.log`, 'a');
-            const server = spawn('uv', ['run', 'phoenix', 'serve', '--port', '6006'], {
+            const logFd = fs.openSync(`${process.env.RUNNER_TEMP}/tracer.log`, 'a');
+            const server = spawn('uv', ['run', 'tracer', 'serve', '--port', '6006'], {
               cwd: process.env.GITHUB_WORKSPACE,
               detached: true,
               env: {
                 ...process.env,
-                PHOENIX_ENABLE_AUTH: 'true',
-                PHOENIX_SECRET: phoenixSecret,
-                PHOENIX_ADMIN_SECRET: adminSecret,
+                TRACER_ENABLE_AUTH: 'true',
+                TRACER_SECRET: tracerSecret,
+                TRACER_ADMIN_SECRET: adminSecret,
               },
               stdio: ['ignore', logFd, logFd],
             });
             fs.closeSync(logFd);
             if (!server.pid) {
-              throw new Error('Could not start Phoenix.');
+              throw new Error('Could not start Tracer.');
             }
             server.unref();
-            core.exportVariable('PHOENIX_SERVER_PID', String(server.pid));
-            core.exportVariable('PHOENIX_ENABLE_AUTH', 'true');
-            core.exportVariable('PHOENIX_SECRET', phoenixSecret);
-            core.exportVariable('PHOENIX_ADMIN_SECRET', adminSecret);
-            core.exportVariable('PHOENIX_ENDPOINT', endpoint);
+            core.exportVariable('TRACER_SERVER_PID', String(server.pid));
+            core.exportVariable('TRACER_ENABLE_AUTH', 'true');
+            core.exportVariable('TRACER_SECRET', tracerSecret);
+            core.exportVariable('TRACER_ADMIN_SECRET', adminSecret);
+            core.exportVariable('TRACER_ENDPOINT', endpoint);
 
             let ready = false;
             for (let attempt = 0; attempt < 60; attempt++) {
               if (server.exitCode !== null) {
-                throw new Error('Phoenix exited before becoming ready.');
+                throw new Error('Tracer exited before becoming ready.');
               }
               try {
                 const response = await fetch(`${endpoint}/healthz`, { signal: AbortSignal.timeout(2000) });
@@ -178,7 +178,7 @@ jobs:
               await new Promise((resolve) => setTimeout(resolve, 2000));
             }
             if (!ready) {
-              throw new Error('Phoenix did not become ready within 120 seconds.');
+              throw new Error('Tracer did not become ready within 120 seconds.');
             }
 
             const response = await fetch(`${endpoint}/v1/system/api_keys`, {
@@ -196,15 +196,15 @@ jobs:
               }),
             });
             if (!response.ok) {
-              throw new Error(`Could not create the Phoenix API key (HTTP ${response.status}).`);
+              throw new Error(`Could not create the Tracer API key (HTTP ${response.status}).`);
             }
             const payload = await response.json();
             const apiKey = payload?.data?.key;
             if (typeof apiKey !== 'string' || apiKey.length === 0) {
-              throw new Error('Phoenix API key response did not include a key.');
+              throw new Error('Tracer API key response did not include a key.');
             }
             core.setSecret(apiKey);
-            core.exportVariable('PHOENIX_API_KEY', apiKey);
+            core.exportVariable('TRACER_API_KEY', apiKey);
       - name: Run this shard
         shell: bash
         env:
@@ -221,12 +221,12 @@ jobs:
           name: integration-docs-shard-${{ matrix.shard }}-attempt-${{ github.run_attempt }}
           path: ci-results/integration-docs/shard-${{ matrix.shard }}/integration-docs.*
           if-no-files-found: warn
-      - name: Stop Phoenix
+      - name: Stop Tracer
         if: always()
         shell: bash
         run: |
-          if [[ -n "${PHOENIX_SERVER_PID:-}" ]]; then
-            kill -- "-${PHOENIX_SERVER_PID}" 2>/dev/null || true
+          if [[ -n "${TRACER_SERVER_PID:-}" ]]; then
+            kill -- "-${TRACER_SERVER_PID}" 2>/dev/null || true
           fi
 
   aggregate:
@@ -275,7 +275,7 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const marker = '<!-- phoenix-integration-docs-report -->';
+            const marker = '<!-- tracer-integration-docs-report -->';
             const report = fs.readFileSync('ci-results/integration-docs/integration-docs.md', 'utf8');
             const body = `${marker}\n${report}\n\nWorkflow: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             const { owner, repo } = context.repo;

@@ -1,9 +1,9 @@
 import { css } from "@emotion/react";
 import { memo } from "react";
 
-import { PlainJSONBlock } from "@phoenix/components/code/PlainJSONBlock";
-import { MarkdownBlock } from "@phoenix/components/markdown";
-import { useContentType } from "@phoenix/hooks/useContentType";
+import { PlainJSONBlock } from "@tracer/components/code/PlainJSONBlock";
+import { MarkdownBlock } from "@tracer/components/markdown";
+import { useContentType } from "@tracer/hooks/useContentType";
 
 const textWrapCSS = css`
   font-size: var(--global-font-size-s);

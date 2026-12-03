@@ -2,12 +2,12 @@ import { css } from "@emotion/react";
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 import type { ReactNode } from "react";
 
-import { Badge, Icon, Icons } from "@phoenix/components";
+import { Badge, Icon, Icons } from "@tracer/components";
 import type {
   BadgeOverflowMode,
   BadgeProps,
   BadgeVariant,
-} from "@phoenix/components/core/badge";
+} from "@tracer/components/core/badge";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

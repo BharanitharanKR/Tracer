@@ -6,8 +6,8 @@ import {
   Flex,
   Text,
   View,
-} from "@phoenix/components";
-import { SpanKindIcon } from "@phoenix/components/trace";
+} from "@tracer/components";
+import { SpanKindIcon } from "@tracer/components/trace";
 
 import { defaultCardProps } from "./constants";
 import { MimeTypeCodeBlock } from "./MimeTypeCodeBlock";

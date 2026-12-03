@@ -2,7 +2,7 @@ import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 import { Panel, Separator, useDefaultLayout } from "react-resizable-panels";
 
-import { transparentResizeHandleCSS } from "@phoenix/components/resize";
+import { transparentResizeHandleCSS } from "@tracer/components/resize";
 
 import { CHART_PANEL_STRIP_DEFAULT_HEIGHT_PIXELS } from "./ChartPanelStrip";
 

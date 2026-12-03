@@ -3,18 +3,18 @@ import { Outlet, useLoaderData } from "react-router";
 import invariant from "tiny-invariant";
 import { useStore } from "zustand";
 
-import { ConfirmNavigationDialog } from "@phoenix/components/ConfirmNavigation";
+import { ConfirmNavigationDialog } from "@tracer/components/ConfirmNavigation";
 import {
   useOwnedPreloadedQuery,
   useUnsavedChangesBlocker,
-} from "@phoenix/hooks";
-import { ExamplesFilterBar } from "@phoenix/pages/examples/ExamplesFilterBar";
-import { ExamplesFilterProvider } from "@phoenix/pages/examples/ExamplesFilterContext";
+} from "@tracer/hooks";
+import { ExamplesFilterBar } from "@tracer/pages/examples/ExamplesFilterBar";
+import { ExamplesFilterProvider } from "@tracer/pages/examples/ExamplesFilterContext";
 import {
   createEditableTableStore,
   getEditableTableChangeCount,
   hasEditableTableUnsavedChanges,
-} from "@phoenix/store/editableTableStore";
+} from "@tracer/store/editableTableStore";
 
 import type { examplesLoaderQuery } from "./__generated__/examplesLoaderQuery.graphql";
 import type { DatasetExampleTableRow } from "./datasetExampleTableTypes";

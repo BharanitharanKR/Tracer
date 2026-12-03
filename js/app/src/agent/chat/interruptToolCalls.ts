@@ -5,7 +5,7 @@ import {
   type UIMessage,
 } from "ai";
 
-import { assertUnreachable } from "@phoenix/typeUtils";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 export type UnresolvedToolCall = {
   tool: string;

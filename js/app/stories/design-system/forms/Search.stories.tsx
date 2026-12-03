@@ -1,6 +1,6 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 
-import type { SearchFieldProps } from "@phoenix/components";
+import type { SearchFieldProps } from "@tracer/components";
 import {
   DebouncedSearch,
   FieldError,
@@ -9,8 +9,8 @@ import {
   SearchField,
   Text,
   View,
-} from "@phoenix/components";
-import { SearchIcon } from "@phoenix/components/core/field";
+} from "@tracer/components";
+import { SearchIcon } from "@tracer/components/core/field";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

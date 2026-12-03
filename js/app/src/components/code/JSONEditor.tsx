@@ -17,7 +17,7 @@ import {
 import type { JSONSchema7 } from "json-schema";
 import { useMemo } from "react";
 
-import { useTheme } from "@phoenix/contexts";
+import { useTheme } from "@tracer/contexts";
 
 import { pierreDark, pierreLight } from "./pierreCodeMirrorTheme";
 

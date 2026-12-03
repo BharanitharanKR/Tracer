@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { isObject } from "@phoenix/typeUtils";
+import { isObject } from "@tracer/typeUtils";
 
 export type ContentType = "json" | "text";
 

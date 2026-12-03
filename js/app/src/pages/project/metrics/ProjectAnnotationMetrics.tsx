@@ -3,12 +3,12 @@ import type { ReactNode } from "react";
 import { Suspense, useState } from "react";
 import { graphql, useLazyLoadQuery } from "react-relay";
 
-import { Text } from "@phoenix/components";
+import { Text } from "@tracer/components";
 import {
   type AnnotationOptimizationConfig,
   getOptimizationValueFromConfig,
-} from "@phoenix/components/annotation";
-import { useProjectAnnotationConfigsByName } from "@phoenix/components/annotation/useProjectAnnotationConfigsByName";
+} from "@tracer/components/annotation";
+import { useProjectAnnotationConfigsByName } from "@tracer/components/annotation/useProjectAnnotationConfigsByName";
 import {
   AnnotationMetricsChart,
   type AnnotationMetricsSeries,
@@ -23,14 +23,14 @@ import {
   getDefaultAnnotationMetricsView,
   normalizeAnnotationMetrics,
   useBinTimeTickFormatter,
-} from "@phoenix/components/chart";
-import { ErrorBoundary } from "@phoenix/components/exception";
-import { useFrozenWhileHidden } from "@phoenix/hooks/useFrozenWhileHidden";
-import { useTimeBinScale } from "@phoenix/hooks/useTimeBin";
-import { useTimeFormatters } from "@phoenix/hooks/useTimeFormatters";
-import { useUTCOffsetMinutes } from "@phoenix/hooks/useUTCOffsetMinutes";
-import type { MetricChartTableView } from "@phoenix/pages/project/constants";
-import { PROJECT_ANNOTATION_METRIC_CHART_DESCRIPTION } from "@phoenix/pages/project/constants";
+} from "@tracer/components/chart";
+import { ErrorBoundary } from "@tracer/components/exception";
+import { useFrozenWhileHidden } from "@tracer/hooks/useFrozenWhileHidden";
+import { useTimeBinScale } from "@tracer/hooks/useTimeBin";
+import { useTimeFormatters } from "@tracer/hooks/useTimeFormatters";
+import { useUTCOffsetMinutes } from "@tracer/hooks/useUTCOffsetMinutes";
+import type { MetricChartTableView } from "@tracer/pages/project/constants";
+import { PROJECT_ANNOTATION_METRIC_CHART_DESCRIPTION } from "@tracer/pages/project/constants";
 
 import { getNonNoteAnnotationNames } from "../spanAnnotationUtils";
 import type { ProjectAnnotationMetricNamesSessionQuery } from "./__generated__/ProjectAnnotationMetricNamesSessionQuery.graphql";

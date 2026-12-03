@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 
-import { Text } from "@phoenix/components";
-import { useTimeFormatters } from "@phoenix/hooks";
+import { Text } from "@tracer/components";
+import { useTimeFormatters } from "@tracer/hooks";
 
 import { LatencyText } from "./LatencyText";
 import type { ISpanItem } from "./types";

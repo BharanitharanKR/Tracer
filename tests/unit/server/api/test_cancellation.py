@@ -11,8 +11,8 @@ from typing import Any, AsyncGenerator, Optional
 
 import pytest
 
-from phoenix.server.api.subscriptions import _cleanup_chat_completion_resources
-from phoenix.server.api.types.ChatCompletionSubscriptionPayload import (
+from tracer.server.api.subscriptions import _cleanup_chat_completion_resources
+from tracer.server.api.types.ChatCompletionSubscriptionPayload import (
     ChatCompletionSubscriptionPayload,
     TextChunk,
 )

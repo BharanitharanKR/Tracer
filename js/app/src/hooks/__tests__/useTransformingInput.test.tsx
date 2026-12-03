@@ -3,9 +3,9 @@ import { createRoot, type Root } from "react-dom/client";
 import { userEvent } from "storybook/test";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { transformEnvironmentVariableInput } from "@phoenix/utils/environmentVariableUtils";
-import { transformIdentifierInput } from "@phoenix/utils/identifierUtils";
-import { transformURISafeInput } from "@phoenix/utils/uriUtils";
+import { transformEnvironmentVariableInput } from "@tracer/utils/environmentVariableUtils";
+import { transformIdentifierInput } from "@tracer/utils/identifierUtils";
+import { transformURISafeInput } from "@tracer/utils/uriUtils";
 
 import { useTransformingInput } from "../useTransformingInput";
 

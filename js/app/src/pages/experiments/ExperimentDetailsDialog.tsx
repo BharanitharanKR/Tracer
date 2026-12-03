@@ -26,26 +26,26 @@ import {
   Text,
   TitleWithID,
   View,
-} from "@phoenix/components";
-import { JSONBlock } from "@phoenix/components/code";
-import { CopyToClipboardButton } from "@phoenix/components/core/copy";
-import { Skeleton } from "@phoenix/components/core/loading";
-import { LoadMoreButton } from "@phoenix/components/core/LoadMoreButton";
+} from "@tracer/components";
+import { JSONBlock } from "@tracer/components/code";
+import { CopyToClipboardButton } from "@tracer/components/core/copy";
+import { Skeleton } from "@tracer/components/core/loading";
+import { LoadMoreButton } from "@tracer/components/core/LoadMoreButton";
 import {
   ExperimentStatus,
   SequenceNumberToken,
-} from "@phoenix/components/experiment";
-import { tableCSS } from "@phoenix/components/table/styles";
-import { LatencyText } from "@phoenix/components/trace/LatencyText";
-import { UserPicture } from "@phoenix/components/user/UserPicture";
-import { useViewer } from "@phoenix/contexts";
-import { useTimeFormatters } from "@phoenix/hooks";
-import { readPromptInvocationParameters } from "@phoenix/pages/playground/PromptInvocationParametersReadableFragment";
+} from "@tracer/components/experiment";
+import { tableCSS } from "@tracer/components/table/styles";
+import { LatencyText } from "@tracer/components/trace/LatencyText";
+import { UserPicture } from "@tracer/components/user/UserPicture";
+import { useViewer } from "@tracer/contexts";
+import { useTimeFormatters } from "@tracer/hooks";
+import { readPromptInvocationParameters } from "@tracer/pages/playground/PromptInvocationParametersReadableFragment";
 import {
   errorRateFormatter,
   formatCost,
   intFormatter,
-} from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/utils/numberFormatUtils";
 
 import type {
   ExperimentDetailsDialog_jobErrors$data,

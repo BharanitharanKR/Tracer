@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, userEvent, within } from "storybook/test";
 
-import { AnnotationSummaryTokens } from "@phoenix/components/annotation/AnnotationSummaryTokens";
+import { AnnotationSummaryTokens } from "@tracer/components/annotation/AnnotationSummaryTokens";
 
 const annotations = [
   {

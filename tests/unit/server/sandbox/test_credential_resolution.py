@@ -5,8 +5,8 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from phoenix.server.sandbox import SecretsContext
-from phoenix.server.sandbox.types import ProviderCredentialSpec
+from tracer.server.sandbox import SecretsContext
+from tracer.server.sandbox.types import ProviderCredentialSpec
 
 
 def _make_session(secrets: dict[str, bytes]) -> Any:

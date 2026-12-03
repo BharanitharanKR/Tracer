@@ -10,22 +10,22 @@ import {
   Icons,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   isProviderThemeMode,
   usePreferencesContext,
   useTheme,
-} from "@phoenix/contexts";
-import type { DisplayTimezone } from "@phoenix/store/preferencesStore";
-import { packageManagersByLanguage } from "@phoenix/store/preferencesStore";
+} from "@tracer/contexts";
+import type { DisplayTimezone } from "@tracer/store/preferencesStore";
+import { packageManagersByLanguage } from "@tracer/store/preferencesStore";
 import {
   isProgrammingLanguage,
   isPythonPackageManager,
   isTypescriptPackageManager,
   programmingLanguages,
-} from "@phoenix/types/code";
-import { getTimeZoneShortName } from "@phoenix/utils/timeFormatUtils";
-import { getLocale, getSupportedTimezones } from "@phoenix/utils/timeUtils";
+} from "@tracer/types/code";
+import { getTimeZoneShortName } from "@tracer/utils/timeFormatUtils";
+import { getLocale, getSupportedTimezones } from "@tracer/utils/timeUtils";
 
 export function ViewerPreferences() {
   const { systemTheme, themeMode, setThemeMode } = useTheme();

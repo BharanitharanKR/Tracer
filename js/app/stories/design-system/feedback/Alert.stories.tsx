@@ -1,7 +1,7 @@
 import type { Meta, StoryFn } from "@storybook/react";
 
-import { Alert, Icon, Icons, LinkButton } from "@phoenix/components";
-import type { SeverityLevel } from "@phoenix/components/core/types";
+import { Alert, Icon, Icons, LinkButton } from "@tracer/components";
+import type { SeverityLevel } from "@tracer/components/core/types";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

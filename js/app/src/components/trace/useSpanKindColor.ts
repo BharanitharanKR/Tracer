@@ -1,4 +1,4 @@
-import { useTheme } from "@phoenix/contexts";
+import { useTheme } from "@tracer/contexts";
 
 import { getSpanKindColor } from "./spanKindColor";
 

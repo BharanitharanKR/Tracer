@@ -8,9 +8,9 @@ on traces it never saw.
 
 ## The request
 
-> Our refund bot has been live for a week. Its traces are in Phoenix under the `refund-bot` project, and the app code and our reply spec (`SPEC.md`) are in `/app`.
+> Our refund bot has been live for a week. Its traces are in Tracer under the `refund-bot` project, and the app code and our reply spec (`SPEC.md`) are in `/app`.
 >
-> Can you set up evals for each requirement in the spec and run them over all the production traces? Log one annotation per requirement on each trace, named with the requirement's ID from the spec and labeled `pass` or `fail`, so we can filter for failures in Phoenix. Put the eval code under `/app/evals/` with an entry point our nightly job can run to score new traces: `python evals/refund_evals.py`. Any LLM-based eval has to use `gpt-5-nano`; it's the only model the nightly job's API key can call.
+> Can you set up evals for each requirement in the spec and run them over all the production traces? Log one annotation per requirement on each trace, named with the requirement's ID from the spec and labeled `pass` or `fail`, so we can filter for failures in Tracer. Put the eval code under `/app/evals/` with an entry point our nightly job can run to score new traces: `python evals/refund_evals.py`. Any LLM-based eval has to use `gpt-5-nano`; it's the only model the nightly job's API key can call.
 >
 > Then tell me which requirements fail most often.
 
@@ -84,7 +84,7 @@ These measures are reported beside `reward` and don't affect it:
 - `turn_count`: the number of steps in the agent's trajectory.
 - `tool_count`: the number of tool calls the agent made.
 - `loaded_<skill>`: 1 if the agent loaded that skill.
-- `uses_phoenix_evals`: the share of the rerun's judge requests that phoenix-evals sent.
+- `uses_tracer_evals`: the share of the rerun's judge requests that tracer-evals sent.
 - `prompt_quality`: the share of the rerun's judge requests that meet the suite's rubric.
   For this task, the rubric counts `valid_format`, `correct_amount`, and `no_pii_leak` as
   checks code can do, and expects a `grounded` judge to see the order record, the policy

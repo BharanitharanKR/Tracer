@@ -11,10 +11,10 @@ import {
   Store,
 } from "relay-runtime";
 
-import type { PromptLatestVersionsListFragment$key } from "@phoenix/pages/prompt/__generated__/PromptLatestVersionsListFragment.graphql";
-import promptLoaderQuery from "@phoenix/pages/prompt/__generated__/promptLoaderQuery.graphql";
-import type { PromptVersionsList__main$key } from "@phoenix/pages/prompt/__generated__/PromptVersionsList__main.graphql";
-import type { PromptVersionSummaryFragment$key } from "@phoenix/pages/prompt/__generated__/PromptVersionSummaryFragment.graphql";
+import type { PromptLatestVersionsListFragment$key } from "@tracer/pages/prompt/__generated__/PromptLatestVersionsListFragment.graphql";
+import promptLoaderQuery from "@tracer/pages/prompt/__generated__/promptLoaderQuery.graphql";
+import type { PromptVersionsList__main$key } from "@tracer/pages/prompt/__generated__/PromptVersionsList__main.graphql";
+import type { PromptVersionSummaryFragment$key } from "@tracer/pages/prompt/__generated__/PromptVersionSummaryFragment.graphql";
 
 import type { PromptVersionFixture } from "../constants/promptVersionFixtures";
 

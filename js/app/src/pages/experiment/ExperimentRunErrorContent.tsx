@@ -1,10 +1,10 @@
 import { css } from "@emotion/react";
 
-import { Flex, Icon, Icons, View } from "@phoenix/components";
-import { PlainJSONBlock } from "@phoenix/components/code/PlainJSONBlock";
-import { PrettyText } from "@phoenix/components/utility/PrettyText";
-import { usePrettyText } from "@phoenix/hooks/usePrettyText";
-import { isWhitespaceOnlyReformat } from "@phoenix/utils/jsonUtils";
+import { Flex, Icon, Icons, View } from "@tracer/components";
+import { PlainJSONBlock } from "@tracer/components/code/PlainJSONBlock";
+import { PrettyText } from "@tracer/components/utility/PrettyText";
+import { usePrettyText } from "@tracer/hooks/usePrettyText";
+import { isWhitespaceOnlyReformat } from "@tracer/utils/jsonUtils";
 
 /**
  * An experiment run's error: a danger icon beside the message, shown as JSON

@@ -2,9 +2,9 @@ import { usePreloadedQuery } from "react-relay";
 import { useLoaderData } from "react-router";
 import invariant from "tiny-invariant";
 
-import type { settingsPromptsPageLoaderQuery } from "@phoenix/pages/settings/prompts/__generated__/settingsPromptsPageLoaderQuery.graphql";
-import type { SettingsPromptsPageLoaderType } from "@phoenix/pages/settings/prompts/settingsPromptsPageLoader";
-import { settingsPromptsPageLoaderGql } from "@phoenix/pages/settings/prompts/settingsPromptsPageLoader";
+import type { settingsPromptsPageLoaderQuery } from "@tracer/pages/settings/prompts/__generated__/settingsPromptsPageLoaderQuery.graphql";
+import type { SettingsPromptsPageLoaderType } from "@tracer/pages/settings/prompts/settingsPromptsPageLoader";
+import { settingsPromptsPageLoaderGql } from "@tracer/pages/settings/prompts/settingsPromptsPageLoader";
 
 import { PromptLabelsSettingsCard } from "./PromptLabelsSettingsCard";
 

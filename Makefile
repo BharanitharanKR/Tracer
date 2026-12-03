@@ -1,4 +1,4 @@
-# Phoenix Monorepo Makefile
+# Tracer Monorepo Makefile
 # Unified commands for Python and TypeScript development
 
 SHELL := /bin/bash
@@ -15,7 +15,7 @@ APP_DIR := js/app
 JS_DIR := js
 SCHEMAS_DIR := schemas
 PACKAGES_DIR := packages
-PHOENIX_CLIENT_GENERATED := packages/phoenix-client/src/phoenix/client/__generated__
+TRACER_CLIENT_GENERATED := packages/tracer-client/src/tracer/client/__generated__
 GH_COMMENT_WATCH_DIR := scripts/gh-comment-watch
 
 # Colors for output
@@ -45,7 +45,7 @@ NC := \033[0m # No Color
 
 help: ## Show this help message
 	@echo -e ""
-	@echo -e "$(CYAN)Phoenix Monorepo - Available Make Targets$(NC)"
+	@echo -e "$(CYAN)Tracer Monorepo - Available Make Targets$(NC)"
 	@echo -e ""
 	@echo -e "$(GREEN)Schema Generation:$(NC)"
 	@echo -e "  $(YELLOW)graphql$(NC)               - Generate GraphQL schema and build Relay (Python → TypeScript)"
@@ -83,7 +83,7 @@ help: ## Show this help message
 	@echo -e "  test-factory           - Run Factory tests"
 	@echo -e "  test-ts                - Run all TypeScript tests (js/ workspace)"
 	@echo -e "  test-helm              - Run Helm chart tests"
-	@echo -e "  test-integration-docs  - Run configured integration docs against a running Phoenix server"
+	@echo -e "  test-integration-docs  - Run configured integration docs against a running Tracer server"
 	@echo -e "  doctest                - Run doctests across all modules in src/ (override with MODULES=...)"
 	@echo -e "  typecheck              - Type check all code (Python + TypeScript workspace)"
 	@echo -e "  typecheck-python       - Type check Python only"
@@ -122,7 +122,7 @@ help: ## Show this help message
 	@echo -e "$(GREEN)Harbor Evals:$(NC)"
 	@echo -e "  $(YELLOW)harbor-stage$(NC)             - Prepare HARBOR_JOB tasks and fixtures, build wheels, and infer the px CLI archive from agents (HARBOR_JOB=..., RESEED=1, HARBOR_CLI=auto|0|1)"
 	@echo -e "  $(YELLOW)harbor-plugin-e2e$(NC)       - Manually run the credentialed Harbor plugin E2E matrix"
-	@echo -e "  $(YELLOW)harbor-run$(NC)               - Run a Harbor job file with the Phoenix plugin (HARBOR_JOB=..., HARBOR_ARGS=...)"
+	@echo -e "  $(YELLOW)harbor-run$(NC)               - Run a Harbor job file with the Tracer plugin (HARBOR_JOB=..., HARBOR_ARGS=...)"
 	@echo -e "  harbor-view               - Browse Harbor job results in a local web viewer"
 	@echo -e ""
 	@echo -e "$(GREEN)Build:$(NC)"
@@ -171,7 +171,7 @@ install-node: ## Install Node.js dependencies
 
 setup: check-tools install-python install-node ## Complete development environment setup
 	@echo -e ""
-	@echo -e "$(GREEN)✓ Phoenix development environment setup complete!$(NC)"
+	@echo -e "$(GREEN)✓ Tracer development environment setup complete!$(NC)"
 	@echo -e ""
 	@echo -e "Next steps:"
 	@echo -e "  1. Activate Python virtualenv: source .venv/bin/activate"
@@ -198,7 +198,7 @@ skills-check: ## Ensure the skill copies are current and npx offers only skills/
 
 schema-graphql: ## Generate GraphQL schema from Python
 	@echo -e "$(CYAN)Generating GraphQL schema...$(NC)"
-	@$(UV) run strawberry export-schema phoenix.server.api.schema:_EXPORTED_GRAPHQL_SCHEMA -o $(APP_DIR)/schema.graphql
+	@$(UV) run strawberry export-schema tracer.server.api.schema:_EXPORTED_GRAPHQL_SCHEMA -o $(APP_DIR)/schema.graphql
 	@echo -e "$(GREEN)✓ js/app/schema.graphql$(NC)"
 
 relay-build: ## Build Relay from GraphQL schema
@@ -223,11 +223,11 @@ codegen-harbor-graphql: ## Compile evals/harbor/verifiers/harbor_verifiers/graph
 
 codegen-python-client: ## Generate Python client types from OpenAPI
 	@echo -e "$(CYAN)Generating Python client types...$(NC)"
-	@rm -f $(PHOENIX_CLIENT_GENERATED)/v1/__init__.py
+	@rm -f $(TRACER_CLIENT_GENERATED)/v1/__init__.py
 	@$(UV) run datamodel-codegen \
 		--input $(CURDIR)/schemas/openapi.json \
 		--input-file-type openapi \
-		--output $(PHOENIX_CLIENT_GENERATED)/v1/.dataclass.py \
+		--output $(TRACER_CLIENT_GENERATED)/v1/.dataclass.py \
 		--output-model-type dataclasses.dataclass \
 		--collapse-root-models \
 		--enum-field-as-literal all \
@@ -239,20 +239,20 @@ codegen-python-client: ## Generate Python client types from OpenAPI
 		--wrap-string-literal \
 		--formatters black isort \
 		--disable-timestamp
-	@$(UV) run python $(CURDIR)/packages/phoenix-client/scripts/codegen/transform.py $(PHOENIX_CLIENT_GENERATED)/v1
-	@$(UV) run ruff format $(PHOENIX_CLIENT_GENERATED)/v1
-	@$(UV) run ruff check --fix $(PHOENIX_CLIENT_GENERATED)/v1
+	@$(UV) run python $(CURDIR)/packages/tracer-client/scripts/codegen/transform.py $(TRACER_CLIENT_GENERATED)/v1
+	@$(UV) run ruff format $(TRACER_CLIENT_GENERATED)/v1
+	@$(UV) run ruff check --fix $(TRACER_CLIENT_GENERATED)/v1
 	@echo -e "$(GREEN)✓ Done$(NC)"
 
 codegen-ts-client: ## Generate TypeScript client types from OpenAPI
 	@echo -e "$(CYAN)Generating TypeScript client types...$(NC)"
-	@cd $(JS_DIR)/packages/phoenix-client && $(PNPM) run --silent generate
-	@cd $(JS_DIR)/packages/phoenix-testing && $(PNPM) run --silent generate
+	@cd $(JS_DIR)/packages/tracer-client && $(PNPM) run --silent generate
+	@cd $(JS_DIR)/packages/tracer-testing && $(PNPM) run --silent generate
 	@echo -e "$(GREEN)✓ Done$(NC)"
 
-codegen-ts-testing: ## Generate phoenix-testing TypeScript types from OpenAPI
-	@echo -e "$(CYAN)Generating phoenix-testing TypeScript types...$(NC)"
-	@cd $(JS_DIR)/packages/phoenix-testing && $(PNPM) run --silent generate
+codegen-ts-testing: ## Generate tracer-testing TypeScript types from OpenAPI
+	@echo -e "$(CYAN)Generating tracer-testing TypeScript types...$(NC)"
+	@cd $(JS_DIR)/packages/tracer-testing && $(PNPM) run --silent generate
 	@echo -e "$(GREEN)✓ Done$(NC)"
 
 codegen-ts-app: ## Generate TypeScript OpenAPI types for js/app/
@@ -263,7 +263,7 @@ codegen-ts-app: ## Generate TypeScript OpenAPI types for js/app/
 schema-generative-ui: ## Generate generative UI catalog schema artifacts
 	@echo -e "$(CYAN)Generating UI catalog schema artifacts...$(NC)"
 	@cd $(APP_DIR) && $(PNPM) run --silent generate:generative-ui-catalog
-	@echo -e "$(GREEN)✓ src/phoenix/server/generative_ui$(NC)"
+	@echo -e "$(GREEN)✓ src/tracer/server/generative_ui$(NC)"
 
 ui-message-stream-fixtures: ## Generate AI SDK UI-message reducer conformance fixtures
 	@echo -e "$(CYAN)Generating UI-message stream conformance fixtures...$(NC)"
@@ -283,7 +283,7 @@ dev: ## Full dev environment (backend + frontend with hot reload)
 
 dev-backend: ## Backend only (FastAPI server)
 	@echo -e "$(CYAN)Starting backend server...$(NC)"
-	$(UV) run phoenix serve --debug
+	$(UV) run tracer serve --debug
 dev-frontend: ## Frontend only (React dev server)
 	@echo -e "$(CYAN)Starting frontend dev server...$(NC)"
 	cd $(APP_DIR) && $(PNPM) run dev:ui
@@ -295,7 +295,7 @@ dev-frontend: ## Frontend only (React dev server)
 test-factory:
 	@$(UV) run pytest --import-mode=prepend -q factory/
 
-test-integration-docs: ## Run configured integration docs against a running Phoenix server
+test-integration-docs: ## Run configured integration docs against a running Tracer server
 	@$(UV) run python scripts/testing/integration_docs/run.py $(INTEGRATION_DOCS_ARGS)
 
 test-python: ## Run Python tests (unit + integration)
@@ -305,8 +305,8 @@ test-python: ## Run Python tests (unit + integration)
 	@$(UV) run pytest -q tests/integration
 
 # Run doctests across all modules under src/ by default; override on the command
-# line, e.g. `make doctest MODULES="src/phoenix/foo.py src/phoenix/bar.py"`.
-DOCTEST_MODULES ?= src/phoenix
+# line, e.g. `make doctest MODULES="src/tracer/foo.py src/tracer/bar.py"`.
+DOCTEST_MODULES ?= src/tracer
 
 doctest: ## Run doctests across all modules in src/ (override with MODULES=...)
 	@echo -e "$(CYAN)Running doctests on $(or $(MODULES),$(DOCTEST_MODULES))...$(NC)"
@@ -406,7 +406,7 @@ build-python: ## Build Python package
 
 build-frontend: ## Build frontend for production
 	@echo -e "$(CYAN)Building frontend...$(NC)"
-	@cd $(JS_DIR) && $(PNPM) --filter 'phoenix-ui...' run --silent build
+	@cd $(JS_DIR) && $(PNPM) --filter 'tracer-ui...' run --silent build
 	@echo -e "$(GREEN)✓ Done$(NC)"
 
 build-ts: ## Build all TypeScript (js/ workspace, including the app)
@@ -424,12 +424,12 @@ build: build-python build-ts ## Build everything (Python + TypeScript workspace)
 
 codegen-prompts: ## Generate prompts code from YAML files
 	@echo -e "$(CYAN)Generating prompts code...$(NC)"
-	@$(UV) run python scripts/prompts/compile_python_prompts.py src/phoenix/__generated__/classification_evaluator_configs
-	@$(UV) run python scripts/prompts/compile_python_prompts.py packages/phoenix-evals/src/phoenix/evals/__generated__/classification_evaluator_configs
-	@$(UV) run ruff format src/phoenix/__generated__/classification_evaluator_configs packages/phoenix-evals/src/phoenix/evals/__generated__/classification_evaluator_configs
-	@$(UV) run ruff check --fix src/phoenix/__generated__/classification_evaluator_configs packages/phoenix-evals/src/phoenix/evals/__generated__/classification_evaluator_configs
-	@$(UV) run python scripts/prompts/compile_typescript_prompts.py js/packages/phoenix-evals/src/__generated__/default_templates
-	@$(UV) run python -c "import shutil; from pathlib import Path; dest = Path('src/phoenix/server/api/helpers/substitutions'); dest.mkdir(exist_ok=True); shutil.copy('prompts/formatters/server.yaml', dest / 'server.yaml')"
+	@$(UV) run python scripts/prompts/compile_python_prompts.py src/tracer/__generated__/classification_evaluator_configs
+	@$(UV) run python scripts/prompts/compile_python_prompts.py packages/tracer-evals/src/tracer/evals/__generated__/classification_evaluator_configs
+	@$(UV) run ruff format src/tracer/__generated__/classification_evaluator_configs packages/tracer-evals/src/tracer/evals/__generated__/classification_evaluator_configs
+	@$(UV) run ruff check --fix src/tracer/__generated__/classification_evaluator_configs packages/tracer-evals/src/tracer/evals/__generated__/classification_evaluator_configs
+	@$(UV) run python scripts/prompts/compile_typescript_prompts.py js/packages/tracer-evals/src/__generated__/default_templates
+	@$(UV) run python -c "import shutil; from pathlib import Path; dest = Path('src/tracer/server/api/helpers/substitutions'); dest.mkdir(exist_ok=True); shutil.copy('prompts/formatters/server.yaml', dest / 'server.yaml')"
 	@echo -e "$(GREEN)✓ Done$(NC)"
 
 sync-models: ## Sync model cost manifest from remote sources
@@ -453,7 +453,7 @@ endif
 schema-ddl: ## Compile DDL schema from PostgreSQL and SQLite databases (ARGS=/SQLITE_ARGS= pass per-database arguments)
 	@echo -e "$(CYAN)Compiling DDL schema...$(NC)"
 	@$(UV) pip install --strict psycopg[binary] testing.postgresql pglast ty
-	@$(UV) pip install --no-sources --strict --reinstall-package arize-phoenix .
+	@$(UV) pip install --no-sources --strict --reinstall-package tracer .
 	@cd scripts/ddl && $(UV) run ty check *.py && $(UV) run pytest -q -rN test_*.py
 	@cd scripts/ddl && $(UV) run python generate_ddl_postgresql.py $(ARGS)
 ifeq (,$(SKIP_SQLITE))
@@ -470,7 +470,7 @@ endif
 
 check-graphql-permissions: ## Ensure GraphQL mutations and subscriptions have permission classes
 	@echo -e "$(CYAN)Checking GraphQL permissions...$(NC)"
-	@$(UV) run python $(CURDIR)/scripts/ci/ensure_graphql_mutations_have_permission_classes.py src/phoenix/server/api
+	@$(UV) run python $(CURDIR)/scripts/ci/ensure_graphql_mutations_have_permission_classes.py src/tracer/server/api
 	@echo -e "$(GREEN)✓ Done$(NC)"
 
 check-filter-dsl-snippets: ## Ensure UI filter DSL snippets and examples compile under the Python filters
@@ -495,14 +495,14 @@ check-skill-python-examples: ## Ensure Python examples in public skills type-che
 
 check-skill-typescript-examples: ## Ensure TypeScript examples in public skills type-check against the workspace client packages (needs pnpm install in js/)
 	@echo -e "$(CYAN)Building the TypeScript client packages...$(NC)"
-	@cd $(JS_DIR) && $(PNPM) --filter "@arizeai/phoenix-client..." --filter "@arizeai/phoenix-evals..." --filter "@arizeai/phoenix-otel..." run build >/dev/null
+	@cd $(JS_DIR) && $(PNPM) --filter "tracer-client..." --filter "tracer-evals..." --filter "tracer-otel..." run build >/dev/null
 	@echo -e "$(CYAN)Type-checking skill TypeScript examples with tsc...$(NC)"
 	@$(UV) run pytest -q $(CURDIR)/scripts/ci/test_skill_typescript_examples.py
 	@echo -e "$(GREEN)✓ Done$(NC)"
 
 check-skill-px-commands: ## Ensure px commands in public skills match the CLI's commands and flags (needs pnpm install in js/)
 	@echo -e "$(CYAN)Building the px CLI's workspace dependencies...$(NC)"
-	@cd $(JS_DIR) && $(PNPM) --filter "@arizeai/phoenix-cli^..." run build >/dev/null
+	@cd $(JS_DIR) && $(PNPM) --filter "tracer-cli^..." run build >/dev/null
 	@echo -e "$(CYAN)Checking skill px commands against the CLI...$(NC)"
 	@$(UV) run pytest -q $(CURDIR)/scripts/ci/test_skill_px_commands.py
 	@echo -e "$(GREEN)✓ Done$(NC)"
@@ -518,12 +518,12 @@ check-docs-snippets: ## Ensure docs' fenced code blocks match examples/quickstar
 	@python3 $(CURDIR)/scripts/sync_docs_snippets.py --check
 	@echo -e "$(GREEN)✓ Done$(NC)"
 
-gen-otel-models: ## Generate OTel GenAI semconv Pydantic models into src/phoenix/trace/gen_ai/__generated__/models.py
+gen-otel-models: ## Generate OTel GenAI semconv Pydantic models into src/tracer/trace/gen_ai/__generated__/models.py
 	@echo -e "$(CYAN)Generating OTel GenAI semconv Pydantic models...$(NC)"
 	@$(UV) run --script scripts/generate_otel_gen_ai_models.py
-	@$(UV) run ruff format src/phoenix/trace/gen_ai/__generated__/models.py
-	@$(UV) run ruff check --fix src/phoenix/trace/gen_ai/__generated__/models.py
-	@echo -e "$(GREEN)✓ src/phoenix/trace/gen_ai/__generated__/models.py$(NC)"
+	@$(UV) run ruff format src/tracer/trace/gen_ai/__generated__/models.py
+	@$(UV) run ruff check --fix src/tracer/trace/gen_ai/__generated__/models.py
+	@echo -e "$(GREEN)✓ src/tracer/trace/gen_ai/__generated__/models.py$(NC)"
 
 test-jcs: ## Test JSON canonicalization schema implementation
 	@if [ ! -f .jcs-test-data/es6testfile100m.txt ]; then \
@@ -564,18 +564,18 @@ HARBOR_ARGS ?=
 # Both preparation and preflight select tasks from HARBOR_JOB. Build the px archive
 # when the job uses CLI agents. HARBOR_CLI=0 or 1 overrides automatic detection.
 HARBOR_CLI ?= auto
-# The arize-phoenix plugin records tasks, trials, scores, and traces under a dataset
+# The tracer plugin records tasks, trials, scores, and traces under a dataset
 # named after the dataset directory. HARBOR_DATASET overrides the name. Set
 # HARBOR_PLUGIN to an empty value to disable recording.
 HARBOR_DATASET ?= $(shell $(UV) run --script evals/harbor/scripts/check_job_staged.py "$(HARBOR_JOB)" --dataset-name)
-HARBOR_PLUGIN ?= --plugin arize-phoenix --plugin-kwarg dataset="$(HARBOR_DATASET)"
+HARBOR_PLUGIN ?= --plugin tracer --plugin-kwarg dataset="$(HARBOR_DATASET)"
 HARBOR_VERSION ?= 0.21.0
-# The client package provides the arize-phoenix Harbor plugin. harbor-stage builds it from
+# The client package provides the tracer Harbor plugin. harbor-stage builds it from
 # this checkout so a job records with the plugin in the tree. Set HARBOR_CLIENT_VERSION to
 # a released version to use that release instead.
 HARBOR_CLIENT_VERSION ?=
-HARBOR_CLIENT_WHEEL_DIR := dist/phoenix-client
-HARBOR_CLIENT = $(if $(HARBOR_CLIENT_VERSION),arize-phoenix-client==$(HARBOR_CLIENT_VERSION),$(firstword $(wildcard $(CURDIR)/$(HARBOR_CLIENT_WHEEL_DIR)/arize_phoenix_client-*.whl)))
+HARBOR_CLIENT_WHEEL_DIR := dist/tracer-client
+HARBOR_CLIENT = $(if $(HARBOR_CLIENT_VERSION),tracer-client==$(HARBOR_CLIENT_VERSION),$(firstword $(wildcard $(CURDIR)/$(HARBOR_CLIENT_WHEEL_DIR)/tracer_client-*.whl)))
 HARBOR_ATIF_MODEL ?= openai/gpt-5-mini
 HARBOR_ATIF_CLAUDE_MODEL ?= anthropic/claude-sonnet-4-5
 # Pin Python because Harbor requires 3.12 or newer and the repository defaults to 3.11.
@@ -600,7 +600,7 @@ harbor-plugin-e2e: ## Manually run the credentialed Harbor plugin E2E matrix
 		HARBOR_ATIF_MODEL=$(HARBOR_ATIF_MODEL) HARBOR_ATIF_CLAUDE_MODEL=$(HARBOR_ATIF_CLAUDE_MODEL) \
 		uv run python tests/integration/harbor/run_plugin_e2e.py
 
-harbor-run: ## Run a Harbor job file with the Phoenix plugin (HARBOR_JOB=..., HARBOR_ARGS=..., HARBOR_CLIENT_VERSION=...)
+harbor-run: ## Run a Harbor job file with the Tracer plugin (HARBOR_JOB=..., HARBOR_ARGS=..., HARBOR_CLIENT_VERSION=...)
 	$(check-harbor-staged)
 	@echo -e "$(CYAN)Running Harbor job $(HARBOR_JOB)...$(NC)"
 	PYTHONPATH=. $(HARBOR) run -c $(HARBOR_JOB) $(HARBOR_PLUGIN) $(HARBOR_ARGS) --yes

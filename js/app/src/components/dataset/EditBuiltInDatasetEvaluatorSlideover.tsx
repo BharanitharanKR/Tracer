@@ -8,29 +8,29 @@ import {
   Loading,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
-import type { ViewportModalOverlayProps } from "@phoenix/components";
-import type { EditBuiltInDatasetEvaluatorSlideover_datasetEvaluatorQuery } from "@phoenix/components/dataset/__generated__/EditBuiltInDatasetEvaluatorSlideover_datasetEvaluatorQuery.graphql";
-import type { EditBuiltInDatasetEvaluatorSlideover_UpdateDatasetBuiltinEvaluatorMutation } from "@phoenix/components/dataset/__generated__/EditBuiltInDatasetEvaluatorSlideover_UpdateDatasetBuiltinEvaluatorMutation.graphql";
-import { EditBuiltInEvaluatorDialogContent } from "@phoenix/components/evaluators/EditBuiltInEvaluatorDialogContent";
-import { EvaluatorPlaygroundProvider } from "@phoenix/components/evaluators/EvaluatorPlaygroundProvider";
+} from "@tracer/components";
+import type { ViewportModalOverlayProps } from "@tracer/components";
+import type { EditBuiltInDatasetEvaluatorSlideover_datasetEvaluatorQuery } from "@tracer/components/dataset/__generated__/EditBuiltInDatasetEvaluatorSlideover_datasetEvaluatorQuery.graphql";
+import type { EditBuiltInDatasetEvaluatorSlideover_UpdateDatasetBuiltinEvaluatorMutation } from "@tracer/components/dataset/__generated__/EditBuiltInDatasetEvaluatorSlideover_UpdateDatasetBuiltinEvaluatorMutation.graphql";
+import { EditBuiltInEvaluatorDialogContent } from "@tracer/components/evaluators/EditBuiltInEvaluatorDialogContent";
+import { EvaluatorPlaygroundProvider } from "@tracer/components/evaluators/EvaluatorPlaygroundProvider";
 import {
   buildOutputConfigsInput,
   normalizeInputMapping,
-} from "@phoenix/components/evaluators/utils";
-import { useNotifySuccess } from "@phoenix/contexts";
-import { EvaluatorStoreProvider } from "@phoenix/contexts/EvaluatorContext";
+} from "@tracer/components/evaluators/utils";
+import { useNotifySuccess } from "@tracer/contexts";
+import { EvaluatorStoreProvider } from "@tracer/contexts/EvaluatorContext";
 import {
   DEFAULT_CODE_EVALUATOR_STORE_VALUES,
   type EvaluatorStoreInstance,
   type EvaluatorStoreProps,
-} from "@phoenix/store/evaluatorStore";
+} from "@tracer/store/evaluatorStore";
 import type {
   ClassificationEvaluatorAnnotationConfig,
   ContinuousEvaluatorAnnotationConfig,
-} from "@phoenix/types";
-import type { Mutable } from "@phoenix/typeUtils";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/types";
+import type { Mutable } from "@tracer/typeUtils";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 type EditBuiltInDatasetEvaluatorSlideoverProps = {
   datasetEvaluatorId?: string | null;

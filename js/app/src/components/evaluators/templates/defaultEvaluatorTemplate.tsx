@@ -1,5 +1,5 @@
-import type { LLMEvaluatorTemplate } from "@phoenix/components/evaluators/templates/types";
-import type { ClassificationEvaluatorAnnotationConfig } from "@phoenix/types";
+import type { LLMEvaluatorTemplate } from "@tracer/components/evaluators/templates/types";
+import type { ClassificationEvaluatorAnnotationConfig } from "@tracer/types";
 
 const SYSTEM_PROMPT = `
 First, describe the persona of your evaluator (e.g. "You are an expert at evaluating the correctness of a model's response").

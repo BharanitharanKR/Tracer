@@ -4,7 +4,7 @@ import {
   getBashToolCommandDisplayResult,
   getBashToolInput,
   getBashToolSummary,
-} from "@phoenix/agent/tools/bash";
+} from "@tracer/agent/tools/bash";
 
 import { ToolApprovalRequest } from "./ToolApprovalRequest";
 import {

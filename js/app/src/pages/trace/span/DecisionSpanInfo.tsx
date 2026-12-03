@@ -1,6 +1,6 @@
-import { Flex } from "@phoenix/components";
-import { GenerativeProviderIcon } from "@phoenix/components/generative";
-import { isModelProvider } from "@phoenix/utils/generativeUtils";
+import { Flex } from "@tracer/components";
+import { GenerativeProviderIcon } from "@tracer/components/generative";
+import { isModelProvider } from "@tracer/utils/generativeUtils";
 
 import { SpanInput } from "./SpanInput";
 import { SpanOutput } from "./SpanOutput";
@@ -9,7 +9,7 @@ import { getDecisionAttributes } from "./utils";
 
 /**
  * The model name for the decision input card's header, led by the provider
- * icon when the provider is one Phoenix has an icon for.
+ * icon when the provider is one Tracer has an icon for.
  */
 function DecisionModelSubtitle({
   modelName,

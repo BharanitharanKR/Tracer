@@ -1,10 +1,10 @@
 import { useNavigate, useParams } from "react-router";
 
-import { Drawer } from "@phoenix/components";
+import { Drawer } from "@tracer/components";
 import {
   DRAWER_DEFAULT_MIN_SIZE,
   useDefaultDrawerSize,
-} from "@phoenix/components/core/overlay";
+} from "@tracer/components/core/overlay";
 
 import { ExampleDetailsDialog } from "./ExampleDetailsDialog";
 

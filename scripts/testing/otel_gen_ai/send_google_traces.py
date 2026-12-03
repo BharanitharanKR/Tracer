@@ -8,7 +8,7 @@
 #     "vcrpy==8.1.1",
 # ]
 # ///
-"""Send Google GenAI (Gemini) API traces to a local Phoenix at http://localhost:6006/v1/traces.
+"""Send Google GenAI (Gemini) API traces to a local Tracer at http://localhost:6006/v1/traces.
 
 Two auth modes — the same SDK code works for both, only ``Client(...)`` init differs.
 
@@ -39,7 +39,7 @@ Auth headers (``x-goog-api-key``, Vertex's ``Authorization: Bearer ...``) and
 ``key=`` query params are scrubbed. See ``send_anthropic_traces.py`` for cassette
 mode notes; same record-mode and ignore-hosts setup.
 
-Override the endpoint with ``PHOENIX_COLLECTOR_ENDPOINT`` if your Phoenix isn't on :6006.
+Override the endpoint with ``TRACER_COLLECTOR_ENDPOINT`` if your Tracer isn't on :6006.
 Override the model with ``GEMINI_MODEL`` (default ``gemini-2.5-flash``).
 """
 
@@ -80,11 +80,11 @@ from vcr.record_mode import RecordMode
 def _traces_endpoint() -> str:
     """OTLP traces URL for the exporter below.
 
-    ``PHOENIX_COLLECTOR_ENDPOINT`` may be a base URL or already carry the OTLP path;
+    ``TRACER_COLLECTOR_ENDPOINT`` may be a base URL or already carry the OTLP path;
     the exporter POSTs to exactly the URL it is given, so append the path when missing.
     """
     endpoint = (
-        os.environ.get("PHOENIX_COLLECTOR_ENDPOINT") or "http://localhost:6006/v1/traces"
+        os.environ.get("TRACER_COLLECTOR_ENDPOINT") or "http://localhost:6006/v1/traces"
     ).rstrip("/")
     if urlparse(endpoint).path.endswith("/v1/traces"):
         return endpoint
@@ -95,8 +95,8 @@ TRACES_ENDPOINT = _traces_endpoint()
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 CASSETTE_DIR = Path(__file__).resolve().parent / "cassettes"
 
-# Don't record OTLP traffic to Phoenix — only the Gemini API calls.
-_phoenix_host = urlparse(TRACES_ENDPOINT).hostname or "localhost"
+# Don't record OTLP traffic to Tracer — only the Gemini API calls.
+_tracer_host = urlparse(TRACES_ENDPOINT).hostname or "localhost"
 recorder = vcr.VCR(
     cassette_library_dir=str(CASSETTE_DIR),
     record_mode=RecordMode.ALL,
@@ -109,7 +109,7 @@ recorder = vcr.VCR(
     ],
     # Some Google client paths put the API key on the URL as ``?key=...``.
     filter_query_parameters=[("key", "REDACTED")],
-    ignore_hosts=[_phoenix_host],
+    ignore_hosts=[_tracer_host],
 )
 
 
@@ -223,7 +223,7 @@ def main() -> int:
         print(f"trace_id={span.get_span_context().trace_id:032x}", file=sys.stderr)
         ant_req = urllib.request.Request(
             ant_image_url,
-            headers={"User-Agent": "phoenix-otel-test/1.0 (+https://github.com/Arize-ai/phoenix)"},
+            headers={"User-Agent": "tracer-otel-test/1.0 (+https://github.com/Arize-ai/phoenix)"},
         )
         with urllib.request.urlopen(ant_req) as resp:  # noqa: S310
             ant_image_bytes = resp.read()

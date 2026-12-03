@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { SegmentedControl, SegmentedControlItem } from "@phoenix/components";
+import { SegmentedControl, SegmentedControlItem } from "@tracer/components";
 
 export type LLMIOView = {
   /** The stable id of the view, used as the select key */

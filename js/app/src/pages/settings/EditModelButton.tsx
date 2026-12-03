@@ -24,10 +24,10 @@ import {
   Loading,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
-import { useNotifySuccess } from "@phoenix/contexts";
-import type { Mutable } from "@phoenix/typeUtils";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components";
+import { useNotifySuccess } from "@tracer/contexts";
+import type { Mutable } from "@tracer/typeUtils";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { EditModelButtonMutation } from "./__generated__/EditModelButtonMutation.graphql";
 import type { EditModelButtonQuery } from "./__generated__/EditModelButtonQuery.graphql";

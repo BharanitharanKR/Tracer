@@ -2,9 +2,9 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
-import { AgentContext } from "@phoenix/contexts/AgentContext";
-import { createAgentStore, type AgentStore } from "@phoenix/store/agentStore";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
+import { AgentContext } from "@tracer/contexts/AgentContext";
+import { createAgentStore, type AgentStore } from "@tracer/store/agentStore";
 
 import {
   ToolApprovalRequest,
@@ -23,7 +23,7 @@ let residentChat: {
   addToolApprovalResponse: typeof addToolApprovalResponse;
 } | null = null;
 
-vi.mock("@phoenix/contexts/AgentChatRuntimeContext", () => ({
+vi.mock("@tracer/contexts/AgentChatRuntimeContext", () => ({
   useAgentChatRuntime: () => ({
     getChat: () => residentChat,
     getOrCreateChat: vi.fn(),
@@ -36,7 +36,7 @@ function approvalRequestedPart(): ToolInvocationPart {
     type: "tool-bash",
     toolCallId: "tool-call-1",
     state: "approval-requested",
-    input: { command: "phoenix-gql 'mutation { deleteEverything }'" },
+    input: { command: "tracer-gql 'mutation { deleteEverything }'" },
     approval: { id: APPROVAL_ID },
   } as unknown as ToolInvocationPart;
 }
@@ -47,7 +47,7 @@ describe("ToolApprovalRequest", () => {
   let store: AgentStore;
 
   beforeEach(() => {
-    localStorage.removeItem("arize-phoenix-assistant");
+    localStorage.removeItem("tracer-assistant");
     addToolApprovalResponse.mockClear();
     residentChat = { addToolApprovalResponse };
     container = document.createElement("div");

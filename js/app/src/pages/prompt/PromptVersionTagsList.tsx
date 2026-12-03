@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { graphql, useFragment } from "react-relay";
 
-import type { TokenProps } from "@phoenix/components";
-import { Flex, Token } from "@phoenix/components";
-import { getPromptVersionTagColor } from "@phoenix/constants/promptConstants";
+import type { TokenProps } from "@tracer/components";
+import { Flex, Token } from "@tracer/components";
+import { getPromptVersionTagColor } from "@tracer/constants/promptConstants";
 
 import type { PromptVersionTagsList_data$key } from "./__generated__/PromptVersionTagsList_data.graphql";
 

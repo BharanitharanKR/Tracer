@@ -1,18 +1,18 @@
 import pytest
 
-from phoenix.db.types.experiment_config import OpenAIConnectionConfig
-from phoenix.db.types.model_provider import ModelProvider
-from phoenix.server.api.helpers.playground_clients import (
+from tracer.db.types.experiment_config import OpenAIConnectionConfig
+from tracer.db.types.model_provider import ModelProvider
+from tracer.server.api.helpers.playground_clients import (
     OPENAI_CHAT_COMPLETIONS_MODELS,
     OpenAIChatCompletionsClient,
     get_playground_client,
 )
-from phoenix.server.api.input_types.ConnectionConfigInput import (
+from tracer.server.api.input_types.ConnectionConfigInput import (
     ConnectionConfigInput,
     to_connection_config,
 )
-from phoenix.server.api.input_types.ModelClientOptionsInput import OpenAIApiType
-from phoenix.server.types import DbSessionFactory
+from tracer.server.api.input_types.ModelClientOptionsInput import OpenAIApiType
+from tracer.server.types import DbSessionFactory
 
 # A model that is not on OPENAI_CHAT_COMPLETIONS_MODELS, so its unconfigured default
 # is the Responses API.

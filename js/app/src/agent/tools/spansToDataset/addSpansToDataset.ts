@@ -1,11 +1,11 @@
 import { graphql } from "react-relay";
 
-import { emitAgentDataChange } from "@phoenix/agent/shared/agentDataChanges";
+import { emitAgentDataChange } from "@tracer/agent/shared/agentDataChanges";
 import {
   runDatasetMutation,
   type DatasetWriteApplyResult,
-} from "@phoenix/agent/shared/pendingDatasetWrite";
-import { commitListDatasets } from "@phoenix/agent/tools/listDatasets";
+} from "@tracer/agent/shared/pendingDatasetWrite";
+import { commitListDatasets } from "@tracer/agent/tools/listDatasets";
 
 import type { addSpansToDatasetToolMutation } from "./__generated__/addSpansToDatasetToolMutation.graphql";
 

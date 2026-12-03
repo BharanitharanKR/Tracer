@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 import { useMemo } from "react";
 
-import { useTheme } from "@phoenix/contexts";
-import { useWordColor } from "@phoenix/hooks/useWordColor";
+import { useTheme } from "@tracer/contexts";
+import { useWordColor } from "@tracer/hooks/useWordColor";
 
 export function UserPicture({
   name = "system",

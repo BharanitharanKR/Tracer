@@ -4,7 +4,7 @@ A customer service agent built with LangGraph, instrumented with OpenInference, 
 
 ## What This Does
 
-Runs the same retail customer service agent through the same tau-bench tasks as the OpenAI Agents SDK version. The agent authenticates users, looks up orders, and executes mutations (cancellations, returns, exchanges, modifications) using 16 tools — all traced to Phoenix.
+Runs the same retail customer service agent through the same tau-bench tasks as the OpenAI Agents SDK version. The agent authenticates users, looks up orders, and executes mutations (cancellations, returns, exchanges, modifications) using 16 tools — all traced to Tracer.
 
 ## Architecture
 
@@ -21,7 +21,7 @@ Simulated User (not traced)          Agent Framework (traced)
                                            | OTel/OTLP
                                            v
                                   +------------------+
-                                  | Phoenix (local)  |
+                                  | Tracer (local)  |
                                   | localhost:6006   |
                                   +------------------+
 ```
@@ -59,8 +59,8 @@ python -m tau_bench_langgraph
 # Run specific tasks
 python -m tau_bench_langgraph --tasks dev:0 dev:12
 
-# Run without Phoenix
-python -m tau_bench_langgraph --no-phoenix
+# Run without Tracer
+python -m tau_bench_langgraph --no-tracer
 ```
 
 ## File Structure
@@ -71,6 +71,6 @@ python -m tau_bench_langgraph --no-phoenix
 | `tools.py` | 16 retail tools as LangChain `@tool` functions wrapping tau-bench `Tool.invoke()` |
 | `db.py` | In-memory DB loader; deep-copies tau-bench JSON data per task |
 | `user_sim.py` | Simulated user wrapper (same as OpenAI Agents SDK version) |
-| `phoenix_setup.py` | OpenInference `LangChainInstrumentor` + Phoenix OTLP setup |
+| `tracer_setup.py` | OpenInference `LangChainInstrumentor` + Tracer OTLP setup |
 | `tasks.py` / `tasks_scaled.py` | Task selection from tau-bench dev/train splits |
 | `run.py` | CLI entry point |

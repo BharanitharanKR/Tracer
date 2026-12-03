@@ -2,8 +2,8 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { installTestMatchMedia } from "@phoenix/__tests__/installTestMatchMedia";
-import { ThemeProvider } from "@phoenix/contexts/ThemeContext";
+import { installTestMatchMedia } from "@tracer/__tests__/installTestMatchMedia";
+import { ThemeProvider } from "@tracer/contexts/ThemeContext";
 
 import {
   makeModelNameFilterCondition,

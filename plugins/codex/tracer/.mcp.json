@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tracer": {
+      "command": "./scripts/tracer-mcp",
+      "env_vars": ["TRACER_ENDPOINT", "TRACER_API_KEY"]
+    }
+  }
+}

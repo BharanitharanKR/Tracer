@@ -1,5 +1,5 @@
 services:
-  phoenix:
+  tracer:
     depends_on:
       toxiproxy-init:
         condition: service_completed_successfully
@@ -8,7 +8,7 @@ services:
       smtp-dev:
         condition: service_started
     environment:
-      - PHOENIX_SQL_DATABASE_URL=postgresql://postgres:postgres@toxiproxy:5433/postgres
+      - TRACER_SQL_DATABASE_URL=postgresql://postgres:postgres@toxiproxy:5433/postgres
     labels:
       - "network.simulation=true"
 

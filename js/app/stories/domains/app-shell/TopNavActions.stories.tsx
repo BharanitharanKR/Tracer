@@ -1,12 +1,12 @@
 import { css } from "@emotion/react";
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 
-import { Button, Flex, Text } from "@phoenix/components";
+import { Button, Flex, Text } from "@tracer/components";
 import {
   TopNavActions,
   TopNavActionsProvider,
   TopNavActionsSlot,
-} from "@phoenix/components/nav";
+} from "@tracer/components/nav";
 
 const navPreviewCSS = css`
   display: flex;

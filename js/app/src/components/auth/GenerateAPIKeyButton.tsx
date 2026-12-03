@@ -1,7 +1,7 @@
 import invariant from "tiny-invariant";
 
-import { Button } from "@phoenix/components";
-import { useViewer } from "@phoenix/contexts";
+import { Button } from "@tracer/components";
+import { useViewer } from "@tracer/contexts";
 
 import { GeneratePersonalAPIKeyButton } from "./GeneratePersonalAPIKeyButton";
 import { GenerateSystemAPIKeyButton } from "./GenerateSystemAPIKeyButton";

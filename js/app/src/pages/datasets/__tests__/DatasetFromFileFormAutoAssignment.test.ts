@@ -2,7 +2,7 @@ import { computeAutoAssignment } from "../DatasetFromFileForm";
 
 const nodeId = (n: number) => btoa(`DatasetExample:${n}`);
 
-// The header of a Phoenix CSV export (`GET /v1/datasets/{id}/csv`): `id` is
+// The header of a Tracer CSV export (`GET /v1/datasets/{id}/csv`): `id` is
 // the external ID, or the DatasetExample GlobalID when the example has none.
 const CSV_COLUMNS = [
   "id",
@@ -22,7 +22,7 @@ function csvRows(ids: string[]): string[][] {
   ]);
 }
 
-// The keys of a Phoenix JSONL export (`GET /v1/datasets/{id}/jsonl`).
+// The keys of a Tracer JSONL export (`GET /v1/datasets/{id}/jsonl`).
 const JSONL_COLUMNS = [
   "id",
   "node_id",

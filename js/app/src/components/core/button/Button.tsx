@@ -4,8 +4,8 @@ import { useCallback } from "react";
 import type { ButtonRenderProps } from "react-aria-components";
 import { Button as AriaButton } from "react-aria-components";
 
-import { useSize } from "@phoenix/components/core/contexts/SizeContext";
-import { classNames } from "@phoenix/utils/classNames";
+import { useSize } from "@tracer/components/core/contexts/SizeContext";
+import { classNames } from "@tracer/utils/classNames";
 
 import { buttonCSS } from "./styles";
 import type { ButtonProps } from "./types";

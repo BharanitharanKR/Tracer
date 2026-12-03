@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import type { Meta, StoryFn } from "@storybook/react";
 
-import { TableSkeleton } from "@phoenix/components/table";
+import { TableSkeleton } from "@tracer/components/table";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

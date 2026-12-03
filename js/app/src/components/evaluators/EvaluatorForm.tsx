@@ -4,27 +4,27 @@ import { FormProvider, useForm } from "react-hook-form";
 import { Group, Panel, Separator } from "react-resizable-panels";
 import { useShallow } from "zustand/react/shallow";
 
-import { Flex, View } from "@phoenix/components";
-import { CodeEvaluatorForm } from "@phoenix/components/evaluators/CodeEvaluatorForm";
-import { EvaluatorDescriptionInput } from "@phoenix/components/evaluators/EvaluatorDescriptionInput";
-import { EvaluatorExampleDataset } from "@phoenix/components/evaluators/EvaluatorExampleDataset";
-import { EvaluatorInputPreview } from "@phoenix/components/evaluators/EvaluatorInputPreview";
-import { EvaluatorNameInput } from "@phoenix/components/evaluators/EvaluatorNameInput";
-import { EvaluatorOutputPreview } from "@phoenix/components/evaluators/EvaluatorOutputPreview";
-import { EvaluatorPlaygroundProvider } from "@phoenix/components/evaluators/EvaluatorPlaygroundProvider";
-import { LLMEvaluatorForm } from "@phoenix/components/evaluators/LLMEvaluatorForm";
-import { compactResizeHandleCSS } from "@phoenix/components/resize";
-import { useEvaluatorStore } from "@phoenix/contexts/EvaluatorContext";
-import type { fetchPlaygroundPrompt_promptVersionToInstance_promptVersion$key } from "@phoenix/pages/playground/__generated__/fetchPlaygroundPrompt_promptVersionToInstance_promptVersion.graphql";
+import { Flex, View } from "@tracer/components";
+import { CodeEvaluatorForm } from "@tracer/components/evaluators/CodeEvaluatorForm";
+import { EvaluatorDescriptionInput } from "@tracer/components/evaluators/EvaluatorDescriptionInput";
+import { EvaluatorExampleDataset } from "@tracer/components/evaluators/EvaluatorExampleDataset";
+import { EvaluatorInputPreview } from "@tracer/components/evaluators/EvaluatorInputPreview";
+import { EvaluatorNameInput } from "@tracer/components/evaluators/EvaluatorNameInput";
+import { EvaluatorOutputPreview } from "@tracer/components/evaluators/EvaluatorOutputPreview";
+import { EvaluatorPlaygroundProvider } from "@tracer/components/evaluators/EvaluatorPlaygroundProvider";
+import { LLMEvaluatorForm } from "@tracer/components/evaluators/LLMEvaluatorForm";
+import { compactResizeHandleCSS } from "@tracer/components/resize";
+import { useEvaluatorStore } from "@tracer/contexts/EvaluatorContext";
+import type { fetchPlaygroundPrompt_promptVersionToInstance_promptVersion$key } from "@tracer/pages/playground/__generated__/fetchPlaygroundPrompt_promptVersionToInstance_promptVersion.graphql";
 import {
   DEFAULT_STORE_VALUES,
   type EvaluatorStore,
-} from "@phoenix/store/evaluatorStore";
+} from "@tracer/store/evaluatorStore";
 import type {
   ClassificationEvaluatorAnnotationConfig,
   EvaluatorInputMapping as EvaluatorInputMappingType,
   EvaluatorKind,
-} from "@phoenix/types";
+} from "@tracer/types";
 
 export type EvaluatorFormValues = {
   evaluator: {

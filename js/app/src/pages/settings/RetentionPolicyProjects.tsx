@@ -13,23 +13,23 @@ import {
   Popover,
   useFilter,
   View,
-} from "@phoenix/components";
-import { Counter } from "@phoenix/components/core/counter";
+} from "@tracer/components";
+import { Counter } from "@tracer/components/core/counter";
 import {
   CompactEmptyState,
   EmptyState,
   EmptyStateGraphic,
-} from "@phoenix/components/core/empty";
-import { DebouncedSearch } from "@phoenix/components/core/field";
-import type { ProjectSelectionMenuProject } from "@phoenix/components/project";
+} from "@tracer/components/core/empty";
+import { DebouncedSearch } from "@tracer/components/core/field";
+import type { ProjectSelectionMenuProject } from "@tracer/components/project";
 import {
   ProjectSelectionMenu,
   ProjectToken,
   sortProjectsByName,
   useAllProjects,
-} from "@phoenix/components/project";
-import { useNotifyError } from "@phoenix/contexts/NotificationContext";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components/project";
+import { useNotifyError } from "@tracer/contexts/NotificationContext";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { RetentionPolicyProjectsPatchMutation } from "./__generated__/RetentionPolicyProjectsPatchMutation.graphql";
 

@@ -1,17 +1,17 @@
 {
   "entryPoints": [
-    "packages/phoenix-client",
-    "packages/phoenix-evals",
-    "packages/phoenix-otel",
+    "packages/tracer-client",
+    "packages/tracer-evals",
+    "packages/tracer-otel",
   ],
   "entryPointStrategy": "packages",
-  "name": "Arize Phoenix TS",
+  "name": "Tracer TS",
   "exclude": [
-    "packages/phoenix-cli",
-    "packages/phoenix-client/examples/**",
-    "packages/phoenix-evals/examples/**",
-    "packages/phoenix-evals/benchmarks/**",
-    "packages/phoenix-otel/examples/**",
+    "packages/tracer-cli",
+    "packages/tracer-client/examples/**",
+    "packages/tracer-evals/examples/**",
+    "packages/tracer-evals/benchmarks/**",
+    "packages/tracer-otel/examples/**",
   ],
   "packageOptions": {
     "entryPoints": ["src/**/*.ts"],

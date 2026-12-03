@@ -2,7 +2,7 @@ import fs from "fs/promises";
 import type { Page } from "@playwright/test";
 import { expect, test as setup } from "@playwright/test";
 
-// The app-frame project runs against its own Phoenix server (fresh database,
+// The app-frame project runs against its own Tracer server (fresh database,
 // different signing secret), so its setup persists to a separate directory —
 // storage states are only valid against the server that issued them.
 const AUTH_DIR = "playwright/.auth";

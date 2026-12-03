@@ -2,8 +2,8 @@ import type { Completion } from "@codemirror/autocomplete";
 import { useCallback, useDeferredValue, useMemo, useState } from "react";
 import { fetchQuery, graphql } from "relay-runtime";
 
-import type { AgentContext } from "@phoenix/agent/context/agentContextTypes";
-import { useAdvertiseAgentContext } from "@phoenix/agent/context/useAdvertiseAgentContext";
+import type { AgentContext } from "@tracer/agent/context/agentContextTypes";
+import { useAdvertiseAgentContext } from "@tracer/agent/context/useAdvertiseAgentContext";
 import {
   AIQueryDSLFilterField,
   createAnnotationMemberCompletions,
@@ -11,9 +11,9 @@ import {
   type DSLFilterValidationFailureReason,
   type DSLFilterValidConditionArgs,
   useDSLFilterConditionHistory,
-} from "@phoenix/components/filter";
-import { useTracingContext } from "@phoenix/contexts/TracingContext";
-import environment from "@phoenix/RelayEnvironment";
+} from "@tracer/components/filter";
+import { useTracingContext } from "@tracer/contexts/TracingContext";
+import environment from "@tracer/RelayEnvironment";
 
 import type { SpanFilterConditionFieldCompletionsQuery } from "./__generated__/SpanFilterConditionFieldCompletionsQuery.graphql";
 import { getNonNoteAnnotationNames } from "./spanAnnotationUtils";

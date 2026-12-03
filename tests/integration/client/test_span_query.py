@@ -1,7 +1,7 @@
 from typing import Any, Dict
 
 import pytest
-from phoenix.client.types.spans import (
+from tracer.client.types.spans import (
     Concatenation,
     Explosion,
     Projection,
@@ -9,7 +9,7 @@ from phoenix.client.types.spans import (
     SpanQuery,
 )
 
-from phoenix.trace.dsl import SpanQuery as PhoenixSpanQuery
+from tracer.trace.dsl import SpanQuery as TracerSpanQuery
 
 
 def assert_dict_equivalence(dict1: Dict[str, Any], dict2: Dict[str, Any]) -> None:
@@ -22,50 +22,50 @@ def assert_dict_equivalence(dict1: Dict[str, Any], dict2: Dict[str, Any]) -> Non
 
 
 def test_basic_query_equivalence() -> None:
-    phoenix_query = PhoenixSpanQuery().select("span_id", "trace_id")
+    tracer_query = TracerSpanQuery().select("span_id", "trace_id")
     client_query = SpanQuery().select("span_id", "trace_id")
 
-    assert_dict_equivalence(phoenix_query.to_dict(), client_query.to_dict())
+    assert_dict_equivalence(tracer_query.to_dict(), client_query.to_dict())
 
 
 def test_filter_query_equivalence() -> None:
-    phoenix_query = PhoenixSpanQuery().where("span_id == '123'")
+    tracer_query = TracerSpanQuery().where("span_id == '123'")
     client_query = SpanQuery().where("span_id == '123'")
 
-    assert_dict_equivalence(phoenix_query.to_dict(), client_query.to_dict())
+    assert_dict_equivalence(tracer_query.to_dict(), client_query.to_dict())
 
 
 def test_explode_query_equivalence() -> None:
-    phoenix_query = PhoenixSpanQuery().explode("attributes")
+    tracer_query = TracerSpanQuery().explode("attributes")
     client_query = SpanQuery().explode("attributes")
 
-    assert_dict_equivalence(phoenix_query.to_dict(), client_query.to_dict())
+    assert_dict_equivalence(tracer_query.to_dict(), client_query.to_dict())
 
 
 def test_concat_query_equivalence() -> None:
-    phoenix_query = PhoenixSpanQuery().concat("messages")
+    tracer_query = TracerSpanQuery().concat("messages")
     client_query = SpanQuery().concat("messages")
 
-    assert_dict_equivalence(phoenix_query.to_dict(), client_query.to_dict())
+    assert_dict_equivalence(tracer_query.to_dict(), client_query.to_dict())
 
 
 def test_rename_query_equivalence() -> None:
-    phoenix_query = PhoenixSpanQuery().rename(old_name="new_name")
+    tracer_query = TracerSpanQuery().rename(old_name="new_name")
     client_query = SpanQuery().rename(old_name="new_name")
 
-    assert_dict_equivalence(phoenix_query.to_dict(), client_query.to_dict())
+    assert_dict_equivalence(tracer_query.to_dict(), client_query.to_dict())
 
 
 def test_index_query_equivalence() -> None:
-    phoenix_query = PhoenixSpanQuery().with_index("span_id")
+    tracer_query = TracerSpanQuery().with_index("span_id")
     client_query = SpanQuery().with_index("span_id")
 
-    assert_dict_equivalence(phoenix_query.to_dict(), client_query.to_dict())
+    assert_dict_equivalence(tracer_query.to_dict(), client_query.to_dict())
 
 
 def test_complex_query_equivalence() -> None:
-    phoenix_query = (
-        PhoenixSpanQuery()
+    tracer_query = (
+        TracerSpanQuery()
         .select("span_id", "trace_id")
         .where("span_id == '123'")
         .explode("attributes")
@@ -83,7 +83,7 @@ def test_complex_query_equivalence() -> None:
         .with_index("span_id")
     )
 
-    assert_dict_equivalence(phoenix_query.to_dict(), client_query.to_dict())
+    assert_dict_equivalence(tracer_query.to_dict(), client_query.to_dict())
 
 
 def test_backward_compatibility() -> None:
@@ -125,19 +125,19 @@ def test_chaining_order_equivalence() -> None:
 
 def test_default_index_behavior() -> None:
     query = SpanQuery().select("span_id")
-    phoenix_query = PhoenixSpanQuery().select("span_id")
-    assert_dict_equivalence(query.to_dict(), phoenix_query.to_dict())
+    tracer_query = TracerSpanQuery().select("span_id")
+    assert_dict_equivalence(query.to_dict(), tracer_query.to_dict())
 
 
 def test_explosion_kwargs_equivalence() -> None:
-    phoenix_query = PhoenixSpanQuery().explode("attributes", arg1="span_id", arg2="some_field")
+    tracer_query = TracerSpanQuery().explode("attributes", arg1="span_id", arg2="some_field")
     client_query = SpanQuery().explode("attributes", arg1="span_id", arg2="some_field")
 
-    assert_dict_equivalence(phoenix_query.to_dict(), client_query.to_dict())
+    assert_dict_equivalence(tracer_query.to_dict(), client_query.to_dict())
 
 
 def test_concatenation_kwargs_equivalence() -> None:
-    phoenix_query = PhoenixSpanQuery().concat("messages", arg1="span_id", arg2="some_field")
+    tracer_query = TracerSpanQuery().concat("messages", arg1="span_id", arg2="some_field")
     client_query = SpanQuery().concat("messages", arg1="span_id", arg2="some_field")
 
-    assert_dict_equivalence(phoenix_query.to_dict(), client_query.to_dict())
+    assert_dict_equivalence(tracer_query.to_dict(), client_query.to_dict())

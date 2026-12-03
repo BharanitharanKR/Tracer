@@ -6,23 +6,23 @@ from pydantic import BaseModel, ConfigDict, SecretStr
 from sqlalchemy import func, select
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.server.api.mutations.sandbox_config_mutations import (
+from tracer.db import models
+from tracer.server.api.mutations.sandbox_config_mutations import (
     DEFAULT_SANDBOX_TIMEOUT_SECONDS,
 )
-from phoenix.server.sandbox import (
+from tracer.server.sandbox import (
     _SANDBOX_ADAPTERS,
     SANDBOX_ADAPTER_METADATA,
     AdapterMetadata,
 )
-from phoenix.server.sandbox.sync import default_sandbox_config_name
-from phoenix.server.sandbox.types import (
+from tracer.server.sandbox.sync import default_sandbox_config_name
+from tracer.server.sandbox.types import (
     NoDeployment,
     SandboxAdapter,
     SandboxBackend,
     SandboxRuntimeContext,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 _TEST_AUTH_KIND: models.SandboxBackendType = "WASM"
@@ -181,20 +181,20 @@ async def test_sandbox_backends_and_providers_can_be_loaded_together(
     backends = {b["backendType"]: b for b in response.data["sandboxBackends"]}
 
     assert backends["WASM"]["dependencyHints"] == [
-        "Install Phoenix with the `wasm` extra so `wasmtime` is available.",
-        "Set `PHOENIX_WASM_BINARY_PATH` to a local copy of the CPython WASM binary, "
-        "or let Phoenix download it at startup.",
+        "Install Tracer with the `wasm` extra so `wasmtime` is available.",
+        "Set `TRACER_WASM_BINARY_PATH` to a local copy of the CPython WASM binary, "
+        "or let Tracer download it at startup.",
     ]
     assert backends["E2B"]["dependencyHints"] == [
-        "Install Phoenix with the `e2b` extra.",
+        "Install Tracer with the `e2b` extra.",
         "Provide `E2B_API_KEY`.",
     ]
     assert backends["DAYTONA"]["dependencyHints"] == [
-        "Install Phoenix with the `daytona` extra.",
+        "Install Tracer with the `daytona` extra.",
         "Provide `DAYTONA_API_KEY`.",
     ]
     assert backends["VERCEL"]["dependencyHints"] == [
-        "Install Phoenix with the `vercel` extra.",
+        "Install Tracer with the `vercel` extra.",
         (
             "Set all of `VERCEL_TOKEN`, `VERCEL_PROJECT_ID`, and `VERCEL_TEAM_ID`. "
             "See https://vercel.com/docs/vercel-sandbox/concepts/authentication"
@@ -204,7 +204,7 @@ async def test_sandbox_backends_and_providers_can_be_loaded_together(
         "Install the Deno runtime and ensure the `deno` binary is available on PATH.",
     ]
     assert backends["MODAL"]["dependencyHints"] == [
-        "Install Phoenix with the `modal` extra.",
+        "Install Tracer with the `modal` extra.",
         "Provide `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET` environment variables.",
     ]
     assert backends["DOCKER"]["dependencyHints"] == [

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { createContext, useContext } from "react";
 
-import type { ComponentSize } from "@phoenix/components/core/types";
+import type { ComponentSize } from "@tracer/components/core/types";
 
 interface SizeContextType {
   size: ComponentSize;

@@ -4,7 +4,7 @@ import {
   ALLOWED_IDENTIFIER_CHARACTERS_PATTERN,
   IDENTIFIER_ERROR_MESSAGES,
   LEADING_AND_TRAILING_ALPHANUMERIC_CHARACTERS_PATTERN,
-} from "@phoenix/constants";
+} from "@tracer/constants";
 
 import { removeDiacritics } from "./textTransformUtils";
 

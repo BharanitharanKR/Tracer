@@ -94,7 +94,7 @@ def read_factory_login() -> str:
     if not factory_login:
         raise SystemExit(
             "Set the FACTORY_GITHUB_LOGIN repository variable to the factory app's bot login, "
-            "such as arize-phoenix-factory[bot]."
+            "such as tracer-factory[bot]."
         )
     return normalize_login(factory_login)
 

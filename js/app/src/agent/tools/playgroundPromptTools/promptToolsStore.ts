@@ -1,11 +1,11 @@
-import { getInstanceLabel } from "@phoenix/agent/tools/playgroundPrompt";
+import { getInstanceLabel } from "@tracer/agent/tools/playgroundPrompt";
 import {
   type CanonicalToolChoice,
   type CanonicalToolDefinition,
   generateToolId,
   type PlaygroundStore,
   type Tool,
-} from "@phoenix/store/playground";
+} from "@tracer/store/playground";
 
 import type {
   PromptToolsActionResult,

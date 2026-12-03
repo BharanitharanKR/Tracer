@@ -1,6 +1,6 @@
 {
-  "name": "arize-phoenix",
-  "description": "Arize Phoenix plugins for Claude Code",
+  "name": "tracer",
+  "description": "Tracer plugins for Claude Code",
   "owner": {
     "name": "Arize AI",
     "email": "oss@arize.com",
@@ -8,9 +8,9 @@
   },
   "plugins": [
     {
-      "name": "arize-phoenix",
-      "source": "./plugins/claude/arize-phoenix",
-      "description": "Connect to your Phoenix instance to debug, evaluate, and improve LLM applications.",
+      "name": "tracer",
+      "source": "./plugins/claude/tracer",
+      "description": "Connect to your Tracer instance to debug, evaluate, and improve LLM applications.",
       "category": "developer-tools"
     }
   ]

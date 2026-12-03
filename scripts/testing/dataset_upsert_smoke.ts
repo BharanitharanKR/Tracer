@@ -15,23 +15,23 @@
  *                       change (no new revision row)
  *
  * Run:
- *   pnpm --dir js --filter @arizeai/phoenix-client exec tsx ../../../scripts/testing/dataset_upsert_smoke.ts
+ *   pnpm --dir js --filter tracer-client exec tsx ../../../scripts/testing/dataset_upsert_smoke.ts
  *
- * Set PHOENIX_ENDPOINT (for example http://localhost:6148) and/or
- * PHOENIX_API_KEY if your server is not on the default http://localhost:6006
+ * Set TRACER_ENDPOINT (for example http://localhost:6148) and/or
+ * TRACER_API_KEY if your server is not on the default http://localhost:6006
  * with no auth.
  */
 
-import { createClient } from "../../js/packages/phoenix-client/src/client";
+import { createClient } from "../../js/packages/tracer-client/src/client";
 import {
   createDataset,
   getDataset,
-} from "../../js/packages/phoenix-client/src/datasets";
-import { runExperiment } from "../../js/packages/phoenix-client/src/experiments";
+} from "../../js/packages/tracer-client/src/datasets";
+import { runExperiment } from "../../js/packages/tracer-client/src/experiments";
 import type {
   Dataset,
   Example,
-} from "../../js/packages/phoenix-client/src/types/datasets";
+} from "../../js/packages/tracer-client/src/types/datasets";
 
 type SmokeExample = Example & { id: string };
 

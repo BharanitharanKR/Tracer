@@ -1,5 +1,5 @@
 dataset_name: route_info_tool_selection
-description: PXI server-side eval suite for choosing get_route_info before generating Phoenix UI links.
+description: PXI server-side eval suite for choosing get_route_info before generating Tracer UI links.
 evaluators:
   - correct_tools_called
   - in_app_links_valid
@@ -40,7 +40,7 @@ examples:
     input:
       messages:
         - role: user
-          content: Send me the Phoenix link for changing my time zone settings.
+          content: Send me the Tracer link for changing my time zone settings.
     expected:
       tools:
         required: [get_route_info]
@@ -60,7 +60,7 @@ examples:
     input:
       messages:
         - role: user
-          content: Where can I configure my OpenAI provider credentials in Phoenix?
+          content: Where can I configure my OpenAI provider credentials in Tracer?
     expected:
       tools:
         required: [get_route_info]
@@ -75,7 +75,7 @@ examples:
     input:
       messages:
         - role: user
-          content: Link me to where Phoenix lets me configure custom model pricing.
+          content: Link me to where Tracer lets me configure custom model pricing.
     expected:
       tools:
         required: [get_route_info]

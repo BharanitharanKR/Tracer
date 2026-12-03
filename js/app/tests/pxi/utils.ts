@@ -3,7 +3,7 @@ import type { APIResponse } from "@playwright/test";
 export async function expectOK(response: APIResponse) {
   if (!response.ok()) {
     throw new Error(
-      `Phoenix API request failed: ${response.status()} ${await response.text()}`
+      `Tracer API request failed: ${response.status()} ${await response.text()}`
     );
   }
   return response.json() as Promise<{ data: unknown }>;

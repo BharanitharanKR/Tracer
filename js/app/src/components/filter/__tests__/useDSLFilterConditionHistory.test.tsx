@@ -6,7 +6,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
 
 import {
   DSL_FILTER_HISTORY_DWELL_MS,

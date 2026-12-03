@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { JSONEditor } from "@phoenix/components/code";
-import { LazyEditorWrapper } from "@phoenix/components/code/LazyEditorWrapper";
+import { JSONEditor } from "@tracer/components/code";
+import { LazyEditorWrapper } from "@tracer/components/code/LazyEditorWrapper";
 import {
   usePlaygroundContext,
   usePlaygroundStore,
-} from "@phoenix/contexts/PlaygroundContext";
-import type { BaseToolEditorProps } from "@phoenix/pages/playground/PlaygroundTool";
-import { getToolDefinitionDisplay } from "@phoenix/pages/playground/playgroundUtils";
-import { isJSONString, safelyParseJSON } from "@phoenix/utils/jsonUtils";
+} from "@tracer/contexts/PlaygroundContext";
+import type { BaseToolEditorProps } from "@tracer/pages/playground/PlaygroundTool";
+import { getToolDefinitionDisplay } from "@tracer/pages/playground/playgroundUtils";
+import { isJSONString, safelyParseJSON } from "@tracer/utils/jsonUtils";
 
 /**
  * The minimum height for the editor before it is initialized.

@@ -3,9 +3,9 @@ from typing import Any
 
 from strawberry.relay.types import GlobalID
 
-from phoenix.db import models
-from phoenix.server.redaction import Redactor
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.redaction import Redactor
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 

@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from "react";
 
-import { toastPositionerCSS } from "@phoenix/components/core/toast/styles";
+import { toastPositionerCSS } from "@tracer/components/core/toast/styles";
 
 /**
  * Wraps a single toast and owns its position within the stack.

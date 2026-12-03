@@ -2,7 +2,7 @@
     <a target="_blank" href="https://phoenix.arize.com" style="background:none">
         <picture>
             <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arize-ai/phoenix/main/assets/brand/arize-phoenix-banner-dark.svg">
-            <img alt="phoenix banner" src="https://raw.githubusercontent.com/Arize-ai/phoenix/main/assets/brand/arize-phoenix-banner-light.svg" width="100%">
+            <img alt="tracer banner" src="https://raw.githubusercontent.com/Arize-ai/phoenix/main/assets/brand/arize-phoenix-banner-light.svg" width="100%">
         </picture>
     </a>
     <br/>
@@ -40,13 +40,13 @@
     <a target="_blank" href="https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server">
         <img src="https://badge.mcpx.dev?status=on" title="MCP Enabled"/>
     </a>
-    <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=phoenix&config=eyJ1cmwiOiJodHRwOi8vbG9jYWxob3N0OjYwMDYvbWNwIn0%3D"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Arize Phoenix MCP server to Cursor" height=20 /></a>
+    <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=tracer&config=eyJ1cmwiOiJodHRwOi8vbG9jYWxob3N0OjYwMDYvbWNwIn0%3D"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Tracer MCP server to Cursor" height=20 /></a>
     <img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=8e8e8b34-7900-43fa-a38f-1f070bd48c64&page=README.hu.md" />
 </p>
 
 <p align="center">
     <a target="_blank" href="https://github.com/Arize-ai/phoenix/stargazers">
-        <img alt="Star Arize Phoenix on GitHub" src="https://img.shields.io/github/stars/Arize-ai/phoenix?style=social&label=Star%20on%20GitHub" />
+        <img alt="Star Tracer on GitHub" src="https://img.shields.io/github/stars/Arize-ai/phoenix?style=social&label=Star%20on%20GitHub" />
     </a>
 </p>
 
@@ -64,16 +64,16 @@ Az Arize Phoenix az Arize nyílt forráskódú AI-megfigyelhetőségi platformja
 - [**_Kísérletek_**](https://arize.com/docs/phoenix/datasets-and-experiments/overview-datasets#experiments) - Kövesse nyomon és értékelje ki a promptok, LLM-ek és a visszakeresés változásait.
 - [**_Playground_**](https://arize.com/docs/phoenix/prompt-engineering/overview-prompts)- Optimalizálja a promptokat, hasonlítsa össze a modelleket, állítsa be a paramétereket, és játssza újra a rögzített LLM-hívásokat.
 - [**_Promptkezelés_**](https://arize.com/docs/phoenix/prompt-engineering/overview-prompts/prompt-management)- Kezelje és tesztelje szisztematikusan a promptok változásait verziókezeléssel, címkézéssel és kísérletezéssel.
-- [**_PXI (Phoenix Intelligence)_**](https://arize.com/docs/phoenix/pxi) - A Phoenixbe épített AI-mérnöki ágens trace-ek hibakereséséhez, promptok iteratív fejlesztéséhez és a termékben való navigáláshoz.
-- [**_Távoli MCP-szerver_**](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server) - Csatlakoztassa a Claude Code-ot, a Cursort és más MCP-klienseket közvetlenül Phoenix-példánya `/mcp` végpontjához, hogy trace-eket, adatkészleteket, kísérleteket és egyebeket kérdezzen le.
+- [**_PXI (Tracer Intelligence)_**](https://arize.com/docs/phoenix/pxi) - A Tracerbe épített AI-mérnöki ágens trace-ek hibakereséséhez, promptok iteratív fejlesztéséhez és a termékben való navigáláshoz.
+- [**_Távoli MCP-szerver_**](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server) - Csatlakoztassa a Claude Code-ot, a Cursort és más MCP-klienseket közvetlenül Tracer-példánya `/mcp` végpontjához, hogy trace-eket, adatkészleteket, kísérleteket és egyebeket kérdezzen le.
 
 <p align="center">
     <video src="https://storage.googleapis.com/arize-phoenix-assets/assets/videos/tracing_realtime.mp4" controls muted loop playsinline width="800"></video>
 </p>
 
-A Phoenix gyártó- és nyelvfüggetlen, és beépített támogatást nyújt a népszerű keretrendszerekhez ([OpenAI Agents SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai-agents-sdk), [Claude Agent SDK](https://arize.com/docs/phoenix/integrations/python/claude-agent-sdk), [LangGraph](https://arize.com/docs/phoenix/tracing/integrations-tracing/langchain), [Vercel AI SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/vercel-ai-sdk), [Mastra](https://arize.com/docs/phoenix/integrations/typescript/mastra), [CrewAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/crewai), [LlamaIndex](https://arize.com/docs/phoenix/tracing/integrations-tracing/llamaindex), [DSPy](https://arize.com/docs/phoenix/tracing/integrations-tracing/dspy)) és LLM-szolgáltatókhoz ([OpenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai), [Anthropic](https://arize.com/docs/phoenix/tracing/integrations-tracing/anthropic), [Google GenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/google-genai), [Google ADK](https://arize.com/docs/phoenix/integrations/llm-providers/google-gen-ai/google-adk-tracing), [AWS Bedrock](https://arize.com/docs/phoenix/tracing/integrations-tracing/bedrock), [OpenRouter](https://arize.com/docs/phoenix/integrations/python/openrouter), [LiteLLM](https://arize.com/docs/phoenix/tracing/integrations-tracing/litellm) és mások). Az automatikus instrumentációval kapcsolatos részletekért tekintse meg az [OpenInference](https://github.com/Arize-ai/openinference) projektet.
+A Tracer gyártó- és nyelvfüggetlen, és beépített támogatást nyújt a népszerű keretrendszerekhez ([OpenAI Agents SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai-agents-sdk), [Claude Agent SDK](https://arize.com/docs/phoenix/integrations/python/claude-agent-sdk), [LangGraph](https://arize.com/docs/phoenix/tracing/integrations-tracing/langchain), [Vercel AI SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/vercel-ai-sdk), [Mastra](https://arize.com/docs/phoenix/integrations/typescript/mastra), [CrewAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/crewai), [LlamaIndex](https://arize.com/docs/phoenix/tracing/integrations-tracing/llamaindex), [DSPy](https://arize.com/docs/phoenix/tracing/integrations-tracing/dspy)) és LLM-szolgáltatókhoz ([OpenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai), [Anthropic](https://arize.com/docs/phoenix/tracing/integrations-tracing/anthropic), [Google GenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/google-genai), [Google ADK](https://arize.com/docs/phoenix/integrations/llm-providers/google-gen-ai/google-adk-tracing), [AWS Bedrock](https://arize.com/docs/phoenix/tracing/integrations-tracing/bedrock), [OpenRouter](https://arize.com/docs/phoenix/integrations/python/openrouter), [LiteLLM](https://arize.com/docs/phoenix/tracing/integrations-tracing/litellm) és mások). Az automatikus instrumentációval kapcsolatos részletekért tekintse meg az [OpenInference](https://github.com/Arize-ai/openinference) projektet.
 
-A Phoenix gyakorlatilag bárhol futtatható, például a helyi gépén, konténeres telepítésben vagy a felhőben. Az egyes lehetőségek bemutatásáért lásd a [Környezetek](https://arize.com/docs/phoenix/self-hosting) oldalt, vagy ugorjon egyenesen a [Tracing gyorsindítási útmutatóhoz](https://arize.com/docs/phoenix/get-started/get-started-tracing).
+A Tracer gyakorlatilag bárhol futtatható, például a helyi gépén, konténeres telepítésben vagy a felhőben. Az egyes lehetőségek bemutatásáért lásd a [Környezetek](https://arize.com/docs/phoenix/self-hosting) oldalt, vagy ugorjon egyenesen a [Tracing gyorsindítási útmutatóhoz](https://arize.com/docs/phoenix/get-started/get-started-tracing).
 
 > [!NOTE]
 > A Phoenix nyílt forráskódú és saját üzemeltetésű. Menedzselt platformként az Arize az [Arize AX](https://arize.com/products/ax/?utm_source=github&utm_medium=community&utm_campaign=px-to-ax&utm_content=readme-hu) megoldást kínálja — ugyanaz az OpenTelemetry/OpenInference instrumentáció mindkettővel működik. Lásd a [teljes összehasonlítást](https://arize.com/docs/phoenix/resources/frequently-asked-questions/what-is-the-difference-between-phoenix-and-arize).
@@ -92,17 +92,17 @@ A Phoenix gyakorlatilag bárhol futtatható, például a helyi gépén, konténe
 
 ## Helyi futtatás
 
-Telepítse a Phoenixet `pip` vagy `conda` segítségével, és máris egy teljes értékű Phoenix áll rendelkezésére. Az összes telepítési és üzemeltetési lehetőségért lásd a [telepítési útmutatót](https://arize.com/docs/phoenix).
+Telepítse a Traceret `pip` vagy `conda` segítségével, és máris egy teljes értékű Tracer áll rendelkezésére. Az összes telepítési és üzemeltetési lehetőségért lásd a [telepítési útmutatót](https://arize.com/docs/phoenix).
 
 ```shell
-pip install arize-phoenix
-phoenix serve
+pip install tracer
+tracer serve
 ```
 
 Vagy futtassa telepítés nélkül az [`uvx`](https://docs.astral.sh/uv/) segítségével:
 
 ```shell
-uvx arize-phoenix serve
+uvx tracer serve
 ```
 
 ## Alkalmazása tracingje
@@ -110,15 +110,15 @@ uvx arize-phoenix serve
 A trace-ek küldésének leggyorsabb módja, ha a [kódoló ágensére](https://arize.com/docs/phoenix/integrations/developer-tools/coding-agents) (Claude Code, Codex, Cursor és mások) bízza alkalmazása instrumentálását. A projektkönyvtárában futtassa:
 
 ```shell
-npx @arizeai/phoenix-cli setup
-# vagy, ha a Phoenix telepítve van: px setup
+npx tracer-cli setup
+# vagy, ha a Tracer telepítve van: px setup
 ```
 
 A beállítás felismeri a keretrendszert és az LLM-szolgáltatót, telepíti a megfelelő [OpenInference](https://github.com/Arize-ai/openinference) instrumentációt, és beállítja a trace-ek exportálását. Inkább kódban állítaná be? Lásd a [tracing dokumentációt](https://arize.com/docs/phoenix/tracing/llm-traces).
 
 ## Telepítés
 
-A Phoenix konténerképei elérhetők a [Docker Hubon](https://hub.docker.com/r/arizephoenix/phoenix), és telepíthetők Dockerrel vagy Kubernetesre a [Helm charttal](https://github.com/Arize-ai/phoenix/tree/main/helm).
+A Tracer konténerképei elérhetők a [Docker Hubon](https://hub.docker.com/r/arizephoenix/phoenix), és telepíthetők Dockerrel vagy Kubernetesre a [Helm charttal](https://github.com/Arize-ai/phoenix/tree/main/helm).
 
 A Docker Compose, Kubernetes/Helm és egyéb telepítési lehetőségekért lásd a [saját üzemeltetésről szóló dokumentációt](https://arize.com/docs/phoenix/self-hosting).
 
@@ -135,32 +135,32 @@ A Docker Compose, Kubernetes/Helm és egyéb telepítési lehetőségekért lás
 </p>
 
 > [!NOTE]
-> A Google Cloud gomb a Cloud Shellben forráskódból építi fel a Phoenixet ahelyett, hogy az előre elkészített Docker Hub-képet telepítené. Az Azure-sablon egyszerű HTTP-t szolgál ki (az Azure Container Instances nem végez TLS-terminálást) — éles használat előtt helyezzen elé egy TLS-proxyt, például egy Application Gatewayt.
+> A Google Cloud gomb a Cloud Shellben forráskódból építi fel a Traceret ahelyett, hogy az előre elkészített Docker Hub-képet telepítené. Az Azure-sablon egyszerű HTTP-t szolgál ki (az Azure Container Instances nem végez TLS-terminálást) — éles használat előtt helyezzen elé egy TLS-proxyt, például egy Application Gatewayt.
 
 ## Csomagok
 
-Az `arize-phoenix` csomag a teljes Phoenix platformot tartalmazza. Ha azonban már telepítette a Phoenix platformot, könnyűsúlyú Python alcsomagok és TypeScript csomagok is rendelkezésre állnak, amelyek a platformmal együtt használhatók.
+Az `tracer` csomag a teljes Tracer platformot tartalmazza. Ha azonban már telepítette a Tracer platformot, könnyűsúlyú Python alcsomagok és TypeScript csomagok is rendelkezésre állnak, amelyek a platformmal együtt használhatók.
 
 ### Python alcsomagok
 
 | Csomag                                                                                       | Verzió és dokumentáció                                                                                                                                                                                                                                                                      | Leírás                                                                                |
 | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| [arize-phoenix-otel](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-otel)     | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-otel)](https://pypi.org/project/arize-phoenix-otel/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/otel/en/latest/index.html)       | Könnyűsúlyú wrappert biztosít az OpenTelemetry primitívek köré, a Phoenixhez igazított alapértelmezésekkel |
-| [arize-phoenix-client](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-client) | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-client)](https://pypi.org/project/arize-phoenix-client/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/client/en/latest/index.html) | Könnyűsúlyú kliens a Phoenix szerverrel való kommunikációhoz annak OpenAPI REST interfészén keresztül  |
-| [arize-phoenix-evals](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-evals)   | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-evals)](https://pypi.org/project/arize-phoenix-evals/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/evals/en/latest/index.html)    | Eszközök LLM-alkalmazások kiértékeléséhez, többek között a RAG-relevancia és a válaszrelevancia méréséhez   |
+| [tracer-otel](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-otel)     | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-otel)](https://pypi.org/project/arize-phoenix-otel/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/otel/en/latest/index.html)       | Könnyűsúlyú wrappert biztosít az OpenTelemetry primitívek köré, a Tracerhez igazított alapértelmezésekkel |
+| [tracer-client](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-client) | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-client)](https://pypi.org/project/arize-phoenix-client/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/client/en/latest/index.html) | Könnyűsúlyú kliens a Tracer szerverrel való kommunikációhoz annak OpenAPI REST interfészén keresztül  |
+| [tracer-evals](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-evals)   | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-evals)](https://pypi.org/project/arize-phoenix-evals/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/evals/en/latest/index.html)    | Eszközök LLM-alkalmazások kiértékeléséhez, többek között a RAG-relevancia és a válaszrelevancia méréséhez   |
 
 ### TypeScript alcsomagok
 
 | Csomag                                                                                             | Verzió és dokumentáció                                                                                                                                                                                                                                                                                 | Leírás                                                                                                  |
 | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| [@arizeai/phoenix-otel](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-otel)     | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-otel)](https://www.npmjs.com/package/@arizeai/phoenix-otel) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                           | Könnyűsúlyú wrappert biztosít az OpenTelemetry primitívek köré, a Phoenixhez igazított alapértelmezésekkel                   |
-| [@arizeai/phoenix-client](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-client) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-client)](https://www.npmjs.com/package/@arizeai/phoenix-client) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                       | Kliens az Arize Phoenix API-hoz                                                                             |
-| [@arizeai/phoenix-evals](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-evals)   | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-evals)](https://www.npmjs.com/package/@arizeai/phoenix-evals) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                         | TypeScript kiértékelési könyvtár LLM-alkalmazásokhoz (alfa kiadás)                                           |
-| [@arizeai/phoenix-cli](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-cli)       | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-cli)](https://www.npmjs.com/package/@arizeai/phoenix-cli) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli) | CLI trace-ek, adatkészletek és kísérletek lekéréséhez a Claude Code, a Cursor és más kódoló ágensek számára |
+| [tracer-otel](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-otel)     | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-otel)](https://www.npmjs.com/package/@arizeai/phoenix-otel) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                           | Könnyűsúlyú wrappert biztosít az OpenTelemetry primitívek köré, a Tracerhez igazított alapértelmezésekkel                   |
+| [tracer-client](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-client) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-client)](https://www.npmjs.com/package/@arizeai/phoenix-client) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                       | Kliens az Tracer API-hoz                                                                             |
+| [tracer-evals](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-evals)   | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-evals)](https://www.npmjs.com/package/@arizeai/phoenix-evals) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                         | TypeScript kiértékelési könyvtár LLM-alkalmazásokhoz (alfa kiadás)                                           |
+| [tracer-cli](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-cli)       | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-cli)](https://www.npmjs.com/package/@arizeai/phoenix-cli) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli) | CLI trace-ek, adatkészletek és kísérletek lekéréséhez a Claude Code, a Cursor és más kódoló ágensek számára |
 
 ## Tracing integrációk
 
-A Phoenix az OpenTelemetryre épül, és gyártó-, nyelv- és keretrendszer-független. A tracing integrációkkal és a példaalkalmazásokkal kapcsolatos részletekért tekintse meg az [OpenInference](https://github.com/Arize-ai/openinference) projektet és az [integrációs dokumentációt](https://arize.com/docs/phoenix/integrations).
+A Tracer az OpenTelemetryre épül, és gyártó-, nyelv- és keretrendszer-független. A tracing integrációkkal és a példaalkalmazásokkal kapcsolatos részletekért tekintse meg az [OpenInference](https://github.com/Arize-ai/openinference) projektet és az [integrációs dokumentációt](https://arize.com/docs/phoenix/integrations).
 
 **Python integrációk**
 | | Integráció | Csomag | Verzió |
@@ -264,7 +264,7 @@ Normalizálja és alakítsa át más instrumentációs könyvtárak adatait az a
 
 ## Sandboxok
 
-Futtassa a Phoenix [kódkiértékelőit](https://arize.com/docs/phoenix/evaluation/server-evals/code-evaluators) hosztolt sandbox-szolgáltatóknál a kernelszintű izoláció és a futásidejű függőségtelepítés érdekében.
+Futtassa a Tracer [kódkiértékelőit](https://arize.com/docs/phoenix/evaluation/server-evals/code-evaluators) hosztolt sandbox-szolgáltatóknál a kernelszintű izoláció és a futásidejű függőségtelepítés érdekében.
 
 | Integráció                                                                     | Leírás                                                    | Dokumentáció                                                                            |
 | --------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -276,19 +276,19 @@ Futtassa a Phoenix [kódkiértékelőit](https://arize.com/docs/phoenix/evaluati
 
 ## Embereknek és kódoló ágenseknek
 
-A Phoenixet úgy tervezték, hogy emberek és AI kódoló ágensek egyaránt használhassák. Három felület teszi lehetővé, hogy az ágensek (Claude Code, Codex, Cursor és mások) az Ön trace-eivel, adatkészleteivel és kísérleteivel dolgozzanak:
+A Traceret úgy tervezték, hogy emberek és AI kódoló ágensek egyaránt használhassák. Három felület teszi lehetővé, hogy az ágensek (Claude Code, Codex, Cursor és mások) az Ön trace-eivel, adatkészleteivel és kísérleteivel dolgozzanak:
 
-- **[CLI](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli)** — az `npx @arizeai/phoenix-cli` lekéri a trace-eket, adatkészleteket és kísérleteket, valamint instrumentálja az alkalmazását (`setup`), így egy ágens a terminálból gyűjthet kontextust és cselekedhet annak alapján.
-- **[Skillek](https://docs.anthropic.com/en/docs/claude-code/skills)** — a [`skills/`](../../skills/) olyan munkafolyamatokat csomagol, amelyek megtanítják az ágenseknek a Phoenixszel végzett hibakeresést, kiértékelést és tracinget.
-- **[Távoli MCP-szerver](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server)** — csatlakoztasson bármilyen MCP-klienst példánya `/mcp` végpontjához, hogy közvetlenül a Phoenixet kérdezze le.
+- **[CLI](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli)** — az `npx tracer-cli` lekéri a trace-eket, adatkészleteket és kísérleteket, valamint instrumentálja az alkalmazását (`setup`), így egy ágens a terminálból gyűjthet kontextust és cselekedhet annak alapján.
+- **[Skillek](https://docs.anthropic.com/en/docs/claude-code/skills)** — a [`skills/`](../../skills/) olyan munkafolyamatokat csomagol, amelyek megtanítják az ágenseknek a Tracerszel végzett hibakeresést, kiértékelést és tracinget.
+- **[Távoli MCP-szerver](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server)** — csatlakoztasson bármilyen MCP-klienst példánya `/mcp` végpontjához, hogy közvetlenül a Traceret kérdezze le.
 
 A beállításhoz és a használathoz lásd a [kódoló ágensekről szóló dokumentációt](https://arize.com/docs/phoenix/integrations/developer-tools/coding-agents).
 
 | Skill                                              | Leírás                                                                                                                |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| [phoenix-cli](../../skills/phoenix-cli/)         | LLM-alkalmazások hibakeresése a Phoenix CLI-vel — trace-ek lekérése, hibák elemzése, kísérletek áttekintése és lekérdezések a GraphQL API-n |
-| [phoenix-evals](../../skills/phoenix-evals/)     | Kiértékelők készítése és futtatása AI/LLM-alkalmazásokhoz a Phoenix segítségével                                                             |
-| [phoenix-tracing](../../skills/phoenix-tracing/) | OpenInference szemantikai konvenciók és instrumentáció LLM-alkalmazások tracingjéhez                                        |
+| [tracer-cli](../../skills/tracer-cli/)         | LLM-alkalmazások hibakeresése a Tracer CLI-vel — trace-ek lekérése, hibák elemzése, kísérletek áttekintése és lekérdezések a GraphQL API-n |
+| [tracer-evals](../../skills/tracer-evals/)     | Kiértékelők készítése és futtatása AI/LLM-alkalmazásokhoz a Tracer segítségével                                                             |
+| [tracer-tracing](../../skills/tracer-tracing/) | OpenInference szemantikai konvenciók és instrumentáció LLM-alkalmazások tracingjéhez                                        |
 
 ## Biztonság és adatvédelem
 
@@ -296,9 +296,9 @@ Az adatbiztonságot és az adatvédelmet nagyon komolyan vesszük. További rés
 
 ### Telemetria
 
-Alapértelmezés szerint a Phoenix alapvető webanalitikai adatokat gyűjt (pl. oldalmegtekintések, UI-interakciók), hogy megértsük, hogyan használják a Phoenixet, és fejleszthessük a terméket. **Az Ön trace-adatainak, kiértékelési eredményeinek vagy bármilyen érzékeny információjának gyűjtésére soha nem kerül sor.**
+Alapértelmezés szerint a Tracer alapvető webanalitikai adatokat gyűjt (pl. oldalmegtekintések, UI-interakciók), hogy megértsük, hogyan használják a Traceret, és fejleszthessük a terméket. **Az Ön trace-adatainak, kiértékelési eredményeinek vagy bármilyen érzékeny információjának gyűjtésére soha nem kerül sor.**
 
-A telemetriát a következő környezeti változó beállításával kapcsolhatja ki: `PHOENIX_TELEMETRY_ENABLED=false`
+A telemetriát a következő környezeti változó beállításával kapcsolhatja ki: `TRACER_TELEMETRY_ENABLED=false`
 
 ## Közösség
 
@@ -326,7 +326,7 @@ Ez a szoftver az Elastic License 2.0 (ELv2) feltételei szerint licencelt. Lásd
 
 ## Star History
 
-Phoenix is fully open source and built in the open. If it helps you, please [⭐ star the repo](https://github.com/Arize-ai/phoenix) to support the project.
+Tracer is fully open source and built in the open. If it helps you, please [⭐ star the repo](https://github.com/Arize-ai/phoenix) to support the project.
 
 <a href="https://www.star-history.com/?repos=arize-ai%2Fphoenix&type=date&legend=top-left">
  <picture>

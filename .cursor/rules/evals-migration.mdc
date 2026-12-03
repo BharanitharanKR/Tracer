@@ -4,26 +4,26 @@ globs:
 alwaysApply: false
 ---
 
-# Phoenix Evals Migration Guide
+# Tracer Evals Migration Guide
 
 ## ⚠️ DEPRECATED INTERFACES
 
 The following interfaces are **DEPRECATED** and should no longer be used:
 
-- `phoenix.evals.models` module (all model classes)
-- `phoenix.evals.llm_classify` function
-- `phoenix.evals.llm_generate` function
-- `phoenix.evals.run_evals` function
-- `phoenix.evals.templates.PromptTemplate` class
-- All legacy evaluator classes in `phoenix.evals` root module
+- `tracer.evals.models` module (all model classes)
+- `tracer.evals.llm_classify` function
+- `tracer.evals.llm_generate` function
+- `tracer.evals.run_evals` function
+- `tracer.evals.templates.PromptTemplate` class
+- All legacy evaluator classes in `tracer.evals` root module
 
 **Legacy documentation**: https://arize-phoenix.readthedocs.io/projects/evals/en/latest/api/legacy.html
 
 ## Migration Overview
 
-The new Phoenix Evals API (v2.0+) provides:
+The new Tracer Evals API (v2.0+) provides:
 
-- **Unified LLM interface** via `phoenix.evals.llm.LLM`
+- **Unified LLM interface** via `tracer.evals.llm.LLM`
 - **Composable evaluators** with `create_classifier` and `create_evaluator`
 - **Efficient batch processing** with `evaluate_dataframe`
 - **Better error handling** and async support
@@ -35,39 +35,39 @@ The new Phoenix Evals API (v2.0+) provides:
 
 | **DEPRECATED**                                    | **NEW INTERFACE**                   |
 | ------------------------------------------------- | ----------------------------------- |
-| `from phoenix.evals.models import OpenAIModel`    | `from phoenix.evals.llm import LLM` |
-| `from phoenix.evals.models import AnthropicModel` | `from phoenix.evals.llm import LLM` |
-| `from phoenix.evals.models import GeminiModel`    | `from phoenix.evals.llm import LLM` |
-| `from phoenix.evals.models import VertexAIModel`  | `from phoenix.evals.llm import LLM` |
-| `from phoenix.evals.models import BedrockModel`   | `from phoenix.evals.llm import LLM` |
-| `from phoenix.evals.models import LiteLLMModel`   | `from phoenix.evals.llm import LLM` |
+| `from tracer.evals.models import OpenAIModel`    | `from tracer.evals.llm import LLM` |
+| `from tracer.evals.models import AnthropicModel` | `from tracer.evals.llm import LLM` |
+| `from tracer.evals.models import GeminiModel`    | `from tracer.evals.llm import LLM` |
+| `from tracer.evals.models import VertexAIModel`  | `from tracer.evals.llm import LLM` |
+| `from tracer.evals.models import BedrockModel`   | `from tracer.evals.llm import LLM` |
+| `from tracer.evals.models import LiteLLMModel`   | `from tracer.evals.llm import LLM` |
 
 ### 2. Core Functions
 
 | **DEPRECATED**               | **NEW INTERFACE**                                                      |
 | ---------------------------- | ---------------------------------------------------------------------- |
-| `phoenix.evals.llm_classify` | `phoenix.evals.create_classifier` + `phoenix.evals.evaluate_dataframe` |
-| `phoenix.evals.llm_generate` | `phoenix.evals.llm.LLM.generate_text` or custom evaluator              |
-| `phoenix.evals.run_evals`    | `phoenix.evals.evaluate_dataframe`                                     |
+| `tracer.evals.llm_classify` | `tracer.evals.create_classifier` + `tracer.evals.evaluate_dataframe` |
+| `tracer.evals.llm_generate` | `tracer.evals.llm.LLM.generate_text` or custom evaluator              |
+| `tracer.evals.run_evals`    | `tracer.evals.evaluate_dataframe`                                     |
 
 ### 3. Templates
 
 | **DEPRECATED**                                   | **NEW INTERFACE**                                          |
 | ------------------------------------------------ | ---------------------------------------------------------- |
-| `phoenix.evals.templates.PromptTemplate`         | Raw strings or `phoenix.evals.templating.Template`         |
-| `phoenix.evals.templates.ClassificationTemplate` | `phoenix.evals.create_classifier` with `choices` parameter |
+| `tracer.evals.templates.PromptTemplate`         | Raw strings or `tracer.evals.templating.Template`         |
+| `tracer.evals.templates.ClassificationTemplate` | `tracer.evals.create_classifier` with `choices` parameter |
 
 ### 4. Evaluators
 
 | **DEPRECATED**                         | **NEW INTERFACE**                                 |
 | -------------------------------------- | ------------------------------------------------- |
-| `phoenix.evals.LLMEvaluator`           | `phoenix.evals.LLMEvaluator` (new implementation) |
-| `phoenix.evals.HallucinationEvaluator` | `phoenix.evals.metrics.HallucinationEvaluator`    |
-| `phoenix.evals.RelevanceEvaluator`     | Create with `phoenix.evals.create_classifier`     |
-| `phoenix.evals.ToxicityEvaluator`      | Create with `phoenix.evals.create_classifier`     |
-| `phoenix.evals.QAEvaluator`            | Create with `phoenix.evals.create_classifier`     |
-| `phoenix.evals.SummarizationEvaluator` | Create with `phoenix.evals.create_classifier`     |
-| `phoenix.evals.SQLEvaluator`           | Create with `phoenix.evals.create_classifier`     |
+| `tracer.evals.LLMEvaluator`           | `tracer.evals.LLMEvaluator` (new implementation) |
+| `tracer.evals.HallucinationEvaluator` | `tracer.evals.metrics.HallucinationEvaluator`    |
+| `tracer.evals.RelevanceEvaluator`     | Create with `tracer.evals.create_classifier`     |
+| `tracer.evals.ToxicityEvaluator`      | Create with `tracer.evals.create_classifier`     |
+| `tracer.evals.QAEvaluator`            | Create with `tracer.evals.create_classifier`     |
+| `tracer.evals.SummarizationEvaluator` | Create with `tracer.evals.create_classifier`     |
+| `tracer.evals.SQLEvaluator`           | Create with `tracer.evals.create_classifier`     |
 
 ## Step-by-Step Migration Examples
 
@@ -76,9 +76,9 @@ The new Phoenix Evals API (v2.0+) provides:
 **DEPRECATED:**
 
 ```python
-from phoenix.evals import llm_classify
-from phoenix.evals.models import OpenAIModel
-from phoenix.evals.templates import PromptTemplate
+from tracer.evals import llm_classify
+from tracer.evals.models import OpenAIModel
+from tracer.evals.templates import PromptTemplate
 
 # Old way
 model = OpenAIModel(model="gpt-4o")
@@ -103,8 +103,8 @@ evals_df["score"] = evals_df["label"].apply(lambda x: 1 if x == "helpful" else 0
 
 ```python
 import pandas as pd
-from phoenix.evals import create_classifier, evaluate_dataframe
-from phoenix.evals.llm import LLM
+from tracer.evals import create_classifier, evaluate_dataframe
+from tracer.evals.llm import LLM
 
 # New way
 llm = LLM(provider="openai", model="gpt-4o")
@@ -127,8 +127,8 @@ results_df = evaluate_dataframe(
 **DEPRECATED:**
 
 ```python
-from phoenix.evals import llm_classify
-from phoenix.evals.models import OpenAIModel
+from tracer.evals import llm_classify
+from tracer.evals.models import OpenAIModel
 
 model = OpenAIModel(model="gpt-4o")
 
@@ -143,8 +143,8 @@ toxicity_df = llm_classify(data=df, model=model, rails=["toxic", "non_toxic"], .
 **NEW:**
 
 ```python
-from phoenix.evals import create_classifier, evaluate_dataframe
-from phoenix.evals.llm import LLM
+from tracer.evals import create_classifier, evaluate_dataframe
+from tracer.evals.llm import LLM
 
 llm = LLM(provider="openai", model="gpt-4o")
 
@@ -182,9 +182,9 @@ results_df = evaluate_dataframe(
 **DEPRECATED:**
 
 ```python
-from phoenix.evals import llm_generate
-from phoenix.evals.models import OpenAIModel
-from phoenix.evals.templates import PromptTemplate
+from tracer.evals import llm_generate
+from tracer.evals.models import OpenAIModel
+from tracer.evals.templates import PromptTemplate
 
 model = OpenAIModel(model="gpt-4o")
 template = PromptTemplate(template="Generate a response to: {query}")
@@ -199,7 +199,7 @@ generated_df = llm_generate(
 **NEW:**
 
 ```python
-from phoenix.evals.llm import LLM
+from tracer.evals.llm import LLM
 
 llm = LLM(provider="openai", model="gpt-4o")
 
@@ -219,8 +219,8 @@ df['generated_response'] = df.apply(generate_responses, axis=1)
 **DEPRECATED:**
 
 ```python
-from phoenix.evals import LLMEvaluator
-from phoenix.evals.models import OpenAIModel
+from tracer.evals import LLMEvaluator
+from tracer.evals.models import OpenAIModel
 
 class CustomEvaluator(LLMEvaluator):
     def evaluate(self, input_text, output_text):
@@ -233,8 +233,8 @@ evaluator = CustomEvaluator(model=OpenAIModel(model="gpt-4o"))
 **NEW:**
 
 ```python
-from phoenix.evals import create_evaluator, LLMEvaluator
-from phoenix.evals.llm import LLM
+from tracer.evals import create_evaluator, LLMEvaluator
+from tracer.evals.llm import LLM
 
 # Option 1: Function-based evaluator
 @create_evaluator(name="custom_metric", direction="maximize")
@@ -263,7 +263,7 @@ class CustomLLMEvaluator(LLMEvaluator):
 **DEPRECATED:**
 
 ```python
-from phoenix.evals.models import OpenAIModel, AnthropicModel, GeminiModel
+from tracer.evals.models import OpenAIModel, AnthropicModel, GeminiModel
 
 openai_model = OpenAIModel(model="gpt-4o")
 anthropic_model = AnthropicModel(model="claude-3-sonnet-20240229")
@@ -272,7 +272,7 @@ anthropic_model = AnthropicModel(model="claude-3-sonnet-20240229")
 **NEW:**
 
 ```python
-from phoenix.evals.llm import LLM
+from tracer.evals.llm import LLM
 
 # All providers use the same interface
 openai_llm = LLM(provider="openai", model="gpt-4o")
@@ -284,9 +284,9 @@ litellm_llm = LLM(provider="litellm", model="claude-3-sonnet-20240229")
 When migrating your code:
 
 1. **✅ Update imports**
-   - Replace `phoenix.evals.models.*` with `phoenix.evals.llm.LLM`
-   - Replace `phoenix.evals.llm_classify` with `phoenix.evals.create_classifier`
-   - Replace `phoenix.evals.llm_generate` with direct LLM calls
+   - Replace `tracer.evals.models.*` with `tracer.evals.llm.LLM`
+   - Replace `tracer.evals.llm_classify` with `tracer.evals.create_classifier`
+   - Replace `tracer.evals.llm_generate` with direct LLM calls
 
 2. **✅ Update model instantiation**
    - Use unified `LLM(provider="...", model="...")` interface
@@ -304,7 +304,7 @@ When migrating your code:
 5. **✅ Update evaluators**
    - Use `create_classifier` for classification tasks
    - Use `create_evaluator` decorator for custom metrics
-   - Import built-in evaluators from `phoenix.evals.metrics`
+   - Import built-in evaluators from `tracer.evals.metrics`
 
 6. **✅ Test the migration**
    - Verify outputs match expected format

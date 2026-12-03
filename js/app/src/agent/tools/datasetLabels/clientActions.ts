@@ -1,12 +1,12 @@
-import { getActiveContext } from "@phoenix/agent/context/selectors";
-import { stageDatasetWriteOperation } from "@phoenix/agent/shared/pendingDatasetWrite";
+import { getActiveContext } from "@tracer/agent/context/selectors";
+import { stageDatasetWriteOperation } from "@tracer/agent/shared/pendingDatasetWrite";
 import {
   createDatasetLabelOperation,
   deleteDatasetLabelsOperation,
   setDatasetLabelsOperation,
-} from "@phoenix/agent/uiOperations/operations/datasetLabels";
-import type { UIOperationHandler } from "@phoenix/agent/uiOperations/types";
-import type { AgentStore } from "@phoenix/store/agentStore";
+} from "@tracer/agent/uiOperations/operations/datasetLabels";
+import type { UIOperationHandler } from "@tracer/agent/uiOperations/types";
+import type { AgentStore } from "@tracer/store/agentStore";
 
 import {
   DATASET_LABELS_NO_DATASET_ERROR,

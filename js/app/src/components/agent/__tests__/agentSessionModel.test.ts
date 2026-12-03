@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import type { AgentModelSelection } from "@phoenix/agent/chat/buildAgentChatRequestBody";
-import { getDefaultInvocationConfig } from "@phoenix/pages/playground/providerAdapters";
+import type { AgentModelSelection } from "@tracer/agent/chat/buildAgentChatRequestBody";
+import { getDefaultInvocationConfig } from "@tracer/pages/playground/providerAdapters";
 
 import {
   resolvePersistedAgentModel,

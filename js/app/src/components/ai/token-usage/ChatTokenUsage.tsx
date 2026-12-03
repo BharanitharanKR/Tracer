@@ -1,21 +1,21 @@
 import { css } from "@emotion/react";
 import { useId, useState } from "react";
 
-import { useCategoryChartColors } from "@phoenix/components/chart/colors";
-import { SegmentChart } from "@phoenix/components/chart/SegmentChart";
-import { Button } from "@phoenix/components/core/button";
-import { Text } from "@phoenix/components/core/content";
-import { DisclosureArrow } from "@phoenix/components/core/icon";
-import { RichTooltip, TooltipTrigger } from "@phoenix/components/core/tooltip";
-import { TokenCount } from "@phoenix/components/trace/TokenCount";
-import { formatInt, formatIntShort } from "@phoenix/utils/numberFormatUtils";
+import { useCategoryChartColors } from "@tracer/components/chart/colors";
+import { SegmentChart } from "@tracer/components/chart/SegmentChart";
+import { Button } from "@tracer/components/core/button";
+import { Text } from "@tracer/components/core/content";
+import { DisclosureArrow } from "@tracer/components/core/icon";
+import { RichTooltip, TooltipTrigger } from "@tracer/components/core/tooltip";
+import { TokenCount } from "@tracer/components/trace/TokenCount";
+import { formatInt, formatIntShort } from "@tracer/utils/numberFormatUtils";
 import {
   compareTokenTypes,
   getTokenDetailColor,
   getTokenDetailLabel,
   getTokenDetailValuesWithRemainder,
   getTokenKindLabel,
-} from "@phoenix/utils/tokenDetailUtils";
+} from "@tracer/utils/tokenDetailUtils";
 
 const chatTokenUsageCSS = css`
   display: contents;

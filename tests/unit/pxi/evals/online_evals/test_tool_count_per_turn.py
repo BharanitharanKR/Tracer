@@ -4,7 +4,7 @@ import asyncio
 from typing import Any
 
 import pytest
-from phoenix.client.__generated__ import v1
+from tracer.client.__generated__ import v1
 
 from evals.pxi.online_evals.evaluators.tool_count_per_turn import (
     TOOL_COUNT_PER_TURN,
@@ -69,7 +69,7 @@ def test_counts_subagent_tools() -> None:
         "subagent", name="PXISubagent.iter", kind="AGENT", parent_id="call-subagent", start=6
     )
     nested_tool = _span(
-        "nested-tool", name="query_phoenix", kind="TOOL", parent_id="subagent", start=7
+        "nested-tool", name="query_tracer", kind="TOOL", parent_id="subagent", start=7
     )
 
     result = _evaluate(
@@ -93,7 +93,7 @@ def test_counts_subagent_tools() -> None:
             "bash",
             "read_skill_resource",
             "call_subagent",
-            "query_phoenix",
+            "query_tracer",
         ],
         "top_level_tool_names": [
             "set_spans_filter",
@@ -101,7 +101,7 @@ def test_counts_subagent_tools() -> None:
             "read_skill_resource",
             "call_subagent",
         ],
-        "nested_tool_names": ["query_phoenix"],
+        "nested_tool_names": ["query_tracer"],
         "nested_tool_count": 1,
         "subagent_call_count": 1,
     }
@@ -121,7 +121,7 @@ def test_counts_tools_from_sibling_subagents() -> None:
         "second-agent", name="agent", kind="AGENT", parent_id="second-call", start=5
     )
     second_tool = _span(
-        "second-tool", name="query_phoenix", kind="TOOL", parent_id="second-agent", start=6
+        "second-tool", name="query_tracer", kind="TOOL", parent_id="second-agent", start=6
     )
 
     result = _evaluate(
@@ -131,9 +131,9 @@ def test_counts_tools_from_sibling_subagents() -> None:
 
     assert result.score == 4.0
     assert result.metadata == {
-        "tool_names": ["call_subagent", "bash", "call_subagent", "query_phoenix"],
+        "tool_names": ["call_subagent", "bash", "call_subagent", "query_tracer"],
         "top_level_tool_names": ["call_subagent", "call_subagent"],
-        "nested_tool_names": ["bash", "query_phoenix"],
+        "nested_tool_names": ["bash", "query_tracer"],
         "nested_tool_count": 2,
         "subagent_call_count": 2,
     }
@@ -175,13 +175,13 @@ def test_counts_nested_error_status_tool() -> None:
     root = _span("root", name="pxi.turn", kind="AGENT", parent_id=None, start=0)
     call = _span("call", name="call_subagent", kind="TOOL", parent_id="root", start=1)
     nested = _span(
-        "nested", name="query_phoenix", kind="TOOL", parent_id="call", start=2, status="ERROR"
+        "nested", name="query_tracer", kind="TOOL", parent_id="call", start=2, status="ERROR"
     )
 
     result = _evaluate(root, [root, call, nested])
 
     assert result.score == 2.0
-    assert result.metadata["nested_tool_names"] == ["query_phoenix"]
+    assert result.metadata["nested_tool_names"] == ["query_tracer"]
 
 
 def test_classifies_tool_span_partition() -> None:

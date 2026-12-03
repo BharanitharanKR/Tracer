@@ -77,7 +77,7 @@ jobs:
           # Note: logs are public.
           show_full_output: 'true'
           prompt: |
-            /phoenix-llms-txt
+            /tracer-llms-txt
 
             Audit llms.txt for coverage against the docs tree. Add missing pages, remove stale entries, and verify descriptions are concise.
 

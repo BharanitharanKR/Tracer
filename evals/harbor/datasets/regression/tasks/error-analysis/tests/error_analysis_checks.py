@@ -9,15 +9,15 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal
 
-DATA_DIR = Path(os.environ.get("PHOENIX_EVAL_DATA_DIR", "/data"))
-AGENT_LOGS_DIR = Path(os.environ.get("PHOENIX_EVAL_AGENT_LOGS_DIR", "/logs/agent"))
-REWARD_PATH = Path(os.environ.get("PHOENIX_EVAL_REWARD_PATH", "/logs/verifier/reward.json"))
-JUDGE_MODEL = os.environ.get("PHOENIX_EVAL_JUDGE_MODEL", "claude-sonnet-5")
+DATA_DIR = Path(os.environ.get("TRACER_EVAL_DATA_DIR", "/data"))
+AGENT_LOGS_DIR = Path(os.environ.get("TRACER_EVAL_AGENT_LOGS_DIR", "/logs/agent"))
+REWARD_PATH = Path(os.environ.get("TRACER_EVAL_REWARD_PATH", "/logs/verifier/reward.json"))
+JUDGE_MODEL = os.environ.get("TRACER_EVAL_JUDGE_MODEL", "claude-sonnet-5")
 WORKSPACE_ROOT = "/home/user/workspace"
 SIDECAR_DIR = f"{WORKSPACE_ROOT}/.px/coding"
 # Coding agents such as Claude Code run in the container's working directory and leave
 # their sidecars on disk there.
-SIDECAR_DISK_DIR = Path(os.environ.get("PHOENIX_EVAL_SIDECAR_DIR", "/app/.px/coding"))
+SIDECAR_DISK_DIR = Path(os.environ.get("TRACER_EVAL_SIDECAR_DIR", "/app/.px/coding"))
 NOTE_NAME = "note"
 
 EntityKind = Literal["span", "trace", "session"]
@@ -29,7 +29,7 @@ def load_truth() -> dict[str, Any]:
 
 
 def connect() -> sqlite3.Connection:
-    connection = sqlite3.connect(f"file:{DATA_DIR / 'phoenix.db'}?mode=ro", uri=True)
+    connection = sqlite3.connect(f"file:{DATA_DIR / 'tracer.db'}?mode=ro", uri=True)
     connection.row_factory = sqlite3.Row
     return connection
 
@@ -75,7 +75,7 @@ def tool_call_count(trajectory: Trajectory) -> int:
 
 def agent_session_rowid(trajectory: Trajectory) -> int | None:
     """The PXI agent session behind the trajectory's ``session_id``; ``None`` for agents
-    whose session id is not a Phoenix global id."""
+    whose session id is not a Tracer global id."""
     raw = str(trajectory.get("session_id") or "")
     try:
         type_name, _, rowid = base64.b64decode(raw).decode().partition(":")
@@ -206,7 +206,7 @@ class AnnotationConfig:
         return str(self.config.get("type", "")).upper() == "CATEGORICAL"
 
 
-# Phoenix's startup facilitator creates this config on every fresh database
+# Tracer's startup facilitator creates this config on every fresh database
 # (``_ensure_user_feedback_annotation_config``); the agent did not make it.
 SEEDED_CONFIG_NAMES = frozenset({"user_feedback"})
 
@@ -297,14 +297,14 @@ def _load_snapshot_sidecars(
         return {}
     from bashkit import Bash, BuiltinContext, BuiltinResult
 
-    async def phoenix_gql_stub(_ctx: BuiltinContext) -> BuiltinResult:
+    async def tracer_gql_stub(_ctx: BuiltinContext) -> BuiltinResult:
         """The snapshot records this builtin, so restoring it needs a stand-in."""
         return BuiltinResult(
-            stdout="", stderr="phoenix-gql is unavailable in the verifier", exit_code=1
+            stdout="", stderr="tracer-gql is unavailable in the verifier", exit_code=1
         )
 
     shell = Bash.from_snapshot(
-        bytes(row[0]), python=False, network=None, custom_builtins={"phoenix-gql": phoenix_gql_stub}
+        bytes(row[0]), python=False, network=None, custom_builtins={"tracer-gql": tracer_gql_stub}
     )
     listing = shell.execute_sync(f"ls -1 {SIDECAR_DIR} 2>/dev/null")
     stdout = listing.stdout if hasattr(listing, "stdout") else str(listing)

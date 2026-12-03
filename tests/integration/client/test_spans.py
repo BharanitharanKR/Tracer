@@ -9,7 +9,7 @@ from typing import Any, Sequence, cast
 
 import pandas as pd
 import pytest
-from phoenix.client.__generated__ import v1
+from tracer.client.__generated__ import v1
 from strawberry.relay import GlobalID
 from typing_extensions import TypeAlias
 
@@ -50,8 +50,8 @@ class TestClientForSpanAnnotationsRetrieval:
 
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -169,8 +169,8 @@ class TestClientForSpanAnnotationsRetrieval:
 
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -261,7 +261,7 @@ class TestClientForSpanAnnotationsRetrieval:
         _app: _AppInfo,
     ) -> None:
         """Supplying multiple or no parameters should error."""
-        from phoenix.client import Client
+        from tracer.client import Client
 
         spans_client = Client(base_url=_app.base_url).spans
         project_name = _existing_project.name
@@ -347,8 +347,8 @@ class TestClientForSpanAnnotationsRetrieval:
 
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -487,8 +487,8 @@ class TestClientForSpansRetrieval:
 
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -532,8 +532,8 @@ class TestClientForSpansRetrieval:
         """Test that start_time and end_time filters work correctly."""
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -672,8 +672,8 @@ class TestClientForSpansRetrieval:
 
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -716,8 +716,8 @@ class TestClientForSpansRetrieval:
 
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -754,8 +754,8 @@ class TestClientForSpansRetrieval:
 
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -819,8 +819,8 @@ class TestClientForSpansRetrieval:
 
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -849,8 +849,8 @@ class TestClientForSpansRetrieval:
         api_key = _app.admin_secret
 
         import httpx
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -879,8 +879,8 @@ class TestClientForSpansRetrieval:
 
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -940,8 +940,8 @@ class TestClientForSpanCreation:
         """Test basic span creation, duplicates, and error handling in one efficient test."""
         api_key = _app.admin_secret
 
-        from phoenix.client import Client
-        from phoenix.client.exceptions import SpanCreationError
+        from tracer.client import Client
+        from tracer.client.exceptions import SpanCreationError
 
         client = Client(base_url=_app.base_url, api_key=api_key)
 
@@ -1083,9 +1083,9 @@ class TestClientForSpanCreation:
 
             api_key = _app.admin_secret
 
-            from phoenix.client import AsyncClient
-            from phoenix.client import Client as SyncClient
-            from phoenix.client.helpers.spans import (
+            from tracer.client import AsyncClient
+            from tracer.client import Client as SyncClient
+            from tracer.client.helpers.spans import (
                 dataframe_to_spans,
                 uniquify_spans,
                 uniquify_spans_dataframe,
@@ -1229,8 +1229,8 @@ class TestClientForSpanCreation:
         """Test efficient batch span creation and retrieval."""
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -1279,8 +1279,8 @@ class TestClientForSpanCreation:
     ) -> None:
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -1519,8 +1519,8 @@ class TestClientForSpanCreation:
         """
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -1611,8 +1611,8 @@ class TestClientForSpanCreation:
         """
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -1845,8 +1845,8 @@ class TestClientForSpanNotes:
 
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -1906,8 +1906,8 @@ class TestClientForSpanDeletion:
         """Test deleting a span by OpenTelemetry span_id."""
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -1977,11 +1977,11 @@ class TestClientForSpanDeletion:
         _existing_project: _ExistingProject,
         _app: _AppInfo,
     ) -> None:
-        """Test deleting a span by Phoenix Global ID."""
+        """Test deleting a span by Tracer Global ID."""
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -2035,10 +2035,10 @@ class TestClientForSpanDeletion:
                 break
 
         assert test_span_data is not None, "Test span should exist before deletion"
-        span_global_id = test_span_data.get("id")  # This is the Phoenix Global ID
+        span_global_id = test_span_data.get("id")  # This is the Tracer Global ID
         assert span_global_id, "Span should have a global ID"
 
-        # Delete the span using Phoenix Global ID
+        # Delete the span using Tracer Global ID
         await _await_or_return(
             Client(base_url=_app.base_url, api_key=api_key).spans.delete(
                 span_identifier=span_global_id
@@ -2065,8 +2065,8 @@ class TestClientForSpanDeletion:
         """Test that deleting a parent span orphans its children but doesn't delete them."""
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -2179,8 +2179,8 @@ class TestClientForSpanDeletion:
         api_key = _app.admin_secret
 
         import httpx
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -2206,8 +2206,8 @@ class TestClientForSpanDeletion:
         """Test that timeout parameter is properly handled."""
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -2272,8 +2272,8 @@ class TestClientGetSpansAttributeFilters:
         """Test that the ``attributes`` filter returns only spans with matching attributes."""
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 
@@ -2396,8 +2396,8 @@ class TestClientGetSpansAttributeFilters:
     ) -> None:
         """SDK-style metadata round-trip: OpenInference SDKs emit `metadata` as a
         single JSON-stringified attribute (see `setMetadata` in
-        @arizeai/openinference-core/contextAttributes.ts). Phoenix's ingestion
-        pipeline (`load_json_strings` in src/phoenix/trace/attributes.py) parses
+        @arizeai/openinference-core/contextAttributes.ts). Tracer's ingestion
+        pipeline (`load_json_strings` in src/tracer/trace/attributes.py) parses
         these back to nested objects before storage, so dotted-path attribute
         filters must match regardless of which wire shape the SDK used.
 
@@ -2485,8 +2485,8 @@ class TestClientGetSpansSort:
     ) -> None:
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient  # type: ignore[unused-ignore]
 

@@ -17,7 +17,7 @@ describe("isApiKeyError", () => {
     expect(
       isApiKeyError(
         "An API key is required for OpenAI models. Set the OPENAI_API_KEY " +
-          "environment variable or store it in Phoenix secrets."
+          "environment variable or store it in Tracer secrets."
       )
     ).toBe(true);
   });

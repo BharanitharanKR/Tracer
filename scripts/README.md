@@ -1,17 +1,17 @@
-# Phoenix Scripts
+# Tracer Scripts
 
-Utility, testing, data-generation, and CI scripts that support Phoenix development. Most Python scripts can be run with `uv run scripts/<path>`; some declare PEP 723 inline dependencies and others assume the project venv is active.
+Utility, testing, data-generation, and CI scripts that support Tracer development. Most Python scripts can be run with `uv run scripts/<path>`; some declare PEP 723 inline dependencies and others assume the project venv is active.
 
 ## Top-level scripts
 
 | Script | Purpose |
 | --- | --- |
-| `generate_sitemap.py` | Generate `sitemap.xml` from `docs.json` for the repo root and `docs/phoenix/`. |
-| `generate_spans_with_event_attributes.py` | Send synthetic OTel spans with custom event attributes to a local Phoenix at `:6006`. |
-| `seed_vendor_tool_spans.py` | Insert vendor-tool example spans (OpenAI Responses, Google, Bedrock, Anthropic) directly into the Phoenix DB via `PHOENIX_SQL_DATABASE_URL`. |
+| `generate_sitemap.py` | Generate `sitemap.xml` from `docs.json` for the repo root and `docs/tracer/`. |
+| `generate_spans_with_event_attributes.py` | Send synthetic OTel spans with custom event attributes to a local Tracer at `:6006`. |
+| `seed_vendor_tool_spans.py` | Insert vendor-tool example spans (OpenAI Responses, Google, Bedrock, Anthropic) directly into the Tracer DB via `TRACER_SQL_DATABASE_URL`. |
 | `test_axis_label_clipping.py` | Reproduce issue #11312 — emit traces with long model names to test Metrics chart axis rendering. |
-| `update_helm.py <version>` | Bump the Phoenix version in `helm/values.yaml` and `helm/Chart.yaml`. |
-| `update_kustomize.py <version>` | Bump the Phoenix Docker image version in `kustomize/base/phoenix.yaml`. |
+| `update_helm.py <version>` | Bump the Tracer version in `helm/values.yaml` and `helm/Chart.yaml`. |
+| `update_kustomize.py <version>` | Bump the Tracer Docker image version in `kustomize/base/tracer.yaml`. |
 
 ## Subdirectories
 
@@ -23,7 +23,7 @@ GitHub + PyPI usage analytics. See `analytics/README.md`. Requires `GITHUB_TOKEN
 
 ### `ci/`
 Scripts run from CI workflows.
-- `compile_openapi_schema.py` — emit Phoenix's OpenAPI schema to a file.
+- `compile_openapi_schema.py` — emit Tracer's OpenAPI schema to a file.
 - `ensure_graphql_mutations_have_permission_classes.py` — enforce `IsNotReadOnly` / `IsNotViewer` on Strawberry mutations and subscriptions.
 - `test_helm.py` — comprehensive Helm chart validation with async concurrency.
 - `json-canonicalization-schema/` — fixtures/schema for canonicalization tests.
@@ -35,13 +35,13 @@ Data wrangling and corpus building (LangChain / LlamaIndex).
 - `generate_traces.py` — emit synthetic LLM traces.
 
 ### `ddl/`
-- `generate_ddl_postgresql.py` — extract DDL from a PostgreSQL Phoenix DB into `src/phoenix/db/ddl/postgresql_schema.sql`, validated with `pglast`. PEP 723 script.
-- `generate_ddl_sqlite.py` — extract DDL from a SQLite Phoenix DB into `src/phoenix/db/ddl/sqlite_schema.sql`, validated by replaying it into a fresh in-memory database and re-rendering it. PEP 723 script.
-- The checked-in canonical schema assets live in `src/phoenix/db/ddl/`.
+- `generate_ddl_postgresql.py` — extract DDL from a PostgreSQL Tracer DB into `src/tracer/db/ddl/postgresql_schema.sql`, validated with `pglast`. PEP 723 script.
+- `generate_ddl_sqlite.py` — extract DDL from a SQLite Tracer DB into `src/tracer/db/ddl/sqlite_schema.sql`, validated by replaying it into a fresh in-memory database and re-rendering it. PEP 723 script.
+- The checked-in canonical schema assets live in `src/tracer/db/ddl/`.
 - `compare_schemas.py` — assert both dialects describe the same tables, columns, explicitly created indexes, and CHECK/UNIQUE/FOREIGN KEY constraint names; each generator only validates against its own database, so nothing else catches the two files drifting apart. Names are normalized for PostgreSQL's 63-byte identifier cap, which SQLite does not share. Constraint-backed indexes and PRIMARY KEY names are excluded because the dialects legitimately differ there. PEP 723 script.
 
 ### `docker/devops/`
-Local docker-compose stack for development: Phoenix, OIDC, LDAP, SMTP, Grafana, Prometheus, Toxiproxy, Vite dev server, k8s manifests. See `docker/devops/README.md`.
+Local docker-compose stack for development: Tracer, OIDC, LDAP, SMTP, Grafana, Prometheus, Toxiproxy, Vite dev server, k8s manifests. See `docker/devops/README.md`.
 
 ### `evaluators/`
 GraphQL smoke tests for the chat / playground / evaluator surface.
@@ -86,13 +86,13 @@ TypeScript mock for OpenAI / Anthropic / Google GenAI APIs with a real-time dash
 - `plotresults.py` — plot helper for RAG retrieval evaluation.
 
 ### `testing/`
-Smoke tests intended to be run against a live Phoenix instance.
+Smoke tests intended to be run against a live Tracer instance.
 - `dataset_upsert_smoke.py` / `.ts` — exercise the dataset upsert/update flow end to end.
 - `experiment_runs_filters.ipynb` — interactive filter exploration.
 - `send_spans.py` — emit synthetic OpenInference spans.
 
 ### `ts-span-generator/`
-TypeScript generator for deterministic, realistic agent trace data — an incident-investigation conversation with growing LLM message histories (2→20 messages), tool calls with JSON arguments/results, and search-friendly near-miss vocabulary. Sends to a live Phoenix via OTLP using `@arizeai/phoenix-otel`. See `ts-span-generator/README.md`.
+TypeScript generator for deterministic, realistic agent trace data — an incident-investigation conversation with growing LLM message histories (2→20 messages), tool calls with JSON arguments/results, and search-friendly near-miss vocabulary. Sends to a live Tracer via OTLP using `tracer-otel`. See `ts-span-generator/README.md`.
 
 ### `uv/`
 - `type_check` — wrapper invoked by Make targets for typecheck.
@@ -110,4 +110,4 @@ uv run scripts/generate_spans/generate_spans_for_time_series.py
 uv run scripts/perf/postgres/postgres_explain_analyze.py
 ```
 
-Most span-generation scripts assume Phoenix is reachable at `http://localhost:6006`; DB-direct scripts read `PHOENIX_SQL_DATABASE_URL`.
+Most span-generation scripts assume Tracer is reachable at `http://localhost:6006`; DB-direct scripts read `TRACER_SQL_DATABASE_URL`.

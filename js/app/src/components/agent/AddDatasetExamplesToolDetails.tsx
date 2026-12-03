@@ -1,5 +1,5 @@
-import { parseAddDatasetExamplesInput } from "@phoenix/agent/tools/datasetExamples";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
+import { parseAddDatasetExamplesInput } from "@tracer/agent/tools/datasetExamples";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
 
 import { DatasetWriteApprovalCard } from "./DatasetWriteApprovalCard";
 import { ToolPartCodeBlock, ToolPartLabel } from "./ToolPartPrimitives";

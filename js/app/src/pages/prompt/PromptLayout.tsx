@@ -20,8 +20,8 @@ import {
   TabList,
   Tabs,
   Text,
-} from "@phoenix/components";
-import { ClonePromptDialog } from "@phoenix/pages/prompt/ClonePromptDialog";
+} from "@tracer/components";
+import { ClonePromptDialog } from "@tracer/pages/prompt/ClonePromptDialog";
 
 import type { PromptLayout__main$key } from "./__generated__/PromptLayout__main.graphql";
 import type { promptLoaderQuery as promptLoaderQueryType } from "./__generated__/promptLoaderQuery.graphql";

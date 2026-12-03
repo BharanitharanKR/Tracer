@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { usePreferencesContext } from "@phoenix/contexts";
+import { usePreferencesContext } from "@tracer/contexts";
 import {
   createDateFormatter,
   createFullTimeFormatter,
@@ -8,8 +8,8 @@ import {
   createShortDateTimeFormatter,
   createShortTimeFormatter,
   createTimeRangeFormatter,
-} from "@phoenix/utils/timeFormatUtils";
-import { getLocale, getTimeZone } from "@phoenix/utils/timeUtils";
+} from "@tracer/utils/timeFormatUtils";
+import { getLocale, getTimeZone } from "@tracer/utils/timeUtils";
 
 /**
  * Hook that returns time formatters based on the user's timezone preference

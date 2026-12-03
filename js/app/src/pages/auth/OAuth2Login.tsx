@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 import type { ReactNode, Ref } from "react";
 
-import { Button } from "@phoenix/components";
-import { prependBasename } from "@phoenix/utils/routingUtils";
+import { Button } from "@tracer/components";
+import { prependBasename } from "@tracer/utils/routingUtils";
 
 type OAuth2LoginProps = {
   idpName: string;

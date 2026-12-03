@@ -4,8 +4,8 @@ from collections.abc import Awaitable, Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Literal, Optional
 
-from phoenix.client.__generated__ import v1
-from phoenix.evals.evaluators import Score
+from tracer.client.__generated__ import v1
+from tracer.evals.evaluators import Score
 
 EvaluateArtifact = Callable[[v1.Span, Sequence[v1.Span]], Awaitable[Optional[Score]]]
 """Evaluate a target span with all hydrated spans from its trace."""

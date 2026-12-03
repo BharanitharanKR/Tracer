@@ -49,7 +49,7 @@ function getFailureExplanation({
 
 /**
  * Runs deterministic assertions and LLM judging while preserving enough context
- * to persist failed PXI turns as Phoenix experiment runs before rethrowing.
+ * to persist failed PXI turns as Tracer experiment runs before rethrowing.
  * @param params.assertions - Deterministic Playwright assertions for the PXI turn.
  * @param params.judgeInput - Inputs for the reusable AI SDK judge.
  */

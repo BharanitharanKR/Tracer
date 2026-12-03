@@ -30,7 +30,7 @@ from pydantic_ai.models.test import TestModel
 from pydantic_ai.tools import ToolDefinition
 from pydantic_ai.usage import RunUsage
 
-from phoenix.server.agents.pydantic_ai import OpenInferenceCapabilityWrapper
+from tracer.server.agents.pydantic_ai import OpenInferenceCapabilityWrapper
 
 
 @dataclass
@@ -237,7 +237,7 @@ async def test_after_model_request_emits_native_tool_span_for_call_and_return(
         parts=[
             NativeToolCallPart(
                 tool_name="web_search",
-                args={"query": "phoenix tracing"},
+                args={"query": "tracer tracing"},
                 tool_call_id="native-call-1",
                 provider_name="anthropic",
                 provider_details={"latency_ms": 123},
@@ -278,7 +278,7 @@ async def test_after_model_request_emits_native_tool_span_for_call_and_return(
 
     input_value = attributes.pop(INPUT_VALUE)
     assert isinstance(input_value, str)
-    assert json.loads(input_value) == {"query": "phoenix tracing"}
+    assert json.loads(input_value) == {"query": "tracer tracing"}
     assert attributes.pop(INPUT_MIME_TYPE) == JSON
 
     assert attributes.pop(OUTPUT_VALUE) == "search results"
@@ -300,7 +300,7 @@ async def test_after_model_request_emits_native_tool_span_without_return_part(
         parts=[
             NativeToolCallPart(
                 tool_name="web_search",
-                args={"query": "phoenix tracing"},
+                args={"query": "tracer tracing"},
                 tool_call_id="native-call-1",
             ),
         ],
@@ -330,7 +330,7 @@ async def test_after_model_request_emits_native_tool_span_without_return_part(
 
     input_value = attributes.pop(INPUT_VALUE)
     assert isinstance(input_value, str)
-    assert json.loads(input_value) == {"query": "phoenix tracing"}
+    assert json.loads(input_value) == {"query": "tracer tracing"}
     assert attributes.pop(INPUT_MIME_TYPE) == JSON
 
     assert OUTPUT_VALUE not in attributes
@@ -352,7 +352,7 @@ async def test_after_model_request_records_error_for_failed_native_tool_return(
         parts=[
             NativeToolCallPart(
                 tool_name="web_search",
-                args={"query": "phoenix tracing"},
+                args={"query": "tracer tracing"},
                 tool_call_id="native-call-1",
             ),
             NativeToolReturnPart(
@@ -388,7 +388,7 @@ async def test_after_model_request_records_error_for_failed_native_tool_return(
 
     input_value = attributes.pop(INPUT_VALUE)
     assert isinstance(input_value, str)
-    assert json.loads(input_value) == {"query": "phoenix tracing"}
+    assert json.loads(input_value) == {"query": "tracer tracing"}
     assert attributes.pop(INPUT_MIME_TYPE) == JSON
 
     assert attributes.pop(OUTPUT_VALUE) == "rate limit exceeded"

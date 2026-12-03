@@ -15,7 +15,7 @@
    - [Mode 2: One transaction per migration](#mode-2-one-transaction-per-migration)
    - [Mode 3: External transaction](#mode-3-external-transaction-overrides-everything)
    - [Mode 1 vs Mode 3](#mode-1-vs-mode-3)
-   - [What Phoenix uses](#what-phoenix-uses)
+   - [What Tracer uses](#what-tracer-uses)
 3. [CREATE INDEX CONCURRENTLY](#create-index-concurrently)
 4. [The env.py architectural lever](#the-envpy-architectural-lever)
    - [The change](#the-change)
@@ -27,10 +27,10 @@
    - [Why session-level is the default](#why-session-level-is-the-industry-default-and-why-transaction-level-isnt)
    - [How other tools handle this](#how-other-tools-handle-this)
    - [Tradeoff summary](#tradeoff-summary)
-   - [Implication for Phoenix](#implication-for-phoenix)
+   - [Implication for Tracer](#implication-for-tracer)
 6. [Reference implementation](#reference-implementation)
    - [Transaction-level approach](#modified-run_migrations-in-envpy)
-   - [Session-level alternative](#alternative-session-level-lock--phoenix_migration_database_url)
+   - [Session-level alternative](#alternative-session-level-lock--tracer_migration_database_url)
    - [Honest assessment](#honest-assessment)
 7. [Schema scoping](#schema-scoping)
 
@@ -40,9 +40,9 @@
 
 ## Why the lock isn't needed today
 
-All existing migrations are DDL-heavy. Every `INSERT` is paired with a `CREATE TABLE` in the same `upgrade()` function. Phoenix's env.py wraps all migrations in a single outer transaction (see [How Alembic handles transactions](#how-alembic-handles-transactions)), and `CREATE TABLE` takes `ACCESS EXCLUSIVE` — which serializes concurrent execution. The second replica's `CREATE TABLE` fails, the transaction rolls back (including any DML), and on restart it sees the database is at head.
+All existing migrations are DDL-heavy. Every `INSERT` is paired with a `CREATE TABLE` in the same `upgrade()` function. Tracer's env.py wraps all migrations in a single outer transaction (see [How Alembic handles transactions](#how-alembic-handles-transactions)), and `CREATE TABLE` takes `ACCESS EXCLUSIVE` — which serializes concurrent execution. The second replica's `CREATE TABLE` fails, the transaction rolls back (including any DML), and on restart it sees the database is at head.
 
-The correctness issue that advisory locks prevent — non-idempotent DML against a **pre-existing** table with no DDL in the same migration step — does not exist in this codebase. Phoenix's established pattern (create table + backfill in the same step) is structurally safe under concurrent execution.
+The correctness issue that advisory locks prevent — non-idempotent DML against a **pre-existing** table with no DDL in the same migration step — does not exist in this codebase. Tracer's established pattern (create table + backfill in the same step) is structurally safe under concurrent execution.
 
 Without the lock, concurrent startup is noisy (errors like `relation "foo" already exists`) but self-healing. For clean startup in multi-replica deployments, the standard pattern is running migrations in a Kubernetes init container or Helm pre-upgrade hook.
 
@@ -56,7 +56,7 @@ Session-level locks are tied to the PostgreSQL backend connection, not the clien
 - **PgBouncer transaction mode without `DISCARD ALL`:** The lock persists on the idle backend in PgBouncer's pool. Other replicas block for 300s, time out, crash. The cluster is stuck for 10–60 minutes until PgBouncer closes that backend. This is a regression from the no-lock behavior.
 - **OOM-kill / SIGKILL (any deployment):** If a pod is killed while holding the lock, PostgreSQL doesn't detect the dead connection until TCP keepalive fires (~6 minutes on RDS defaults, up to ~2 hours on bare-metal OS defaults). All other replicas block until then.
 
-These risks could be mitigated with a direct connection that bypasses the pooler (the way Prisma uses `DIRECT_URL`). But Phoenix uses a single `PHOENIX_SQL_DATABASE_URL` for both runtime queries and migrations, so users behind poolers (Supabase, Neon, PgBouncer sidecars) have no way to opt into a direct connection for migrations today.
+These risks could be mitigated with a direct connection that bypasses the pooler (the way Prisma uses `DIRECT_URL`). But Tracer uses a single `TRACER_SQL_DATABASE_URL` for both runtime queries and migrations, so users behind poolers (Supabase, Neon, PgBouncer sidecars) have no way to opt into a direct connection for migrations today.
 
 ## When to revisit
 
@@ -64,7 +64,7 @@ Reopen this if either of the following happen:
 
 1. **A migration adds non-idempotent DML against an existing table** — e.g., `INSERT INTO existing_table ...` without `ON CONFLICT` and without a `CREATE TABLE` in the same step. Concurrent execution would silently duplicate data.
 
-A transaction-level lock (see [Reference implementation](#reference-implementation)) can be added without any new configuration — it works through PgBouncer as-is. A session-level lock would additionally require `PHOENIX_MIGRATION_DATABASE_URL` (a separate direct connection string, analogous to Prisma's `DIRECT_URL`) so users behind poolers can route migrations safely.
+A transaction-level lock (see [Reference implementation](#reference-implementation)) can be added without any new configuration — it works through PgBouncer as-is. A session-level lock would additionally require `TRACER_MIGRATION_DATABASE_URL` (a separate direct connection string, analogous to Prisma's `DIRECT_URL`) so users behind poolers can route migrations safely.
 
 See the [Reference implementation](#reference-implementation) for how to do this, and [Industry precedent](#industry-precedent) for context on how other tools approach it.
 
@@ -120,7 +120,7 @@ Each migration step gets its own transaction. Steps are committed independently.
 - **Mid-run version visibility.** Each committed step makes its `alembic_version` update visible to other connections immediately. A concurrent process checking "am I at head?" mid-run could see a partial version and start running application code against an incomplete schema.
 - **No caller-controlled injection point.** Like Mode 1, Alembic owns each per-step transaction. The caller can't inject logic (locks, session parameters) *inside* each transaction — only before or after the entire `run_migrations()` call.
 
-Mode 2 trades atomicity for granularity. It's useful when individual migrations are large and you want to avoid holding long transactions (common in production `ALTER TABLE` scenarios). For Phoenix — where migrations run at startup before the app serves traffic — the all-or-nothing semantics of Mode 1/3 are strictly better, since a partial schema state at startup is harder to reason about than a clean rollback-and-retry.
+Mode 2 trades atomicity for granularity. It's useful when individual migrations are large and you want to avoid holding long transactions (common in production `ALTER TABLE` scenarios). For Tracer — where migrations run at startup before the app serves traffic — the all-or-nothing semantics of Mode 1/3 are strictly better, since a partial schema state at startup is harder to reason about than a clean rollback-and-retry.
 
 ### Mode 3: External transaction (overrides everything)
 
@@ -174,13 +174,13 @@ Mode 3 (caller controls):
   env.py: transaction.commit() ──► COMMIT
 ```
 
-In Mode 1, Alembic owns the transaction lifecycle. In Mode 3, the caller owns it and can inject logic before/after Alembic within the same transaction — such as acquiring an advisory lock, setting session parameters, or custom error handling. This is why Phoenix uses Mode 3: it gives env.py explicit control over the transaction, including `try`/`except`/`rollback`.
+In Mode 1, Alembic owns the transaction lifecycle. In Mode 3, the caller owns it and can inject logic before/after Alembic within the same transaction — such as acquiring an advisory lock, setting session parameters, or custom error handling. This is why Tracer uses Mode 3: it gives env.py explicit control over the transaction, including `try`/`except`/`rollback`.
 
 The practical consequence: Mode 3 is the prerequisite for the transaction-level advisory lock approach (acquiring `pg_advisory_xact_lock` inside the caller's transaction). Mode 1 doesn't offer a way to inject the lock inside Alembic's transaction.
 
-### What Phoenix uses
+### What Tracer uses
 
-Phoenix's `env.py` uses **Mode 3**. It calls `connection.begin()` before `context.configure()`, opening an external transaction. Even though it passes `transaction_per_migration=True`, this setting is overridden — all migrations run in the single outer transaction.
+Tracer's `env.py` uses **Mode 3**. It calls `connection.begin()` before `context.configure()`, opening an external transaction. Even though it passes `transaction_per_migration=True`, this setting is overridden — all migrations run in the single outer transaction.
 
 This is relevant because:
 
@@ -192,7 +192,7 @@ This is relevant because:
 
 # CREATE INDEX CONCURRENTLY
 
-Phoenix's only concurrent index migration (`f1a6b2f0c9d5`) makes `CONCURRENTLY` **opt-in** via the `PHOENIX_MIGRATE_INDEX_CONCURRENTLY=true` environment variable. By default, the index is created normally inside the transaction — fully protected by any advisory lock.
+Tracer's only concurrent index migration (`f1a6b2f0c9d5`) makes `CONCURRENTLY` **opt-in** via the `TRACER_MIGRATE_INDEX_CONCURRENTLY=true` environment variable. By default, the index is created normally inside the transaction — fully protected by any advisory lock.
 
 When opted in, the migration escapes env.py's transaction by calling `dbapi_conn.commit()` on the raw psycopg connection, then setting `dbapi_conn.autocommit = True`. This has two consequences for advisory locking:
 
@@ -201,7 +201,7 @@ When opted in, the migration escapes env.py's transaction by calling `dbapi_conn
 
 The `dbapi_conn.commit()` also commits all prior migrations in the same run, and `_disable_autocommit()` restores `autocommit = False` afterward. This splits the migration run into two transactions.
 
-**When `PHOENIX_MIGRATE_INDEX_CONCURRENTLY=true` (opt-in):**
+**When `TRACER_MIGRATE_INDEX_CONCURRENTLY=true` (opt-in):**
 
 ```
 connection.begin() ──► Transaction T1
@@ -231,7 +231,7 @@ transaction.commit() ──► T2 committed
 
 If a migration in T2 fails, only T2 is rolled back — migrations in T1 were already committed. env.py's SQLAlchemy `transaction` object is unaware of this split (it believes one continuous transaction is open).
 
-**When `PHOENIX_MIGRATE_INDEX_CONCURRENTLY` is unset (default):** The index is created normally inside the transaction. No transaction split occurs — the migration run behaves identically to the reference implementation diagram (single transaction, lock held throughout).
+**When `TRACER_MIGRATE_INDEX_CONCURRENTLY` is unset (default):** The index is created normally inside the transaction. No transaction split occurs — the migration run behaves identically to the reference implementation diagram (single transaction, lock held throughout).
 
 Concurrency is handled by `IF NOT EXISTS`: two replicas running the same migration simultaneously are serialized by PostgreSQL's catalog locks — one registers the index name first, the other sees it via `IF NOT EXISTS` and skips.
 
@@ -250,7 +250,7 @@ CREATE INDEX CONCURRENTLY IF NOT EXISTS ix_spans_session_id ...;
 
 # The env.py architectural lever
 
-Phoenix's env.py currently uses Mode 3 (external transaction). This is a choice, not a requirement. Switching to Mode 2 (per-migration transactions) would change the locking tradeoff landscape significantly.
+Tracer's env.py currently uses Mode 3 (external transaction). This is a choice, not a requirement. Switching to Mode 2 (per-migration transactions) would change the locking tradeoff landscape significantly.
 
 ### The change
 
@@ -338,7 +338,7 @@ Mode 2 (modified — partial progress):
 - **Mode 3**: All-or-nothing. A failure anywhere undoes everything. Clean but wasteful on restart (re-runs already-successful steps).
 - **Mode 2**: Partial progress preserved. Alembic resumes from the failed step. More efficient, but the database can be in a partially-migrated state between steps.
 
-Partial-migration visibility is the standard behavior for most migration tools (Flyway, Prisma, Django). It's not inherently dangerous — each migration step is individually self-consistent — but it's a behavior change for existing Phoenix deployments.
+Partial-migration visibility is the standard behavior for most migration tools (Flyway, Prisma, Django). It's not inherently dangerous — each migration step is individually self-consistent — but it's a behavior change for existing Tracer deployments.
 
 ### Interaction with lock approaches
 
@@ -348,13 +348,13 @@ Partial-migration visibility is the standard behavior for most migration tools (
 | Session-level lock | Requires direct URL; survives CONCURRENTLY | Requires direct URL; survives CONCURRENTLY; **cleanest fit** |
 | No lock | Crash-loop safe for DDL | Crash-loop safe for DDL; partial progress preserved |
 
-Mode 2 makes the session-level lock the natural and only viable advisory lock approach. This is simpler to reason about — one approach instead of two — at the cost of requiring `PHOENIX_MIGRATION_DATABASE_URL` for users behind poolers.
+Mode 2 makes the session-level lock the natural and only viable advisory lock approach. This is simpler to reason about — one approach instead of two — at the cost of requiring `TRACER_MIGRATION_DATABASE_URL` for users behind poolers.
 
 ### Should we change it?
 
 Not as part of adding advisory locks. The env.py mode affects all migrations (rollback semantics, `alembic_version` visibility, error recovery) regardless of locking. It's a broader architectural decision that should be evaluated on its own merits — locking is one input, not the driver.
 
-If we do switch to Mode 2 in the future, the session-level lock + `PHOENIX_MIGRATION_DATABASE_URL` becomes the clear choice: no CONCURRENTLY edge case, no T1/T2 split, no subtle transaction interactions. The reference implementation below (transaction-level lock in Mode 3) would no longer apply.
+If we do switch to Mode 2 in the future, the session-level lock + `TRACER_MIGRATION_DATABASE_URL` becomes the clear choice: no CONCURRENTLY edge case, no T1/T2 split, no subtle transaction interactions. The reference implementation below (transaction-level lock in Mode 3) would no longer apply.
 
 ---
 
@@ -394,7 +394,7 @@ Flyway is the notable exception — it switched to transaction-level locks in 9.
 | Simplicity | Acquire once, close to release | Requires single-txn architecture |
 | Used by | Prisma, Django (community) | Flyway (default since 9.1.2) |
 
-### Implication for Phoenix
+### Implication for Tracer
 
 The PR chose session-level locks, following the Prisma pattern. It called `conn.commit()` after acquiring the lock to clear the transaction state so Alembic could manage its own transactions cleanly. (Session-level locks are unaffected by `COMMIT`/`ROLLBACK` — they persist until the session ends.)
 
@@ -414,9 +414,9 @@ engine.connect() ──────► Connection
 connection.close() ──────► session lock released
 ```
 
-This isn't the only option. Phoenix's env.py wraps all migrations in a single outer transaction (see [How Alembic handles transactions](#how-alembic-handles-transactions)). A transaction-level lock (`pg_advisory_xact_lock`) acquired inside that outer transaction would be held for the entire migration run and released automatically on commit — the Flyway pattern. This would work through PgBouncer without needing a separate `PHOENIX_MIGRATION_DATABASE_URL`.
+This isn't the only option. Tracer's env.py wraps all migrations in a single outer transaction (see [How Alembic handles transactions](#how-alembic-handles-transactions)). A transaction-level lock (`pg_advisory_xact_lock`) acquired inside that outer transaction would be held for the entire migration run and released automatically on commit — the Flyway pattern. This would work through PgBouncer without needing a separate `TRACER_MIGRATION_DATABASE_URL`.
 
-If we revisit, try the transaction-level approach first — it covers all current migrations (including the index migration in its default non-concurrent mode) and is PgBouncer-safe. The one edge case is when a user opts into `PHOENIX_MIGRATE_INDEX_CONCURRENTLY=true`, which escapes the transaction and releases the lock early. From that point the behavior falls back to unlocked — subsequent migrations rely on the authoring guidelines for safety (see [CREATE INDEX CONCURRENTLY](#create-index-concurrently) for the full analysis).
+If we revisit, try the transaction-level approach first — it covers all current migrations (including the index migration in its default non-concurrent mode) and is PgBouncer-safe. The one edge case is when a user opts into `TRACER_MIGRATE_INDEX_CONCURRENTLY=true`, which escapes the transaction and releases the lock early. From that point the behavior falls back to unlocked — subsequent migrations rely on the authoring guidelines for safety (see [CREATE INDEX CONCURRENTLY](#create-index-concurrently) for the full analysis).
 
 ---
 
@@ -443,7 +443,7 @@ transaction.commit() ──► lock released, all migrations committed atomicall
 from zlib import crc32
 from sqlalchemy import Connection, text
 
-_MIGRATION_LOCK_KEY = 0x50485801  # arbitrary, unique to Phoenix
+_MIGRATION_LOCK_KEY = 0x50485801  # arbitrary, unique to Tracer
 
 
 def run_migrations(connection: Connection) -> None:
@@ -481,14 +481,14 @@ def _acquire_migration_lock(connection: Connection) -> None:
 
 ### What this gets right
 
-1. **PgBouncer-safe** — the lock lifetime is contained within a single transaction, which is exactly the window PgBouncer guarantees backend affinity. No `PHOENIX_MIGRATION_DATABASE_URL` needed.
+1. **PgBouncer-safe** — the lock lifetime is contained within a single transaction, which is exactly the window PgBouncer guarantees backend affinity. No `TRACER_MIGRATION_DATABASE_URL` needed.
 2. **OOM-kill safe** — if the process dies, PostgreSQL rolls back the transaction and releases the lock immediately (no TCP keepalive wait).
 3. **Schema-scoped** — the two-argument form prevents independent deployments on different schemas from blocking each other.
 4. **No-op for SQLite** — the dialect check skips locking entirely on SQLite.
 
 ### Where it falls short
 
-The lock is defeated when a migration opts into `PHOENIX_MIGRATE_INDEX_CONCURRENTLY=true`. The concurrent index migration calls `dbapi_conn.commit()` to escape the transaction, which releases the `pg_advisory_xact_lock` and commits all prior migrations. From that point forward, the lock is fully gone — the concurrent index build and all subsequent migrations fall back to unlocked behavior (see [CREATE INDEX CONCURRENTLY](#create-index-concurrently) for the full transaction-splitting diagram):
+The lock is defeated when a migration opts into `TRACER_MIGRATE_INDEX_CONCURRENTLY=true`. The concurrent index migration calls `dbapi_conn.commit()` to escape the transaction, which releases the `pg_advisory_xact_lock` and commits all prior migrations. From that point forward, the lock is fully gone — the concurrent index build and all subsequent migrations fall back to unlocked behavior (see [CREATE INDEX CONCURRENTLY](#create-index-concurrently) for the full transaction-splitting diagram):
 
 - The concurrent index itself is safe — `IF NOT EXISTS` handles the race.
 - Subsequent DDL migrations are crash-loop safe — the second replica fails and retries.
@@ -496,7 +496,7 @@ The lock is defeated when a migration opts into `PHOENIX_MIGRATE_INDEX_CONCURREN
 
 By default (without `CONCURRENTLY` opt-in), the lock covers the entire run. But the existence of the escape hatch means the lock is best-effort, not a guarantee.
 
-### Alternative: Session-level lock + `PHOENIX_MIGRATION_DATABASE_URL`
+### Alternative: Session-level lock + `TRACER_MIGRATION_DATABASE_URL`
 
 A session-level lock (`pg_advisory_lock`) on a direct connection (bypassing the pooler) has one advantage the transaction-level approach does not: **it survives `CONCURRENTLY`**. The lock is held at the connection level, so `dbapi_conn.commit()` doesn't release it. No T1/T2 split, no defeated lock. Full coverage for all migrations.
 
@@ -507,7 +507,7 @@ The tradeoff is different, not strictly worse:
 | `CONCURRENTLY` opt-in | Defeated — lock released | Survives — lock held |
 | PgBouncer | Works (no config needed) | Works (direct URL bypasses pooler) |
 | OOM-kill | Safe — txn rolls back, lock released | Blocks — until TCP keepalive (~6 min RDS) |
-| Config burden | None | Requires `PHOENIX_MIGRATION_DATABASE_URL` |
+| Config burden | None | Requires `TRACER_MIGRATION_DATABASE_URL` |
 
 With a direct connection (no pooler), the OOM-kill risk is less severe than the scenarios described in the main body — other replicas simply wait on a direct connection to PostgreSQL, with no pooler backend contamination or cluster-wide deadlock. It's comparable to any other "process died holding a resource" scenario.
 
@@ -519,7 +519,7 @@ The migration authoring guidelines (pair DML with DDL, make standalone DML idemp
 
 - It solves a problem that doesn't currently exist (no migration has non-idempotent DML against a pre-existing table).
 - The transaction-level approach is defeated in the `CONCURRENTLY` edge case, falling back to the same authoring guidelines.
-- The session-level approach requires additional configuration (`PHOENIX_MIGRATION_DATABASE_URL`) and has OOM-kill exposure.
+- The session-level approach requires additional configuration (`TRACER_MIGRATION_DATABASE_URL`) and has OOM-kill exposure.
 - Both approaches add code complexity that future contributors would need to understand.
 - Code review is a more reliable gate for catching dangerous migrations than a runtime lock.
 
@@ -529,6 +529,6 @@ These implementations are here as a reference if we ever decide the defense-in-d
 
 # Schema scoping
 
-PostgreSQL advisory locks are database-scoped, not schema-scoped. If two independent Phoenix deployments share the same database with different schemas (via `PHOENIX_DATABASE_SCHEMA`), a naive single-key `pg_advisory_lock(key)` would cause them to serialize against each other unnecessarily — each blocking the other's migrations on startup.
+PostgreSQL advisory locks are database-scoped, not schema-scoped. If two independent Tracer deployments share the same database with different schemas (via `TRACER_DATABASE_SCHEMA`), a naive single-key `pg_advisory_lock(key)` would cause them to serialize against each other unnecessarily — each blocking the other's migrations on startup.
 
 This can be addressed via the two-argument form `pg_advisory_lock(key, schema_hash)`, using `crc32` of the schema name as the second argument.

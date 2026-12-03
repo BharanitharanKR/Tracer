@@ -1,8 +1,8 @@
 import { type ChangeEvent, useCallback, useRef } from "react";
 
-import { IconButton } from "@phoenix/components/core/button";
-import { Icon } from "@phoenix/components/core/icon";
-import { Close, Folder } from "@phoenix/components/core/icon/Icons";
+import { IconButton } from "@tracer/components/core/button";
+import { Icon } from "@tracer/components/core/icon";
+import { Close, Folder } from "@tracer/components/core/icon/Icons";
 
 import { fileInputCSS } from "./styles";
 import type { FileInputProps } from "./types";

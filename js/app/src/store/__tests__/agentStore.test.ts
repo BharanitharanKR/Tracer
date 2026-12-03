@@ -1,8 +1,8 @@
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
 import {
   createDefaultAgentCapabilities,
   type AgentCapabilities,
-} from "@phoenix/agent/extensions/capabilities";
+} from "@tracer/agent/extensions/capabilities";
 
 import {
   createAgentStore,
@@ -19,7 +19,7 @@ installTestStorage();
 
 describe("agentStore", () => {
   beforeEach(() => {
-    localStorage.removeItem("arize-phoenix-assistant");
+    localStorage.removeItem("tracer-assistant");
   });
 
   describe("resolveAssistantStorageKey", () => {
@@ -30,20 +30,20 @@ describe("agentStore", () => {
 
     it("uses the base unscoped key when there is no root path", () => {
       window.Config.basename = "/";
-      expect(resolveAssistantStorageKey()).toBe("arize-phoenix-assistant");
+      expect(resolveAssistantStorageKey()).toBe("tracer-assistant");
       window.Config.basename = "";
-      expect(resolveAssistantStorageKey()).toBe("arize-phoenix-assistant");
+      expect(resolveAssistantStorageKey()).toBe("tracer-assistant");
     });
 
     it("scopes the key to the deployment root path", () => {
-      window.Config.basename = "/s/phoenix-devs";
+      window.Config.basename = "/s/tracer-devs";
       expect(resolveAssistantStorageKey()).toBe(
-        "arize-phoenix-assistant:/s/phoenix-devs"
+        "tracer-assistant:/s/tracer-devs"
       );
       // Trailing slashes are normalized so the key is stable.
-      window.Config.basename = "/s/phoenix-devs/";
+      window.Config.basename = "/s/tracer-devs/";
       expect(resolveAssistantStorageKey()).toBe(
-        "arize-phoenix-assistant:/s/phoenix-devs"
+        "tracer-assistant:/s/tracer-devs"
       );
     });
   });

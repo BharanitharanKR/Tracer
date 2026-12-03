@@ -3,8 +3,8 @@ import type { MouseEvent, ReactNode } from "react";
 import { useRef, useState } from "react";
 import type { MouseHandlerDataParam } from "recharts";
 
-import { useUTCOffsetMinutes } from "@phoenix/hooks/useUTCOffsetMinutes";
-import { clampNumber } from "@phoenix/utils/numberUtils";
+import { useUTCOffsetMinutes } from "@tracer/hooks/useUTCOffsetMinutes";
+import { clampNumber } from "@tracer/utils/numberUtils";
 
 import { getTimeBinRange } from "./timeBins";
 

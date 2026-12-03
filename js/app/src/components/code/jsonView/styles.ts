@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 
-import { embeddedCopyButtonCSS } from "@phoenix/components/core/copy/styles";
-import { borderedTableCSS, tableCSS } from "@phoenix/components/table/styles";
+import { embeddedCopyButtonCSS } from "@tracer/components/core/copy/styles";
+import { borderedTableCSS, tableCSS } from "@tracer/components/table/styles";
 
 export const jsonTableCSS = css(
   tableCSS,

@@ -3,7 +3,7 @@ import type { Ref } from "react";
 import type { ColorSwatchProps as AriaColorSwatchProps } from "react-aria-components";
 import { ColorSwatch as AriaColorSwatch } from "react-aria-components";
 
-import type { SizingProps } from "@phoenix/components/core/types";
+import type { SizingProps } from "@tracer/components/core/types";
 
 type ColorSwatchShape = "square" | "circle";
 

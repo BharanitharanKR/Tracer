@@ -1,4 +1,4 @@
-import type { AgentUIMessage } from "@phoenix/agent/chat/types";
+import type { AgentUIMessage } from "@tracer/agent/chat/types";
 
 import {
   getPromptHistory,
@@ -26,7 +26,7 @@ const compactionMessage = (id: string, summary: string) =>
     id,
     role: "user",
     metadata: {
-      phoenix: {
+      tracer: {
         type: "user",
         currentDateTime: "2026-01-01T00:00:00Z",
         timeZone: "UTC",

@@ -1,5 +1,5 @@
-import { Token } from "@phoenix/components";
-import { toPythonPrimitiveStr } from "@phoenix/utils/pythonUtils";
+import { Token } from "@tracer/components";
+import { toPythonPrimitiveStr } from "@tracer/utils/pythonUtils";
 
 /**
  * Builds a span filter DSL condition that matches spans invoking the given model

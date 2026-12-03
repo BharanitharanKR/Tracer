@@ -6,12 +6,12 @@ import {
   DisclosurePanel,
   DisclosureTrigger,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   ConnectedMarkdownBlock,
   MarkdownDisplayProvider,
-} from "@phoenix/components/markdown";
-import type { AttributeDocument } from "@phoenix/openInference/tracing/types";
+} from "@tracer/components/markdown";
+import type { AttributeDocument } from "@tracer/openInference/tracing/types";
 
 import { DocumentItem } from "../DocumentItem";
 import { useSpanInfoCardProps } from "../SpanInfoCardsContext";

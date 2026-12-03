@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { Bounds, Size } from "@phoenix/types/geometry";
+import type { Bounds, Size } from "@tracer/types/geometry";
 
 import {
   clampFabPosition,

@@ -1,4 +1,4 @@
-import { assertUnreachable } from "@phoenix/typeUtils";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 import type { AnnotationConfigInput } from "./__generated__/createAnnotationConfigToolMutation.graphql";
 import type {

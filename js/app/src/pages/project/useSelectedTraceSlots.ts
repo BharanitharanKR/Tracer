@@ -1,7 +1,7 @@
 import { useParams, useSearchParams } from "react-router";
 
-import type { TraceSelectionSlot } from "@phoenix/utils/traceSelectionUtils";
-import { getTraceSelectionSlots } from "@phoenix/utils/traceSelectionUtils";
+import type { TraceSelectionSlot } from "@tracer/utils/traceSelectionUtils";
+import { getTraceSelectionSlots } from "@tracer/utils/traceSelectionUtils";
 
 /**
  * The traces (and the span selected within each) that the current URL shows

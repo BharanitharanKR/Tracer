@@ -1,5 +1,5 @@
-import type { ModelMenuValue } from "@phoenix/components/generative/ModelMenu";
-import type { GenerativeProviderKey } from "@phoenix/components/generative/useModelMenuData";
+import type { ModelMenuValue } from "@tracer/components/generative/ModelMenu";
+import type { GenerativeProviderKey } from "@tracer/components/generative/useModelMenuData";
 
 export type AgentBuiltInModelSelection = {
   provider: GenerativeProviderKey;

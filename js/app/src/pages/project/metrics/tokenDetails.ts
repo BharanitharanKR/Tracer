@@ -3,9 +3,9 @@
  * data keys, series metadata, labels, colors, and stacked chart data.
  */
 
-import type { useCategoryChartColors } from "@phoenix/components/chart";
-import type { GenerativeModelType } from "@phoenix/constants/generativeConstants";
-import { GENERATIVE_MODEL_TYPE_LABELS } from "@phoenix/constants/generativeConstants";
+import type { useCategoryChartColors } from "@tracer/components/chart";
+import type { GenerativeModelType } from "@tracer/constants/generativeConstants";
+import { GENERATIVE_MODEL_TYPE_LABELS } from "@tracer/constants/generativeConstants";
 import {
   compareTokenTypes,
   getTokenDetailLabelForKind,
@@ -13,7 +13,7 @@ import {
   getTokenDetailValuesWithRemainder,
   getTokenKind,
   TOKEN_DETAIL_EPSILON,
-} from "@phoenix/utils/tokenDetailUtils";
+} from "@tracer/utils/tokenDetailUtils";
 
 const TOKEN_DETAIL_DATA_KEY_PREFIX = "tokenDetail:";
 const TOKEN_DETAIL_BAR_RADIUS = 2;

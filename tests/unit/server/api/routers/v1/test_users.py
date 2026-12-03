@@ -13,12 +13,12 @@ from sqlalchemy import select
 from sqlalchemy.orm import joinedload
 from strawberry.relay import GlobalID
 
-from phoenix.auth import Token
-from phoenix.db import models
-from phoenix.server.app import create_app
-from phoenix.server.bearer_auth import create_access_and_refresh_tokens
-from phoenix.server.jwt_store import JwtStore
-from phoenix.server.types import (
+from tracer.auth import Token
+from tracer.db import models
+from tracer.server.app import create_app
+from tracer.server.bearer_auth import create_access_and_refresh_tokens
+from tracer.server.jwt_store import JwtStore
+from tracer.server.types import (
     ApiKeyAttributes,
     ApiKeyClaims,
     DbSessionFactory,

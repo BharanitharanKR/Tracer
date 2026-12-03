@@ -2,14 +2,14 @@
   "name": "ts-span-generator",
   "version": "1.0.0",
   "private": true,
-  "description": "Generate deterministic, realistic agent trace data (long LLM message histories, tool calls) and send it to a Phoenix instance",
+  "description": "Generate deterministic, realistic agent trace data (long LLM message histories, tool calls) and send it to a Tracer instance",
   "type": "module",
   "scripts": {
     "start": "tsx generate-spans.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@arizeai/phoenix-otel": "^2.1.0",
+    "tracer-otel": "file:../../js/packages/tracer-otel",
     "@opentelemetry/api": "^1.9.0"
   },
   "devDependencies": {

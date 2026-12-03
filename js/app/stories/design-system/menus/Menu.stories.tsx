@@ -17,9 +17,9 @@ import {
   MenuItem,
   MenuTrigger,
   SearchField,
-} from "@phoenix/components";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
-import { SearchIcon } from "@phoenix/components/core/field";
+} from "@tracer/components";
+import { CompactEmptyState } from "@tracer/components/core/empty";
+import { SearchIcon } from "@tracer/components/core/field";
 
 import { LABELS, MANY_PROJECTS, SPLITS } from "../../constants/menuFixtures";
 import { HeldOpenList, HeldOpenMenu } from "../../utils/HeldOpenMenu";

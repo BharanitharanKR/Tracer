@@ -3,12 +3,12 @@ import copy from "copy-to-clipboard";
 import { useState } from "react";
 import { Button as AriaButton } from "react-aria-components";
 
-import { Badge } from "@phoenix/components/core/badge";
-import { Text } from "@phoenix/components/core/content";
-import { Icon } from "@phoenix/components/core/icon";
-import { quietHoverCSS } from "@phoenix/components/core/styles";
-import { Tooltip, TooltipTrigger } from "@phoenix/components/core/tooltip";
-import type { ComponentSize } from "@phoenix/components/core/types";
+import { Badge } from "@tracer/components/core/badge";
+import { Text } from "@tracer/components/core/content";
+import { Icon } from "@tracer/components/core/icon";
+import { quietHoverCSS } from "@tracer/components/core/styles";
+import { Tooltip, TooltipTrigger } from "@tracer/components/core/tooltip";
+import type { ComponentSize } from "@tracer/components/core/types";
 
 const SHOW_COPIED_TIMEOUT_MS = 2000;
 

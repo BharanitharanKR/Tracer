@@ -3,7 +3,7 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react()],
-  base: "/oidc/", // Must include route prefix like Phoenix does
+  base: "/oidc/", // Must include route prefix like Tracer does
   build: {
     outDir: "../dist-frontend",
   },

@@ -8,8 +8,8 @@ import {
   useContext,
 } from "react";
 
-import { Skeleton } from "@phoenix/components/core/loading/Skeleton";
-import { usePreferencesContext } from "@phoenix/contexts/PreferencesContext";
+import { Skeleton } from "@tracer/components/core/loading/Skeleton";
+import { usePreferencesContext } from "@tracer/contexts/PreferencesContext";
 
 import {
   SpanTreeDrop,

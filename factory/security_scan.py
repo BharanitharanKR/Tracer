@@ -60,7 +60,7 @@ TEXT_RULES = {
     "encoded-blob": re.compile(r"(?:[A-Za-z0-9+/]{256,}={0,2}|\b[0-9a-fA-F]{256,}\b)"),
     "credential-access": re.compile(
         r"(?:gh\s+auth\s+token|~/\.(?:netrc|ssh)|169\.254\.169\.254|"
-        r"\.git/config|/workspace/(?!phoenix))"
+        r"\.git/config|/workspace/(?!tracer))"
     ),
 }
 LOCKFILES = {"uv.lock", "pnpm-lock.yaml", "package-lock.json", "yarn.lock", "poetry.lock"}

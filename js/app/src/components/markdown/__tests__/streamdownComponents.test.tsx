@@ -42,10 +42,10 @@ function renderMarkdownLink({
 
 describe("MarkdownLink", () => {
   it("delegates app link href generation to React Router", () => {
-    renderMarkdownLink({ href: "/settings/general", basename: "/phoenix" });
+    renderMarkdownLink({ href: "/settings/general", basename: "/tracer" });
 
     const link = container.querySelector("a");
-    expect(link?.getAttribute("href")).toBe("/phoenix/settings/general");
+    expect(link?.getAttribute("href")).toBe("/tracer/settings/general");
   });
 
   it("does not pass Streamdown's target attributes into React Router links", () => {

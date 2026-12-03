@@ -1,10 +1,10 @@
 import { z } from "zod";
 
-import { emptyToolInputSchema } from "@phoenix/agent/tools/emptyToolInput";
+import { emptyToolInputSchema } from "@tracer/agent/tools/emptyToolInput";
 import {
   chatMessageRolesSchema,
   chatMessageSchema,
-} from "@phoenix/pages/playground/schemas";
+} from "@tracer/pages/playground/schemas";
 
 const promptToolCallsSchema = chatMessageSchema.shape.toolCalls.unwrap();
 

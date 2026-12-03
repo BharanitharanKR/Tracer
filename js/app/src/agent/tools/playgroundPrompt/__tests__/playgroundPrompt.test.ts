@@ -1,19 +1,19 @@
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
 import {
   createAddPromptInstanceClientAction,
   createClonePromptInstanceClientAction,
-} from "@phoenix/agent/tools/playgroundPrompt";
+} from "@tracer/agent/tools/playgroundPrompt";
 import {
   _resetInstanceId,
   _resetMessageId,
   createPlaygroundStore,
-} from "@phoenix/store/playground";
+} from "@tracer/store/playground";
 
 installTestStorage();
 
 describe("playground prompt agent tools", () => {
   beforeEach(() => {
-    localStorage.removeItem("arize-phoenix-assistant");
+    localStorage.removeItem("tracer-assistant");
     _resetInstanceId();
     _resetMessageId();
   });

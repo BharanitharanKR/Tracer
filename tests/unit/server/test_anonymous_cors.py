@@ -17,8 +17,8 @@ from asgi_lifespan import LifespanManager
 from pydantic import SecretStr
 from starlette.types import ASGIApp
 
-from phoenix.server.app import create_app
-from phoenix.server.types import DbSessionFactory
+from tracer.server.app import create_app
+from tracer.server.types import DbSessionFactory
 from tests.unit.conftest import TestBulkInserter, patch_grpc_server
 
 _ORIGIN = "http://localhost:54321"  # arbitrary: the point is it is not allowlisted
@@ -114,7 +114,7 @@ class TestCookieHonoringSurfacesStayOriginRestricted:
 
 
 class TestCsrfOriginValidatorBypassesAnonymousSurfaces:
-    """PHOENIX_CSRF_TRUSTED_ORIGINS must not close what AnonymousCorsMiddleware
+    """TRACER_CSRF_TRUSTED_ORIGINS must not close what AnonymousCorsMiddleware
     opens: the anonymous surfaces honor no cookies, so the origin check protects
     nothing there, and rejecting the post-preflight request would break
     browser-based OAuth clients and MCP OAuth bootstrap. Cookie-honoring
@@ -126,8 +126,8 @@ class TestCsrfOriginValidatorBypassesAnonymousSurfaces:
         db: DbSessionFactory,
         monkeypatch: pytest.MonkeyPatch,
     ) -> AsyncIterator[ASGIApp]:
-        monkeypatch.setenv("PHOENIX_CSRF_TRUSTED_ORIGINS", "http://trusted.example.com")
-        monkeypatch.setattr("phoenix.server.app.get_env_enable_mcp_server", lambda: True)
+        monkeypatch.setenv("TRACER_CSRF_TRUSTED_ORIGINS", "http://trusted.example.com")
+        monkeypatch.setattr("tracer.server.app.get_env_enable_mcp_server", lambda: True)
         async with contextlib.AsyncExitStack() as stack:
             await stack.enter_async_context(patch_grpc_server())
             app = create_app(

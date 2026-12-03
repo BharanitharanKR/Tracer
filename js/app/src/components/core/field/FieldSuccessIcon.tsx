@@ -1,4 +1,4 @@
-import { Icon, Icons } from "@phoenix/components/core/icon";
+import { Icon, Icons } from "@tracer/components/core/icon";
 
 export const FieldSuccessIcon = () => {
   return (

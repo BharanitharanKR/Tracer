@@ -1,7 +1,7 @@
 import {
   SELECTED_SPAN_NODE_ID_PARAM,
   SELECTION_SCOPED_SEARCH_PARAMS,
-} from "@phoenix/constants/searchParams";
+} from "@tracer/constants/searchParams";
 
 const videoUrlRegex = /\.(mp4|mov|webm|ogg)(\?|$)/i;
 const audioUrlRegex = /\.(mp3|wav)(\?|$)/i;

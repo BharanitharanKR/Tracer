@@ -14,9 +14,9 @@ import {
   SelectValue,
   type SelectProps,
   Text,
-} from "@phoenix/components";
-import { SandboxProviderIcon } from "@phoenix/components/sandbox/SandboxProviderIcon";
-import { languageLabel } from "@phoenix/pages/settings/sandboxes/utils";
+} from "@tracer/components";
+import { SandboxProviderIcon } from "@tracer/components/sandbox/SandboxProviderIcon";
+import { languageLabel } from "@tracer/pages/settings/sandboxes/utils";
 
 import type {
   SandboxProviderSelectQuery,

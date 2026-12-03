@@ -7,11 +7,11 @@ import {
   type ToggleButtonRenderProps,
 } from "react-aria-components";
 
-import type { ButtonProps } from "@phoenix/components/core/button";
-import { buttonCSS } from "@phoenix/components/core/button";
-import { useSize } from "@phoenix/components/core/contexts/SizeContext";
-import type { StylableProps } from "@phoenix/components/core/types";
-import { classNames } from "@phoenix/utils/classNames";
+import type { ButtonProps } from "@tracer/components/core/button";
+import { buttonCSS } from "@tracer/components/core/button";
+import { useSize } from "@tracer/components/core/contexts/SizeContext";
+import type { StylableProps } from "@tracer/components/core/types";
+import { classNames } from "@tracer/utils/classNames";
 
 const baseToggleButtonCSS = css(
   buttonCSS,

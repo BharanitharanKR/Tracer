@@ -1,5 +1,5 @@
 /**
- * @phoenix overlay module — every surface that appears over the UI, and the
+ * @tracer overlay module — every surface that appears over the UI, and the
  * application frame that anchors them. See README.md in this directory for
  * the architecture (tiers, planes, stacking bands, dismissal) and the
  * ledger of react-aria polyfills this module carries.

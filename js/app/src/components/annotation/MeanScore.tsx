@@ -1,8 +1,8 @@
 import React from "react";
 
-import type { TextProps } from "@phoenix/components";
-import { Text } from "@phoenix/components";
-import { formatFloat } from "@phoenix/utils/numberFormatUtils";
+import type { TextProps } from "@tracer/components";
+import { Text } from "@tracer/components";
+import { formatFloat } from "@tracer/utils/numberFormatUtils";
 
 import { AnnotationScoreText } from "./AnnotationScoreText";
 

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "tracer": {
+      "type": "stdio",
+      "command": "./scripts/tracer-mcp",
+      "env": {
+        "TRACER_ENDPOINT": "${TRACER_ENDPOINT}",
+        "TRACER_API_KEY": "${TRACER_API_KEY}"
+      }
+    }
+  }
+}

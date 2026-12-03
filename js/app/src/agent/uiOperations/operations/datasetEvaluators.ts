@@ -3,9 +3,9 @@ import { z } from "zod";
 import {
   MAX_EVALUATOR_IDS,
   readDatasetEvaluatorDefinitionInputSchema,
-} from "@phoenix/agent/tools/datasetEvaluatorDefinition";
-import { openDatasetEvaluatorForEditInputSchema } from "@phoenix/agent/tools/datasetEvaluatorForEdit";
-import { setDatasetEvaluatorSelectionInputSchema } from "@phoenix/agent/tools/datasetEvaluatorSelection";
+} from "@tracer/agent/tools/datasetEvaluatorDefinition";
+import { openDatasetEvaluatorForEditInputSchema } from "@tracer/agent/tools/datasetEvaluatorForEdit";
+import { setDatasetEvaluatorSelectionInputSchema } from "@tracer/agent/tools/datasetEvaluatorSelection";
 
 import type { UIOperationDescriptor } from "../types";
 import { defineUIOperation } from "../types";
@@ -21,7 +21,7 @@ const DATASET_EVALUATOR_ROUTE_HINT =
 /**
  * The catalog entry replacing the `set_dataset_evaluator_selection`
  * client-action tool. The input schema is reused from the existing tool
- * module (`@phoenix/agent/tools/datasetEvaluatorSelection`); the description
+ * module (`@tracer/agent/tools/datasetEvaluatorSelection`); the description
  * moves here verbatim from the Python `DESCRIPTION`.
  */
 export const selectDatasetEvaluatorsOperation = defineUIOperation({
@@ -43,7 +43,7 @@ export const selectDatasetEvaluatorsOperation = defineUIOperation({
 /**
  * The catalog entry replacing the `open_dataset_evaluator_for_edit`
  * client-action tool. The input schema is reused from the existing tool
- * module (`@phoenix/agent/tools/datasetEvaluatorForEdit`); the description
+ * module (`@tracer/agent/tools/datasetEvaluatorForEdit`); the description
  * moves here verbatim from the Python `DESCRIPTION`, with tool references
  * rewritten to operation names.
  */
@@ -67,7 +67,7 @@ export const openDatasetEvaluatorForEditOperation = defineUIOperation({
 /**
  * The catalog entry replacing the `read_dataset_evaluator_definition`
  * client-action tool. The input schema is reused from the existing tool
- * module (`@phoenix/agent/tools/datasetEvaluatorDefinition`); the description
+ * module (`@tracer/agent/tools/datasetEvaluatorDefinition`); the description
  * moves here verbatim from the Python `DESCRIPTION` (including the
  * `MAX_EVALUATOR_IDS` interpolation).
  */

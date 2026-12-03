@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
 
-import { Flex } from "@phoenix/components";
+import { Flex } from "@tracer/components";
 
 import { GradientCircle } from "./GradientCircle";
 

@@ -1,7 +1,7 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 import type { ComponentProps } from "react";
 
-import { Label, Radio, RadioGroup, Text } from "@phoenix/components";
+import { Label, Radio, RadioGroup, Text } from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 
@@ -15,7 +15,7 @@ type RadioGroupProps = ComponentProps<typeof RadioGroup>;
  * A `Radio` renders only inside a `RadioGroup`. The group owns the selection
  * and the read only, invalid and required states; a single option can also be
  * disabled on its own. Without visible text a radio needs an `aria-label`,
- * though no Phoenix radio is used that way. `isInvalid` is accepted but has no
+ * though no Tracer radio is used that way. `isInvalid` is accepted but has no
  * styling yet, so its column looks like Default.
  */
 const meta: Meta = {

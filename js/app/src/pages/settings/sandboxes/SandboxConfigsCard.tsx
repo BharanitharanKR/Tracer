@@ -8,10 +8,10 @@ import {
   Label,
   Switch,
   Text,
-} from "@phoenix/components";
-import { SandboxProviderIcon } from "@phoenix/components/sandbox/SandboxProviderIcon";
-import { TableEmpty } from "@phoenix/components/table";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components";
+import { SandboxProviderIcon } from "@tracer/components/sandbox/SandboxProviderIcon";
+import { TableEmpty } from "@tracer/components/table";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { SandboxConfigsCardConfigEnabledSwitchMutation } from "./__generated__/SandboxConfigsCardConfigEnabledSwitchMutation.graphql";
 import { DeleteSandboxConfigButton } from "./DeleteSandboxConfigButton";

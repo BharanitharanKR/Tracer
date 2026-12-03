@@ -1,12 +1,12 @@
 import { Heading } from "react-aria-components";
 import { graphql, useFragment, usePreloadedQuery } from "react-relay";
 
-import { Flex, Text, View } from "@phoenix/components";
-import { JSONBlock } from "@phoenix/components/code";
-import { PromptChatMessagesCard } from "@phoenix/components/prompt/PromptChatMessagesCard";
-import { PromptLabelConfigButton } from "@phoenix/pages/prompt/PromptLabelConfigButton";
-import { PromptLabels } from "@phoenix/pages/prompt/PromptLabels";
-import { PromptModelConfigurationCard } from "@phoenix/pages/prompt/PromptModelConfigurationCard";
+import { Flex, Text, View } from "@tracer/components";
+import { JSONBlock } from "@tracer/components/code";
+import { PromptChatMessagesCard } from "@tracer/components/prompt/PromptChatMessagesCard";
+import { PromptLabelConfigButton } from "@tracer/pages/prompt/PromptLabelConfigButton";
+import { PromptLabels } from "@tracer/pages/prompt/PromptLabels";
+import { PromptModelConfigurationCard } from "@tracer/pages/prompt/PromptModelConfigurationCard";
 
 import type { PromptIndexPage__aside$key } from "./__generated__/PromptIndexPage__aside.graphql";
 import type { PromptIndexPage__main$key } from "./__generated__/PromptIndexPage__main.graphql";

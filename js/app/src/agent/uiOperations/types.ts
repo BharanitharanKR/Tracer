@@ -1,8 +1,8 @@
 import type { z } from "zod";
 
-import type { AgentCapabilityKey } from "@phoenix/agent/extensions/capabilities";
-import type { AgentToolUIBehavior } from "@phoenix/agent/extensions/registry/defineTool";
-import type { AgentClientActionResult } from "@phoenix/store/agentStore";
+import type { AgentCapabilityKey } from "@tracer/agent/extensions/capabilities";
+import type { AgentToolUIBehavior } from "@tracer/agent/extensions/registry/defineTool";
+import type { AgentClientActionResult } from "@tracer/store/agentStore";
 
 /**
  * How an operation affects app state, and therefore how the `execute_browser_action`
@@ -86,7 +86,7 @@ export type UIOperationCallContext = {
  *
  * This is the single source of truth that replaces the three parallel
  * artifacts each tool used to keep in sync: the server-side JSON schema in
- * `src/phoenix/server/agents/capabilities/tools/external/<name>.py`, the
+ * `src/tracer/server/agents/capabilities/tools/external/<name>.py`, the
  * hand-rolled `parseInput` in `app/src/agent/tools/<name>/parsers.ts`, and
  * the `defineClientActionTool` config. The model-facing signature and the
  * runtime validator are both derived from `inputSchema`.

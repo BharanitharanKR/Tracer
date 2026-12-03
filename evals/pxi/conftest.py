@@ -23,7 +23,7 @@ from evals.pxi.harness.agent_task import (
     flush_agent_telemetry,
 )
 from evals.pxi.rowstate import SCHEMA_VERSION, row_state
-from phoenix.client.pytest.plugin import _get_state  # pyright: ignore[reportPrivateUsage]
+from tracer.client.pytest.plugin import _get_state  # pyright: ignore[reportPrivateUsage]
 
 RESULTS_PATH_ENV = "PXI_EVAL_RESULTS_PATH"
 DEFAULT_RESULTS_PATH = "pxi-eval-results.json"
@@ -82,11 +82,11 @@ def pytest_sessionfinish(session: Any, exitstatus: Any) -> None:
 
 
 def _recording_status(config: Any) -> dict[str, Any]:
-    """Recording-health block for the artifact, read from the phoenix-client plugin's suite state.
+    """Recording-health block for the artifact, read from the tracer-client plugin's suite state.
 
     The plugin degrades an experiment-bootstrap failure to a warning and keeps running, so a
-    session can finish green having recorded nothing to Phoenix. ``gate.py`` fails closed on that
-    only when recording was *expected*: a ``PHOENIX_API_KEY`` is set and tracking is on. No key
+    session can finish green having recorded nothing to Tracer. ``gate.py`` fails closed on that
+    only when recording was *expected*: a ``TRACER_API_KEY`` is set and tracking is on. No key
     means local dev where recording is optional, so ``expected`` is False and the gate skips it.
     ``bootstrapped`` is true only when every collected dataset got an experiment and no bootstrap
     error was recorded -- partial recording is still a failure.
@@ -103,7 +103,7 @@ def _recording_status(config: Any) -> dict[str, Any]:
     groups = state.groups
     experiments = sum(1 for g in groups.values() if g.experiment_id is not None)
     error = state.bootstrap_error
-    base_url = os.environ.get("PHOENIX_COLLECTOR_ENDPOINT", "http://localhost:6006").rstrip("/")
+    base_url = os.environ.get("TRACER_COLLECTOR_ENDPOINT", "http://localhost:6006").rstrip("/")
     datasets = [
         {
             "dataset": name,
@@ -118,7 +118,7 @@ def _recording_status(config: Any) -> dict[str, Any]:
         for name, group in sorted(groups.items())
     ]
     return {
-        "expected": bool(os.environ.get("PHOENIX_API_KEY")) and not state.config.offline,
+        "expected": bool(os.environ.get("TRACER_API_KEY")) and not state.config.offline,
         "bootstrapped": error is None and len(groups) > 0 and experiments == len(groups),
         "experiments": experiments,
         "error": repr(error) if error is not None else None,

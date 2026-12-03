@@ -1,6 +1,6 @@
 import { graphql, useFragment } from "react-relay";
 
-import { useTimeFormatters } from "@phoenix/hooks";
+import { useTimeFormatters } from "@tracer/hooks";
 
 import type { useModelCostManifestDescription_query$key } from "./__generated__/useModelCostManifestDescription_query.graphql";
 

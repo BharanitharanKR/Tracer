@@ -1,6 +1,6 @@
 {
   "env": {
-    "PHOENIX_ROSTER_INCLUDE": "Nancy-Chauhan"
+    "TRACER_ROSTER_INCLUDE": "Nancy-Chauhan"
   },
   "hooks": {
     "PostToolUse": [
@@ -17,7 +17,7 @@
           },
           {
             "type": "command",
-            "command": "jq -r '.tool_input.file_path | select(contains(\"src/phoenix/db/migrations/versions\"))' | xargs -r sh -c 'make schema-ddl >&2' || { [ $? -eq 1 ] && exit 2; }"
+            "command": "jq -r '.tool_input.file_path | select(contains(\"src/tracer/db/migrations/versions\"))' | xargs -r sh -c 'make schema-ddl >&2' || { [ $? -eq 1 ] && exit 2; }"
           },
           {
             "type": "command",

@@ -15,8 +15,8 @@ import {
   defaultCartesianGridProps,
   defaultXAxisProps,
   defaultYAxisProps,
-} from "@phoenix/components/chart";
-import { getCostChartEmptyStateMessage } from "@phoenix/pages/project/metrics/tokenDetails";
+} from "@tracer/components/chart";
+import { getCostChartEmptyStateMessage } from "@tracer/pages/project/metrics/tokenDetails";
 
 const chartData = [
   { name: "Mon", value: 24 },

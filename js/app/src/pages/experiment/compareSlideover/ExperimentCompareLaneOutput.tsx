@@ -3,12 +3,12 @@ import {
   CopyToClipboardButton,
   ExpandableContent,
   View,
-} from "@phoenix/components";
-import { ExperimentOutputContent } from "@phoenix/components/experiment/ExperimentOutputContent";
-import { ExperimentRunErrorContent } from "@phoenix/pages/experiment/ExperimentRunErrorContent";
-import { assertUnreachable } from "@phoenix/typeUtils";
-import { formatContentAsString } from "@phoenix/utils/jsonUtils";
-import { intFormatter } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/components";
+import { ExperimentOutputContent } from "@tracer/components/experiment/ExperimentOutputContent";
+import { ExperimentRunErrorContent } from "@tracer/pages/experiment/ExperimentRunErrorContent";
+import { assertUnreachable } from "@tracer/typeUtils";
+import { formatContentAsString } from "@tracer/utils/jsonUtils";
+import { intFormatter } from "@tracer/utils/numberFormatUtils";
 
 import { ExperimentCompareLaneEmpty } from "./ExperimentCompareLaneEmpty";
 import type { CompareLane } from "./experimentCompareLaneTypes";

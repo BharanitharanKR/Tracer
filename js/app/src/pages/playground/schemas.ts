@@ -6,16 +6,16 @@ import {
 } from "@arizeai/openinference-semantic-conventions";
 import { z } from "zod";
 
-import { jsonSchemaZodSchema } from "@phoenix/schemas";
-import type { JSONLiteral } from "@phoenix/schemas/jsonLiteralSchema";
-import { jsonLiteralSchema } from "@phoenix/schemas/jsonLiteralSchema";
-import { llmProviderToolCallSchema } from "@phoenix/schemas/toolCallSchemas";
+import { jsonSchemaZodSchema } from "@tracer/schemas";
+import type { JSONLiteral } from "@tracer/schemas/jsonLiteralSchema";
+import { jsonLiteralSchema } from "@tracer/schemas/jsonLiteralSchema";
+import { llmProviderToolCallSchema } from "@tracer/schemas/toolCallSchemas";
 import {
   isObject,
   isStringKeyedObject,
   schemaForType,
-} from "@phoenix/typeUtils";
-import { safelyParseJSON, safelyStringifyJSON } from "@phoenix/utils/jsonUtils";
+} from "@tracer/typeUtils";
+import { safelyParseJSON, safelyStringifyJSON } from "@tracer/utils/jsonUtils";
 
 /**
  * The zod schema for llm tool calls in an input message

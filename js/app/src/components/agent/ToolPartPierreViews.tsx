@@ -2,7 +2,7 @@ import { css } from "@emotion/react";
 import { parseDiffFromFile } from "@pierre/diffs";
 import { File, FileDiff } from "@pierre/diffs/react";
 
-import { useTheme } from "@phoenix/contexts";
+import { useTheme } from "@tracer/contexts";
 
 /**
  * Pierre-rendered views for tool part bodies: a syntax-highlighted single

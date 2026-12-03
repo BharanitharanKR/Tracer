@@ -6,7 +6,7 @@ import {
   Loading,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 import { ExperimentDetailsDialog } from "./ExperimentDetailsDialog";
 

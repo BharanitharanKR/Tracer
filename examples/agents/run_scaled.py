@@ -12,15 +12,15 @@ Usage:
     # Run specific implementations:
     python -m run_scaled --implementations tau-openai tau-langgraph
 
-    # Run without Phoenix (no trace export):
-    python -m run_scaled --no-phoenix
+    # Run without Tracer (no trace export):
+    python -m run_scaled --no-tracer
 
     # Custom output directory:
     python -m run_scaled --output-dir results/scaled/
 
 Requires:
     - OPENAI_API_KEY environment variable set
-    - Phoenix running locally on port 6006 (unless --no-phoenix)
+    - Tracer running locally on port 6006 (unless --no-tracer)
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ _DEFAULT_OUTPUT_DIR = _EXAMPLE_ROOT / "results" / "scaled"
 IMPLEMENTATIONS = ["tau-openai", "tau-langgraph", "traject-langgraph"]
 
 
-def run_tau_openai(enable_phoenix: bool, output_dir: Path) -> dict:
+def run_tau_openai(enable_tracer: bool, output_dir: Path) -> dict:
     """Run tau-bench with OpenAI Agents SDK (20 scaled tasks)."""
     import asyncio
 
@@ -49,11 +49,11 @@ def run_tau_openai(enable_phoenix: bool, output_dir: Path) -> dict:
     project_name = "tau-bench-openai-scaled"
     tracer_provider = None
 
-    if enable_phoenix:
-        from tau_bench_openai_agents.phoenix_setup import setup_instrumentation
+    if enable_tracer:
+        from tau_bench_openai_agents.tracer_setup import setup_instrumentation
 
         tracer_provider = setup_instrumentation(project_name=project_name)
-        print(f"  Phoenix project: {project_name}")
+        print(f"  Tracer project: {project_name}")
 
     tasks = load_scaled_tasks()
     agent = create_agent()
@@ -113,7 +113,7 @@ def run_tau_openai(enable_phoenix: bool, output_dir: Path) -> dict:
     }
 
 
-def run_tau_langgraph(enable_phoenix: bool, output_dir: Path) -> dict:
+def run_tau_langgraph(enable_tracer: bool, output_dir: Path) -> dict:
     """Run tau-bench with LangGraph (20 scaled tasks)."""
     from tau_bench_langgraph.agent import create_agent_graph, run_conversation
     from tau_bench_langgraph.tasks_scaled import load_scaled_tasks
@@ -121,11 +121,11 @@ def run_tau_langgraph(enable_phoenix: bool, output_dir: Path) -> dict:
     project_name = "tau-bench-langgraph-scaled"
     tracer_provider = None
 
-    if enable_phoenix:
-        from tau_bench_langgraph.phoenix_setup import setup_instrumentation
+    if enable_tracer:
+        from tau_bench_langgraph.tracer_setup import setup_instrumentation
 
         tracer_provider = setup_instrumentation(project_name=project_name)
-        print(f"  Phoenix project: {project_name}")
+        print(f"  Tracer project: {project_name}")
 
     tasks = load_scaled_tasks()
     graph = create_agent_graph()
@@ -185,7 +185,7 @@ def run_tau_langgraph(enable_phoenix: bool, output_dir: Path) -> dict:
     }
 
 
-def run_traject_langgraph(enable_phoenix: bool, output_dir: Path) -> dict:
+def run_traject_langgraph(enable_tracer: bool, output_dir: Path) -> dict:
     """Run TRAJECT-Bench with LangGraph (20 scaled tasks)."""
     from traject_bench_langgraph.agent import run_task
     from traject_bench_langgraph.tasks_scaled import load_scaled_tasks
@@ -193,11 +193,11 @@ def run_traject_langgraph(enable_phoenix: bool, output_dir: Path) -> dict:
     project_name = "traject-bench-langgraph-scaled"
     tracer_provider = None
 
-    if enable_phoenix:
-        from traject_bench_langgraph.phoenix_setup import setup_instrumentation
+    if enable_tracer:
+        from traject_bench_langgraph.tracer_setup import setup_instrumentation
 
         tracer_provider = setup_instrumentation(project_name=project_name)
-        print(f"  Phoenix project: {project_name}")
+        print(f"  Tracer project: {project_name}")
 
     tasks = load_scaled_tasks()
 
@@ -273,7 +273,7 @@ _RUNNERS = {
 
 def run_all(
     implementations: list[str],
-    enable_phoenix: bool,
+    enable_tracer: bool,
     output_dir: Path,
 ) -> None:
     """Run all specified implementations sequentially."""
@@ -293,7 +293,7 @@ def run_all(
         print(f"{'=' * 70}")
 
         impl_start = time.time()
-        summary = _RUNNERS[impl](enable_phoenix, output_dir)
+        summary = _RUNNERS[impl](enable_tracer, output_dir)
         impl_elapsed = time.time() - impl_start
         summary["total_elapsed_seconds"] = impl_elapsed
 
@@ -345,9 +345,9 @@ def main() -> None:
         help=f"Implementations to run (default: {IMPLEMENTATIONS})",
     )
     parser.add_argument(
-        "--no-phoenix",
+        "--no-tracer",
         action="store_true",
-        help="Disable Phoenix instrumentation",
+        help="Disable Tracer instrumentation",
     )
     parser.add_argument(
         "--output-dir",
@@ -359,7 +359,7 @@ def main() -> None:
 
     run_all(
         implementations=args.implementations,
-        enable_phoenix=not args.no_phoenix,
+        enable_tracer=not args.no_tracer,
         output_dir=Path(args.output_dir),
     )
 

@@ -2,9 +2,9 @@ import type { StateCreator } from "zustand";
 import { create } from "zustand";
 import { devtools, persist } from "zustand/middleware";
 
-import { ProviderToCredentialsConfigMap } from "@phoenix/constants/generativeConstants";
-import { CREDENTIALS_STORAGE_KEY } from "@phoenix/constants/storageConstants";
-import { isModelProvider } from "@phoenix/utils/generativeUtils";
+import { ProviderToCredentialsConfigMap } from "@tracer/constants/generativeConstants";
+import { CREDENTIALS_STORAGE_KEY } from "@tracer/constants/storageConstants";
+import { isModelProvider } from "@tracer/utils/generativeUtils";
 
 /**
  * A type representing the v0 credentials props. This is the legacy format of credentials where each provider had a single credential.

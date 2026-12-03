@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { useMatchesWithCrumb } from "@phoenix/hooks/useMatchesWithCrumb";
+import { useMatchesWithCrumb } from "@tracer/hooks/useMatchesWithCrumb";
 
 export function NavTitle() {
   const matchesWithCrumb = useMatchesWithCrumb();
@@ -10,7 +10,7 @@ export function NavTitle() {
       matchesWithCrumb
         .map((match) => match.handle.crumb(match.loaderData))
         .reverse()
-        .join(" - ") || "Phoenix",
+        .join(" - ") || "Tracer",
     [matchesWithCrumb]
   );
   return <title>{titleText}</title>;

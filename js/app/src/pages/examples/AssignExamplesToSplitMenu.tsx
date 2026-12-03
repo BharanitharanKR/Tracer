@@ -1,7 +1,7 @@
 import { Suspense, useCallback, useMemo, useRef, useState } from "react";
 import { graphql, useLazyLoadQuery, useMutation } from "react-relay";
 
-import type { ButtonProps } from "@phoenix/components";
+import type { ButtonProps } from "@tracer/components";
 import {
   Alert,
   Autocomplete,
@@ -22,14 +22,14 @@ import {
   SearchField,
   Token,
   useFilter,
-} from "@phoenix/components";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
-import { SearchIcon } from "@phoenix/components/core/field";
-import { NewDatasetSplitForm } from "@phoenix/components/datasetSplit/NewDatasetSplitForm";
-import { useDatasetSplitMutations } from "@phoenix/components/datasetSplit/useDatasetSplitMutations";
-import { useAgentDataChangeFetchKey } from "@phoenix/hooks";
-import type { ExamplesCache } from "@phoenix/pages/examples/ExamplesFilterContext";
-import type { Mutable } from "@phoenix/typeUtils";
+} from "@tracer/components";
+import { CompactEmptyState } from "@tracer/components/core/empty";
+import { SearchIcon } from "@tracer/components/core/field";
+import { NewDatasetSplitForm } from "@tracer/components/datasetSplit/NewDatasetSplitForm";
+import { useDatasetSplitMutations } from "@tracer/components/datasetSplit/useDatasetSplitMutations";
+import { useAgentDataChangeFetchKey } from "@tracer/hooks";
+import type { ExamplesCache } from "@tracer/pages/examples/ExamplesFilterContext";
+import type { Mutable } from "@tracer/typeUtils";
 
 import type { AssignExamplesToSplitMenuQuery } from "./__generated__/AssignExamplesToSplitMenuQuery.graphql";
 

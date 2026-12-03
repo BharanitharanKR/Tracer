@@ -1,20 +1,20 @@
-"""Python examples in the public skills type-check against the workspace Phoenix packages.
+"""Python examples in the public skills type-check against the workspace Tracer packages.
 
 Every fenced block tagged exactly ```python in ``skills/`` is written to a file and checked by
-one ``pyright`` run in basic mode. ``phoenix.client``, ``phoenix.evals`` and ``phoenix.otel``
-resolve to ``packages/phoenix-*/src`` in this checkout, so renaming a client function fails
+one ``pyright`` run in basic mode. ``tracer.client``, ``tracer.evals`` and ``tracer.otel``
+resolve to ``packages/tracer-*/src`` in this checkout, so renaming a client function fails
 every skill example that still calls it.
 
 Most examples are fragments: they use names that the surrounding prose defines, such as a
 ``dataset`` or a ``call_llm`` helper. The check handles fragments this way:
 
-- An undefined name isn't an error. A Phoenix export, such as ``register`` or
+- An undefined name isn't an error. A Tracer export, such as ``register`` or
   ``ClassificationEvaluator``, gets its real type, as if the block imported it. So do a few
-  variable names the skills use for Phoenix objects, such as ``dataset`` and ``experiment``.
+  variable names the skills use for Tracer objects, such as ``dataset`` and ``experiment``.
   ``client`` gets the ``Client`` type only when the block reads a resource such as
   ``client.spans``, because some skills name an OpenAI client ``client``. Every other undefined
   name is ``Unknown``, so calls on it go unchecked.
-- An import that doesn't resolve is an error only for ``phoenix`` modules. Third-party
+- An import that doesn't resolve is an error only for ``tracer`` modules. Third-party
   packages, such as ``langchain``, are the reader's to install.
 - A block with top-level ``await`` is checked as the body of an ``async`` function.
 - A line holding only ``...`` or ``# ...`` inside a call stands for the arguments the example
@@ -27,7 +27,7 @@ Most examples are fragments: they use names that the surrounding prose defines, 
 
 Keyword arguments to a function that takes ``**kwargs``, such as ``register``, ``LLM`` and the
 optional arguments of ``ClassificationEvaluator``, aren't checked: pyright accepts any keyword.
-The check copies ``phoenix.evals`` with two typing gaps closed (see ``_copy_typed_evals``), and
+The check copies ``tracer.evals`` with two typing gaps closed (see ``_copy_typed_evals``), and
 ignores one client typing bug (see ``_is_reported``).
 
 Lives outside tests/ so CI runs it only when a skill or a Python client package changes.
@@ -60,27 +60,27 @@ _FUTURE_IMPORT = re.compile(r"^from __future__ import .*\n", re.MULTILINE)
 _CHECKED_PACKAGES = ("client", "evals", "otel")
 # Modules whose public exports a fragment may use without importing them.
 _EXPORTING_MODULES = (
-    "phoenix.client",
-    "phoenix.client.experiments",
-    "phoenix.evals",
-    "phoenix.otel",
+    "tracer.client",
+    "tracer.client.experiments",
+    "tracer.evals",
+    "tracer.otel",
 )
-# Resources on `Client`. A block that uses `client` gets the Phoenix type only when it reads one
+# Resources on `Client`. A block that uses `client` gets the Tracer type only when it reads one
 # of these, because some skills call an OpenAI client `client` too.
 _CLIENT_RESOURCES = frozenset(
     {"annotations", "datasets", "experiments", "projects", "prompts", "sessions", "spans", "traces"}
 )
 _CLIENT_NAMES = frozenset({"client", "async_client"})
-# Variable names the skills use for Phoenix objects, and the type each one holds. `llm` isn't
+# Variable names the skills use for Tracer objects, and the type each one holds. `llm` isn't
 # here, because some skills use it for a LangChain model.
 _VARIABLES = {
-    "client": ("phoenix.client", "Client"),
-    "px_client": ("phoenix.client", "Client"),
-    "phoenix_client": ("phoenix.client", "Client"),
-    "async_client": ("phoenix.client", "AsyncClient"),
-    "dataset": ("phoenix.client.resources.datasets", "Dataset"),
-    "experiment": ("phoenix.client.resources.experiments.types", "RanExperiment"),
-    "tracer_provider": ("phoenix.otel", "TracerProvider"),
+    "client": ("tracer.client", "Client"),
+    "px_client": ("tracer.client", "Client"),
+    "tracer_client": ("tracer.client", "Client"),
+    "async_client": ("tracer.client", "AsyncClient"),
+    "dataset": ("tracer.client.resources.datasets", "Dataset"),
+    "experiment": ("tracer.client.resources.experiments.types", "RanExperiment"),
+    "tracer_provider": ("tracer.otel", "TracerProvider"),
 }
 _PYRIGHT_CONFIG = {
     "include": ["examples"],
@@ -175,13 +175,13 @@ EXAMPLES = _examples()
 
 
 def _package_source(package: str) -> Path:
-    return REPO_ROOT / "packages" / f"phoenix-{package}" / "src" / "phoenix" / package
+    return REPO_ROOT / "packages" / f"tracer-{package}" / "src" / "tracer" / package
 
 
 def _copy_typed_evals(destination: Path) -> None:
-    """Copies ``phoenix.evals`` with two typing gaps closed, so pyright sees its API.
+    """Copies ``tracer.evals`` with two typing gaps closed, so pyright sees its API.
 
-    The module ``__getattr__`` returns ``Any``, which makes every ``from phoenix.evals import X``
+    The module ``__getattr__`` returns ``Any``, which makes every ``from tracer.evals import X``
     resolve, even for names the package doesn't have. The deprecation decorators in ``utils.py``
     return ``Callable[..., Any]``, which hides the signature of every function they wrap. A
     patch whose code has changed is skipped, so the check keeps working after the package
@@ -219,9 +219,9 @@ def _copy_typed_evals(destination: Path) -> None:
 
 def make_project(root: Path) -> None:
     """Lays out the pyright project the examples are checked in, minus the examples."""
-    # A regular `phoenix` package at the root shadows the server's `src/phoenix`, which would
-    # otherwise hide the client packages' `phoenix` namespace from pyright.
-    shim = root / "phoenix"
+    # A regular `tracer` package at the root shadows the server's `src/tracer`, which would
+    # otherwise hide the client packages' `tracer` namespace from pyright.
+    shim = root / "tracer"
     shim.mkdir()
     (shim / "__init__.py").touch()
     for package in _CHECKED_PACKAGES:
@@ -233,7 +233,7 @@ def make_project(root: Path) -> None:
 
 
 def _exports(shim: Path) -> dict[str, str]:
-    """Maps each name that exactly one public Phoenix module exports to that module."""
+    """Maps each name that exactly one public Tracer module exports to that module."""
     owners: dict[str, list[str]] = defaultdict(list)
     for module in _EXPORTING_MODULES:
         package = shim.parent.joinpath(*module.split("."))
@@ -243,7 +243,7 @@ def _exports(shim: Path) -> dict[str, str]:
                 isinstance(target, ast.Name) and target.id == "__all__" for target in node.targets
             ):
                 for name in ast.literal_eval(node.value):
-                    # Submodules such as `phoenix.evals.llm` collide with prose names like `llm`.
+                    # Submodules such as `tracer.evals.llm` collide with prose names like `llm`.
                     is_submodule = (package / name).is_dir() or (package / f"{name}.py").exists()
                     if not is_submodule and not name.startswith("_"):
                         owners[name].append(module)
@@ -265,7 +265,7 @@ def _reads_client_resource(source: str) -> bool:
 
 
 def prelude(source: str, undefined: set[str], exports: dict[str, str]) -> str:
-    """Returns the imports that give a fragment's undefined Phoenix names their real types."""
+    """Returns the imports that give a fragment's undefined Tracer names their real types."""
     names = {name for name in undefined if name in exports or name in _VARIABLES}
     if not _reads_client_resource(source):
         names -= _CLIENT_NAMES
@@ -312,7 +312,7 @@ def write_sources(root: Path, sources: Sequence[str]) -> list[tuple[Path, int]]:
         if diagnostic.get("rule") == "reportUndefinedVariable":
             if match := re.search(r'"(.+?)" is not defined', diagnostic["message"]):
                 undefined[Path(diagnostic["file"]).resolve()].add(match.group(1))
-    exports = _exports(root / "phoenix")
+    exports = _exports(root / "tracer")
     written = []
     for file, source in zip(files, sources):
         header = prelude(source, undefined[file], exports)
@@ -329,10 +329,10 @@ def _is_reported(diagnostic: dict[str, Any]) -> bool:
         return False
     message = str(diagnostic["message"])
     if diagnostic.get("rule") == "reportMissingImports":
-        return '"phoenix' in message
-    # phoenix-client's `EvalsEvaluator` protocol doesn't match `phoenix.evals.Evaluator`, so
-    # pyright rejects a phoenix.evals evaluator passed to `run_experiment`, which works at run time.
-    if 'parameter "evaluators"' in message and '"phoenix.evals.evaluators.Evaluator"' in message:
+        return '"tracer' in message
+    # tracer-client's `EvalsEvaluator` protocol doesn't match `tracer.evals.Evaluator`, so
+    # pyright rejects a tracer.evals evaluator passed to `run_experiment`, which works at run time.
+    if 'parameter "evaluators"' in message and '"tracer.evals.evaluators.Evaluator"' in message:
         return False
     return True
 

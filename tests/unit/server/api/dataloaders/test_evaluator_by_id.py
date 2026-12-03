@@ -2,10 +2,10 @@ from secrets import token_hex
 
 import sqlalchemy
 
-from phoenix.db import models
-from phoenix.db.types.identifier import Identifier
-from phoenix.server.api.dataloaders.evaluator_by_id import EvaluatorByIdDataLoader
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.db.types.identifier import Identifier
+from tracer.server.api.dataloaders.evaluator_by_id import EvaluatorByIdDataLoader
+from tracer.server.types import DbSessionFactory
 
 
 async def test_evaluator_by_id_batches_lookups(db: DbSessionFactory) -> None:

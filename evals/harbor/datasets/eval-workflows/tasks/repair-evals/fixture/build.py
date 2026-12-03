@@ -745,7 +745,7 @@ def main() -> None:
     unseen = build_split("unseen", 36, bad=11, email_bad=4, email_good=6, seed=59)
     expected = expected_output(visible, unseen)
     write_json(
-        HERE / "phoenix_seed.json",
+        HERE / "tracer_seed.json",
         {"projects": {PROJECT: [span for case in visible for span in case["spans"]]}},
     )
     write_json(HERE.parent / "tests" / "expected.json", expected)

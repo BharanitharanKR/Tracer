@@ -6,8 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import {
   downloadBrowserModel,
   getBrowserModelAvailability,
-} from "@phoenix/components/generative/browserAI";
-import { generateUUID } from "@phoenix/utils/uuidUtils";
+} from "@tracer/components/generative/browserAI";
+import { generateUUID } from "@tracer/utils/uuidUtils";
 
 import type { ChatModelSelection } from "./chatModel";
 import { createChatModel } from "./chatModel";
@@ -222,7 +222,7 @@ async function recordChatUsage({
 
 /**
  * A minimal chat loop over the configured model — Browser AI on-device, or
- * the Phoenix server's OpenAI-compatible `/v1/chat/completions` proxy. The
+ * the Tracer server's OpenAI-compatible `/v1/chat/completions` proxy. The
  * whole conversation lives in memory — nothing is persisted — and each send
  * streams the assistant reply token by token into the last message. The
  * on-device model downloads on first use, reported through

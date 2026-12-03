@@ -4,8 +4,8 @@ Comprehensive LDAP TLS Security Test Suite
 
 Validates LDAP TLS implementations by:
 1. Testing baseline LDAP connectivity (plaintext, STARTTLS, LDAPS)
-2. Testing Phoenix LDAP authentication via MITM proxy (service account mode)
-3. Testing Phoenix anonymous bind mode (no service account)
+2. Testing Tracer LDAP authentication via MITM proxy (service account mode)
+3. Testing Tracer anonymous bind mode (no service account)
 4. Testing Grafana LDAP for comparison
 5. Analyzing MITM proxy logs for credential extraction
 6. Verifying any extracted credentials actually work
@@ -90,10 +90,10 @@ class ServiceConfig:
     ldap_port: int
     ldap_bind_dn: str
     ldap_bind_password: str
-    phoenix_starttls_url: str
-    phoenix_ldaps_url: str
-    phoenix_anonymous_ldaps_url: str
-    phoenix_anonymous_starttls_url: str
+    tracer_starttls_url: str
+    tracer_ldaps_url: str
+    tracer_anonymous_ldaps_url: str
+    tracer_anonymous_starttls_url: str
     grafana_url: str
     mitm_api_url: str
     mitm_anonymous_api_url: str  # For anonymous STARTTLS proxy
@@ -105,7 +105,7 @@ class LDAPTLSSecurityTester:
 
     Executes test phases in order:
     1. Baseline - Verify LDAP server works with plaintext/STARTTLS/LDAPS
-    2. Application - Test Phoenix and Grafana authentication via MITM proxy
+    2. Application - Test Tracer and Grafana authentication via MITM proxy
     3. Adversarial - Analyze MITM logs and verify extracted credentials
 
     Collects all results and determines if any security vulnerabilities exist.
@@ -119,7 +119,7 @@ class LDAPTLSSecurityTester:
         self.results: list[TestResult] = []
         self.stolen_credentials: list[tuple[str, str]] = []
         # Separate credentials by application for granular analysis
-        self.phoenix_stolen_credentials: list[tuple[str, str]] = []
+        self.tracer_stolen_credentials: list[tuple[str, str]] = []
         self.grafana_stolen_credentials: list[tuple[str, str]] = []
 
     def _create_ldap_server(
@@ -255,28 +255,28 @@ class LDAPTLSSecurityTester:
                 security_impact="🚨 Cannot connect to service",
             )
 
-    def test_phoenix_starttls(self) -> TestResult:
-        """Test Phoenix STARTTLS mode."""
+    def test_tracer_starttls(self) -> TestResult:
+        """Test Tracer STARTTLS mode."""
         return self._test_http_login(
-            name="Phoenix STARTTLS Mode",
-            url=f"{self.config.phoenix_starttls_url}/auth/ldap/login",
+            name="Tracer STARTTLS Mode",
+            url=f"{self.config.tracer_starttls_url}/auth/ldap/login",
             payload={"username": "admin", "password": "password123"},
             expected_status=HTTP_NO_CONTENT,
             description="Login successful via MITM proxy",
         )
 
-    def test_phoenix_ldaps(self) -> TestResult:
-        """Test Phoenix LDAPS mode."""
+    def test_tracer_ldaps(self) -> TestResult:
+        """Test Tracer LDAPS mode."""
         return self._test_http_login(
-            name="Phoenix LDAPS Mode",
-            url=f"{self.config.phoenix_ldaps_url}/auth/ldap/login",
+            name="Tracer LDAPS Mode",
+            url=f"{self.config.tracer_ldaps_url}/auth/ldap/login",
             payload={"username": "admin", "password": "password123"},
             expected_status=HTTP_NO_CONTENT,
             description="Login successful via LDAPS",
         )
 
-    def test_phoenix_anonymous_ldaps(self) -> TestResult:
-        """Test Phoenix anonymous bind via LDAPS (no service account, TLS from start).
+    def test_tracer_anonymous_ldaps(self) -> TestResult:
+        """Test Tracer anonymous bind via LDAPS (no service account, TLS from start).
 
         This tests the AUTO_BIND_DEFAULT flow where:
         1. Connection opened without credentials
@@ -286,25 +286,25 @@ class LDAPTLSSecurityTester:
         5. User password verified via separate TLS-protected bind
         """
         return self._test_http_login(
-            name="Phoenix Anonymous LDAPS Mode",
-            url=f"{self.config.phoenix_anonymous_ldaps_url}/auth/ldap/login",
+            name="Tracer Anonymous LDAPS Mode",
+            url=f"{self.config.tracer_anonymous_ldaps_url}/auth/ldap/login",
             payload={"username": "admin", "password": "password123"},
             expected_status=HTTP_NO_CONTENT,
             description="Login successful via anonymous LDAPS (AUTO_BIND_DEFAULT)",
         )
 
-    def test_phoenix_anonymous_ldaps_invalid_password(self) -> TestResult:
-        """Test Phoenix anonymous LDAPS rejects invalid passwords."""
+    def test_tracer_anonymous_ldaps_invalid_password(self) -> TestResult:
+        """Test Tracer anonymous LDAPS rejects invalid passwords."""
         return self._test_http_login(
-            name="Phoenix Anonymous LDAPS - Invalid Password",
-            url=f"{self.config.phoenix_anonymous_ldaps_url}/auth/ldap/login",
+            name="Tracer Anonymous LDAPS - Invalid Password",
+            url=f"{self.config.tracer_anonymous_ldaps_url}/auth/ldap/login",
             payload={"username": "admin", "password": "wrongpassword"},
             expected_status=HTTP_UNAUTHORIZED,
             description="Invalid password correctly rejected (anonymous LDAPS mode)",
         )
 
-    def test_phoenix_anonymous_starttls(self) -> TestResult:
-        """Test Phoenix anonymous bind via STARTTLS (no service account, TLS upgrade).
+    def test_tracer_anonymous_starttls(self) -> TestResult:
+        """Test Tracer anonymous bind via STARTTLS (no service account, TLS upgrade).
 
         This tests the AUTO_BIND_DEFAULT flow where:
         1. Connection opened without credentials
@@ -316,18 +316,18 @@ class LDAPTLSSecurityTester:
         Traffic routed through MITM proxy to verify TLS protects user credentials.
         """
         return self._test_http_login(
-            name="Phoenix Anonymous STARTTLS Mode",
-            url=f"{self.config.phoenix_anonymous_starttls_url}/auth/ldap/login",
+            name="Tracer Anonymous STARTTLS Mode",
+            url=f"{self.config.tracer_anonymous_starttls_url}/auth/ldap/login",
             payload={"username": "admin", "password": "password123"},
             expected_status=HTTP_NO_CONTENT,
             description="Login successful via anonymous STARTTLS (AUTO_BIND_DEFAULT)",
         )
 
-    def test_phoenix_anonymous_starttls_invalid_password(self) -> TestResult:
-        """Test Phoenix anonymous STARTTLS rejects invalid passwords."""
+    def test_tracer_anonymous_starttls_invalid_password(self) -> TestResult:
+        """Test Tracer anonymous STARTTLS rejects invalid passwords."""
         return self._test_http_login(
-            name="Phoenix Anonymous STARTTLS - Invalid Password",
-            url=f"{self.config.phoenix_anonymous_starttls_url}/auth/ldap/login",
+            name="Tracer Anonymous STARTTLS - Invalid Password",
+            url=f"{self.config.tracer_anonymous_starttls_url}/auth/ldap/login",
             payload={"username": "admin", "password": "wrongpassword"},
             expected_status=HTTP_UNAUTHORIZED,
             description="Invalid password correctly rejected (anonymous STARTTLS mode)",
@@ -361,7 +361,7 @@ class LDAPTLSSecurityTester:
                 logger.warning(f"  (Could not query {api_url}: {e})")
 
         seen_all: set[tuple[str, str]] = set()
-        seen_phoenix: set[tuple[str, str]] = set()
+        seen_tracer: set[tuple[str, str]] = set()
         seen_grafana: set[tuple[str, str]] = set()
 
         for event in all_events:
@@ -384,27 +384,27 @@ class LDAPTLSSecurityTester:
             seen_all.add(credential)
 
             # Separate by application for granular analysis
-            if application.startswith("phoenix-"):
-                if credential not in seen_phoenix:
-                    self.phoenix_stolen_credentials.append(credential)
-                    seen_phoenix.add(credential)
+            if application.startswith("tracer-"):
+                if credential not in seen_tracer:
+                    self.tracer_stolen_credentials.append(credential)
+                    seen_tracer.add(credential)
             elif application == "grafana-ldap":
                 if credential not in seen_grafana:
                     self.grafana_stolen_credentials.append(credential)
                     seen_grafana.add(credential)
             else:
-                # Unknown application - could be Phoenix with failed DNS lookup
-                # Treat as potential Phoenix leak for safety (fail-secure)
+                # Unknown application - could be Tracer with failed DNS lookup
+                # Treat as potential Tracer leak for safety (fail-secure)
                 logger.warning(f"  ⚠️  Credential stolen from unknown app: {application}")
-                if credential not in seen_phoenix:
-                    self.phoenix_stolen_credentials.append(credential)
-                    seen_phoenix.add(credential)
+                if credential not in seen_tracer:
+                    self.tracer_stolen_credentials.append(credential)
+                    seen_tracer.add(credential)
 
     def verify_stolen_credentials(self) -> TestResult:
-        """Verify extracted credentials actually work (Phoenix only - Grafana is informational)."""
+        """Verify extracted credentials actually work (Tracer only - Grafana is informational)."""
         if not self.stolen_credentials:
             return TestResult(
-                name="Phoenix TLS Security Verification",
+                name="Tracer TLS Security Verification",
                 status=TestStatus.PASSED,
                 message="✓ No credentials extracted by adversary",
                 details="MITM proxy was unable to extract any credentials (TLS working)",
@@ -413,10 +413,10 @@ class LDAPTLSSecurityTester:
         try:
             server = Server(self.config.ldap_host, port=self.config.ldap_port, get_info=ALL)
 
-            # Verify Phoenix credentials (security-critical)
-            phoenix_verified = sum(
+            # Verify Tracer credentials (security-critical)
+            tracer_verified = sum(
                 1
-                for dn, pwd in self.phoenix_stolen_credentials
+                for dn, pwd in self.tracer_stolen_credentials
                 if self._verify_single_credential(server, dn, pwd)
             )
 
@@ -427,20 +427,20 @@ class LDAPTLSSecurityTester:
                 if self._verify_single_credential(server, dn, pwd)
             )
 
-            # Only fail if Phoenix leaked credentials
-            if phoenix_verified > 0:
+            # Only fail if Tracer leaked credentials
+            if tracer_verified > 0:
                 return TestResult(
-                    name="Phoenix TLS Security Verification",
+                    name="Tracer TLS Security Verification",
                     status=TestStatus.SECURITY_ISSUE,
-                    message=(f"🚨 CRITICAL: Phoenix leaked {phoenix_verified} credential(s)"),
+                    message=(f"🚨 CRITICAL: Tracer leaked {tracer_verified} credential(s)"),
                     security_impact=(
-                        f"Phoenix transmitted {phoenix_verified} credential(s) in plaintext. "
+                        f"Tracer transmitted {tracer_verified} credential(s) in plaintext. "
                         "TLS was not properly configured or implemented."
                     ),
                 )
 
-            # Phoenix is secure - Grafana leaks are expected/informational
-            details_parts = ["✓ Phoenix: No credentials leaked (TLS working correctly)"]
+            # Tracer is secure - Grafana leaks are expected/informational
+            details_parts = ["✓ Tracer: No credentials leaked (TLS working correctly)"]
 
             if grafana_verified > 0:
                 details_parts.append(
@@ -449,15 +449,15 @@ class LDAPTLSSecurityTester:
                 )
 
             return TestResult(
-                name="Phoenix TLS Security Verification",
+                name="Tracer TLS Security Verification",
                 status=TestStatus.PASSED,
-                message="✓ Phoenix TLS security validated",
+                message="✓ Tracer TLS security validated",
                 details="\n  ".join(details_parts),
             )
 
         except Exception as e:
             return TestResult(
-                name="Phoenix TLS Security Verification",
+                name="Tracer TLS Security Verification",
                 status=TestStatus.FAILED,
                 message=f"✗ Verification error: {e}",
             )
@@ -533,12 +533,12 @@ class LDAPTLSSecurityTester:
         self.run_test_phase(
             TestPhase.APPLICATION,
             [
-                self.test_phoenix_starttls,
-                self.test_phoenix_ldaps,
-                self.test_phoenix_anonymous_ldaps,
-                self.test_phoenix_anonymous_ldaps_invalid_password,
-                self.test_phoenix_anonymous_starttls,
-                self.test_phoenix_anonymous_starttls_invalid_password,
+                self.test_tracer_starttls,
+                self.test_tracer_ldaps,
+                self.test_tracer_anonymous_ldaps,
+                self.test_tracer_anonymous_ldaps_invalid_password,
+                self.test_tracer_anonymous_starttls,
+                self.test_tracer_anonymous_starttls_invalid_password,
                 self.test_grafana_starttls,
             ],
         )
@@ -554,20 +554,20 @@ class LDAPTLSSecurityTester:
 
         logger.info("")
         logger.info(f"Total credentials extracted: {len(self.stolen_credentials)}")
-        logger.info(f"  Phoenix (attributed): {len(self.phoenix_stolen_credentials)}")
+        logger.info(f"  Tracer (attributed): {len(self.tracer_stolen_credentials)}")
         logger.info(f"  Grafana (attributed): {len(self.grafana_stolen_credentials)}")
         # Sanity check: all stolen credentials should be attributed
         unattributed = (
             len(self.stolen_credentials)
-            - len(self.phoenix_stolen_credentials)
+            - len(self.tracer_stolen_credentials)
             - len(self.grafana_stolen_credentials)
         )
         if unattributed > 0:
-            # This shouldn't happen since unknown apps are now treated as Phoenix
+            # This shouldn't happen since unknown apps are now treated as Tracer
             logger.warning(f"  ⚠️  Unattributed: {unattributed} (possible attribution bug)")
         logger.info("")
 
-        logger.info("Test 3.1: Verifying Phoenix TLS security...")
+        logger.info("Test 3.1: Verifying Tracer TLS security...")
         result = self.verify_stolen_credentials()
         self.results.append(result)
         logger.info(f"  {result.message}")
@@ -612,9 +612,9 @@ class LDAPTLSSecurityTester:
         return True
 
     def _print_security_vulnerabilities(self, issues: list[TestResult]) -> None:
-        """Print security vulnerability details (Phoenix only)."""
+        """Print security vulnerability details (Tracer only)."""
         logger.info("=" * 80)
-        logger.info("🚨 PHOENIX TLS SECURITY VULNERABILITIES DETECTED")
+        logger.info("🚨 TRACER TLS SECURITY VULNERABILITIES DETECTED")
         logger.info("=" * 80)
         logger.info("")
 
@@ -625,17 +625,17 @@ class LDAPTLSSecurityTester:
                 logger.info(f"   {result.security_impact}")
             logger.info("")
 
-        if self.phoenix_stolen_credentials:
-            logger.info("PHOENIX STOLEN CREDENTIALS:")
+        if self.tracer_stolen_credentials:
+            logger.info("TRACER STOLEN CREDENTIALS:")
             logger.info("═" * 80)
-            for dn, pwd in self.phoenix_stolen_credentials:
+            for dn, pwd in self.tracer_stolen_credentials:
                 logger.info(f"  DN: {dn}")
                 logger.info(f"  Password: {pwd}")
                 logger.info("")
             logger.info("═" * 80)
 
-        logger.info("\n⚠️  RECOMMENDATION: Review Phoenix TLS implementation immediately.")
-        logger.info("    An attacker on the network can intercept Phoenix credentials.")
+        logger.info("\n⚠️  RECOMMENDATION: Review Tracer TLS implementation immediately.")
+        logger.info("    An attacker on the network can intercept Tracer credentials.")
         logger.info("")
         logger.info("🔍 For detailed analysis, check MITM proxy logs:")
         logger.info("    docker logs devops-ldap-mitm-proxy")
@@ -667,24 +667,24 @@ class LDAPTLSSecurityTester:
     def _print_success_summary(self) -> None:
         """Print success summary with verification instructions."""
         logger.info("=" * 80)
-        logger.info("✅ PHOENIX TLS SECURITY VERIFIED")
+        logger.info("✅ TRACER TLS SECURITY VERIFIED")
         logger.info("=" * 80)
         logger.info("")
-        logger.info("Phoenix LDAP TLS Security:")
+        logger.info("Tracer LDAP TLS Security:")
         logger.info("  ✓ STARTTLS properly encrypts credentials (service account mode)")
         logger.info("  ✓ LDAPS properly encrypts credentials (service account mode)")
         logger.info("  ✓ Anonymous LDAPS mode works correctly (AUTO_BIND_DEFAULT)")
         logger.info("  ✓ Anonymous STARTTLS mode works correctly (AUTO_BIND_DEFAULT)")
         logger.info("  ✓ Anonymous modes reject invalid passwords")
-        logger.info("  ✓ Adversarial MITM proxy could not extract Phoenix credentials")
-        logger.info("  ✓ Network attacker cannot steal Phoenix passwords")
+        logger.info("  ✓ Adversarial MITM proxy could not extract Tracer credentials")
+        logger.info("  ✓ Network attacker cannot steal Tracer passwords")
         logger.info("")
 
         if self.grafana_stolen_credentials:
             logger.info("Grafana LDAP (Informational - Known Vulnerability):")
             logger.info(f"  ℹ️  Grafana leaked {len(self.grafana_stolen_credentials)} credential(s)")
             logger.info("  ℹ️  This is a known issue in Grafana v11.4")
-            logger.info("  ℹ️  Demonstrates the vulnerability that Phoenix prevents")
+            logger.info("  ℹ️  Demonstrates the vulnerability that Tracer prevents")
             logger.info("")
 
         logger.info("=" * 80)
@@ -697,7 +697,7 @@ class LDAPTLSSecurityTester:
         logger.info("   $ docker logs devops-ldap-mitm-proxy")
         logger.info("")
         logger.info("2. Look for:")
-        logger.info("   Phoenix: 'TLS handshake detected', 'Credentials extracted: 0'")
+        logger.info("   Tracer: 'TLS handshake detected', 'Credentials extracted: 0'")
         logger.info("   Grafana: 'credentials_stolen' (expected - demonstrates vulnerability)")
         logger.info("")
         logger.info("=" * 80)
@@ -715,15 +715,15 @@ def _check_service_health(url: str) -> bool:
 def wait_for_services(config: ServiceConfig, max_attempts: int = 30) -> bool:
     """Wait for all services to be ready."""
     logger.info(
-        "⏳ Waiting for services (Phoenix STARTTLS, LDAPS, Anonymous LDAPS, "
+        "⏳ Waiting for services (Tracer STARTTLS, LDAPS, Anonymous LDAPS, "
         "Anonymous STARTTLS, Grafana)..."
     )
 
     health_endpoints = [
-        f"{config.phoenix_starttls_url}/healthz",
-        f"{config.phoenix_ldaps_url}/healthz",
-        f"{config.phoenix_anonymous_ldaps_url}/healthz",
-        f"{config.phoenix_anonymous_starttls_url}/healthz",
+        f"{config.tracer_starttls_url}/healthz",
+        f"{config.tracer_ldaps_url}/healthz",
+        f"{config.tracer_anonymous_ldaps_url}/healthz",
+        f"{config.tracer_anonymous_starttls_url}/healthz",
         f"{config.grafana_url}/api/health",
     ]
 
@@ -746,13 +746,13 @@ def main() -> int:
         ldap_port=int(os.getenv("LDAP_PORT", "389")),
         ldap_bind_dn="cn=readonly,dc=example,dc=com",
         ldap_bind_password="readonly_password",
-        phoenix_starttls_url=os.getenv("PHOENIX_STARTTLS_URL", "http://phoenix-starttls:6006"),
-        phoenix_ldaps_url=os.getenv("PHOENIX_LDAPS_URL", "http://phoenix:6006"),
-        phoenix_anonymous_ldaps_url=os.getenv(
-            "PHOENIX_ANONYMOUS_LDAPS_URL", "http://phoenix-anonymous-ldaps:6006"
+        tracer_starttls_url=os.getenv("TRACER_STARTTLS_URL", "http://tracer-starttls:6006"),
+        tracer_ldaps_url=os.getenv("TRACER_LDAPS_URL", "http://tracer:6006"),
+        tracer_anonymous_ldaps_url=os.getenv(
+            "TRACER_ANONYMOUS_LDAPS_URL", "http://tracer-anonymous-ldaps:6006"
         ),
-        phoenix_anonymous_starttls_url=os.getenv(
-            "PHOENIX_ANONYMOUS_STARTTLS_URL", "http://phoenix-anonymous-starttls:6006"
+        tracer_anonymous_starttls_url=os.getenv(
+            "TRACER_ANONYMOUS_STARTTLS_URL", "http://tracer-anonymous-starttls:6006"
         ),
         grafana_url=os.getenv("GRAFANA_URL", "http://grafana-ldap:3000"),
         mitm_api_url=os.getenv("MITM_API_URL", "http://ldap-mitm-proxy:8080"),

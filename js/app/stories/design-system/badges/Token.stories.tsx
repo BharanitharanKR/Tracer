@@ -8,7 +8,7 @@ import {
   Token,
   type TokenProps,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 const meta: Meta = {
   title: "Design System/Badges/Token",

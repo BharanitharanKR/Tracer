@@ -14,7 +14,7 @@ import {
   defaultCartesianGridProps,
   GRAYSCALE_CATEGORICAL_COLORS,
   useGrayscaleCategoricalColors,
-} from "@phoenix/components/chart";
+} from "@tracer/components/chart";
 
 import { ChartFrame } from "./ChartFrame";
 import type { LineSeries } from "./types";

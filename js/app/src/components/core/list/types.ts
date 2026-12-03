@@ -1,6 +1,6 @@
 import type { HTMLProps } from "react";
 
-import type { ComponentSize } from "@phoenix/components/core/types";
+import type { ComponentSize } from "@tracer/components/core/types";
 
 export interface ListProps extends Omit<HTMLProps<HTMLUListElement>, "size"> {
   /**

@@ -23,10 +23,10 @@ import {
   InteractiveLegend,
   type RoundedLinearAxis,
   useInteractiveLegend,
-} from "@phoenix/components/chart";
-import { useTheme } from "@phoenix/contexts";
-import { getWordColor } from "@phoenix/utils/colorUtils";
-import { formatFloat } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/components/chart";
+import { useTheme } from "@tracer/contexts";
+import { getWordColor } from "@tracer/utils/colorUtils";
+import { formatFloat } from "@tracer/utils/numberFormatUtils";
 
 import type { ExperimentMetricsTooltipDatum } from "./ExperimentMetricsTooltipContent";
 import { ExperimentMetricsTooltipHeader } from "./ExperimentMetricsTooltipHeader";

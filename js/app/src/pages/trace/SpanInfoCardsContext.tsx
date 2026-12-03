@@ -1,7 +1,7 @@
 import type { PropsWithChildren } from "react";
 import { createContext, startTransition, useContext, useState } from "react";
 
-import type { CardProps } from "@phoenix/components";
+import type { CardProps } from "@tracer/components";
 
 /**
  * The cards the info tab's expand/collapse control acts on.

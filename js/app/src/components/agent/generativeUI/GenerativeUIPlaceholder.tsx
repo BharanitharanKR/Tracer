@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
 
-import { Text } from "@phoenix/components/core/content";
+import { Text } from "@tracer/components/core/content";
 
 const placeholderCSS = css`
   border: 1px dashed var(--global-color-gray-300);

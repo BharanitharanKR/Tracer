@@ -1,5 +1,5 @@
-import { Icon, Icons } from "@phoenix/components";
-import { GenerativeProviderIcon } from "@phoenix/components/generative/GenerativeProviderIcon";
+import { Icon, Icons } from "@tracer/components";
+import { GenerativeProviderIcon } from "@tracer/components/generative/GenerativeProviderIcon";
 import {
   AgnoSVG,
   AnthropicSVG,
@@ -32,7 +32,7 @@ import {
   TraceLoopSVG,
   VercelSVG,
   VertexAISVG,
-} from "@phoenix/components/project/IntegrationIcons";
+} from "@tracer/components/project/IntegrationIcons";
 import {
   getAgnoCodePython,
   getAnthropicCodePython,
@@ -69,7 +69,7 @@ import {
   getVercelAiSdkCodeTypescript,
   getXaiCodePython,
   getXaiCodeTypescript,
-} from "@phoenix/components/project/integrationSnippets";
+} from "@tracer/components/project/integrationSnippets";
 
 import type { EnvVar, OnboardingIntegration } from "./integrationDefinitions";
 
@@ -105,16 +105,16 @@ const CLOUDFLARE_ENV: readonly EnvVar[] = [
   { name: "CLOUDFLARE_ACCOUNT_ID", value: "<your-account-id>" },
 ];
 
-export const DEFAULT_INTEGRATION_ID = "phoenix-otel";
+export const DEFAULT_INTEGRATION_ID = "tracer-otel";
 
 export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
   {
-    id: "phoenix-otel",
+    id: "tracer-otel",
     name: "Trace your app",
     icon: <Icon svg={<Icons.Trace />} />,
     configs: {
       Python: {
-        packages: ["arize-phoenix-otel"],
+        packages: ["tracer-otel"],
         getImplementationCode: getOtelInitCodePython,
         docsHref:
           "https://arize.com/docs/phoenix/tracing/how-to-tracing/setup-tracing/instrument#python",
@@ -122,7 +122,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
           "https://github.com/Arize-ai/openinference/tree/f897cd19ef39a15fea9ee3a8f5a6e929d7a54bf1/python/openinference-instrumentation",
       },
       TypeScript: {
-        packages: ["@arizeai/phoenix-otel"],
+        packages: ["tracer-otel"],
         getImplementationCode: getOtelInitCodeTypescript,
         docsHref:
           "https://arize.com/docs/phoenix/tracing/how-to-tracing/setup-tracing/instrument#typescript",
@@ -138,7 +138,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
     configs: {
       Python: {
         packages: [
-          "arize-phoenix-otel",
+          "tracer-otel",
           "openinference-instrumentation-langchain",
           "langgraph",
           "langchain-openai",
@@ -152,7 +152,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
       },
       TypeScript: {
         packages: [
-          "@arizeai/phoenix-otel",
+          "tracer-otel",
           "@arizeai/openinference-instrumentation-langchain",
           "@langchain/core",
           "@langchain/langgraph",
@@ -174,7 +174,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
     configs: {
       Python: {
         packages: [
-          "arize-phoenix-otel",
+          "tracer-otel",
           "openinference-instrumentation-langchain",
           "langchain-openai",
         ],
@@ -187,7 +187,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
       },
       TypeScript: {
         packages: [
-          "@arizeai/phoenix-otel",
+          "tracer-otel",
           "@arizeai/openinference-instrumentation-langchain",
           "@langchain/core",
           "@langchain/openai",
@@ -208,7 +208,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
     configs: {
       Python: {
         packages: [
-          "arize-phoenix-otel",
+          "tracer-otel",
           "openinference-instrumentation-openai",
           "openai",
         ],
@@ -221,7 +221,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
       },
       TypeScript: {
         packages: [
-          "@arizeai/phoenix-otel",
+          "tracer-otel",
           "@arizeai/openinference-instrumentation-openai",
           "openai",
         ],
@@ -241,7 +241,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
     configs: {
       Python: {
         packages: [
-          "arize-phoenix-otel",
+          "tracer-otel",
           "openinference-instrumentation-llama-index",
           "llama-index",
           "llama-index-llms-openai",
@@ -262,7 +262,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
     configs: {
       Python: {
         packages: [
-          "arize-phoenix-otel",
+          "tracer-otel",
           "openinference-instrumentation-agno",
           "agno",
           "openai",
@@ -283,7 +283,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
     configs: {
       Python: {
         packages: [
-          "arize-phoenix-otel",
+          "tracer-otel",
           "openinference-instrumentation-openai-agents",
           "openai-agents",
         ],
@@ -296,7 +296,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
       },
       TypeScript: {
         packages: [
-          "@arizeai/phoenix-otel",
+          "tracer-otel",
           "@arizeai/openinference-instrumentation-openai-agents",
           "@openai/agents",
         ],
@@ -316,7 +316,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
     configs: {
       Python: {
         packages: [
-          "arize-phoenix-otel",
+          "tracer-otel",
           "openinference-instrumentation-strands-agents",
           "strands-agents",
           "openai",
@@ -388,7 +388,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
     configs: {
       TypeScript: {
         packages: [
-          "@arizeai/phoenix-otel",
+          "tracer-otel",
           "ai",
           "@ai-sdk/otel",
           "@ai-sdk/openai",
@@ -409,7 +409,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
     configs: {
       Python: {
         packages: [
-          "arize-phoenix-otel",
+          "tracer-otel",
           "openinference-instrumentation-anthropic",
           "anthropic",
         ],
@@ -422,7 +422,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
       },
       TypeScript: {
         packages: [
-          "@arizeai/phoenix-otel",
+          "tracer-otel",
           "@arizeai/openinference-instrumentation-anthropic",
           "@anthropic-ai/sdk",
         ],
@@ -591,7 +591,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
     configs: {
       TypeScript: {
         packages: [
-          "@arizeai/phoenix-otel",
+          "tracer-otel",
           "@arizeai/openinference-tanstack-ai",
           "@tanstack/ai",
           "@tanstack/ai-openai",
@@ -650,7 +650,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
     configs: {
       Python: {
         packages: [
-          "arize-phoenix-otel",
+          "tracer-otel",
           "openinference-instrumentation-openai",
           "openai",
         ],
@@ -663,7 +663,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
       },
       TypeScript: {
         packages: [
-          "@arizeai/phoenix-otel",
+          "tracer-otel",
           "@arizeai/openinference-instrumentation-openai",
           "openai",
         ],
@@ -683,7 +683,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
     configs: {
       Python: {
         packages: [
-          "arize-phoenix-otel",
+          "tracer-otel",
           "openinference-instrumentation-openai",
           "openai",
         ],
@@ -696,7 +696,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
       },
       TypeScript: {
         packages: [
-          "@arizeai/phoenix-otel",
+          "tracer-otel",
           "@arizeai/openinference-instrumentation-openai",
           "openai",
         ],
@@ -716,7 +716,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
     configs: {
       Python: {
         packages: [
-          "arize-phoenix-otel",
+          "tracer-otel",
           "openinference-instrumentation-openai",
           "openai",
         ],
@@ -729,7 +729,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
       },
       TypeScript: {
         packages: [
-          "@arizeai/phoenix-otel",
+          "tracer-otel",
           "@arizeai/openinference-instrumentation-openai",
           "openai",
         ],
@@ -749,7 +749,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
     configs: {
       Python: {
         packages: [
-          "arize-phoenix-otel",
+          "tracer-otel",
           "openinference-instrumentation-openai",
           "openai",
         ],
@@ -762,7 +762,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
       },
       TypeScript: {
         packages: [
-          "@arizeai/phoenix-otel",
+          "tracer-otel",
           "@arizeai/openinference-instrumentation-openai",
           "openai",
         ],
@@ -782,7 +782,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
     configs: {
       Python: {
         packages: [
-          "arize-phoenix-otel",
+          "tracer-otel",
           "openinference-instrumentation-openai",
           "openai",
         ],
@@ -795,7 +795,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
       },
       TypeScript: {
         packages: [
-          "@arizeai/phoenix-otel",
+          "tracer-otel",
           "@arizeai/openinference-instrumentation-openai",
           "openai",
         ],
@@ -815,7 +815,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
     configs: {
       Python: {
         packages: [
-          "arize-phoenix-otel",
+          "tracer-otel",
           "openinference-instrumentation-openai",
           "openai",
         ],
@@ -828,7 +828,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
       },
       TypeScript: {
         packages: [
-          "@arizeai/phoenix-otel",
+          "tracer-otel",
           "@arizeai/openinference-instrumentation-openai",
           "openai",
         ],
@@ -848,7 +848,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
     configs: {
       Python: {
         packages: [
-          "arize-phoenix-otel",
+          "tracer-otel",
           "openinference-instrumentation-openai",
           "openai",
         ],
@@ -861,7 +861,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
       },
       TypeScript: {
         packages: [
-          "@arizeai/phoenix-otel",
+          "tracer-otel",
           "@arizeai/openinference-instrumentation-openai",
           "openai",
         ],
@@ -881,7 +881,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
     configs: {
       Python: {
         packages: [
-          "arize-phoenix-otel",
+          "tracer-otel",
           "openinference-instrumentation-openai",
           "openai",
         ],
@@ -894,7 +894,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
       },
       TypeScript: {
         packages: [
-          "@arizeai/phoenix-otel",
+          "tracer-otel",
           "@arizeai/openinference-instrumentation-openai",
           "openai",
         ],
@@ -936,7 +936,7 @@ export const ONBOARDING_INTEGRATIONS: OnboardingIntegration[] = [
     configs: {
       Python: {
         packages: [
-          "arize-phoenix-otel",
+          "tracer-otel",
           "openinference-instrumentation-openllmetry",
           "opentelemetry-instrumentation-openai",
           "openai",

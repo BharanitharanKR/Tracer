@@ -2,13 +2,13 @@ from pydantic_ai.models.test import TestModel
 from pydantic_ai.tools import RunContext
 from pydantic_ai.usage import RunUsage
 
-from phoenix.server.agents.capabilities.tools.internal.current_datetime import (
+from tracer.server.agents.capabilities.tools.internal.current_datetime import (
     GET_CURRENT_DATETIME_TOOL_NAME,
     CurrentDatetimeToolResult,
     GetCurrentDatetimeToolset,
 )
-from phoenix.server.agents.context import AppContext, ResolvedContexts
-from phoenix.server.agents.types import AgentDependencies
+from tracer.server.agents.context import AppContext, ResolvedContexts
+from tracer.server.agents.types import AgentDependencies
 
 
 def _get_run_context(contexts: ResolvedContexts) -> RunContext[AgentDependencies]:

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { EXPERIMENT_METRICS_EXPERIMENT_COUNT } from "@phoenix/pages/dataset/constants";
+import { EXPERIMENT_METRICS_EXPERIMENT_COUNT } from "@tracer/pages/dataset/constants";
 
 import {
   getExperimentMetricsQueryVariables,

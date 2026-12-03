@@ -1,0 +1,16 @@
+---
+title: "Render"
+description: Use this guide to deploy Tracer on Render via the prebuilt blueprint.
+---
+
+You can deploy Tracer on [Render](https://render.com/) via a prebuilt blueprint. The blueprint runs the official Tracer Docker image with a managed PostgreSQL database and authentication enabled. It is defined by [`render.yaml`](https://github.com/Arize-ai/phoenix/blob/main/render.yaml) in the Tracer repository, which is the source of truth for what gets provisioned.
+
+## Deploy
+
+Use the following button to deploy the Tracer blueprint on Render:
+
+<a href="https://render.com/deploy?repo=https://github.com/Arize-ai/phoenix" target="_blank">
+  <img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Render" height="30" noZoom />
+</a>
+
+Once the service is live, log in with the default admin account as described in [Authentication](/docs/tracer/self-hosting/features/authentication). To customize the instance, see [Environment Variables](/docs/tracer/self-hosting/configuration#environment-variables).

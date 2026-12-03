@@ -1,5 +1,5 @@
-import { fromOpenAIToolCall, toOpenAIToolCall } from "@phoenix/schemas";
-import { assertUnreachable } from "@phoenix/typeUtils";
+import { fromOpenAIToolCall, toOpenAIToolCall } from "@tracer/schemas";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 import type { ChatMessage } from "./types";
 

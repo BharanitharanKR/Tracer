@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { _resetMessageId, _resetToolId } from "@phoenix/store/playground";
+import { _resetMessageId, _resetToolId } from "@tracer/store/playground";
 
 import { buildPlaygroundInstanceFieldsFromPromptConfig } from "../promptConfigToPlaygroundInstance";
 
@@ -13,7 +13,7 @@ const {
 }));
 
 vi.mock(
-  "@phoenix/pages/playground/PromptInvocationParametersReadableFragment",
+  "@tracer/pages/playground/PromptInvocationParametersReadableFragment",
   () => ({
     readPromptInvocationParameters: readPromptInvocationParametersMock,
     readPromptInvocationParametersData: readPromptInvocationParametersDataMock,

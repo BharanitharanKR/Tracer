@@ -10,8 +10,8 @@ import {
   defaultTooltipProps,
   useInteractiveLegend,
   useSequentialChartColors,
-} from "@phoenix/components/chart";
-import { latencyMsFormatter } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/components/chart";
+import { latencyMsFormatter } from "@tracer/utils/numberFormatUtils";
 
 import {
   ExperimentBaselineValueLine,

@@ -1,9 +1,9 @@
 import { css, keyframes } from "@emotion/react";
 
-import { Alert, Button, Heading, Text } from "@phoenix/components";
-import { OAuth2ClientIcon } from "@phoenix/components/auth";
-import { Icon, Icons } from "@phoenix/components/core/icon";
-import { Logo } from "@phoenix/components/nav/Logo";
+import { Alert, Button, Heading, Text } from "@tracer/components";
+import { OAuth2ClientIcon } from "@tracer/components/auth";
+import { Icon, Icons } from "@tracer/components/core/icon";
+import { Logo } from "@tracer/components/nav/Logo";
 
 export interface OAuth2ConsentCardProps {
   /**
@@ -19,7 +19,7 @@ export interface OAuth2ConsentCardProps {
    */
   signedInAs: string;
   /**
-   * Whether the client is a first-party (Phoenix-verified) application
+   * Whether the client is a first-party (Tracer-verified) application
    */
   isFirstParty?: boolean;
   /**
@@ -276,7 +276,7 @@ function OAuthConsentAlerts({
     <div css={alertsCSS}>
       {!isFirstParty ? (
         <Alert variant="warning" title="Unverified application">
-          This application is not verified by Phoenix. Only approve if you
+          This application is not verified by Tracer. Only approve if you
           recognize it and started this authorization flow.
         </Alert>
       ) : null}
@@ -378,7 +378,7 @@ export function OAuth2ConsentCard({
         Connect {clientName}
       </Heading>
       <Text elementType="p" size="S" color="text-700" css={subtitleCSS}>
-        to your Phoenix workspace ·{" "}
+        to your Tracer workspace ·{" "}
         <span css={signedInAsCSS}>{signedInAs}</span>
       </Text>
       <OAuthConsentAlerts

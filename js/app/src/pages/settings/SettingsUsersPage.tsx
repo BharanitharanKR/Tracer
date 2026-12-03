@@ -1,6 +1,6 @@
 import { Outlet } from "react-router";
 
-import { UsersCard } from "@phoenix/pages/settings/UsersCard";
+import { UsersCard } from "@tracer/pages/settings/UsersCard";
 
 export function SettingsUsersPage() {
   return (

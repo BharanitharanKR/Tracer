@@ -3,20 +3,20 @@ import { graphql, useFragment } from "react-relay";
 import {
   computeMeanPerRun,
   computeOperationalMetricDelta,
-} from "@phoenix/components/experiment/experimentDeltaUtils";
+} from "@tracer/components/experiment/experimentDeltaUtils";
 import {
   ExperimentMetricDelta,
   ExperimentMetricStat,
   ExperimentMetricStatRow,
-} from "@phoenix/components/experiment/ExperimentMetricDelta";
-import { ExperimentRepeatedRunGroupTokenCosts } from "@phoenix/components/experiment/ExperimentRepeatedRunGroupTokenCosts";
-import { ExperimentRepeatedRunGroupTokenCount } from "@phoenix/components/experiment/ExperimentRepeatedRunGroupTokenCount";
-import { LatencyText } from "@phoenix/components/trace/LatencyText";
+} from "@tracer/components/experiment/ExperimentMetricDelta";
+import { ExperimentRepeatedRunGroupTokenCosts } from "@tracer/components/experiment/ExperimentRepeatedRunGroupTokenCosts";
+import { ExperimentRepeatedRunGroupTokenCount } from "@tracer/components/experiment/ExperimentRepeatedRunGroupTokenCount";
+import { LatencyText } from "@tracer/components/trace/LatencyText";
 import {
   costFormatter,
   latencyMsFormatter,
   numberFormatter,
-} from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/utils/numberFormatUtils";
 
 import type {
   ExperimentRepeatedRunGroupMetadataFragment$data,

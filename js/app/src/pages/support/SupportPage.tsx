@@ -9,7 +9,7 @@ import {
   PageHeader,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 const supportItemsCSS = css`
   display: grid;

@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import { useDefaultLayout } from "react-resizable-panels";
 
-import { EdgeFade, Skeleton } from "@phoenix/components";
+import { EdgeFade, Skeleton } from "@tracer/components";
 
 import { PLAYGROUND_PANEL_LAYOUT_ID } from "./playgroundPanelLayout";
 

@@ -1,7 +1,7 @@
 import { isTextUIPart } from "ai";
 
-import type { AgentUIMessage } from "@phoenix/agent/chat/types";
-import { isCompactionMessage } from "@phoenix/agent/chat/types";
+import type { AgentUIMessage } from "@tracer/agent/chat/types";
+import { isCompactionMessage } from "@tracer/agent/chat/types";
 
 /**
  * Previously sent prompts for the up-arrow recall, newest first.

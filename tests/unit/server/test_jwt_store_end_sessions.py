@@ -9,9 +9,9 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from typing_extensions import TypeAlias
 
-from phoenix.db import models
-from phoenix.server.jwt_store import end_browser_sessions, end_sessions
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.jwt_store import end_browser_sessions, end_sessions
+from tracer.server.types import DbSessionFactory
 
 _CredentialTable: TypeAlias = Union[
     models.AccessToken,

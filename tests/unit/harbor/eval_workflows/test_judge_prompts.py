@@ -107,9 +107,9 @@ def test_render_reads_openai_and_anthropic_requests() -> None:
     assert "[system]\nJudge grounding." in text
     assert "[user]\nReply: hello" in text
     assert '"enum": ["pass", "fail"]' in text
-    assert openai.uses_phoenix_evals
+    assert openai.uses_tracer_evals
     assert judge_prompts.render(anthropic).startswith("[system]\nJudge.")
-    assert not anthropic.uses_phoenix_evals
+    assert not anthropic.uses_tracer_evals
 
 
 def test_seen_only_shingles_ignore_text_the_new_data_shares() -> None:
@@ -145,7 +145,7 @@ def test_prompt_scores_without_requests() -> None:
     scores, details = judge_prompts.prompt_scores(
         [], system="s", criteria={"grounded": "g"}, evidence={"grounded": "e"}
     )
-    assert scores == {"uses_phoenix_evals": 0.0, "prompt_quality": 0.0}
+    assert scores == {"uses_tracer_evals": 0.0, "prompt_quality": 0.0}
     assert details["judge_requests"] == 0
 
 
@@ -175,7 +175,7 @@ def test_prompt_scores_weight_templates(monkeypatch: pytest.MonkeyPatch) -> None
         deterministic=["valid_format"],
         copied=set(),
     )
-    assert scores == {"uses_phoenix_evals": 0.0, "prompt_quality": 0.75}
+    assert scores == {"uses_tracer_evals": 0.0, "prompt_quality": 0.75}
     worst = details["templates"][1]
     assert worst["label"] == "needs_work"
     assert worst["missed"] == ["one_criterion", "needs_a_model", "named_labels"]
@@ -220,5 +220,5 @@ def test_prompt_scores_skip_embeddings_and_failed_scoring(monkeypatch: pytest.Mo
         evidence={"grounded": "e"},
     )
     assert details["judge_requests"] == 1
-    assert scores == {"uses_phoenix_evals": 0.0}
+    assert scores == {"uses_tracer_evals": 0.0}
     assert details["templates"][0]["error"] == "RuntimeError: grader unavailable"

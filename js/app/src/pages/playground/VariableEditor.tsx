@@ -3,10 +3,10 @@ import type { BasicSetupOptions } from "@uiw/react-codemirror";
 import ReactCodeMirror, { EditorView, keymap } from "@uiw/react-codemirror";
 import { useMemo } from "react";
 
-import { Label } from "@phoenix/components";
-import { CodeWrap, pierreDark, pierreLight } from "@phoenix/components/code";
-import { fieldBaseCSS } from "@phoenix/components/core/field/styles";
-import { useTheme } from "@phoenix/contexts";
+import { Label } from "@tracer/components";
+import { CodeWrap, pierreDark, pierreLight } from "@tracer/components/code";
+import { fieldBaseCSS } from "@tracer/components/core/field/styles";
+import { useTheme } from "@tracer/contexts";
 
 type VariableEditorProps = {
   label?: string;

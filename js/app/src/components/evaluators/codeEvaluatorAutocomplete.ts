@@ -5,8 +5,8 @@ import type {
 } from "@codemirror/autocomplete";
 import { autocompletion } from "@codemirror/autocomplete";
 
-import type { EvaluatorMappingSource } from "@phoenix/types";
-import { flattenObject } from "@phoenix/utils/jsonUtils";
+import type { EvaluatorMappingSource } from "@tracer/types";
+import { flattenObject } from "@tracer/utils/jsonUtils";
 
 /**
  * Generates a human-readable type description for a value.

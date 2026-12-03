@@ -179,7 +179,7 @@ const editLlmEvaluatorDraftOperationSchema = z
 /**
  * Input schema for `evaluators.llm.edit`, ported in full from the Python
  * `PARAMETERS` in
- * `src/phoenix/server/agents/capabilities/tools/external/edit_llm_evaluator_draft.py`.
+ * `src/tracer/server/agents/capabilities/tools/external/edit_llm_evaluator_draft.py`.
  */
 const editLlmEvaluatorDraftInputSchema = z.strictObject({
   operations: z

@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 
-import { Alert, Icon, Icons, LinkButton } from "@phoenix/components";
+import { Alert, Icon, Icons, LinkButton } from "@tracer/components";
 
 const warningCSS = css`
   margin: 0 var(--global-dimension-size-150) var(--global-dimension-size-150);

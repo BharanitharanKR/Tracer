@@ -34,7 +34,7 @@ export interface OAuth2ClientIconProps {
    */
   clientName: string;
   /**
-   * Whether the client is a first-party (Phoenix-verified) application.
+   * Whether the client is a first-party (Tracer-verified) application.
    * First-party clients are command-line tools and render a terminal glyph;
    * third-party clients render the first letter of their name.
    */

@@ -7,18 +7,18 @@ from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 from strawberry.relay.types import GlobalID
 
-from phoenix.db import models
-from phoenix.db.types.annotation_configs import (
+from tracer.db import models
+from tracer.db.types.annotation_configs import (
     CategoricalAnnotationConfig,
     CategoricalAnnotationValue,
     CategoricalOutputConfig,
     FreeformAnnotationConfig,
     OptimizationDirection,
 )
-from phoenix.db.types.evaluators import InputMapping
-from phoenix.db.types.identifier import Identifier as IdentifierModel
-from phoenix.db.types.model_provider import ModelProvider
-from phoenix.db.types.prompts import (
+from tracer.db.types.evaluators import InputMapping
+from tracer.db.types.identifier import Identifier as IdentifierModel
+from tracer.db.types.model_provider import ModelProvider
+from tracer.db.types.prompts import (
     PromptChatTemplate,
     PromptMessage,
     PromptOpenAIInvocationParameters,
@@ -33,8 +33,8 @@ from phoenix.db.types.prompts import (
     PromptTools,
     TextContentPart,
 )
-from phoenix.server.encryption import EncryptionService
-from phoenix.server.types import DbSessionFactory
+from tracer.server.encryption import EncryptionService
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 

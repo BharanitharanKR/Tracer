@@ -1,4 +1,4 @@
-from phoenix.server.api.openapi.schema import get_openapi_schema
+from tracer.server.api.openapi.schema import get_openapi_schema
 
 
 def test_get_openapi_schema() -> None:

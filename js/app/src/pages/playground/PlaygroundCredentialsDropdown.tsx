@@ -22,16 +22,16 @@ import {
   StatusIndicator,
   Text,
   View,
-} from "@phoenix/components";
-import { GenerativeProviderIcon } from "@phoenix/components/generative/GenerativeProviderIcon";
-import { getMissingCredentialsStatus } from "@phoenix/components/generative/modelProviderUtils";
-import { ProviderToCredentialsConfigMap } from "@phoenix/constants/generativeConstants";
-import { useCredentialsContext } from "@phoenix/contexts/CredentialsContext";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
+} from "@tracer/components";
+import { GenerativeProviderIcon } from "@tracer/components/generative/GenerativeProviderIcon";
+import { getMissingCredentialsStatus } from "@tracer/components/generative/modelProviderUtils";
+import { ProviderToCredentialsConfigMap } from "@tracer/constants/generativeConstants";
+import { useCredentialsContext } from "@tracer/contexts/CredentialsContext";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
 import {
   getProviderName,
   isModelProvider,
-} from "@phoenix/utils/generativeUtils";
+} from "@tracer/utils/generativeUtils";
 
 import type { PlaygroundCredentialsDropdownQuery } from "./__generated__/PlaygroundCredentialsDropdownQuery.graphql";
 

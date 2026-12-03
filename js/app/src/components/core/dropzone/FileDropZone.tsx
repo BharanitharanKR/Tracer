@@ -2,9 +2,9 @@ import { type ChangeEvent, useCallback, useEffect, useRef } from "react";
 import { DropZone as ReactAriaDropZone, Text } from "react-aria-components";
 import type { DropItem, FileDropItem } from "react-aria-components";
 
-import { Icon } from "@phoenix/components/core/icon";
-import { CloudUpload } from "@phoenix/components/core/icon/Icons";
-import { storageSizeFormatter } from "@phoenix/utils/storageSizeFormatUtils";
+import { Icon } from "@tracer/components/core/icon";
+import { CloudUpload } from "@tracer/components/core/icon/Icons";
+import { storageSizeFormatter } from "@tracer/utils/storageSizeFormatUtils";
 
 import { fileDropZoneCSS } from "./styles";
 import type { FileDropZoneProps, FileRejection } from "./types";

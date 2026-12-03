@@ -2,9 +2,9 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { installTestMatchMedia } from "@phoenix/__tests__/installTestMatchMedia";
-import { URI_SAFE_LEADING_AND_TRAILING_MESSAGE } from "@phoenix/constants";
-import { ThemeProvider } from "@phoenix/contexts";
+import { installTestMatchMedia } from "@tracer/__tests__/installTestMatchMedia";
+import { URI_SAFE_LEADING_AND_TRAILING_MESSAGE } from "@tracer/constants";
+import { ThemeProvider } from "@tracer/contexts";
 
 import { ProjectForm } from "../ProjectForm";
 

@@ -3,7 +3,7 @@ import { isTextUIPart } from "ai";
 import {
   isCompactionMessage,
   type AgentUIMessage,
-} from "@phoenix/agent/chat/types";
+} from "@tracer/agent/chat/types";
 
 /**
  * The text of the user message a rewind/branch at `messageId` removes, or null

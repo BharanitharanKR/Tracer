@@ -1,5 +1,5 @@
-import { selectActiveContexts } from "@phoenix/agent/context/selectors";
-import { defineTool } from "@phoenix/agent/extensions/registry/defineTool";
+import { selectActiveContexts } from "@tracer/agent/context/selectors";
+import { defineTool } from "@tracer/agent/extensions/registry/defineTool";
 
 import { GET_ROUTE_INFO_TOOL_NAME } from "./constants";
 import { getRouteInfo } from "./getRouteInfo";

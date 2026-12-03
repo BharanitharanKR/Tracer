@@ -8,15 +8,15 @@ import {
   Loading,
   MenuContainer,
   MenuTrigger,
-} from "@phoenix/components";
-import { MetricsChartSelector } from "@phoenix/components/chart";
+} from "@tracer/components";
+import { MetricsChartSelector } from "@tracer/components/chart";
 import {
   ErrorBoundary,
   TextErrorBoundaryFallback,
-} from "@phoenix/components/exception";
-import { useProjectContext } from "@phoenix/contexts/ProjectContext";
-import { useStreamState } from "@phoenix/contexts/StreamStateContext";
-import { useTracingContext } from "@phoenix/contexts/TracingContext";
+} from "@tracer/components/exception";
+import { useProjectContext } from "@tracer/contexts/ProjectContext";
+import { useStreamState } from "@tracer/contexts/StreamStateContext";
+import { useTracingContext } from "@tracer/contexts/TracingContext";
 
 import type { MetricChartTableView, ProjectMetricChartKey } from "./constants";
 import {

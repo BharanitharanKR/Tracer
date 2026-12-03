@@ -2,7 +2,7 @@ import { css } from "@emotion/react";
 import type { CSSProperties, PropsWithChildren, RefObject } from "react";
 import { useEffect, useRef, useState } from "react";
 
-import { Icon, Icons } from "@phoenix/components/core/icon";
+import { Icon, Icons } from "@tracer/components/core/icon";
 
 // Ignore subpixel line-height rounding so a 1px scroll/client-height mismatch
 // does not show an expand button for content that visually fits.

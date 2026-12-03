@@ -1,7 +1,7 @@
 import { LLMProvider } from "@arizeai/openinference-semantic-conventions";
 import { z } from "zod";
 
-import { assertUnreachable } from "@phoenix/typeUtils";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 /**
  * A TypeGuard to ensure that a string is a valid ModelProvider

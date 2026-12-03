@@ -19,13 +19,13 @@ declare global {
       ldapEnabled: boolean;
       /**
        * Whether manual LDAP user creation is enabled.
-       * False when PHOENIX_LDAP_ATTR_EMAIL is empty (no email to enter).
+       * False when TRACER_LDAP_ATTR_EMAIL is empty (no email to enter).
        */
       ldapManualUserCreationEnabled: boolean;
       managementUrl?: string | null;
       supportEmail?: string | null;
       hasDbThreshold: boolean;
-      /** Mirrors the server's PHOENIX_ALLOW_EXTERNAL_RESOURCES. */
+      /** Mirrors the server's TRACER_ALLOW_EXTERNAL_RESOURCES. */
       allowExternalResources: boolean;
       agentAssistantDisabled: boolean;
       /**

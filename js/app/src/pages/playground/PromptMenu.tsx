@@ -4,7 +4,7 @@ import { Autocomplete, Input, useFilter } from "react-aria-components";
 import { useLazyLoadQuery } from "react-relay";
 import { graphql } from "relay-runtime";
 
-import type { TextProps } from "@phoenix/components";
+import type { TextProps } from "@tracer/components";
 import {
   Button,
   CompositeField,
@@ -27,13 +27,13 @@ import {
   Tooltip,
   TooltipArrow,
   TooltipTrigger,
-} from "@phoenix/components";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
-import { SearchIcon } from "@phoenix/components/core/field";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { useTimeFormatters } from "@phoenix/hooks";
-import type { PromptMenuQuery } from "@phoenix/pages/playground/__generated__/PromptMenuQuery.graphql";
-import { TagVersionLabel } from "@phoenix/pages/prompt/PromptVersionTagsList";
+} from "@tracer/components";
+import { CompactEmptyState } from "@tracer/components/core/empty";
+import { SearchIcon } from "@tracer/components/core/field";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { useTimeFormatters } from "@tracer/hooks";
+import type { PromptMenuQuery } from "@tracer/pages/playground/__generated__/PromptMenuQuery.graphql";
+import { TagVersionLabel } from "@tracer/pages/prompt/PromptVersionTagsList";
 
 export type PromptVersion = {
   id: string;

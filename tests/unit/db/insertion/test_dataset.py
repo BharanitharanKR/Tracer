@@ -4,8 +4,8 @@ import pytest
 from sqlalchemy import insert, select, update
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.db.insertion.dataset import (
+from tracer.db import models
+from tracer.db.insertion.dataset import (
     DatasetAction,
     DatasetNameConflictError,
     ExampleContent,
@@ -15,8 +15,8 @@ from phoenix.db.insertion.dataset import (
     bulk_create_dataset_splits,
     resolve_span_ids_to_rowids,
 )
-from phoenix.server.types import DbSessionFactory
-from phoenix.utilities.content_hashing import compute_example_content_hash
+from tracer.server.types import DbSessionFactory
+from tracer.utilities.content_hashing import compute_example_content_hash
 
 
 def _hash_examples(examples: list[ExampleContent]) -> list[ExampleWithHash]:

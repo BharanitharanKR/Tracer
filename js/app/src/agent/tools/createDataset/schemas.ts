@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { datasetExampleSchema } from "@phoenix/agent/shared/datasetExampleSchema";
+import { datasetExampleSchema } from "@tracer/agent/shared/datasetExampleSchema";
 
 // The only schema for the `dataset.create` operation input: a required unique
 // name, an optional description, and optional starting rows whose shape

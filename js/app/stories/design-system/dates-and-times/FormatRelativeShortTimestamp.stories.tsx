@@ -1,12 +1,12 @@
 import type { Meta, StoryFn } from "@storybook/react";
 
-import { Flex, Text, View } from "@phoenix/components";
+import { Flex, Text, View } from "@tracer/components";
 import {
   ONE_DAY_MS,
   ONE_HOUR_MS,
   ONE_MINUTE_MS,
-} from "@phoenix/constants/timeConstants";
-import { formatRelativeShort } from "@phoenix/utils/timeFormatUtils";
+} from "@tracer/constants/timeConstants";
+import { formatRelativeShort } from "@tracer/utils/timeFormatUtils";
 
 const meta: Meta = {
   title: "Design System/Dates and times/Format Relative Short Timestamp",

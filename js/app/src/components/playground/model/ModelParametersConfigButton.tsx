@@ -11,8 +11,8 @@ import {
   PopoverArrow,
   Text,
   View,
-} from "@phoenix/components";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
+} from "@tracer/components";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
 
 import { AWSRegionConfigFormField } from "./AWSRegionConfigFormField";
 import { BaseUrlConfigFormField } from "./BaseUrlConfigFormField";

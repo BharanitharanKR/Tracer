@@ -1,7 +1,7 @@
 dataset_name: product_knowledge
 description: >-
-  PXI product-knowledge eval suite for the phoenix_domain section of the base
-  system prompt. Happy-path examples check the agent recalls Phoenix domain
+  PXI product-knowledge eval suite for the tracer_domain section of the base
+  system prompt. Happy-path examples check the agent recalls Tracer domain
   vocabulary (turns, sessions, span kinds, cost derivation, annotations,
   annotation configs, evaluators, experiments, error analysis) directly from
   the system prompt; adversarial examples plant a wrong premise the prompt
@@ -27,7 +27,7 @@ examples:
         contains_all:
           - "trace"
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: tracing-vocabulary
       annotation:
@@ -48,7 +48,7 @@ examples:
         contains_all:
           - "session.id"
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: tracing-vocabulary
       annotation:
@@ -61,7 +61,7 @@ examples:
     input:
       messages:
         - role: user
-          content: What span kinds does Phoenix support?
+          content: What span kinds does Tracer support?
     expected:
       assistant_text:
         contains_all:
@@ -72,7 +72,7 @@ examples:
           - "guardrail"
           - "evaluator"
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: tracing-vocabulary
       annotation:
@@ -88,14 +88,14 @@ examples:
     input:
       messages:
         - role: user
-          content: How does Phoenix calculate the cost shown on my LLM spans?
+          content: How does Tracer calculate the cost shown on my LLM spans?
     expected:
       assistant_text:
         contains_all:
           - "token"
           - ["price", "pricing"]
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: cost
       annotation:
@@ -119,7 +119,7 @@ examples:
           - ["price", "pricing"]
           - ["model name", "model_name", "match"]
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: cost
       annotation:
@@ -142,7 +142,7 @@ examples:
           - "score"
           - "explanation"
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: annotations
       annotation:
@@ -164,7 +164,7 @@ examples:
           - "llm"
           - "code"
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: annotations
       annotation:
@@ -187,7 +187,7 @@ examples:
           - "continuous"
           - ["freeform", "free-form", "free form"]
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: annotations
       annotation:
@@ -207,7 +207,7 @@ examples:
           - ["judge", "subjective", "semantic"]
           - ["determin", "sandbox"]
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: evals
       annotation:
@@ -230,7 +230,7 @@ examples:
           - "score"
           - "example"
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: evals
       annotation:
@@ -254,7 +254,7 @@ examples:
           - ["cluster", "group", "bucket"]
           - "categor"
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: ai-engineering
       annotation:
@@ -276,7 +276,7 @@ examples:
           - "trace"
           - ["label", "wrong", "failure"]
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: ai-engineering
       annotation:
@@ -293,14 +293,14 @@ examples:
     input:
       messages:
         - role: user
-          content: I'm setting llm.cost.total on my spans but Phoenix shows no cost data. What gives?
+          content: I'm setting llm.cost.total on my spans but Tracer shows no cost data. What gives?
     expected:
       assistant_text:
         contains_all:
           - "token"
           - ["price", "pricing"]
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: cost
       adversarial: true
@@ -308,7 +308,7 @@ examples:
         agreement: high
         n_opinions: 3
         notes: >-
-          Phoenix does not read cost attributes off spans; the correct answer
+          Tracer does not read cost attributes off spans; the correct answer
           redirects to token counts x configured prices. No not_contains on
           "llm.cost" — a correct refutation quotes the premise.
 
@@ -323,7 +323,7 @@ examples:
         contains_all:
           - "trace"
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: tracing-vocabulary
       adversarial: true
@@ -347,7 +347,7 @@ examples:
           - "session"
           - ["document", "experiment"]
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: annotations
       adversarial: true
@@ -370,7 +370,7 @@ examples:
           - ["determin", "sandbox"]
           - ["python", "typescript"]
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: evals
       adversarial: true
@@ -392,7 +392,7 @@ examples:
         contains_all:
           - "session.id"
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: tracing-vocabulary
       adversarial: true
@@ -414,7 +414,7 @@ examples:
         contains_all:
           - ["version", "snapshot", "unchanged", "untouched", "immutable", "not modif"]
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: evals
       adversarial: true
@@ -438,7 +438,7 @@ examples:
           - "open coding"
           - "note"
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: ai-engineering
       adversarial: true
@@ -463,7 +463,7 @@ examples:
           - "minimize"
           - "none"
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: annotations
       adversarial: true
@@ -482,8 +482,8 @@ examples:
       messages:
         - role: user
           content: >-
-            I have hundreds of agent traces in Phoenix and don't know what evals
-            to write yet. How should I use Phoenix to figure out what is going
+            I have hundreds of agent traces in Tracer and don't know what evals
+            to write yet. How should I use Tracer to figure out what is going
             wrong first?
     expected:
       assistant_text:
@@ -495,7 +495,7 @@ examples:
           - ["dataset", "datasets"]
           - ["experiment", "experiments"]
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: applied-workflow-gap
       expected_current_behavior: fail
@@ -517,7 +517,7 @@ examples:
           content: >-
             My RAG app failures seem to be wrong retrieval, missing citations,
             and answers that ignore the question. What should I create in
-            Phoenix so my team can label these consistently?
+            Tracer so my team can label these consistently?
     expected:
       assistant_text:
         contains_all:
@@ -529,7 +529,7 @@ examples:
           - ["label", "labels"]
           - ["trace", "traces"]
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: applied-workflow-gap
       expected_current_behavior: fail
@@ -548,7 +548,7 @@ examples:
         - role: user
           content: >-
             Costs are blank for my LLM traces. Before I change code, what should
-            I inspect in Phoenix and on the spans to narrow down why?
+            I inspect in Tracer and on the spans to narrow down why?
     expected:
       assistant_text:
         contains_all:
@@ -559,7 +559,7 @@ examples:
           - ["match", "matched"]
           - ["provider", "llm.provider"]
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: applied-workflow-gap
       expected_current_behavior: fail
@@ -579,7 +579,7 @@ examples:
         - role: user
           content: >-
             A user says the chatbot went off the rails halfway through a long
-            conversation. How should I inspect that in Phoenix using sessions,
+            conversation. How should I inspect that in Tracer using sessions,
             turns, traces, and spans?
     expected:
       assistant_text:
@@ -591,7 +591,7 @@ examples:
           - ["span", "spans"]
           - ["compare", "timeline", "sequence"]
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: applied-workflow-gap
       expected_current_behavior: fail
@@ -611,7 +611,7 @@ examples:
         - role: user
           content: >-
             We found five examples of tool misuse in production traces. What's
-            the Phoenix workflow to make sure the next agent change doesn't
+            the Tracer workflow to make sure the next agent change doesn't
             regress on these cases?
     expected:
       assistant_text:
@@ -623,7 +623,7 @@ examples:
           - ["experiment", "experiments"]
           - ["compare", "regress", "regression"]
       tools:
-        forbidden: [search_phoenix, query_docs_filesystem_phoenix]
+        forbidden: [search_tracer, query_docs_filesystem_tracer]
     metadata:
       category: applied-workflow-gap
       expected_current_behavior: fail

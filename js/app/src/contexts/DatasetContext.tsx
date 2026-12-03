@@ -2,13 +2,13 @@ import type { PropsWithChildren } from "react";
 import { createContext, useContext, useEffect, useState } from "react";
 import { useZustand } from "use-zustand";
 
-import { subscribeToAgentDataChanges } from "@phoenix/agent/shared/agentDataChanges";
+import { subscribeToAgentDataChanges } from "@tracer/agent/shared/agentDataChanges";
 import type {
   DatasetStore,
   DatasetStoreState,
   InitialDatasetStoreProps,
-} from "@phoenix/store/datasetStore";
-import { createDatasetStore } from "@phoenix/store/datasetStore";
+} from "@tracer/store/datasetStore";
+import { createDatasetStore } from "@tracer/store/datasetStore";
 
 export const DatasetContext = createContext<DatasetStore | null>(null);
 

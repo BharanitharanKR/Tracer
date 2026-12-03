@@ -1,4 +1,4 @@
-import { Token } from "@phoenix/components";
+import { Token } from "@tracer/components";
 
 import type { AnnotationTargetType } from "./types";
 

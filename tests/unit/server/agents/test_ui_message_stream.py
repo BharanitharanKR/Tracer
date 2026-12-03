@@ -1,13 +1,13 @@
-"""Tests for Phoenix-specific extensions to the UI-message stream port."""
+"""Tests for Tracer-specific extensions to the UI-message stream port."""
 
-from phoenix.db.types.data_stream_protocol import (
+from tracer.db.types.data_stream_protocol import (
     ReasoningUIPart,
     StepStartUIPart,
     TextUIPart,
     ToolInputStreamingPart,
 )
-from phoenix.server.agents.ui_message_stream import finalize_interrupted_ui_message_state
-from phoenix.server.agents.vercel_ui_message_stream import (
+from tracer.server.agents.ui_message_stream import finalize_interrupted_ui_message_state
+from tracer.server.agents.vercel_ui_message_stream import (
     PartialToolCall,
     create_streaming_ui_message_state,
 )

@@ -9,12 +9,12 @@ from sqlalchemy import Select, select
 from sqlalchemy.dialects import postgresql, sqlite
 from sqlalchemy.engine.interfaces import Dialect
 
-from phoenix.db import models
-from phoenix.db.helpers import SupportedSQLDialect
-from phoenix.server.api.dataloaders import latency_ms_quantile
-from phoenix.server.api.dataloaders.latency_ms_quantile import Key, LatencyMsQuantileDataLoader
-from phoenix.server.api.input_types.TimeRange import TimeRange
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.db.helpers import SupportedSQLDialect
+from tracer.server.api.dataloaders import latency_ms_quantile
+from tracer.server.api.dataloaders.latency_ms_quantile import Key, LatencyMsQuantileDataLoader
+from tracer.server.api.input_types.TimeRange import TimeRange
+from tracer.server.types import DbSessionFactory
 
 _SQLITE_DIALECT = cast(Dialect, sqlite.dialect())
 _POSTGRESQL_DIALECT = cast(Dialect, postgresql.dialect())  # type: ignore[no-untyped-call]

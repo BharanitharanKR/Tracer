@@ -3,22 +3,22 @@
  * advertised by the server.
  *
  * This module is an aggregator: each tool defines itself in its own module
- * under `@phoenix/agent/tools/*` using the `defineTool` helper, and this file
+ * under `@tracer/agent/tools/*` using the `defineTool` helper, and this file
  * assembles them into the ordered registry and exposes the dispatch +
  * UI-behavior surface to the chat layer.
  *
  * Browser UI-state operations (time range, spans filter, playground prompts,
  * evaluator drafts, dataset/annotation writes, …) are no longer individual
  * tools: they live in the UI-operation catalog
- * (`@phoenix/agent/uiOperations`) and execute through the `search_browser_actions` /
+ * (`@tracer/agent/uiOperations`) and execute through the `search_browser_actions` /
  * `execute_browser_action` meta-tools registered below. The dataset read tools are
- * retired too — reads go through the server-side `bash` tool's `phoenix-gql`.
+ * retired too — reads go through the server-side `bash` tool's `tracer-gql`.
  */
-import { askUserAgentTool } from "@phoenix/agent/tools/elicit";
-import { getRouteInfoAgentTool } from "@phoenix/agent/tools/getRouteInfo";
-import { renderGenerativeUIAgentTool } from "@phoenix/agent/tools/renderGenerativeUI";
-import { executeBrowserActionTool } from "@phoenix/agent/uiOperations/executeBrowserActionTool";
-import { searchBrowserActionsTool } from "@phoenix/agent/uiOperations/searchBrowserActionsTool";
+import { askUserAgentTool } from "@tracer/agent/tools/elicit";
+import { getRouteInfoAgentTool } from "@tracer/agent/tools/getRouteInfo";
+import { renderGenerativeUIAgentTool } from "@tracer/agent/tools/renderGenerativeUI";
+import { executeBrowserActionTool } from "@tracer/agent/uiOperations/executeBrowserActionTool";
+import { searchBrowserActionsTool } from "@tracer/agent/uiOperations/searchBrowserActionsTool";
 
 import type { AgentToolDefinition } from "./registry/defineTool";
 import { createAgentToolDispatcher } from "./registry/dispatch";

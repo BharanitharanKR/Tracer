@@ -7,12 +7,12 @@ import {
   Flex,
   Heading,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   ConnectedMarkdownModeSelect,
   MarkdownDisplayProvider,
-} from "@phoenix/components/markdown";
-import type { AttributeDocument } from "@phoenix/openInference/tracing/types";
+} from "@tracer/components/markdown";
+import type { AttributeDocument } from "@tracer/openInference/tracing/types";
 
 import { RetrievalEvaluationLabel } from "../../project/RetrievalEvaluationLabel";
 import { DocumentItem } from "../DocumentItem";

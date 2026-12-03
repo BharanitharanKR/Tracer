@@ -1,6 +1,6 @@
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
-import { createSetAppendedMessagesPathClientAction } from "@phoenix/agent/tools/playgroundAppendedMessagesPath";
-import { createPlaygroundStore } from "@phoenix/store/playground";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
+import { createSetAppendedMessagesPathClientAction } from "@tracer/agent/tools/playgroundAppendedMessagesPath";
+import { createPlaygroundStore } from "@tracer/store/playground";
 
 installTestStorage();
 

@@ -1,6 +1,6 @@
 /** User-friction evaluator benchmark across positive signals and false-positive traps. */
-import * as px from "@arizeai/phoenix-client/vitest";
-import { createUserFrictionEvaluator } from "@arizeai/phoenix-evals";
+import * as px from "tracer-client/vitest";
+import { createUserFrictionEvaluator } from "tracer-evals";
 
 import {
   createLabelAccumulator,

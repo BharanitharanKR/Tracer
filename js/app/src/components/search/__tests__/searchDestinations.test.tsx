@@ -1,5 +1,5 @@
-import { appRouteObjects } from "@phoenix/Routes";
-import { buildRouteNavigationCatalog } from "@phoenix/routing/routeNavigation";
+import { appRouteObjects } from "@tracer/Routes";
+import { buildRouteNavigationCatalog } from "@tracer/routing/routeNavigation";
 
 import {
   getMatchingSearchDestinationSections,

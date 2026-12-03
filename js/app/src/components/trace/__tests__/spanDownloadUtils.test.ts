@@ -8,7 +8,7 @@ import {
   vi,
 } from "vitest";
 
-import { authApiFetch } from "@phoenix/api/authApiFetch";
+import { authApiFetch } from "@tracer/api/authApiFetch";
 
 import {
   downloadSingleSpan,
@@ -17,7 +17,7 @@ import {
   sanitizeSpanDownloadFileName,
 } from "../spanDownloadUtils";
 
-vi.mock("@phoenix/api/authApiFetch", () => ({
+vi.mock("@tracer/api/authApiFetch", () => ({
   authApiFetch: {
     GET: vi.fn(),
   },
@@ -145,7 +145,7 @@ describe("spanDownloadUtils", () => {
     );
   });
 
-  it("downloads a single span as formatted Phoenix JSON", async () => {
+  it("downloads a single span as formatted Tracer JSON", async () => {
     const span = {
       name: "test-span",
       context: { span_id: "span-id", trace_id: "trace-id" },

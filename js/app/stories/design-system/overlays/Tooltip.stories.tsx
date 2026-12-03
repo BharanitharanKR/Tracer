@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import type { CSSProperties, ReactNode } from "react";
 
-import { Button, Flex, Icon, Icons, Link, Text } from "@phoenix/components";
+import { Button, Flex, Icon, Icons, Link, Text } from "@tracer/components";
 import type {
   RichTooltipProps,
   TooltipProps,
-} from "@phoenix/components/core/tooltip";
+} from "@tracer/components/core/tooltip";
 import {
   RichTooltip,
   RichTooltipActions,
@@ -15,11 +15,11 @@ import {
   TooltipArrow,
   TooltipTrigger,
   TriggerWrap,
-} from "@phoenix/components/core/tooltip";
+} from "@tracer/components/core/tooltip";
 
 /**
  * Tooltips show supplementary information about the element they are
- * attached to when a user hovers or focuses it. Phoenix has two tooltip
+ * attached to when a user hovers or focuses it. Tracer has two tooltip
  * surfaces that share one trigger, `TooltipTrigger`, and one arrow,
  * `TooltipArrow`:
  *
@@ -122,7 +122,7 @@ function Stack({ children }: { children: ReactNode }) {
 
 /**
  * The plain `Tooltip`: a short sentence, with or without an arrow, attached
- * to the triggers Phoenix uses it on. Icon-only buttons are the most common
+ * to the triggers Tracer uses it on. Icon-only buttons are the most common
  * trigger and need an `aria-label`. Text, badges and other non-focusable
  * content become a trigger through `TriggerWrap`, which makes them focusable
  * so keyboard users can reach the tooltip too.
@@ -410,7 +410,7 @@ export const Placements: Story = {
 /**
  * The launch and dismissal behavior, with uncontrolled triggers: hover or
  * focus a trigger to open its tooltip, and leave, blur, or press Escape to
- * close it. `TooltipTrigger` waits 1500ms by default; much of Phoenix passes
+ * close it. `TooltipTrigger` waits 1500ms by default; much of Tracer passes
  * a shorter `delay`, often `0`. Once one tooltip has opened, adjacent
  * triggers open theirs immediately until the pointer rests. `isDisabled`
  * suppresses the tooltip while leaving the trigger usable.

@@ -4,12 +4,12 @@ import { describe, expect, it, vi } from "vitest";
 import {
   runJSSandboxScript,
   type JSSandboxWorkerLike,
-} from "@phoenix/agent/uiOperations/runtime/jsSandboxBridge";
+} from "@tracer/agent/uiOperations/runtime/jsSandboxBridge";
 import type {
   JSSandboxMessageToWorker,
   JSSandboxMessageToMain,
-} from "@phoenix/agent/uiOperations/runtime/protocol";
-import type { UIOperationResult } from "@phoenix/agent/uiOperations/types";
+} from "@tracer/agent/uiOperations/runtime/protocol";
+import type { UIOperationResult } from "@tracer/agent/uiOperations/types";
 
 // oxlint-disable-next-line import/default -- Vite `?raw` import; the resolver can't see the synthesized default export
 import JSSandboxBridgeSource from "../jsSandboxBridge.ts?raw";

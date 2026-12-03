@@ -17,16 +17,16 @@ import {
   Switch,
   Text,
   TextField,
-} from "@phoenix/components";
-import { Button } from "@phoenix/components/core/button";
-import { SelectChevronUpDownIcon } from "@phoenix/components/core/icon";
-import { Popover } from "@phoenix/components/core/overlay";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
-import type { ParamSpec } from "@phoenix/pages/playground/invocationParameterSpecs";
+} from "@tracer/components";
+import { Button } from "@tracer/components/core/button";
+import { SelectChevronUpDownIcon } from "@tracer/components/core/icon";
+import { Popover } from "@tracer/components/core/overlay";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
+import type { ParamSpec } from "@tracer/pages/playground/invocationParameterSpecs";
 import {
   getVisibleInvocationParameterSpecs,
   readInvocationConfigField,
-} from "@phoenix/pages/playground/providerAdapters";
+} from "@tracer/pages/playground/providerAdapters";
 
 /**
  * Sentinel used in the generic enum Select to represent "no value" (i.e. the

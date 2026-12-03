@@ -7,8 +7,8 @@ import {
   Tooltip,
   TooltipArrow,
   TooltipTrigger,
-} from "@phoenix/components";
-import { useAgentContext, useAgentStore } from "@phoenix/contexts/AgentContext";
+} from "@tracer/components";
+import { useAgentContext, useAgentStore } from "@tracer/contexts/AgentContext";
 
 const webSearchToggleCSS = css`
   display: inline-flex;

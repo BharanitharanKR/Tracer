@@ -1,7 +1,7 @@
 import {
   ONE_DAY_IN_MINUTES,
   ONE_HOUR_IN_MINUTES,
-} from "@phoenix/utils/timeSeriesUtils";
+} from "@tracer/utils/timeSeriesUtils";
 
 import { getFormatterFromSamplingInterval } from "../useTimeTickFormatter";
 

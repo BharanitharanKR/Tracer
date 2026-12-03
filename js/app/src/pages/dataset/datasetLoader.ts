@@ -1,7 +1,7 @@
 import { fetchQuery, loadQuery } from "react-relay";
 import type { LoaderFunctionArgs } from "react-router";
 
-import RelayEnvironment from "@phoenix/RelayEnvironment";
+import RelayEnvironment from "@tracer/RelayEnvironment";
 
 import type { DatasetPageQuery } from "./__generated__/DatasetPageQuery.graphql";
 import { DatasetPageQueryNode } from "./DatasetPage";

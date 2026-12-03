@@ -1,7 +1,7 @@
 import { Suspense, useMemo } from "react";
 import { graphql, useLazyLoadQuery } from "react-relay";
 
-import type { ButtonProps } from "@phoenix/components";
+import type { ButtonProps } from "@tracer/components";
 import {
   Autocomplete,
   Button,
@@ -17,12 +17,12 @@ import {
   SearchField,
   Token,
   useFilter,
-} from "@phoenix/components";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
-import { SearchIcon } from "@phoenix/components/core/field";
-import { useAgentDataChangeFetchKey } from "@phoenix/hooks";
-import type { ExamplesSplitsMenuQuery } from "@phoenix/pages/examples/__generated__/ExamplesSplitsMenuQuery.graphql";
-import type { Mutable } from "@phoenix/typeUtils";
+} from "@tracer/components";
+import { CompactEmptyState } from "@tracer/components/core/empty";
+import { SearchIcon } from "@tracer/components/core/field";
+import { useAgentDataChangeFetchKey } from "@tracer/hooks";
+import type { ExamplesSplitsMenuQuery } from "@tracer/pages/examples/__generated__/ExamplesSplitsMenuQuery.graphql";
+import type { Mutable } from "@tracer/typeUtils";
 
 type ExamplesSplitsMenuProps = {
   onSelectionChange: (splitIds: string[]) => void;

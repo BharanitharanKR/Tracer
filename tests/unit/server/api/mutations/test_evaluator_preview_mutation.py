@@ -5,8 +5,8 @@ import pytest
 from sqlalchemy import select
 from strawberry.relay.types import GlobalID
 
-from phoenix.db import models
-from phoenix.server.monty_runtime import (
+from tracer.db import models
+from tracer.server.monty_runtime import (
     MontyBusy,
     MontyDeadlineExceeded,
     MontyShuttingDown,
@@ -14,12 +14,12 @@ from phoenix.server.monty_runtime import (
     MontyWorkerCrashed,
     MontyWorkerTurnTimedOut,
 )
-from phoenix.server.sandbox.result_protocol import (
-    PHOENIX_RESULT_BEGIN,
-    PHOENIX_RESULT_END,
+from tracer.server.sandbox.result_protocol import (
+    TRACER_RESULT_BEGIN,
+    TRACER_RESULT_END,
 )
-from phoenix.server.sandbox.types import ExecutionResult
-from phoenix.server.types import DbSessionFactory
+from tracer.server.sandbox.types import ExecutionResult
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 
@@ -317,14 +317,14 @@ class TestInlineCodeEvaluatorPreviewMutation:
         # the managed API (``find_or_create_session`` / ``execute_in_session``)
         # would no longer intercept the call path.
         backend = AsyncMock()
-        fenced_stdout = f"{PHOENIX_RESULT_BEGIN}\n1.0\n{PHOENIX_RESULT_END}\n"
+        fenced_stdout = f"{TRACER_RESULT_BEGIN}\n1.0\n{TRACER_RESULT_END}\n"
         backend.execute_with_inputs = AsyncMock(
             return_value=ExecutionResult(stdout=fenced_stdout, stderr="", error=None)
         )
         backend.close = AsyncMock(return_value=None)
 
         with patch(
-            "phoenix.server.api.mutations.chat_mutations.build_sandbox_backend",
+            "tracer.server.api.mutations.chat_mutations.build_sandbox_backend",
             return_value=backend,
         ):
             result = await self._preview_inline_code_evaluator(
@@ -355,7 +355,7 @@ class TestInlineCodeEvaluatorPreviewMutation:
         backend.execute_with_inputs = AsyncMock(side_effect=MontyBusy("internal capacity detail"))
 
         with patch(
-            "phoenix.server.api.mutations.chat_mutations.build_sandbox_backend",
+            "tracer.server.api.mutations.chat_mutations.build_sandbox_backend",
             return_value=backend,
         ):
             result = await self._preview_inline_code_evaluator(
@@ -403,7 +403,7 @@ class TestInlineCodeEvaluatorPreviewMutation:
         backend.execute_with_inputs = AsyncMock(side_effect=error)
 
         with patch(
-            "phoenix.server.api.mutations.chat_mutations.build_sandbox_backend",
+            "tracer.server.api.mutations.chat_mutations.build_sandbox_backend",
             return_value=backend,
         ):
             result = await self._preview_inline_code_evaluator(
@@ -425,8 +425,8 @@ class TestCodeEvaluatorPreviewNoSandbox:
         db: DbSessionFactory,
         seed_languages: None,
     ) -> None:
-        from phoenix.db.types.evaluators import InputMapping
-        from phoenix.db.types.identifier import Identifier
+        from tracer.db.types.evaluators import InputMapping
+        from tracer.db.types.identifier import Identifier
 
         async with db() as session:
             code_eval = models.CodeEvaluator(

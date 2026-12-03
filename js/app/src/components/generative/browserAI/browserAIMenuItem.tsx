@@ -1,5 +1,5 @@
-import { Icon, Icons, StatusIndicator } from "@phoenix/components";
-import type { ModelMenuLeadingItem } from "@phoenix/components/generative/ModelMenu";
+import { Icon, Icons, StatusIndicator } from "@tracer/components";
+import type { ModelMenuLeadingItem } from "@tracer/components/generative/ModelMenu";
 
 import {
   getBrowserBuiltInModel,

@@ -10,7 +10,7 @@ This folder contains examples for building a Retrieval-Augmented Generation (RAG
 * Integration with OpenAI models for language generation and retrieval
 * Example usage of tools such as web search and response analysis, create rag response
 * Auto-instrumentation with OpenInference decorators to fully instrument the agent
-* End-to-end tracing with Phoenix to track agent performance
+* End-to-end tracing with Tracer to track agent performance
 
 ## Requirements
 
@@ -23,7 +23,7 @@ This folder contains examples for building a Retrieval-Augmented Generation (RAG
 ## Installation
 
 1. Install the required libraries by running `pip install -r requirements.txt`
-2. Run app.py and input the required Keys(OpenAI, Phoenix API Key)
+2. Run app.py and input the required Keys(OpenAI, Tracer API Key)
 
 ## Usage
 

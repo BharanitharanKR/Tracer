@@ -7,10 +7,10 @@ import httpx2
 import pytest
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.server.api.types.GenerativeModelCustomProvider import GenerativeModelCustomProvider
-from phoenix.server.encryption import EncryptionService
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.api.types.GenerativeModelCustomProvider import GenerativeModelCustomProvider
+from tracer.server.encryption import EncryptionService
+from tracer.server.types import DbSessionFactory
 
 
 class TestCustomModelProviders:

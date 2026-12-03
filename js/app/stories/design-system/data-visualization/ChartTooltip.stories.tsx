@@ -1,14 +1,14 @@
 import { css } from "@emotion/react";
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { Text } from "@phoenix/components";
-import type { ColorPreviewShape } from "@phoenix/components/chart";
+import { Text } from "@tracer/components";
+import type { ColorPreviewShape } from "@tracer/components/chart";
 import {
   ChartTooltip,
   ChartTooltipDivider,
   ChartTooltipItem,
-} from "@phoenix/components/chart";
-import { ExperimentMetricsTooltipHeader } from "@phoenix/pages/dataset/metrics/ExperimentMetricsTooltipHeader";
+} from "@tracer/components/chart";
+import { ExperimentMetricsTooltipHeader } from "@tracer/pages/dataset/metrics/ExperimentMetricsTooltipHeader";
 
 type TooltipItem = {
   color: string;

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
-import { useAgentChatRuntime } from "@phoenix/contexts/AgentChatRuntimeContext";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
+import { useAgentChatRuntime } from "@tracer/contexts/AgentChatRuntimeContext";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
 
 import { ToolPartApprovalActions, ToolPartLabel } from "./ToolPartPrimitives";
 import type { ToolInvocationPart } from "./toolPartTypes";

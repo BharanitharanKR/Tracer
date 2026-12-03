@@ -13,14 +13,14 @@ import {
   ModalOverlay,
   Popover,
   View,
-} from "@phoenix/components";
-import { SpanDownloadDialog } from "@phoenix/components/trace/SpanDownloadDialog";
+} from "@tracer/components";
+import { SpanDownloadDialog } from "@tracer/components/trace/SpanDownloadDialog";
 import {
   downloadSingleSpan,
   getSpanDownloadTimestamp,
   sanitizeSpanDownloadFileName,
   type SingleSpanDownloadFormat,
-} from "@phoenix/components/trace/spanDownloadUtils";
+} from "@tracer/components/trace/spanDownloadUtils";
 
 enum SpanDownloadAction {
   SPAN_JSON = "span-json",

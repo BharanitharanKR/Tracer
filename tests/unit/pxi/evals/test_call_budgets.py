@@ -29,12 +29,12 @@ def test_distinct_prerequisites_do_not_consume_repeat_budget() -> None:
     output = _calls(
         ("load_skill", {"skill_name": "experiments"}),
         ("load_skill", {"skill_name": "playground"}),
-        ("load_skill", {"skill_name": "phoenix-graphql"}),
+        ("load_skill", {"skill_name": "tracer-graphql"}),
         (
             "load_skill_reference",
-            {"skill_name": "phoenix-graphql", "reference_name": "references/experiments.md"},
+            {"skill_name": "tracer-graphql", "reference_name": "references/experiments.md"},
         ),
-        ("bash", {"summary": "Read results", "command": "phoenix-gql query.graphql"}),
+        ("bash", {"summary": "Read results", "command": "tracer-gql query.graphql"}),
     )
     assert (
         evaluate_tool_call_count(output, {"budgets": {"max_repeated_tool_calls": 0}})["score"] == 1
@@ -46,12 +46,12 @@ def test_identical_calls_are_repeats_despite_ids_and_argument_serialization() ->
     output = _calls(
         (
             "load_skill_reference",
-            {"skill_name": "phoenix-graphql", "reference_name": "references/experiments.md"},
+            {"skill_name": "tracer-graphql", "reference_name": "references/experiments.md"},
         ),
         ("search", {"query": "results"}),
         (
             "load_skill_reference",
-            '{"reference_name":"references/experiments.md","skill_name":"phoenix-graphql"}',
+            '{"reference_name":"references/experiments.md","skill_name":"tracer-graphql"}',
         ),
     )
     result = evaluate_tool_call_count(output, {"budgets": {"max_repeated_tool_calls": 0}})
@@ -77,7 +77,7 @@ def test_recovery_with_corrected_arguments_is_not_a_repeat() -> None:
         ),
         (
             "load_skill_reference",
-            {"skill_name": "phoenix-graphql", "reference_name": "references/experiments.md"},
+            {"skill_name": "tracer-graphql", "reference_name": "references/experiments.md"},
         ),
     )
     assert (

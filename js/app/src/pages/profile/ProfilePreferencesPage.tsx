@@ -1,4 +1,4 @@
-import { Flex } from "@phoenix/components";
+import { Flex } from "@tracer/components";
 
 import { LocalStorageCard } from "./LocalStorageCard";
 import { ViewerPreferences } from "./ViewerPreferences";

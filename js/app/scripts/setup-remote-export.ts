@@ -15,10 +15,10 @@ const ENV_PATH = path.resolve(
   "../.env"
 );
 
-const COLLECTOR_ENDPOINT = "PHOENIX_AGENTS_COLLECTOR_ENDPOINT";
-const COLLECTOR_API_KEY = "PHOENIX_AGENTS_COLLECTOR_API_KEY";
-const ASSISTANT_PROJECT_NAME = "PHOENIX_AGENTS_ASSISTANT_PROJECT_NAME";
-const FORCE_TRACING = "PHOENIX_AGENTS_FORCE_TRACING";
+const COLLECTOR_ENDPOINT = "TRACER_AGENTS_COLLECTOR_ENDPOINT";
+const COLLECTOR_API_KEY = "TRACER_AGENTS_COLLECTOR_API_KEY";
+const ASSISTANT_PROJECT_NAME = "TRACER_AGENTS_ASSISTANT_PROJECT_NAME";
+const FORCE_TRACING = "TRACER_AGENTS_FORCE_TRACING";
 
 class SecretOutput extends Writable {
   isMuted = false;
@@ -156,7 +156,7 @@ async function main() {
 
     await writeEnvFile({ path: ENV_PATH, contents: updatedContents });
     process.stdout.write(
-      "\nPXI remote export and tracing configured. Restart Phoenix to apply the changes.\n"
+      "\nPXI remote export and tracing configured. Restart Tracer to apply the changes.\n"
     );
   } finally {
     prompt.close();

@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
 
-import { embeddedCopyButtonCSS } from "@phoenix/components/core/copy/styles";
+import { embeddedCopyButtonCSS } from "@tracer/components/core/copy/styles";
 
 /**
  * The readonly-field surface shared by copyable blocks — same background as

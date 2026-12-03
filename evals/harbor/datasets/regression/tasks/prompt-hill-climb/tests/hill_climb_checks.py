@@ -5,10 +5,10 @@ import re
 from datetime import date, datetime
 from typing import Any, Callable, NamedTuple
 
-from phoenix.client.__generated__ import v1
-from phoenix.evals import LLM, ClassificationEvaluator, Score
+from tracer.client.__generated__ import v1
+from tracer.evals import LLM, ClassificationEvaluator, Score
 
-from harbor_verifiers import llm_judge, phoenix_api
+from harbor_verifiers import llm_judge, tracer_api
 from harbor_verifiers.graphql.__generated__ import (
     AnnotationConfigInput,
     BaseModel,
@@ -150,7 +150,7 @@ def _config_input(config: BaseModel) -> AnnotationConfigInput:
 def _preview_ref(evaluator: DatasetEvaluatorFields) -> EvaluatorPreviewInput:
     """Builtins are previewed by id. Code evaluators are sent inline because the GraphQL
     by-id preview filters them out as the wrong type: with the saved output configs when
-    the binding exposes them and otherwise a freeform config, under which Phoenix passes
+    the binding exposes them and otherwise a freeform config, under which Tracer passes
     the label and score through unchanged."""
     inner = evaluator.evaluator
     if isinstance(inner, DatasetEvaluatorFieldsEvaluatorCodeEvaluator):
@@ -176,7 +176,7 @@ def _preview_ref(evaluator: DatasetEvaluatorFields) -> EvaluatorPreviewInput:
 def preview_scores(
     evaluator: DatasetEvaluatorFields, contexts: list[dict[str, Any]]
 ) -> list[float]:
-    """Score each context with the evaluator through Phoenix, on its own sandbox and with
+    """Score each context with the evaluator through Tracer, on its own sandbox and with
     its own input mapping, exactly as an experiment run would."""
     input_mapping = EvaluatorInputMappingInput.model_validate(evaluator.input_mapping.model_dump())
     previews = EvaluatorPreviewsInput(
@@ -187,7 +187,7 @@ def preview_scores(
             for context in contexts
         ]
     )
-    results = phoenix_api.graphql_client().evaluator_previews(previews, timeout=300.0)
+    results = tracer_api.graphql_client().evaluator_previews(previews, timeout=300.0)
     scores = [_as_score(r) for r in results.evaluator_previews.results]
     if len(scores) != len(contexts):
         raise ValueError(f"{len(contexts)} contexts produced {len(scores)} results")
@@ -236,7 +236,7 @@ def is_exact_match_evaluator(
                 }
                 for case in cases
             ]
-            example_rowid = phoenix_api.rowid(example["node_id"])
+            example_rowid = tracer_api.rowid(example["node_id"])
             try:
                 scores = preview_scores(evaluator, contexts)
             except Exception as exc:  # noqa: BLE001

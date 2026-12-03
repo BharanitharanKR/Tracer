@@ -8,14 +8,14 @@ import httpx2
 import pytest
 from asgi_lifespan import LifespanManager
 
-from phoenix.auth import (
+from tracer.auth import (
     DEFAULT_ADMIN_EMAIL,
     DEFAULT_ADMIN_PASSWORD,
-    PHOENIX_ACCESS_TOKEN_COOKIE_NAME,
-    PHOENIX_REFRESH_TOKEN_COOKIE_NAME,
+    TRACER_ACCESS_TOKEN_COOKIE_NAME,
+    TRACER_REFRESH_TOKEN_COOKIE_NAME,
 )
-from phoenix.config import ENV_PHOENIX_ENABLE_AUTH
-from phoenix.session.session import ThreadSession
+from tracer.config import ENV_TRACER_ENABLE_AUTH
+from tracer.session.session import ThreadSession
 from tests.unit.conftest import (
     patch_dml_event_handler,
     patch_grpc_server,
@@ -26,10 +26,10 @@ _CUSTOM_INITIAL_PASSWORD = "custom-initial-secret"
 
 
 def _configure_auth(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv(ENV_PHOENIX_ENABLE_AUTH, "true")
-    monkeypatch.setenv("PHOENIX_DISABLE_RATE_LIMIT", "true")
-    monkeypatch.delenv("PHOENIX_DISABLE_BASIC_AUTH", raising=False)
-    monkeypatch.delenv("PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD", raising=False)
+    monkeypatch.setenv(ENV_TRACER_ENABLE_AUTH, "true")
+    monkeypatch.setenv("TRACER_DISABLE_RATE_LIMIT", "true")
+    monkeypatch.delenv("TRACER_DISABLE_BASIC_AUTH", raising=False)
+    monkeypatch.delenv("TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD", raising=False)
 
 
 def _set_cookie_names(response: httpx2.Response) -> set[str]:
@@ -38,26 +38,26 @@ def _set_cookie_names(response: httpx2.Response) -> set[str]:
 
 def _assert_no_auth_cookies(response: httpx2.Response) -> None:
     names = _set_cookie_names(response)
-    assert PHOENIX_ACCESS_TOKEN_COOKIE_NAME not in names
-    assert PHOENIX_REFRESH_TOKEN_COOKIE_NAME not in names
-    assert PHOENIX_ACCESS_TOKEN_COOKIE_NAME not in response.cookies
-    assert PHOENIX_REFRESH_TOKEN_COOKIE_NAME not in response.cookies
+    assert TRACER_ACCESS_TOKEN_COOKIE_NAME not in names
+    assert TRACER_REFRESH_TOKEN_COOKIE_NAME not in names
+    assert TRACER_ACCESS_TOKEN_COOKIE_NAME not in response.cookies
+    assert TRACER_REFRESH_TOKEN_COOKIE_NAME not in response.cookies
 
 
 def _assert_auth_cookies(response: httpx2.Response) -> None:
     names = _set_cookie_names(response)
-    assert PHOENIX_ACCESS_TOKEN_COOKIE_NAME in names
-    assert PHOENIX_REFRESH_TOKEN_COOKIE_NAME in names
+    assert TRACER_ACCESS_TOKEN_COOKIE_NAME in names
+    assert TRACER_REFRESH_TOKEN_COOKIE_NAME in names
 
 
 @contextlib.asynccontextmanager
 async def _auth_client(tmp_path: Path) -> AsyncIterator[httpx2.AsyncClient]:
     thread = Mock()
     thread.is_alive.return_value = True
-    with patch("phoenix.session.session.ThreadServer") as mock_server:
+    with patch("tracer.session.session.ThreadServer") as mock_server:
         mock_server.return_value.run_in_thread.return_value = iter([thread])
         session = ThreadSession(
-            database_url=f"sqlite:///{tmp_path / 'phoenix.db'}",
+            database_url=f"sqlite:///{tmp_path / 'tracer.db'}",
             host="127.0.0.1",
         )
     async with contextlib.AsyncExitStack() as stack:
@@ -113,7 +113,7 @@ async def test_custom_initial_admin_password_opens_a_session(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     _configure_auth(monkeypatch)
-    monkeypatch.setenv("PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD", _CUSTOM_INITIAL_PASSWORD)
+    monkeypatch.setenv("TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD", _CUSTOM_INITIAL_PASSWORD)
     async with _auth_client(tmp_path) as client:
         response = await client.post(
             "/auth/login",
@@ -135,7 +135,7 @@ async def test_custom_initial_admin_password_applies_to_existing_unchanged_defau
         assert blocked.status_code == 403
         stale_token = blocked.json()["password_reset_token"]
 
-    monkeypatch.setenv("PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD", _CUSTOM_INITIAL_PASSWORD)
+    monkeypatch.setenv("TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD", _CUSTOM_INITIAL_PASSWORD)
     async with _auth_client(tmp_path) as client:
         default_rejected = await client.post(
             "/auth/login",
@@ -162,7 +162,7 @@ async def test_default_admin_reset_rejects_public_password(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     _configure_auth(monkeypatch)
-    monkeypatch.setenv("PHOENIX_ENABLE_STRONG_PASSWORD_POLICY", "false")
+    monkeypatch.setenv("TRACER_ENABLE_STRONG_PASSWORD_POLICY", "false")
     async with _auth_client(tmp_path) as client:
         blocked = await client.post(
             "/auth/login",

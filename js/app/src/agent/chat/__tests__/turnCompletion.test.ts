@@ -3,8 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 import {
   createTurnCompletionGate,
   type TurnFinish,
-} from "@phoenix/agent/chat/turnCompletion";
-import type { AgentUIMessage } from "@phoenix/agent/chat/types";
+} from "@tracer/agent/chat/turnCompletion";
+import type { AgentUIMessage } from "@tracer/agent/chat/types";
 
 const assistantMessage: AgentUIMessage = {
   id: "assistant-1",

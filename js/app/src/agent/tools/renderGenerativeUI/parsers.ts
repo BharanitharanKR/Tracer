@@ -1,5 +1,5 @@
-import { renderGenerativeUISpecSchema } from "@phoenix/components/agent/generativeUICatalog";
-import { isPlainObject } from "@phoenix/utils/jsonUtils";
+import { renderGenerativeUISpecSchema } from "@tracer/components/agent/generativeUICatalog";
+import { isPlainObject } from "@tracer/utils/jsonUtils";
 
 import type { RenderGenerativeUIInput } from "./types";
 

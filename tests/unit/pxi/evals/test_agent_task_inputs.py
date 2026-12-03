@@ -1,4 +1,4 @@
-"""Check fixture inputs against Phoenix's public transcript and tool contracts."""
+"""Check fixture inputs against Tracer's public transcript and tool contracts."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from evals.pxi.harness.backend import eval_graphql_schema
 from evals.pxi.harness.datastream_protocol_messages import (
     convert_fixture_data_to_datastream_protocol_messages,
 )
-from phoenix.server.agents.capabilities.tools.internal.bash import BashToolResult
+from tracer.server.agents.capabilities.tools.internal.bash import BashToolResult
 
 _DATASETS = Path(__file__).parents[4] / "evals" / "pxi" / "datasets"
 
@@ -33,7 +33,7 @@ def _user(id: str, text: str, project: str) -> dict[str, Any]:
         "role": "user",
         "parts": [{"type": "text", "text": text}],
         "metadata": {
-            "phoenix": {
+            "tracer": {
                 "type": "user",
                 "currentDateTime": "2026-04-03T12:00:00-07:00",
                 "timeZone": "America/Los_Angeles",
@@ -74,8 +74,8 @@ def test_same_state_is_not_repeated_on_each_user_message() -> None:
         "messages": [_user("u1", "first", "UHJvamVjdDox"), _user("u2", "second", "UHJvamVjdDox")]
     }
     messages = _prepare_transcript(inp)
-    assert "phoenix_ui_state" in messages[0].model_dump_json()
-    assert "phoenix_ui_state" not in messages[1].model_dump_json()
+    assert "tracer_ui_state" in messages[0].model_dump_json()
+    assert "tracer_ui_state" not in messages[1].model_dump_json()
 
 
 def test_legacy_context_applies_to_active_turn_not_first_turn() -> None:
@@ -88,7 +88,7 @@ def test_legacy_context_applies_to_active_turn_not_first_turn() -> None:
         ],
     }
     messages = _prepare_transcript(inp)
-    assert "phoenix_ui_state" not in messages[0].model_dump_json()
+    assert "tracer_ui_state" not in messages[0].model_dump_json()
     assert "UHJvamVjdDoy" in messages[2].model_dump_json()
 
 
@@ -170,7 +170,7 @@ def test_all_fixtures_use_current_transcript_and_bash_result_contracts(path: Pat
                     output = TypeAdapter(BashToolResult).validate_python(part.content)
                     assert output["command"] == commands[part.tool_call_id]
                     argv = shlex.split(output["command"])
-                    if argv[0] == "phoenix-gql" and argv[1].startswith(("{", "query ")):
+                    if argv[0] == "tracer-gql" and argv[1].startswith(("{", "query ")):
                         schema = build_schema(eval_graphql_schema().as_str())
                         assert not validate(schema, parse(argv[1])), example["id"]
                     assert output["stdoutBytes"] == len(output["stdout"].encode())

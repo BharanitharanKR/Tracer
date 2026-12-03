@@ -1,0 +1,28 @@
+#!/bin/sh
+# Bridges stdio to the Tracer remote MCP server at <TRACER_ENDPOINT>/mcp.
+#
+# Plugin MCP URLs cannot contain environment variables, so the endpoint is
+# read here instead. A host that does not expand `${VAR}` placeholders in
+# `env` passes the literal text through; treat that the same as unset.
+set -eu
+
+tracer_endpoint=${TRACER_ENDPOINT:-}
+case "$tracer_endpoint" in
+  ''|'${'*) tracer_endpoint=http://localhost:6006 ;;
+esac
+tracer_endpoint=${tracer_endpoint%/}
+
+case "$tracer_endpoint" in
+  */mcp) tracer_mcp_url=$tracer_endpoint ;;
+  *) tracer_mcp_url=$tracer_endpoint/mcp ;;
+esac
+
+# An API key skips the browser login; useful for headless or CI sessions.
+# The header carries an unexpanded `${TRACER_API_KEY}` reference that
+# mcp-remote substitutes from its environment at runtime, so the key itself
+# never appears in the process arguments.
+tracer_api_key=${TRACER_API_KEY:-}
+case "$tracer_api_key" in
+  ''|'${'*) exec npx --yes mcp-remote "$tracer_mcp_url" ;;
+  *) exec npx --yes mcp-remote "$tracer_mcp_url" --header 'Authorization: Bearer ${TRACER_API_KEY}' ;;
+esac

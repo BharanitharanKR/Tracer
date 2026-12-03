@@ -1,4 +1,4 @@
-import { RichTooltip, TooltipArrow } from "@phoenix/components";
+import { RichTooltip, TooltipArrow } from "@tracer/components";
 
 import type { SpanMetricsDetailsQuery as SpanMetricsDetailsQueryType } from "./__generated__/SpanMetricsDetailsQuery.graphql";
 import { rowPreviewTooltipCSS, RowPreviewQuery } from "./RowPreviewQuery";

@@ -1,18 +1,18 @@
 {
-  "name": "arize-phoenix",
+  "name": "tracer",
   "owner": {
     "name": "Arize AI",
     "email": "oss@arize.com"
   },
   "metadata": {
-    "description": "Arize Phoenix plugins for Cursor",
+    "description": "Tracer plugins for Cursor",
     "version": "0.1.0"
   },
   "plugins": [
     {
-      "name": "arize-phoenix",
+      "name": "tracer",
       "source": ".",
-      "description": "Phoenix remote MCP, docs MCP, and public coding-agent skills"
+      "description": "Tracer remote MCP, docs MCP, and public coding-agent skills"
     }
   ]
 }

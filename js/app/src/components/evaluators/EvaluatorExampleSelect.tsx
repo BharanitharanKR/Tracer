@@ -2,18 +2,18 @@ import { css } from "@emotion/react";
 import { Suspense, useMemo } from "react";
 import { graphql, useLazyLoadQuery } from "react-relay";
 
-import { Button, Flex, Label, Text } from "@phoenix/components";
-import { SelectChevronUpDownIcon } from "@phoenix/components/core/icon";
-import { ListBox } from "@phoenix/components/core/listbox";
-import { Popover } from "@phoenix/components/core/overlay";
+import { Button, Flex, Label, Text } from "@tracer/components";
+import { SelectChevronUpDownIcon } from "@tracer/components/core/icon";
+import { ListBox } from "@tracer/components/core/listbox";
+import { Popover } from "@tracer/components/core/overlay";
 import {
   Select,
   SelectItem,
   SelectValue,
-} from "@phoenix/components/core/select";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import type { EvaluatorExampleSelectQuery } from "@phoenix/components/evaluators/__generated__/EvaluatorExampleSelectQuery.graphql";
-import { IdTruncate } from "@phoenix/pages/playground/PromptMenu";
+} from "@tracer/components/core/select";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import type { EvaluatorExampleSelectQuery } from "@tracer/components/evaluators/__generated__/EvaluatorExampleSelectQuery.graphql";
+import { IdTruncate } from "@tracer/pages/playground/PromptMenu";
 
 export type EvaluatorExampleSelectProps = {
   datasetId: string | null;

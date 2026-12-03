@@ -7,17 +7,17 @@ import pandas as pd
 import pytest
 from fastapi import FastAPI
 
-import phoenix.session.session as session_module
-from phoenix.db.insertion.types import Precursors
-from phoenix.server.thread_server import ThreadServer
-from phoenix.session.session import launch_app
-from phoenix.trace.schemas import Span, SpanContext, SpanKind, SpanStatusCode
-from phoenix.trace.span_evaluations import (
+import tracer.session.session as session_module
+from tracer.db.insertion.types import Precursors
+from tracer.server.thread_server import ThreadServer
+from tracer.session.session import launch_app
+from tracer.trace.schemas import Span, SpanContext, SpanKind, SpanStatusCode
+from tracer.trace.span_evaluations import (
     DocumentEvaluations,
     SpanEvaluations,
     TraceEvaluations,
 )
-from phoenix.trace.trace_dataset import TraceDataset
+from tracer.trace.trace_dataset import TraceDataset
 
 
 @pytest.mark.parametrize(
@@ -40,13 +40,13 @@ def test_launch_app_root_path_parameter_flow(
     expected: str,
 ) -> None:
     if env_var is None:
-        monkeypatch.delenv("PHOENIX_HOST_ROOT_PATH", raising=False)
+        monkeypatch.delenv("TRACER_HOST_ROOT_PATH", raising=False)
     else:
-        monkeypatch.setenv("PHOENIX_HOST_ROOT_PATH", env_var)
+        monkeypatch.setenv("TRACER_HOST_ROOT_PATH", env_var)
 
     with (
-        patch("phoenix.session.session.ensure_working_dir_if_needed"),
-        patch("phoenix.session.session.ThreadServer") as mock_server,
+        patch("tracer.session.session.ensure_working_dir_if_needed"),
+        patch("tracer.session.session.ThreadServer") as mock_server,
     ):
         launch_app(root_path=root_path, run_in_thread=True)
         mock_server.assert_called_once()
@@ -105,10 +105,10 @@ def test_launch_app_passes_trace_dataset_evaluations_to_create_app() -> None:
 
     with (
         patch.object(session_module, "_session", None),
-        patch("phoenix.session.session.ensure_working_dir_if_needed"),
-        patch("phoenix.session.session.create_engine", return_value=engine),
-        patch("phoenix.session.session.create_app") as mock_create_app,
-        patch("phoenix.session.session.ThreadServer") as mock_server,
+        patch("tracer.session.session.ensure_working_dir_if_needed"),
+        patch("tracer.session.session.create_engine", return_value=engine),
+        patch("tracer.session.session.create_app") as mock_create_app,
+        patch("tracer.session.session.ThreadServer") as mock_server,
     ):
         mock_create_app.return_value = Mock()
         mock_server.return_value.run_in_thread.return_value = iter([thread])
@@ -160,9 +160,9 @@ def test_default_host(
     expected: str,
 ) -> None:
     if env_host is None:
-        monkeypatch.delenv("PHOENIX_HOST", raising=False)
+        monkeypatch.delenv("TRACER_HOST", raising=False)
     else:
-        monkeypatch.setenv("PHOENIX_HOST", env_host)
+        monkeypatch.setenv("TRACER_HOST", env_host)
     nb_env = session_module.NotebookEnvironment(notebook_env)
     assert session_module._default_host(host, nb_env) == expected
 

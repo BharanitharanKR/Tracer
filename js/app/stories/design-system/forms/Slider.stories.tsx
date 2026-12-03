@@ -2,8 +2,8 @@ import { css } from "@emotion/react";
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 import type { ReactNode } from "react";
 
-import type { SliderProps } from "@phoenix/components";
-import { Slider, SliderNumberField, View } from "@phoenix/components";
+import type { SliderProps } from "@tracer/components";
+import { Slider, SliderNumberField, View } from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

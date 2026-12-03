@@ -7,16 +7,16 @@ from typing import Iterator, Literal, Optional, Union, cast
 import httpx2
 import pytest
 import smtpdfix
-from phoenix.client.__generated__ import v1
+from tracer.client.__generated__ import v1
 from typing_extensions import assert_never
 
-from phoenix.auth import (
+from tracer.auth import (
     DEFAULT_ADMIN_EMAIL,
     DEFAULT_ADMIN_USERNAME,
     DEFAULT_SYSTEM_EMAIL,
     DEFAULT_SYSTEM_USERNAME,
 )
-from phoenix.server.api.routers.v1.users import DEFAULT_PAGINATION_PAGE_LIMIT
+from tracer.server.api.routers.v1.users import DEFAULT_PAGINATION_PAGE_LIMIT
 
 from .._helpers import _AppInfo, _httpx_client, _log_in
 
@@ -700,8 +700,8 @@ class TestGetViewer:
 
         env = {
             **_env_database,
-            "PHOENIX_PORT": str(next(_ports)),
-            "PHOENIX_GRPC_PORT": str(next(_ports)),
+            "TRACER_PORT": str(next(_ports)),
+            "TRACER_GRPC_PORT": str(next(_ports)),
         }
         with _server(_AppInfo(env)) as app:
             client = _httpx_client(app)

@@ -13,12 +13,12 @@ import {
   ModalOverlay,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
-import type { APIKeyFormParams } from "@phoenix/components/auth";
+} from "@tracer/components";
+import type { APIKeyFormParams } from "@tracer/components/auth";
 import {
   CreateAPIKeyDialog,
   OneTimeAPIKeyDialog,
-} from "@phoenix/components/auth";
+} from "@tracer/components/auth";
 
 import type {
   ViewerAPIKeysCreateUserAPIKeyMutation,

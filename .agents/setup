@@ -21,7 +21,7 @@ if [[ ! "$node_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
 fi
 node_name="node-v${node_version}-linux-x64"
 node_dir="$HOME/.local/share/$node_name"
-node_current="$HOME/.local/share/phoenix-node"
+node_current="$HOME/.local/share/tracer-node"
 
 export PATH="$HOME/.local/bin:$node_current/bin:$PATH"
 
@@ -69,14 +69,14 @@ echo "==> Enabling pnpm $pnpm_version"
 corepack enable
 corepack install --global "pnpm@$pnpm_version"
 
-profile_marker="# Phoenix orb development toolchain"
+profile_marker="# Tracer orb development toolchain"
 if ! grep -Fqx "$profile_marker" "$HOME/.bash_profile" 2>/dev/null; then
   cat >>"$HOME/.bash_profile" <<EOF
 
 $profile_marker
 case "\$PWD/" in
   "$repo_root"/*)
-    export PATH="\$HOME/.local/bin:\$HOME/.local/share/phoenix-node/bin:\$PATH"
+    export PATH="\$HOME/.local/bin:\$HOME/.local/share/tracer-node/bin:\$PATH"
     ;;
 esac
 EOF
@@ -91,4 +91,4 @@ pnpm --dir js install --frozen-lockfile
 echo "==> Building workspace dependencies of the app"
 pnpm --dir js/app run build:deps
 
-echo "==> Phoenix orb setup complete"
+echo "==> Tracer orb setup complete"

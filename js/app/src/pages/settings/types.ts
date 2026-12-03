@@ -1,8 +1,8 @@
 import type {
   AnnotationConfigTableFragment$data,
   AnnotationType,
-} from "@phoenix/pages/settings/__generated__/AnnotationConfigTableFragment.graphql";
-import type { Mutable } from "@phoenix/typeUtils";
+} from "@tracer/pages/settings/__generated__/AnnotationConfigTableFragment.graphql";
+import type { Mutable } from "@tracer/typeUtils";
 
 export type AnnotationConfigBase = Mutable<
   AnnotationConfigTableFragment$data["annotationConfigs"]["edges"][number]["annotationConfig"]

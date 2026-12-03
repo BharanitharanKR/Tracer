@@ -1,10 +1,10 @@
 import type { JSONSchema7 } from "json-schema";
 import { useCallback } from "react";
 
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
-import { readInvocationConfigField } from "@phoenix/pages/playground/providerAdapters";
-import type { PlaygroundNormalizedInstance } from "@phoenix/store";
-import { isObject } from "@phoenix/typeUtils";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
+import { readInvocationConfigField } from "@tracer/pages/playground/providerAdapters";
+import type { PlaygroundNormalizedInstance } from "@tracer/store";
+import { isObject } from "@tracer/typeUtils";
 
 import type { JSONObjectFieldCodec } from "./JSONObjectModelConfigFormField";
 import {

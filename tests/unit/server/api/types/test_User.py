@@ -4,8 +4,8 @@ from secrets import token_hex
 
 from sqlalchemy import insert, select
 
-from phoenix.db import models
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import type { AddToolOutput } from "@phoenix/agent/extensions/registry/defineTool";
-import { isGlobalIdOfType } from "@phoenix/utils/globalIdUtils";
+import type { AddToolOutput } from "@tracer/agent/extensions/registry/defineTool";
+import { isGlobalIdOfType } from "@tracer/utils/globalIdUtils";
 
 export type PatchExperimentToolOutputSender = AddToolOutput;
 

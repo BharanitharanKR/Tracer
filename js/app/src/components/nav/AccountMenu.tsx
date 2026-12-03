@@ -15,13 +15,13 @@ import {
   Text,
   Tooltip,
   TooltipTrigger,
-} from "@phoenix/components";
-import { UserPicture } from "@phoenix/components/user/UserPicture";
-import { useViewer } from "@phoenix/contexts";
-import { useAgentStore } from "@phoenix/contexts/AgentContext";
-import { useFunctionality } from "@phoenix/contexts/FunctionalityContext";
-import { classNames } from "@phoenix/utils/classNames";
-import { prependBasename } from "@phoenix/utils/routingUtils";
+} from "@tracer/components";
+import { UserPicture } from "@tracer/components/user/UserPicture";
+import { useViewer } from "@tracer/contexts";
+import { useAgentStore } from "@tracer/contexts/AgentContext";
+import { useFunctionality } from "@tracer/contexts/FunctionalityContext";
+import { classNames } from "@tracer/utils/classNames";
+import { prependBasename } from "@tracer/utils/routingUtils";
 
 import { navLinkCSS } from "./Navbar";
 import { ThemeToggle } from "./ThemeToggle";

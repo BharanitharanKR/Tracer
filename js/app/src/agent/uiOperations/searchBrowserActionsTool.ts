@@ -1,4 +1,4 @@
-import { defineTool } from "@phoenix/agent/extensions/registry/defineTool";
+import { defineTool } from "@tracer/agent/extensions/registry/defineTool";
 
 import { renderUIOperationCatalog, searchUIOperations } from "./catalog";
 

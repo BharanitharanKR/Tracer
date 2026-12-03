@@ -2,7 +2,7 @@ import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 import { useLayoutEffect, useRef, useState } from "react";
 
-import { Text } from "@phoenix/components";
+import { Text } from "@tracer/components";
 
 import type { ChartTypeIconType } from "./ChartTypeIcon";
 import { ChartTypeIcon } from "./ChartTypeIcon";

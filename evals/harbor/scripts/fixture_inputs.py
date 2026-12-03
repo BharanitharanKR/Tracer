@@ -19,8 +19,8 @@ STAGE_STATUS = ".stage-status"
 def list_fixture_inputs(task: Path) -> list[Path]:
     config = tomllib.loads((task / "task.toml").read_text())
     fixture = config.get("metadata", {}).get("fixture")
-    if fixture == "phoenix-seed":
-        paths = [task / "fixture/phoenix_seed.json", HERE / "environments/fixtures/seed_phoenix.py"]
+    if fixture == "tracer-seed":
+        paths = [task / "fixture/tracer_seed.json", HERE / "environments/fixtures/seed_tracer.py"]
     elif fixture in {"error-analysis", "prompt-hill-climb"}:
         paths = [HERE / "datasets/regression/fixtures" / fixture / "fixture.sh"]
     elif fixture == "trail":
@@ -59,13 +59,13 @@ def hash_files(paths: list[Path]) -> str:
     return digest.hexdigest()
 
 
-def hash_phoenix_sources() -> str:
+def hash_tracer_sources() -> str:
     return hash_files(
-        sorted((ROOT / "src/phoenix").rglob("*.py"))
-        + sorted((ROOT / "packages/phoenix-client/src").rglob("*.py"))
+        sorted((ROOT / "src/tracer").rglob("*.py"))
+        + sorted((ROOT / "packages/tracer-client/src").rglob("*.py"))
         + [
             ROOT / "pyproject.toml",
-            ROOT / "packages/phoenix-client/pyproject.toml",
+            ROOT / "packages/tracer-client/pyproject.toml",
             ROOT / "uv.lock",
         ]
     )

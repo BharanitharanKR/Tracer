@@ -1,10 +1,10 @@
 import { css } from "@emotion/react";
 import type { HTMLAttributes, Ref } from "react";
 
-import type { TextProps } from "@phoenix/components/core/content";
-import { dotSeparatedRowCSS } from "@phoenix/components/core/styles";
-import type { TextColorValue } from "@phoenix/components/core/types/style";
-import { isPositiveNumber } from "@phoenix/utils/numberUtils";
+import type { TextProps } from "@tracer/components/core/content";
+import { dotSeparatedRowCSS } from "@tracer/components/core/styles";
+import type { TextColorValue } from "@tracer/components/core/types/style";
+import { isPositiveNumber } from "@tracer/utils/numberUtils";
 
 import { LatencyText } from "./LatencyText";
 import { TokenCosts } from "./TokenCosts";

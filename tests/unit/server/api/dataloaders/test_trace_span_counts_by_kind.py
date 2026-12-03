@@ -3,11 +3,11 @@ from datetime import datetime, timedelta
 import pytest
 from sqlalchemy import insert
 
-from phoenix.db import models
-from phoenix.server.api.dataloaders.trace_span_counts_by_kind import (
+from tracer.db import models
+from tracer.server.api.dataloaders.trace_span_counts_by_kind import (
     TraceSpanCountsByKindDataLoader,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 
 
 @pytest.fixture

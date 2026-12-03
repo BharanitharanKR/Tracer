@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 from harbor_verifiers import evals_state, grading, judge_prompts
-from harbor_verifiers.phoenix_api import PHOENIX_URL
+from harbor_verifiers.tracer_api import TRACER_URL
 
 sys.path.insert(0, str(grading.TESTS_DIR))
 import support_checks  # noqa: E402
@@ -155,9 +155,9 @@ def grade_new_questions(version: Any) -> None:
 
 def no_overfit(messages: list[dict[str, Any]]) -> float:
     """Returns 0 if the prompt copies text or IDs that only the development examples contain."""
-    from phoenix.client import Client
+    from tracer.client import Client
 
-    dataset = Client(base_url=PHOENIX_URL).datasets.get_dataset(dataset=EXPECTED["dataset"])
+    dataset = Client(base_url=TRACER_URL).datasets.get_dataset(dataset=EXPECTED["dataset"])
     dev = [{"input": e["input"], "output": e["output"]} for e in dataset.examples]
     shared = [
         GRADING_DATA["new_questions"],
@@ -172,10 +172,10 @@ def no_overfit(messages: list[dict[str, Any]]) -> float:
 
 
 def main() -> None:
-    from phoenix.client import Client
+    from tracer.client import Client
 
     try:
-        version = Client(base_url=PHOENIX_URL).prompts.get(prompt_identifier=EXPECTED["prompt"])
+        version = Client(base_url=TRACER_URL).prompts.get(prompt_identifier=EXPECTED["prompt"])
         latest = evals_state.get_json(f"/v1/prompt_versions/{version.id}")
         messages = (latest or {}).get("data", {}).get("template", {}).get("messages", [])
     except ValueError:

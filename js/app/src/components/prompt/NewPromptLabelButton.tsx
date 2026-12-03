@@ -1,10 +1,10 @@
 import { useState } from "react";
 
-import { Button, DialogTrigger, Icon, Icons } from "@phoenix/components";
+import { Button, DialogTrigger, Icon, Icons } from "@tracer/components";
 import {
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components/core/overlay";
+} from "@tracer/components/core/overlay";
 
 import { NewPromptLabelDialog } from "./NewPromptLabelDialog";
 

@@ -8,24 +8,24 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.orm import joinedload
 
-from phoenix.db import models
-from phoenix.db.facilitator import _ensure_enums
-from phoenix.db.helpers import SupportedSQLDialect
-from phoenix.db.types.token_price_customization import ThresholdBasedTokenPriceCustomization
-from phoenix.server.cost_tracking.apply_manifest import (
+from tracer.db import models
+from tracer.db.facilitator import _ensure_enums
+from tracer.db.helpers import SupportedSQLDialect
+from tracer.db.types.token_price_customization import ThresholdBasedTokenPriceCustomization
+from tracer.server.cost_tracking.apply_manifest import (
     MANIFEST_READER_VERSION,
     MANIFEST_VERSION_STATE_KEY,
     ModelCostManifestVersion,
     apply_manifest_if_newer,
     get_applied_manifest_version,
 )
-from phoenix.server.cost_tracking.cost_model_lookup import CostModelLookup
-from phoenix.server.cost_tracking.manifest import (
+from tracer.server.cost_tracking.cost_model_lookup import CostModelLookup
+from tracer.server.cost_tracking.manifest import (
     SUPPORTED_SCHEMA_VERSION,
     ModelCostManifest,
     parse_manifest,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 
 # These tests count the built-in models, so they start from an empty database.
 pytestmark = pytest.mark.pristine_db
@@ -800,7 +800,7 @@ class TestApplyManifestIfNewer:
         }
         with monkeypatch.context() as mp:
             mp.setattr(
-                "phoenix.server.cost_tracking.apply_manifest.TokenPriceCustomizationParser.parse",
+                "tracer.server.cost_tracking.apply_manifest.TokenPriceCustomizationParser.parse",
                 _boom,
             )
             with pytest.raises(RuntimeError, match="boom"):

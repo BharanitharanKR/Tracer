@@ -1,14 +1,14 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 
-import type { ButtonProps } from "@phoenix/components";
+import type { ButtonProps } from "@tracer/components";
 import {
   Button,
   Flex,
   Icon,
   Icons,
   SelectChevronUpDownIcon,
-} from "@phoenix/components";
-import { Keyboard, VisuallyHidden } from "@phoenix/components/core/content";
+} from "@tracer/components";
+import { Keyboard, VisuallyHidden } from "@tracer/components/core/content";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

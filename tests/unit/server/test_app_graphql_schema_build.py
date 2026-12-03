@@ -8,10 +8,10 @@ import strawberry
 from fastapi import FastAPI
 from strawberry.extensions import SchemaExtension
 
-from phoenix.server import app as app_module
-from phoenix.server.api.schema import build_graphql_schema
-from phoenix.server.app import create_app
-from phoenix.server.types import DbSessionFactory
+from tracer.server import app as app_module
+from tracer.server.api.schema import build_graphql_schema
+from tracer.server.app import create_app
+from tracer.server.types import DbSessionFactory
 from tests.unit import conftest
 from tests.unit.conftest import TestBulkInserter, patch_dml_event_handler, patch_grpc_server
 

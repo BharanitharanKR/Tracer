@@ -1,7 +1,7 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 
-import type { SwitchProps } from "@phoenix/components";
-import { Flex, Switch } from "@phoenix/components";
+import type { SwitchProps } from "@tracer/components";
+import { Flex, Switch } from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

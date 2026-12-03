@@ -8,23 +8,23 @@ This project shows the same agent defined in multiple different frameworks:
 More framework examples are in the works, let us know if you have one you want to see!
 
 ## Prerequisites
-Because this agent is designed to talk to a Phoenix project, you will need to have a Phoenix project with traces in it.
-If you don't have a Phoenix project, I recommend running this quickstart before running the agent: https://github.com/Arize-ai/phoenix/blob/main/tutorials/quickstarts/tracing_quickstart_openai.ipynb
+Because this agent is designed to talk to a Tracer project, you will need to have a Tracer project with traces in it.
+If you don't have a Tracer project, I recommend running this quickstart before running the agent: https://github.com/Arize-ai/phoenix/blob/main/tutorials/quickstarts/tracing_quickstart_openai.ipynb
 
 You'll also need to have an OpenAI API key.
 
 ## Setup
 To run, set the following environment variables:
 - OPENAI_API_KEY=""
-- PHOENIX_API_KEY=""
-- PHOENIX_CLIENT_HEADERS="api_key="
-- PHOENIX_COLLECTOR_ENDPOINT=""
+- TRACER_API_KEY=""
+- TRACER_CLIENT_HEADERS="api_key="
+- TRACER_COLLECTOR_ENDPOINT=""
 
 Install packages from the requirements.txt file.
 
-Run the download_traces_from_px.py script to download traces from Phoenix and save them to a local SQLite database.
+Run the download_traces_from_px.py script to download traces from Tracer and save them to a local SQLite database.
 
-Start a Phoenix instance if you haven't already. Be sure you've set the PHOENIX_COLLECTOR_ENDPOINT environment variable to the correct endpoint. The PHOENIX_API_KEY and PHOENIX_CLIENT_HEADERS environment variables are only required if you're connecting to a cloud instance of Phoenix.
+Start a Tracer instance if you haven't already. Be sure you've set the TRACER_COLLECTOR_ENDPOINT environment variable to the correct endpoint. The TRACER_API_KEY and TRACER_CLIENT_HEADERS environment variables are only required if you're connecting to a cloud instance of Tracer.
 
 ## Running the Agent
 There are three different agents to choose from. Each has its own `main.py` file. Run the whichever one you want to use to launch the agent chat interface.

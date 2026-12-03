@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { Icon, Icons } from "@phoenix/components";
-import { EmptyState, EmptyStateGraphic } from "@phoenix/components/core/empty";
-import { ExternalLink } from "@phoenix/components/core/ExternalLink";
+import { Icon, Icons } from "@tracer/components";
+import { EmptyState, EmptyStateGraphic } from "@tracer/components/core/empty";
+import { ExternalLink } from "@tracer/components/core/ExternalLink";
 
 const meta: Meta<typeof EmptyState> = {
   title: "Design System/Feedback/Empty states/Empty State",
@@ -41,7 +41,7 @@ export const GraphicTitleAndDescription: Story = {
     graphic: <EmptyStateGraphic variant="trace" />,
     title: "No traces yet",
     description:
-      "Instrument your application with Phoenix tracing to see spans and traces appear here.",
+      "Instrument your application with Tracer tracing to see spans and traces appear here.",
   },
 };
 

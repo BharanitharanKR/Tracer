@@ -1,5 +1,5 @@
-import { parseExecuteBrowserActionRunOutput } from "@phoenix/agent/uiOperations/executeBrowserActionTool";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
+import { parseExecuteBrowserActionRunOutput } from "@tracer/agent/uiOperations/executeBrowserActionTool";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
 
 import { ApprovalCard } from "./ApprovalCard";
 import { LazyToolPartFileView } from "./LazyToolPartPierreViews";

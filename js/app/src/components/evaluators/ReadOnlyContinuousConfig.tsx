@@ -7,9 +7,9 @@ import {
   Label,
   NumberField,
   TextField,
-} from "@phoenix/components";
-import { useEvaluatorStore } from "@phoenix/contexts/EvaluatorContext";
-import type { ContinuousEvaluatorAnnotationConfig } from "@phoenix/types";
+} from "@tracer/components";
+import { useEvaluatorStore } from "@tracer/contexts/EvaluatorContext";
+import type { ContinuousEvaluatorAnnotationConfig } from "@tracer/types";
 
 import { OptimizationDirectionField } from "./OptimizationDirectionField";
 

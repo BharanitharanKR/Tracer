@@ -1,7 +1,7 @@
 import { graphql, useLazyLoadQuery } from "react-relay";
 
-import { useAgentDataChangeFetchKey } from "@phoenix/hooks";
-import type { SettingsDatasetsPageQuery } from "@phoenix/pages/settings/datasets/__generated__/SettingsDatasetsPageQuery.graphql";
+import { useAgentDataChangeFetchKey } from "@tracer/hooks";
+import type { SettingsDatasetsPageQuery } from "@tracer/pages/settings/datasets/__generated__/SettingsDatasetsPageQuery.graphql";
 
 import { DatasetLabelsSettingsCard } from "./DatasetLabelsSettingsCard";
 

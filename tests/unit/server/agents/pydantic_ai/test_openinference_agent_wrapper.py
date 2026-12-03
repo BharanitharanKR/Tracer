@@ -39,12 +39,12 @@ from pydantic_ai.models.test import TestModel
 from pydantic_ai.models.wrapper import WrapperModel
 from pydantic_ai.settings import ModelSettings
 
-from phoenix.server.agents.pydantic_ai import (
+from tracer.server.agents.pydantic_ai import (
     OpenInferenceAgentWrapper,
     OpenInferenceCapabilityWrapper,
     OpenInferenceModelWrapper,
 )
-from phoenix.server.agents.pydantic_ai.openinference_agent_wrapper import _get_message_io_value
+from tracer.server.agents.pydantic_ai.openinference_agent_wrapper import _get_message_io_value
 
 
 @dataclass
@@ -129,20 +129,20 @@ def native_tool_agent(tracer: OITracer) -> OpenInferenceAgentWrapper[None, str]:
                 parts=[
                     NativeToolCallPart(
                         tool_name="web_search",
-                        args={"query": "phoenix tracing"},
+                        args={"query": "tracer tracing"},
                         tool_call_id="native-call-1",
                         provider_name="openai",
                         provider_details={"type": "web_search_call"},
                     ),
                     NativeToolReturnPart(
                         tool_name="web_search",
-                        content={"results": [{"title": "Phoenix"}]},
+                        content={"results": [{"title": "Tracer"}]},
                         tool_call_id="native-call-1",
                         provider_name="openai",
                         provider_details={"status": "completed"},
                         timestamp=datetime(2026, 1, 2, 3, 4, 5, tzinfo=timezone.utc),
                     ),
-                    TextPart(content="I found Phoenix tracing documentation."),
+                    TextPart(content="I found Tracer tracing documentation."),
                 ]
             )
 
@@ -507,7 +507,7 @@ async def test_emits_tool_span_for_provider_native_tool(
     in_memory_span_exporter: InMemorySpanExporter,
 ) -> None:
     result = await native_tool_agent.run("search the web")
-    assert result.output == "I found Phoenix tracing documentation."
+    assert result.output == "I found Tracer tracing documentation."
 
     spans = in_memory_span_exporter.get_finished_spans()
     agent_span = _get_agent_span(spans)
@@ -526,7 +526,7 @@ async def test_emits_tool_span_for_provider_native_tool(
     parsed_output = json.loads(output_value)
     assert parsed_output == [
         {
-            "args": {"query": "phoenix tracing"},
+            "args": {"query": "tracer tracing"},
             "part_kind": "builtin-tool-call",
             "provider_details": {"type": "web_search_call"},
             "provider_name": "openai",
@@ -534,7 +534,7 @@ async def test_emits_tool_span_for_provider_native_tool(
             "tool_name": "web_search",
         },
         {
-            "content": {"results": [{"title": "Phoenix"}]},
+            "content": {"results": [{"title": "Tracer"}]},
             "content_file_digests": [],
             "outcome": "success",
             "part_kind": "builtin-tool-return",
@@ -545,7 +545,7 @@ async def test_emits_tool_span_for_provider_native_tool(
             "tool_name": "web_search",
         },
         {
-            "content": "I found Phoenix tracing documentation.",
+            "content": "I found Tracer tracing documentation.",
             "part_kind": "text",
         },
     ]
@@ -557,11 +557,11 @@ async def test_emits_tool_span_for_provider_native_tool(
     assert attributes.pop(TOOL_CALL_ID) == "native-call-1"
     input_value = attributes.pop(INPUT_VALUE)
     assert isinstance(input_value, str)
-    assert json.loads(input_value) == {"query": "phoenix tracing"}
+    assert json.loads(input_value) == {"query": "tracer tracing"}
     assert attributes.pop(INPUT_MIME_TYPE) == JSON
     output_value = attributes.pop(OUTPUT_VALUE)
     assert isinstance(output_value, str)
-    assert json.loads(output_value) == {"results": [{"title": "Phoenix"}]}
+    assert json.loads(output_value) == {"results": [{"title": "Tracer"}]}
     assert attributes.pop(OUTPUT_MIME_TYPE) == JSON
     assert not attributes
 

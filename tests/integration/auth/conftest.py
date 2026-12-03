@@ -28,7 +28,7 @@ from .._helpers import (
 )
 
 if TYPE_CHECKING:
-    from phoenix.server.redaction import Redactor
+    from tracer.server.redaction import Redactor
     from tests.integration._mock_ldap_server import _LDAPServer
 
 
@@ -38,13 +38,13 @@ def _env_oauth2_standard(
 ) -> dict[str, str]:
     """Configure standard OAuth2/OIDC environment variables (confidential client)."""
     return {
-        f"PHOENIX_OAUTH2_{_oidc_server_standard}_CLIENT_ID".upper(): _oidc_server_standard.client_id,
-        f"PHOENIX_OAUTH2_{_oidc_server_standard}_CLIENT_SECRET".upper(): _oidc_server_standard.client_secret,
-        f"PHOENIX_OAUTH2_{_oidc_server_standard}_OIDC_CONFIG_URL".upper(): f"{_oidc_server_standard.base_url}/.well-known/openid-configuration",
-        f"PHOENIX_OAUTH2_{_oidc_server_standard}_NO_SIGN_UP_CLIENT_ID".upper(): _oidc_server_standard.client_id,
-        f"PHOENIX_OAUTH2_{_oidc_server_standard}_NO_SIGN_UP_CLIENT_SECRET".upper(): _oidc_server_standard.client_secret,
-        f"PHOENIX_OAUTH2_{_oidc_server_standard}_NO_SIGN_UP_OIDC_CONFIG_URL".upper(): f"{_oidc_server_standard.base_url}/.well-known/openid-configuration",
-        f"PHOENIX_OAUTH2_{_oidc_server_standard}_NO_SIGN_UP_ALLOW_SIGN_UP".upper(): "false",
+        f"TRACER_OAUTH2_{_oidc_server_standard}_CLIENT_ID".upper(): _oidc_server_standard.client_id,
+        f"TRACER_OAUTH2_{_oidc_server_standard}_CLIENT_SECRET".upper(): _oidc_server_standard.client_secret,
+        f"TRACER_OAUTH2_{_oidc_server_standard}_OIDC_CONFIG_URL".upper(): f"{_oidc_server_standard.base_url}/.well-known/openid-configuration",
+        f"TRACER_OAUTH2_{_oidc_server_standard}_NO_SIGN_UP_CLIENT_ID".upper(): _oidc_server_standard.client_id,
+        f"TRACER_OAUTH2_{_oidc_server_standard}_NO_SIGN_UP_CLIENT_SECRET".upper(): _oidc_server_standard.client_secret,
+        f"TRACER_OAUTH2_{_oidc_server_standard}_NO_SIGN_UP_OIDC_CONFIG_URL".upper(): f"{_oidc_server_standard.base_url}/.well-known/openid-configuration",
+        f"TRACER_OAUTH2_{_oidc_server_standard}_NO_SIGN_UP_ALLOW_SIGN_UP".upper(): "false",
     }
 
 
@@ -54,10 +54,10 @@ def _env_oauth2_pkce_public(
 ) -> dict[str, str]:
     """Configure PKCE OAuth2 environment variables for public client (no client_secret)."""
     return {
-        f"PHOENIX_OAUTH2_{_oidc_server_pkce_public}_CLIENT_ID".upper(): _oidc_server_pkce_public.client_id,
-        f"PHOENIX_OAUTH2_{_oidc_server_pkce_public}_OIDC_CONFIG_URL".upper(): f"{_oidc_server_pkce_public.base_url}/.well-known/openid-configuration",
-        f"PHOENIX_OAUTH2_{_oidc_server_pkce_public}_USE_PKCE".upper(): "true",
-        f"PHOENIX_OAUTH2_{_oidc_server_pkce_public}_TOKEN_ENDPOINT_AUTH_METHOD".upper(): "none",
+        f"TRACER_OAUTH2_{_oidc_server_pkce_public}_CLIENT_ID".upper(): _oidc_server_pkce_public.client_id,
+        f"TRACER_OAUTH2_{_oidc_server_pkce_public}_OIDC_CONFIG_URL".upper(): f"{_oidc_server_pkce_public.base_url}/.well-known/openid-configuration",
+        f"TRACER_OAUTH2_{_oidc_server_pkce_public}_USE_PKCE".upper(): "true",
+        f"TRACER_OAUTH2_{_oidc_server_pkce_public}_TOKEN_ENDPOINT_AUTH_METHOD".upper(): "none",
     }
 
 
@@ -67,10 +67,10 @@ def _env_oauth2_pkce_confidential(
 ) -> dict[str, str]:
     """Configure PKCE OAuth2 environment variables for confidential client (defense-in-depth)."""
     return {
-        f"PHOENIX_OAUTH2_{_oidc_server_pkce_confidential}_CLIENT_ID".upper(): _oidc_server_pkce_confidential.client_id,
-        f"PHOENIX_OAUTH2_{_oidc_server_pkce_confidential}_CLIENT_SECRET".upper(): _oidc_server_pkce_confidential.client_secret,
-        f"PHOENIX_OAUTH2_{_oidc_server_pkce_confidential}_OIDC_CONFIG_URL".upper(): f"{_oidc_server_pkce_confidential.base_url}/.well-known/openid-configuration",
-        f"PHOENIX_OAUTH2_{_oidc_server_pkce_confidential}_USE_PKCE".upper(): "true",
+        f"TRACER_OAUTH2_{_oidc_server_pkce_confidential}_CLIENT_ID".upper(): _oidc_server_pkce_confidential.client_id,
+        f"TRACER_OAUTH2_{_oidc_server_pkce_confidential}_CLIENT_SECRET".upper(): _oidc_server_pkce_confidential.client_secret,
+        f"TRACER_OAUTH2_{_oidc_server_pkce_confidential}_OIDC_CONFIG_URL".upper(): f"{_oidc_server_pkce_confidential.base_url}/.well-known/openid-configuration",
+        f"TRACER_OAUTH2_{_oidc_server_pkce_confidential}_USE_PKCE".upper(): "true",
     }
 
 
@@ -80,12 +80,12 @@ def _env_oauth2_pkce_groups_granted(
 ) -> dict[str, str]:
     """Configure PKCE OAuth2 with group access control - user HAS matching group."""
     return {
-        f"PHOENIX_OAUTH2_{_oidc_server_pkce_with_groups}_GRANTED_CLIENT_ID".upper(): _oidc_server_pkce_with_groups.client_id,
-        f"PHOENIX_OAUTH2_{_oidc_server_pkce_with_groups}_GRANTED_OIDC_CONFIG_URL".upper(): f"{_oidc_server_pkce_with_groups.base_url}/.well-known/openid-configuration",
-        f"PHOENIX_OAUTH2_{_oidc_server_pkce_with_groups}_GRANTED_USE_PKCE".upper(): "true",
-        f"PHOENIX_OAUTH2_{_oidc_server_pkce_with_groups}_GRANTED_TOKEN_ENDPOINT_AUTH_METHOD".upper(): "none",
-        f"PHOENIX_OAUTH2_{_oidc_server_pkce_with_groups}_GRANTED_GROUPS_ATTRIBUTE_PATH".upper(): "groups",
-        f"PHOENIX_OAUTH2_{_oidc_server_pkce_with_groups}_GRANTED_ALLOWED_GROUPS".upper(): "engineering,admin",
+        f"TRACER_OAUTH2_{_oidc_server_pkce_with_groups}_GRANTED_CLIENT_ID".upper(): _oidc_server_pkce_with_groups.client_id,
+        f"TRACER_OAUTH2_{_oidc_server_pkce_with_groups}_GRANTED_OIDC_CONFIG_URL".upper(): f"{_oidc_server_pkce_with_groups.base_url}/.well-known/openid-configuration",
+        f"TRACER_OAUTH2_{_oidc_server_pkce_with_groups}_GRANTED_USE_PKCE".upper(): "true",
+        f"TRACER_OAUTH2_{_oidc_server_pkce_with_groups}_GRANTED_TOKEN_ENDPOINT_AUTH_METHOD".upper(): "none",
+        f"TRACER_OAUTH2_{_oidc_server_pkce_with_groups}_GRANTED_GROUPS_ATTRIBUTE_PATH".upper(): "groups",
+        f"TRACER_OAUTH2_{_oidc_server_pkce_with_groups}_GRANTED_ALLOWED_GROUPS".upper(): "engineering,admin",
     }
 
 
@@ -95,12 +95,12 @@ def _env_oauth2_pkce_groups_denied(
 ) -> dict[str, str]:
     """Configure PKCE OAuth2 with group access control - user does NOT have matching group."""
     return {
-        f"PHOENIX_OAUTH2_{_oidc_server_pkce_with_groups}_DENIED_CLIENT_ID".upper(): _oidc_server_pkce_with_groups.client_id,
-        f"PHOENIX_OAUTH2_{_oidc_server_pkce_with_groups}_DENIED_OIDC_CONFIG_URL".upper(): f"{_oidc_server_pkce_with_groups.base_url}/.well-known/openid-configuration",
-        f"PHOENIX_OAUTH2_{_oidc_server_pkce_with_groups}_DENIED_USE_PKCE".upper(): "true",
-        f"PHOENIX_OAUTH2_{_oidc_server_pkce_with_groups}_DENIED_TOKEN_ENDPOINT_AUTH_METHOD".upper(): "none",
-        f"PHOENIX_OAUTH2_{_oidc_server_pkce_with_groups}_DENIED_GROUPS_ATTRIBUTE_PATH".upper(): "groups",
-        f"PHOENIX_OAUTH2_{_oidc_server_pkce_with_groups}_DENIED_ALLOWED_GROUPS".upper(): "admin,sales",
+        f"TRACER_OAUTH2_{_oidc_server_pkce_with_groups}_DENIED_CLIENT_ID".upper(): _oidc_server_pkce_with_groups.client_id,
+        f"TRACER_OAUTH2_{_oidc_server_pkce_with_groups}_DENIED_OIDC_CONFIG_URL".upper(): f"{_oidc_server_pkce_with_groups.base_url}/.well-known/openid-configuration",
+        f"TRACER_OAUTH2_{_oidc_server_pkce_with_groups}_DENIED_USE_PKCE".upper(): "true",
+        f"TRACER_OAUTH2_{_oidc_server_pkce_with_groups}_DENIED_TOKEN_ENDPOINT_AUTH_METHOD".upper(): "none",
+        f"TRACER_OAUTH2_{_oidc_server_pkce_with_groups}_DENIED_GROUPS_ATTRIBUTE_PATH".upper(): "groups",
+        f"TRACER_OAUTH2_{_oidc_server_pkce_with_groups}_DENIED_ALLOWED_GROUPS".upper(): "admin,sales",
     }
 
 
@@ -110,11 +110,11 @@ def _env_oauth2_standard_groups_granted(
 ) -> dict[str, str]:
     """Configure standard OIDC with group access control - user HAS matching group."""
     return {
-        f"PHOENIX_OAUTH2_{_oidc_server_standard_with_groups}_GRANTED_CLIENT_ID".upper(): _oidc_server_standard_with_groups.client_id,
-        f"PHOENIX_OAUTH2_{_oidc_server_standard_with_groups}_GRANTED_CLIENT_SECRET".upper(): _oidc_server_standard_with_groups.client_secret,
-        f"PHOENIX_OAUTH2_{_oidc_server_standard_with_groups}_GRANTED_OIDC_CONFIG_URL".upper(): f"{_oidc_server_standard_with_groups.base_url}/.well-known/openid-configuration",
-        f"PHOENIX_OAUTH2_{_oidc_server_standard_with_groups}_GRANTED_GROUPS_ATTRIBUTE_PATH".upper(): "groups",
-        f"PHOENIX_OAUTH2_{_oidc_server_standard_with_groups}_GRANTED_ALLOWED_GROUPS".upper(): "engineering,admin",
+        f"TRACER_OAUTH2_{_oidc_server_standard_with_groups}_GRANTED_CLIENT_ID".upper(): _oidc_server_standard_with_groups.client_id,
+        f"TRACER_OAUTH2_{_oidc_server_standard_with_groups}_GRANTED_CLIENT_SECRET".upper(): _oidc_server_standard_with_groups.client_secret,
+        f"TRACER_OAUTH2_{_oidc_server_standard_with_groups}_GRANTED_OIDC_CONFIG_URL".upper(): f"{_oidc_server_standard_with_groups.base_url}/.well-known/openid-configuration",
+        f"TRACER_OAUTH2_{_oidc_server_standard_with_groups}_GRANTED_GROUPS_ATTRIBUTE_PATH".upper(): "groups",
+        f"TRACER_OAUTH2_{_oidc_server_standard_with_groups}_GRANTED_ALLOWED_GROUPS".upper(): "engineering,admin",
     }
 
 
@@ -124,11 +124,11 @@ def _env_oauth2_standard_groups_denied(
 ) -> dict[str, str]:
     """Configure standard OIDC with group access control - user does NOT have matching group."""
     return {
-        f"PHOENIX_OAUTH2_{_oidc_server_standard_with_groups}_DENIED_CLIENT_ID".upper(): _oidc_server_standard_with_groups.client_id,
-        f"PHOENIX_OAUTH2_{_oidc_server_standard_with_groups}_DENIED_CLIENT_SECRET".upper(): _oidc_server_standard_with_groups.client_secret,
-        f"PHOENIX_OAUTH2_{_oidc_server_standard_with_groups}_DENIED_OIDC_CONFIG_URL".upper(): f"{_oidc_server_standard_with_groups.base_url}/.well-known/openid-configuration",
-        f"PHOENIX_OAUTH2_{_oidc_server_standard_with_groups}_DENIED_GROUPS_ATTRIBUTE_PATH".upper(): "groups",
-        f"PHOENIX_OAUTH2_{_oidc_server_standard_with_groups}_DENIED_ALLOWED_GROUPS".upper(): "admin,sales",
+        f"TRACER_OAUTH2_{_oidc_server_standard_with_groups}_DENIED_CLIENT_ID".upper(): _oidc_server_standard_with_groups.client_id,
+        f"TRACER_OAUTH2_{_oidc_server_standard_with_groups}_DENIED_CLIENT_SECRET".upper(): _oidc_server_standard_with_groups.client_secret,
+        f"TRACER_OAUTH2_{_oidc_server_standard_with_groups}_DENIED_OIDC_CONFIG_URL".upper(): f"{_oidc_server_standard_with_groups.base_url}/.well-known/openid-configuration",
+        f"TRACER_OAUTH2_{_oidc_server_standard_with_groups}_DENIED_GROUPS_ATTRIBUTE_PATH".upper(): "groups",
+        f"TRACER_OAUTH2_{_oidc_server_standard_with_groups}_DENIED_ALLOWED_GROUPS".upper(): "admin,sales",
     }
 
 
@@ -138,11 +138,11 @@ def _env_oauth2_role_admin(
 ) -> dict[str, str]:
     """Configure OAuth2 with role mapping - Owner → ADMIN."""
     return {
-        f"PHOENIX_OAUTH2_{_oidc_server_with_role_admin}_ADMIN_CLIENT_ID".upper(): _oidc_server_with_role_admin.client_id,
-        f"PHOENIX_OAUTH2_{_oidc_server_with_role_admin}_ADMIN_CLIENT_SECRET".upper(): _oidc_server_with_role_admin.client_secret,
-        f"PHOENIX_OAUTH2_{_oidc_server_with_role_admin}_ADMIN_OIDC_CONFIG_URL".upper(): f"{_oidc_server_with_role_admin.base_url}/.well-known/openid-configuration",
-        f"PHOENIX_OAUTH2_{_oidc_server_with_role_admin}_ADMIN_ROLE_ATTRIBUTE_PATH".upper(): "role",
-        f"PHOENIX_OAUTH2_{_oidc_server_with_role_admin}_ADMIN_ROLE_MAPPING".upper(): "Owner:ADMIN,Developer:MEMBER,Reader:VIEWER",
+        f"TRACER_OAUTH2_{_oidc_server_with_role_admin}_ADMIN_CLIENT_ID".upper(): _oidc_server_with_role_admin.client_id,
+        f"TRACER_OAUTH2_{_oidc_server_with_role_admin}_ADMIN_CLIENT_SECRET".upper(): _oidc_server_with_role_admin.client_secret,
+        f"TRACER_OAUTH2_{_oidc_server_with_role_admin}_ADMIN_OIDC_CONFIG_URL".upper(): f"{_oidc_server_with_role_admin.base_url}/.well-known/openid-configuration",
+        f"TRACER_OAUTH2_{_oidc_server_with_role_admin}_ADMIN_ROLE_ATTRIBUTE_PATH".upper(): "role",
+        f"TRACER_OAUTH2_{_oidc_server_with_role_admin}_ADMIN_ROLE_MAPPING".upper(): "Owner:ADMIN,Developer:MEMBER,Reader:VIEWER",
     }
 
 
@@ -152,11 +152,11 @@ def _env_oauth2_dynamic(
 ) -> dict[str, str]:
     """Configure OAuth2 with dynamic attribute changes (for testing IDP updates between logins)."""
     return {
-        f"PHOENIX_OAUTH2_{_oidc_server_dynamic}_DYNAMIC_CLIENT_ID".upper(): _oidc_server_dynamic.client_id,
-        f"PHOENIX_OAUTH2_{_oidc_server_dynamic}_DYNAMIC_CLIENT_SECRET".upper(): _oidc_server_dynamic.client_secret,
-        f"PHOENIX_OAUTH2_{_oidc_server_dynamic}_DYNAMIC_OIDC_CONFIG_URL".upper(): f"{_oidc_server_dynamic.base_url}/.well-known/openid-configuration",
-        f"PHOENIX_OAUTH2_{_oidc_server_dynamic}_DYNAMIC_ROLE_ATTRIBUTE_PATH".upper(): "role",
-        f"PHOENIX_OAUTH2_{_oidc_server_dynamic}_DYNAMIC_ROLE_MAPPING".upper(): "Owner:ADMIN,Developer:MEMBER,Reader:VIEWER",
+        f"TRACER_OAUTH2_{_oidc_server_dynamic}_DYNAMIC_CLIENT_ID".upper(): _oidc_server_dynamic.client_id,
+        f"TRACER_OAUTH2_{_oidc_server_dynamic}_DYNAMIC_CLIENT_SECRET".upper(): _oidc_server_dynamic.client_secret,
+        f"TRACER_OAUTH2_{_oidc_server_dynamic}_DYNAMIC_OIDC_CONFIG_URL".upper(): f"{_oidc_server_dynamic.base_url}/.well-known/openid-configuration",
+        f"TRACER_OAUTH2_{_oidc_server_dynamic}_DYNAMIC_ROLE_ATTRIBUTE_PATH".upper(): "role",
+        f"TRACER_OAUTH2_{_oidc_server_dynamic}_DYNAMIC_ROLE_MAPPING".upper(): "Owner:ADMIN,Developer:MEMBER,Reader:VIEWER",
     }
 
 
@@ -166,11 +166,11 @@ def _env_oauth2_role_member(
 ) -> dict[str, str]:
     """Configure OAuth2 with role mapping - Developer → MEMBER."""
     return {
-        f"PHOENIX_OAUTH2_{_oidc_server_with_role_member}_MEMBER_CLIENT_ID".upper(): _oidc_server_with_role_member.client_id,
-        f"PHOENIX_OAUTH2_{_oidc_server_with_role_member}_MEMBER_CLIENT_SECRET".upper(): _oidc_server_with_role_member.client_secret,
-        f"PHOENIX_OAUTH2_{_oidc_server_with_role_member}_MEMBER_OIDC_CONFIG_URL".upper(): f"{_oidc_server_with_role_member.base_url}/.well-known/openid-configuration",
-        f"PHOENIX_OAUTH2_{_oidc_server_with_role_member}_MEMBER_ROLE_ATTRIBUTE_PATH".upper(): "role",
-        f"PHOENIX_OAUTH2_{_oidc_server_with_role_member}_MEMBER_ROLE_MAPPING".upper(): "Owner:ADMIN,Developer:MEMBER,Reader:VIEWER",
+        f"TRACER_OAUTH2_{_oidc_server_with_role_member}_MEMBER_CLIENT_ID".upper(): _oidc_server_with_role_member.client_id,
+        f"TRACER_OAUTH2_{_oidc_server_with_role_member}_MEMBER_CLIENT_SECRET".upper(): _oidc_server_with_role_member.client_secret,
+        f"TRACER_OAUTH2_{_oidc_server_with_role_member}_MEMBER_OIDC_CONFIG_URL".upper(): f"{_oidc_server_with_role_member.base_url}/.well-known/openid-configuration",
+        f"TRACER_OAUTH2_{_oidc_server_with_role_member}_MEMBER_ROLE_ATTRIBUTE_PATH".upper(): "role",
+        f"TRACER_OAUTH2_{_oidc_server_with_role_member}_MEMBER_ROLE_MAPPING".upper(): "Owner:ADMIN,Developer:MEMBER,Reader:VIEWER",
     }
 
 
@@ -180,11 +180,11 @@ def _env_oauth2_role_viewer(
 ) -> dict[str, str]:
     """Configure OAuth2 with role mapping - Reader → VIEWER."""
     return {
-        f"PHOENIX_OAUTH2_{_oidc_server_with_role_viewer}_VIEWER_CLIENT_ID".upper(): _oidc_server_with_role_viewer.client_id,
-        f"PHOENIX_OAUTH2_{_oidc_server_with_role_viewer}_VIEWER_CLIENT_SECRET".upper(): _oidc_server_with_role_viewer.client_secret,
-        f"PHOENIX_OAUTH2_{_oidc_server_with_role_viewer}_VIEWER_OIDC_CONFIG_URL".upper(): f"{_oidc_server_with_role_viewer.base_url}/.well-known/openid-configuration",
-        f"PHOENIX_OAUTH2_{_oidc_server_with_role_viewer}_VIEWER_ROLE_ATTRIBUTE_PATH".upper(): "role",
-        f"PHOENIX_OAUTH2_{_oidc_server_with_role_viewer}_VIEWER_ROLE_MAPPING".upper(): "Owner:ADMIN,Developer:MEMBER,Reader:VIEWER",
+        f"TRACER_OAUTH2_{_oidc_server_with_role_viewer}_VIEWER_CLIENT_ID".upper(): _oidc_server_with_role_viewer.client_id,
+        f"TRACER_OAUTH2_{_oidc_server_with_role_viewer}_VIEWER_CLIENT_SECRET".upper(): _oidc_server_with_role_viewer.client_secret,
+        f"TRACER_OAUTH2_{_oidc_server_with_role_viewer}_VIEWER_OIDC_CONFIG_URL".upper(): f"{_oidc_server_with_role_viewer.base_url}/.well-known/openid-configuration",
+        f"TRACER_OAUTH2_{_oidc_server_with_role_viewer}_VIEWER_ROLE_ATTRIBUTE_PATH".upper(): "role",
+        f"TRACER_OAUTH2_{_oidc_server_with_role_viewer}_VIEWER_ROLE_MAPPING".upper(): "Owner:ADMIN,Developer:MEMBER,Reader:VIEWER",
     }
 
 
@@ -194,10 +194,10 @@ def _env_oauth2_role_system(
 ) -> dict[str, str]:
     """Configure OAuth2 to test SYSTEM role blocking (no explicit mapping needed - raw value test)."""
     return {
-        f"PHOENIX_OAUTH2_{_oidc_server_with_role_system}_SYSTEM_CLIENT_ID".upper(): _oidc_server_with_role_system.client_id,
-        f"PHOENIX_OAUTH2_{_oidc_server_with_role_system}_SYSTEM_CLIENT_SECRET".upper(): _oidc_server_with_role_system.client_secret,
-        f"PHOENIX_OAUTH2_{_oidc_server_with_role_system}_SYSTEM_OIDC_CONFIG_URL".upper(): f"{_oidc_server_with_role_system.base_url}/.well-known/openid-configuration",
-        f"PHOENIX_OAUTH2_{_oidc_server_with_role_system}_SYSTEM_ROLE_ATTRIBUTE_PATH".upper(): "role",
+        f"TRACER_OAUTH2_{_oidc_server_with_role_system}_SYSTEM_CLIENT_ID".upper(): _oidc_server_with_role_system.client_id,
+        f"TRACER_OAUTH2_{_oidc_server_with_role_system}_SYSTEM_CLIENT_SECRET".upper(): _oidc_server_with_role_system.client_secret,
+        f"TRACER_OAUTH2_{_oidc_server_with_role_system}_SYSTEM_OIDC_CONFIG_URL".upper(): f"{_oidc_server_with_role_system.base_url}/.well-known/openid-configuration",
+        f"TRACER_OAUTH2_{_oidc_server_with_role_system}_SYSTEM_ROLE_ATTRIBUTE_PATH".upper(): "role",
         # No role_mapping - tests raw value handling
     }
 
@@ -208,12 +208,12 @@ def _env_oauth2_role_invalid_non_strict(
 ) -> dict[str, str]:
     """Configure OAuth2 with role mapping - Invalid role defaults to VIEWER (non-strict)."""
     return {
-        f"PHOENIX_OAUTH2_{_oidc_server_with_invalid_role}_INVALID_CLIENT_ID".upper(): _oidc_server_with_invalid_role.client_id,
-        f"PHOENIX_OAUTH2_{_oidc_server_with_invalid_role}_INVALID_CLIENT_SECRET".upper(): _oidc_server_with_invalid_role.client_secret,
-        f"PHOENIX_OAUTH2_{_oidc_server_with_invalid_role}_INVALID_OIDC_CONFIG_URL".upper(): f"{_oidc_server_with_invalid_role.base_url}/.well-known/openid-configuration",
-        f"PHOENIX_OAUTH2_{_oidc_server_with_invalid_role}_INVALID_ROLE_ATTRIBUTE_PATH".upper(): "role",
-        f"PHOENIX_OAUTH2_{_oidc_server_with_invalid_role}_INVALID_ROLE_MAPPING".upper(): "Owner:ADMIN,Developer:MEMBER,Reader:VIEWER",
-        f"PHOENIX_OAUTH2_{_oidc_server_with_invalid_role}_INVALID_ROLE_ATTRIBUTE_STRICT".upper(): "false",
+        f"TRACER_OAUTH2_{_oidc_server_with_invalid_role}_INVALID_CLIENT_ID".upper(): _oidc_server_with_invalid_role.client_id,
+        f"TRACER_OAUTH2_{_oidc_server_with_invalid_role}_INVALID_CLIENT_SECRET".upper(): _oidc_server_with_invalid_role.client_secret,
+        f"TRACER_OAUTH2_{_oidc_server_with_invalid_role}_INVALID_OIDC_CONFIG_URL".upper(): f"{_oidc_server_with_invalid_role.base_url}/.well-known/openid-configuration",
+        f"TRACER_OAUTH2_{_oidc_server_with_invalid_role}_INVALID_ROLE_ATTRIBUTE_PATH".upper(): "role",
+        f"TRACER_OAUTH2_{_oidc_server_with_invalid_role}_INVALID_ROLE_MAPPING".upper(): "Owner:ADMIN,Developer:MEMBER,Reader:VIEWER",
+        f"TRACER_OAUTH2_{_oidc_server_with_invalid_role}_INVALID_ROLE_ATTRIBUTE_STRICT".upper(): "false",
     }
 
 
@@ -223,12 +223,12 @@ def _env_oauth2_role_invalid_strict(
 ) -> dict[str, str]:
     """Configure OAuth2 with role mapping - Invalid role denies access (strict mode)."""
     return {
-        f"PHOENIX_OAUTH2_{_oidc_server_with_invalid_role}_STRICT_CLIENT_ID".upper(): _oidc_server_with_invalid_role.client_id,
-        f"PHOENIX_OAUTH2_{_oidc_server_with_invalid_role}_STRICT_CLIENT_SECRET".upper(): _oidc_server_with_invalid_role.client_secret,
-        f"PHOENIX_OAUTH2_{_oidc_server_with_invalid_role}_STRICT_OIDC_CONFIG_URL".upper(): f"{_oidc_server_with_invalid_role.base_url}/.well-known/openid-configuration",
-        f"PHOENIX_OAUTH2_{_oidc_server_with_invalid_role}_STRICT_ROLE_ATTRIBUTE_PATH".upper(): "role",
-        f"PHOENIX_OAUTH2_{_oidc_server_with_invalid_role}_STRICT_ROLE_MAPPING".upper(): "Owner:ADMIN,Developer:MEMBER,Reader:VIEWER",
-        f"PHOENIX_OAUTH2_{_oidc_server_with_invalid_role}_STRICT_ROLE_ATTRIBUTE_STRICT".upper(): "true",
+        f"TRACER_OAUTH2_{_oidc_server_with_invalid_role}_STRICT_CLIENT_ID".upper(): _oidc_server_with_invalid_role.client_id,
+        f"TRACER_OAUTH2_{_oidc_server_with_invalid_role}_STRICT_CLIENT_SECRET".upper(): _oidc_server_with_invalid_role.client_secret,
+        f"TRACER_OAUTH2_{_oidc_server_with_invalid_role}_STRICT_OIDC_CONFIG_URL".upper(): f"{_oidc_server_with_invalid_role.base_url}/.well-known/openid-configuration",
+        f"TRACER_OAUTH2_{_oidc_server_with_invalid_role}_STRICT_ROLE_ATTRIBUTE_PATH".upper(): "role",
+        f"TRACER_OAUTH2_{_oidc_server_with_invalid_role}_STRICT_ROLE_MAPPING".upper(): "Owner:ADMIN,Developer:MEMBER,Reader:VIEWER",
+        f"TRACER_OAUTH2_{_oidc_server_with_invalid_role}_STRICT_ROLE_ATTRIBUTE_STRICT".upper(): "true",
     }
 
 
@@ -238,9 +238,9 @@ def _env_oauth2_role_missing_defaults_viewer(
 ) -> dict[str, str]:
     """Configure OAuth2 without role mapping - defaults to VIEWER."""
     return {
-        f"PHOENIX_OAUTH2_{_oidc_server_without_role}_DEFAULT_CLIENT_ID".upper(): _oidc_server_without_role.client_id,
-        f"PHOENIX_OAUTH2_{_oidc_server_without_role}_DEFAULT_CLIENT_SECRET".upper(): _oidc_server_without_role.client_secret,
-        f"PHOENIX_OAUTH2_{_oidc_server_without_role}_DEFAULT_OIDC_CONFIG_URL".upper(): f"{_oidc_server_without_role.base_url}/.well-known/openid-configuration",
+        f"TRACER_OAUTH2_{_oidc_server_without_role}_DEFAULT_CLIENT_ID".upper(): _oidc_server_without_role.client_id,
+        f"TRACER_OAUTH2_{_oidc_server_without_role}_DEFAULT_CLIENT_SECRET".upper(): _oidc_server_without_role.client_secret,
+        f"TRACER_OAUTH2_{_oidc_server_without_role}_DEFAULT_OIDC_CONFIG_URL".upper(): f"{_oidc_server_without_role.base_url}/.well-known/openid-configuration",
     }
 
 
@@ -286,17 +286,17 @@ def _env_oauth2(
 def _env_ldap(_ldap_server: _LDAPServer) -> dict[str, str]:
     """Configure LDAP environment variables for testing with mock LDAP server."""
     return {
-        "PHOENIX_LDAP_HOST": _ldap_server.host,
-        "PHOENIX_LDAP_PORT": str(_ldap_server.port),
-        "PHOENIX_LDAP_TLS_MODE": "none",  # Disable TLS for mock testing
-        "PHOENIX_LDAP_BIND_DN": _ldap_server.bind_dn,
-        "PHOENIX_LDAP_BIND_PASSWORD": _ldap_server.bind_password,
-        "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": f'["{_ldap_server.user_search_base}"]',
-        "PHOENIX_LDAP_USER_SEARCH_FILTER": "(uid=%s)",
-        "PHOENIX_LDAP_ATTR_EMAIL": "mail",
-        "PHOENIX_LDAP_ATTR_DISPLAY_NAME": "displayName",
-        "PHOENIX_LDAP_ATTR_MEMBER_OF": "memberOf",
-        "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": (
+        "TRACER_LDAP_HOST": _ldap_server.host,
+        "TRACER_LDAP_PORT": str(_ldap_server.port),
+        "TRACER_LDAP_TLS_MODE": "none",  # Disable TLS for mock testing
+        "TRACER_LDAP_BIND_DN": _ldap_server.bind_dn,
+        "TRACER_LDAP_BIND_PASSWORD": _ldap_server.bind_password,
+        "TRACER_LDAP_USER_SEARCH_BASE_DNS": f'["{_ldap_server.user_search_base}"]',
+        "TRACER_LDAP_USER_SEARCH_FILTER": "(uid=%s)",
+        "TRACER_LDAP_ATTR_EMAIL": "mail",
+        "TRACER_LDAP_ATTR_DISPLAY_NAME": "displayName",
+        "TRACER_LDAP_ATTR_MEMBER_OF": "memberOf",
+        "TRACER_LDAP_GROUP_ROLE_MAPPINGS": (
             '[{"group_dn": "cn=admins,ou=groups,dc=example,dc=com", "role": "ADMIN"}, '
             '{"group_dn": "cn=members,ou=groups,dc=example,dc=com", "role": "MEMBER"}, '
             '{"group_dn": "*", "role": "VIEWER"}]'
@@ -310,7 +310,7 @@ def _env_ldap_no_sign_up(_env_ldap: Mapping[str, str]) -> dict[str, str]:
     """Configure LDAP with allow_sign_up=false (admin must pre-create users)."""
     return {
         **_env_ldap,
-        "PHOENIX_LDAP_ALLOW_SIGN_UP": "false",
+        "TRACER_LDAP_ALLOW_SIGN_UP": "false",
     }
 
 
@@ -325,7 +325,7 @@ def _env_ldap_unique_id(_env_ldap: Mapping[str, str]) -> dict[str, str]:
     """
     return {
         **_env_ldap,
-        "PHOENIX_LDAP_ATTR_UNIQUE_ID": "entryUUID",
+        "TRACER_LDAP_ATTR_UNIQUE_ID": "entryUUID",
     }
 
 
@@ -334,31 +334,31 @@ def _env_ldap_no_email(_ldap_server: _LDAPServer) -> dict[str, str]:
     """Configure LDAP with no email attribute (null email marker mode).
 
     This fixture tests the no-email mode where LDAP directories don't have
-    email attributes. Phoenix generates null email markers using the unique_id.
+    email attributes. Tracer generates null email markers using the unique_id.
 
     Requirements for no-email mode:
-    - PHOENIX_LDAP_ATTR_EMAIL="" (empty string)
-    - PHOENIX_LDAP_ATTR_UNIQUE_ID required (users identified by unique_id)
-    - PHOENIX_LDAP_ALLOW_SIGN_UP=true (users must be auto-provisioned)
+    - TRACER_LDAP_ATTR_EMAIL="" (empty string)
+    - TRACER_LDAP_ATTR_UNIQUE_ID required (users identified by unique_id)
+    - TRACER_LDAP_ALLOW_SIGN_UP=true (users must be auto-provisioned)
     """
     return {
-        "PHOENIX_LDAP_HOST": _ldap_server.host,
-        "PHOENIX_LDAP_PORT": str(_ldap_server.port),
-        "PHOENIX_LDAP_TLS_MODE": "none",  # Disable TLS for mock testing
-        "PHOENIX_LDAP_BIND_DN": _ldap_server.bind_dn,
-        "PHOENIX_LDAP_BIND_PASSWORD": _ldap_server.bind_password,
-        "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": f'["{_ldap_server.user_search_base}"]',
-        "PHOENIX_LDAP_USER_SEARCH_FILTER": "(uid=%s)",
-        "PHOENIX_LDAP_ATTR_EMAIL": "",  # Empty = no-email mode
-        "PHOENIX_LDAP_ATTR_DISPLAY_NAME": "displayName",
-        "PHOENIX_LDAP_ATTR_MEMBER_OF": "memberOf",
-        "PHOENIX_LDAP_ATTR_UNIQUE_ID": "entryUUID",  # Required for no-email mode
-        "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": (
+        "TRACER_LDAP_HOST": _ldap_server.host,
+        "TRACER_LDAP_PORT": str(_ldap_server.port),
+        "TRACER_LDAP_TLS_MODE": "none",  # Disable TLS for mock testing
+        "TRACER_LDAP_BIND_DN": _ldap_server.bind_dn,
+        "TRACER_LDAP_BIND_PASSWORD": _ldap_server.bind_password,
+        "TRACER_LDAP_USER_SEARCH_BASE_DNS": f'["{_ldap_server.user_search_base}"]',
+        "TRACER_LDAP_USER_SEARCH_FILTER": "(uid=%s)",
+        "TRACER_LDAP_ATTR_EMAIL": "",  # Empty = no-email mode
+        "TRACER_LDAP_ATTR_DISPLAY_NAME": "displayName",
+        "TRACER_LDAP_ATTR_MEMBER_OF": "memberOf",
+        "TRACER_LDAP_ATTR_UNIQUE_ID": "entryUUID",  # Required for no-email mode
+        "TRACER_LDAP_GROUP_ROLE_MAPPINGS": (
             '[{"group_dn": "cn=admins,ou=groups,dc=example,dc=com", "role": "ADMIN"}, '
             '{"group_dn": "cn=members,ou=groups,dc=example,dc=com", "role": "MEMBER"}, '
             '{"group_dn": "*", "role": "VIEWER"}]'
         ),
-        "PHOENIX_LDAP_ALLOW_SIGN_UP": "true",  # Required for no-email mode
+        "TRACER_LDAP_ALLOW_SIGN_UP": "true",  # Required for no-email mode
     }
 
 
@@ -378,19 +378,19 @@ def _env_ldap_posix(_ldap_server: _LDAPServer) -> dict[str, str]:
     See _env_ldap_posix_memberuid for that.
     """
     return {
-        "PHOENIX_LDAP_HOST": _ldap_server.host,
-        "PHOENIX_LDAP_PORT": str(_ldap_server.port),
-        "PHOENIX_LDAP_TLS_MODE": "none",  # Disable TLS for mock testing
-        "PHOENIX_LDAP_BIND_DN": _ldap_server.bind_dn,
-        "PHOENIX_LDAP_BIND_PASSWORD": _ldap_server.bind_password,
-        "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": f'["{_ldap_server.user_search_base}"]',
-        "PHOENIX_LDAP_USER_SEARCH_FILTER": "(uid=%s)",
-        "PHOENIX_LDAP_ATTR_EMAIL": "mail",
-        "PHOENIX_LDAP_ATTR_DISPLAY_NAME": "displayName",
-        "PHOENIX_LDAP_ATTR_MEMBER_OF": "",
-        "PHOENIX_LDAP_GROUP_SEARCH_BASE_DNS": f'["{_ldap_server.group_search_base}"]',
-        "PHOENIX_LDAP_GROUP_SEARCH_FILTER": "(member=%s)",  # %s replaced with login username
-        "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": (
+        "TRACER_LDAP_HOST": _ldap_server.host,
+        "TRACER_LDAP_PORT": str(_ldap_server.port),
+        "TRACER_LDAP_TLS_MODE": "none",  # Disable TLS for mock testing
+        "TRACER_LDAP_BIND_DN": _ldap_server.bind_dn,
+        "TRACER_LDAP_BIND_PASSWORD": _ldap_server.bind_password,
+        "TRACER_LDAP_USER_SEARCH_BASE_DNS": f'["{_ldap_server.user_search_base}"]',
+        "TRACER_LDAP_USER_SEARCH_FILTER": "(uid=%s)",
+        "TRACER_LDAP_ATTR_EMAIL": "mail",
+        "TRACER_LDAP_ATTR_DISPLAY_NAME": "displayName",
+        "TRACER_LDAP_ATTR_MEMBER_OF": "",
+        "TRACER_LDAP_GROUP_SEARCH_BASE_DNS": f'["{_ldap_server.group_search_base}"]',
+        "TRACER_LDAP_GROUP_SEARCH_FILTER": "(member=%s)",  # %s replaced with login username
+        "TRACER_LDAP_GROUP_ROLE_MAPPINGS": (
             '[{"group_dn": "cn=admins,ou=groups,dc=example,dc=com", "role": "ADMIN"}, '
             '{"group_dn": "cn=members,ou=groups,dc=example,dc=com", "role": "MEMBER"}, '
             '{"group_dn": "*", "role": "VIEWER"}]'
@@ -411,25 +411,25 @@ def _env_ldap_posix_memberuid(_ldap_server: _LDAPServer) -> dict[str, str]:
     - Uses (memberUid=%s) filter instead of (member=%s)
     - Sets GROUP_SEARCH_FILTER_USER_ATTR=uid to read uid from user entry
 
-    This tests the code path where Phoenix must fetch a specific attribute
+    This tests the code path where Tracer must fetch a specific attribute
     from the user entry for group filter substitution, which was previously
     buggy (the uid attribute wasn't being fetched).
     """
     return {
-        "PHOENIX_LDAP_HOST": _ldap_server.host,
-        "PHOENIX_LDAP_PORT": str(_ldap_server.port),
-        "PHOENIX_LDAP_TLS_MODE": "none",
-        "PHOENIX_LDAP_BIND_DN": _ldap_server.bind_dn,
-        "PHOENIX_LDAP_BIND_PASSWORD": _ldap_server.bind_password,
-        "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": f'["{_ldap_server.user_search_base}"]',
-        "PHOENIX_LDAP_USER_SEARCH_FILTER": "(uid=%s)",
-        "PHOENIX_LDAP_ATTR_EMAIL": "mail",
-        "PHOENIX_LDAP_ATTR_DISPLAY_NAME": "displayName",
-        "PHOENIX_LDAP_ATTR_MEMBER_OF": "",
-        "PHOENIX_LDAP_GROUP_SEARCH_BASE_DNS": f'["{_ldap_server.group_search_base}"]',
-        "PHOENIX_LDAP_GROUP_SEARCH_FILTER": "(memberUid=%s)",  # %s replaced with uid attr
-        "PHOENIX_LDAP_GROUP_SEARCH_FILTER_USER_ATTR": "uid",  # Read uid from user entry
-        "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": (
+        "TRACER_LDAP_HOST": _ldap_server.host,
+        "TRACER_LDAP_PORT": str(_ldap_server.port),
+        "TRACER_LDAP_TLS_MODE": "none",
+        "TRACER_LDAP_BIND_DN": _ldap_server.bind_dn,
+        "TRACER_LDAP_BIND_PASSWORD": _ldap_server.bind_password,
+        "TRACER_LDAP_USER_SEARCH_BASE_DNS": f'["{_ldap_server.user_search_base}"]',
+        "TRACER_LDAP_USER_SEARCH_FILTER": "(uid=%s)",
+        "TRACER_LDAP_ATTR_EMAIL": "mail",
+        "TRACER_LDAP_ATTR_DISPLAY_NAME": "displayName",
+        "TRACER_LDAP_ATTR_MEMBER_OF": "",
+        "TRACER_LDAP_GROUP_SEARCH_BASE_DNS": f'["{_ldap_server.group_search_base}"]',
+        "TRACER_LDAP_GROUP_SEARCH_FILTER": "(memberUid=%s)",  # %s replaced with uid attr
+        "TRACER_LDAP_GROUP_SEARCH_FILTER_USER_ATTR": "uid",  # Read uid from user entry
+        "TRACER_LDAP_GROUP_ROLE_MAPPINGS": (
             '[{"group_dn": "cn=admins,ou=groups,dc=example,dc=com", "role": "ADMIN"}, '
             '{"group_dn": "cn=members,ou=groups,dc=example,dc=com", "role": "MEMBER"}, '
             '{"group_dn": "*", "role": "VIEWER"}]'
@@ -452,14 +452,14 @@ def _env_agents() -> dict[str, str]:
 
 @pytest.fixture(scope="package", params=("configured", "absent"))
 def _secret_configuration(request: pytest.FixtureRequest) -> str:
-    """Use PHOENIX_SECRET when configured; otherwise derive the signing key from the seed."""
+    """Use TRACER_SECRET when configured; otherwise derive the signing key from the seed."""
     return str(request.param)
 
 
 @pytest.fixture
 def _requires_configured_secret(_secret_configuration: str) -> None:
     if _secret_configuration == "absent":
-        pytest.skip("PHOENIX_ADMIN_SECRET requires PHOENIX_SECRET")
+        pytest.skip("TRACER_ADMIN_SECRET requires TRACER_SECRET")
 
 
 @pytest.fixture
@@ -472,14 +472,14 @@ def _requires_derived_signing_key(_secret_configuration: str) -> None:
 def _env_auth(_secret_configuration: str) -> dict[str, str]:
     return {
         **_auth_env(secret_configuration=_secret_configuration),
-        "PHOENIX_DISABLE_RATE_LIMIT": "true",
-        "PHOENIX_CSRF_TRUSTED_ORIGINS": ",http://localhost,",
+        "TRACER_DISABLE_RATE_LIMIT": "true",
+        "TRACER_CSRF_TRUSTED_ORIGINS": ",http://localhost,",
     }
 
 
 @pytest.fixture(scope="package")
 def _env_database(_sql_database_url: URL) -> dict[str, str]:
-    return {"PHOENIX_SQL_DATABASE_URL": _sql_database_url.render_as_string()}
+    return {"TRACER_SQL_DATABASE_URL": _sql_database_url.render_as_string()}
 
 
 @contextmanager
@@ -489,16 +489,16 @@ def _isolated_database(
     name: str,
 ) -> Iterator[dict[str, str]]:
     prepared = dict(env)
-    database_url = prepared["PHOENIX_SQL_DATABASE_URL"]
+    database_url = prepared["TRACER_SQL_DATABASE_URL"]
     schema_loop: Optional[asyncio.AbstractEventLoop] = None
     schema_ctx: Any = None
     if _is_memory_sqlite(database_url):
-        database = tmp_path_factory.mktemp(name) / "phoenix.db"
-        prepared["PHOENIX_SQL_DATABASE_URL"] = f"sqlite:///{database}"
+        database = tmp_path_factory.mktemp(name) / "tracer.db"
+        prepared["TRACER_SQL_DATABASE_URL"] = f"sqlite:///{database}"
     elif database_url.startswith("postgresql"):
         schema_loop = asyncio.new_event_loop()
         schema_ctx = _random_schema(make_url(database_url))
-        prepared["PHOENIX_SQL_DATABASE_SCHEMA"] = schema_loop.run_until_complete(
+        prepared["TRACER_SQL_DATABASE_SCHEMA"] = schema_loop.run_until_complete(
             schema_ctx.__aenter__()
         )
     try:
@@ -530,24 +530,24 @@ def _env(
         **_env_oauth2,
         **_env_ldap,
         **_env_agents,
-        "PHOENIX_PORT": str(next(_ports)),
-        "PHOENIX_GRPC_PORT": str(next(_ports)),
-        "PHOENIX_MASK_INTERNAL_SERVER_ERRORS": "false",
+        "TRACER_PORT": str(next(_ports)),
+        "TRACER_GRPC_PORT": str(next(_ports)),
+        "TRACER_MASK_INTERNAL_SERVER_ERRORS": "false",
         # The OAuth2 consent decision endpoint requires an Origin header that
         # matches the server's public origin. Tests reach the server at
         # 127.0.0.1, so that hostname must be trusted in addition to the
         # localhost default; the CSRF validator compares hostnames only.
-        "PHOENIX_CSRF_TRUSTED_ORIGINS": ",http://localhost,http://127.0.0.1,",
+        "TRACER_CSRF_TRUSTED_ORIGINS": ",http://localhost,http://127.0.0.1,",
         # The /mcp mount is additive (no existing route or behavior changes when
         # it is on), so the whole auth package runs against it: test_mcp.py
         # exercises it directly, and every other test doubles as evidence that
         # the mount does not interfere with the rest of the surface.
-        "PHOENIX_ENABLE_MCP_SERVER": "true",
+        "TRACER_ENABLE_MCP_SERVER": "true",
         # Pin the group-gated progressive-disclosure surface for the shared
         # package app. Code mode is the global default, but it replaces the tool
         # surface wholesale, so the package app keeps the group-gated list;
         # _app_mcp_code_mode is the dedicated fixture that opts into code mode.
-        "PHOENIX_ENABLE_MCP_CODE_MODE": "false",
+        "TRACER_ENABLE_MCP_CODE_MODE": "false",
     }
     with _isolated_database(env, tmp_path_factory, "auth-app") as env:
         yield env
@@ -562,7 +562,7 @@ def _assert_issued_token_verifies_with_secret_configuration(
     from joserfc.jwk import OctKey
     from pydantic import SecretStr
 
-    from phoenix.server.deployment_secret import TOKEN_SIGNING_KEY_PURPOSE, derive_deployment_key
+    from tracer.server.deployment_secret import TOKEN_SIGNING_KEY_PURPOSE, derive_deployment_key
 
     from .._helpers import _deployment_seed_for_app
 
@@ -576,7 +576,7 @@ def _assert_issued_token_verifies_with_secret_configuration(
             )
         )
     else:
-        key = OctKey.import_key(app.env["PHOENIX_SECRET"])
+        key = OctKey.import_key(app.env["TRACER_SECRET"])
     jwt.decode(token, key)
     with pytest.raises(JoseError):
         jwt.decode(token, OctKey.import_key("not-the-server-signing-key"))
@@ -626,8 +626,8 @@ def _env_ports_ldap_no_sign_up(
     Depends on _secret_configuration only so that each secret variant gets fresh ports.
     """
     return {
-        "PHOENIX_PORT": str(next(_ports)),
-        "PHOENIX_GRPC_PORT": str(next(_ports)),
+        "TRACER_PORT": str(next(_ports)),
+        "TRACER_GRPC_PORT": str(next(_ports)),
     }
 
 
@@ -657,8 +657,8 @@ def _env_ports_posix(
     Depends on _secret_configuration only so that each secret variant gets fresh ports.
     """
     return {
-        "PHOENIX_PORT": str(next(_ports)),
-        "PHOENIX_GRPC_PORT": str(next(_ports)),
+        "TRACER_PORT": str(next(_ports)),
+        "TRACER_GRPC_PORT": str(next(_ports)),
     }
 
 
@@ -672,8 +672,8 @@ def _env_ports_ldap_no_email(
     Depends on _secret_configuration only so that each secret variant gets fresh ports.
     """
     return {
-        "PHOENIX_PORT": str(next(_ports)),
-        "PHOENIX_GRPC_PORT": str(next(_ports)),
+        "TRACER_PORT": str(next(_ports)),
+        "TRACER_GRPC_PORT": str(next(_ports)),
     }
 
 
@@ -687,8 +687,8 @@ def _env_ports_ldap_unique_id(
     Depends on _secret_configuration only so that each secret variant gets fresh ports.
     """
     return {
-        "PHOENIX_PORT": str(next(_ports)),
-        "PHOENIX_GRPC_PORT": str(next(_ports)),
+        "TRACER_PORT": str(next(_ports)),
+        "TRACER_GRPC_PORT": str(next(_ports)),
     }
 
 
@@ -719,8 +719,8 @@ def _env_ports_posix_memberuid(
     Depends on _secret_configuration only so that each secret variant gets fresh ports.
     """
     return {
-        "PHOENIX_PORT": str(next(_ports)),
-        "PHOENIX_GRPC_PORT": str(next(_ports)),
+        "TRACER_PORT": str(next(_ports)),
+        "TRACER_GRPC_PORT": str(next(_ports)),
     }
 
 
@@ -733,7 +733,7 @@ def _app_ldap_posix_memberuid(
 ) -> Iterator[_AppInfo]:
     """App instance with LDAP configured for POSIX memberUid group search.
 
-    Uses GROUP_SEARCH_FILTER_USER_ATTR=uid to test the code path where Phoenix
+    Uses GROUP_SEARCH_FILTER_USER_ATTR=uid to test the code path where Tracer
     must fetch the uid attribute from the user entry for group filter substitution.
     """
     env = {**_env_ldap_app_base, **_env_ports_posix_memberuid, **_env_ldap_posix_memberuid}
@@ -750,7 +750,7 @@ def _app_ldap_unique_id(
 ) -> Iterator[_AppInfo]:
     """App instance with LDAP configured for unique_id identification (enterprise mode).
 
-    Uses PHOENIX_LDAP_ATTR_UNIQUE_ID=entryUUID to identify users by a stable
+    Uses TRACER_LDAP_ATTR_UNIQUE_ID=entryUUID to identify users by a stable
     unique identifier rather than email. This enables identity preservation
     across email and DN changes.
     """
@@ -768,8 +768,8 @@ def _app_ldap_no_email(
 ) -> Iterator[_AppInfo]:
     """App instance with LDAP configured for no-email mode (null email markers).
 
-    Uses PHOENIX_LDAP_ATTR_EMAIL="" to enable no-email mode where users are
-    identified by entryUUID instead of email. Phoenix generates null email
+    Uses TRACER_LDAP_ATTR_EMAIL="" to enable no-email mode where users are
+    identified by entryUUID instead of email. Tracer generates null email
     markers for the database.
     """
     env = {**_env_ldap_app_base, **_env_ports_ldap_no_email, **_env_ldap_no_email}
@@ -785,7 +785,7 @@ def _env_tls(
     """Configure TLS environment variables for testing.
 
     This fixture sets up the necessary environment variables for TLS configuration
-    in the Phoenix server. It encrypts the server's private key with a random password
+    in the Tracer server. It encrypts the server's private key with a random password
     and configures both server and client certificates for mutual TLS authentication.
 
     The fixture is automatically used in all tests within its scope and patches
@@ -801,12 +801,12 @@ def _env_tls(
     key_file_password = token_hex(16)
     key_file = _encrypt_private_key(_tls_certs_for_server.key[0], key_file_password)
     return {
-        "PHOENIX_TLS_ENABLED": "true",
-        "PHOENIX_TLS_CERT_FILE": str(_tls_certs_for_server.cert.resolve()),
-        "PHOENIX_TLS_KEY_FILE": str(key_file.resolve()),
-        "PHOENIX_TLS_KEY_FILE_PASSWORD": key_file_password,
-        "PHOENIX_TLS_CA_FILE": str(_tls_certs_for_client.cert.resolve()),
-        "PHOENIX_TLS_VERIFY_CLIENT": "true",
+        "TRACER_TLS_ENABLED": "true",
+        "TRACER_TLS_CERT_FILE": str(_tls_certs_for_server.cert.resolve()),
+        "TRACER_TLS_KEY_FILE": str(key_file.resolve()),
+        "TRACER_TLS_KEY_FILE_PASSWORD": key_file_password,
+        "TRACER_TLS_CA_FILE": str(_tls_certs_for_client.cert.resolve()),
+        "TRACER_TLS_VERIFY_CLIENT": "true",
     }
 
 
@@ -1038,7 +1038,7 @@ def _ldap_server(_ports: Iterator[int]) -> Iterator[_LDAPServer]:
     """Start mock LDAP server for integration tests.
 
     This fixture provides a lightweight, in-process LDAP server that implements
-    minimal LDAP protocol operations (bind, search) needed for testing Phoenix's
+    minimal LDAP protocol operations (bind, search) needed for testing Tracer's
     LDAP authentication flow.
 
     The server is similar to _oidc_server - it runs in a separate thread and
@@ -1187,8 +1187,8 @@ def _app_dcr_rate_limited(
     env = _oauth2_app_env(
         port=port,
         grpc_port=next(_ports),
-        database=str(tmp_path_factory.mktemp("oauth2_dcr_rate_limited") / "phoenix.db"),
-        extra={"PHOENIX_OAUTH2_DCR_RATE_LIMIT_PER_HOUR": "1"},
+        database=str(tmp_path_factory.mktemp("oauth2_dcr_rate_limited") / "tracer.db"),
+        extra={"TRACER_OAUTH2_DCR_RATE_LIMIT_PER_HOUR": "1"},
         secret_configuration=_secret_configuration,
     )
     with _server(_AppInfo(env)) as app:
@@ -1205,11 +1205,11 @@ def _app_dcr_enabled(
     env = _oauth2_app_env(
         port=port,
         grpc_port=next(_ports),
-        database=str(tmp_path_factory.mktemp("oauth2_dcr_enabled") / "phoenix.db"),
+        database=str(tmp_path_factory.mktemp("oauth2_dcr_enabled") / "tracer.db"),
         extra={
-            "PHOENIX_DISABLE_RATE_LIMIT": "true",
-            "PHOENIX_OAUTH2_DYNAMIC_CLIENT_REGISTRATION": "enabled",
-            "PHOENIX_OAUTH2_ALLOWED_REDIRECT_HOSTS": "vscode.dev,insiders.vscode.dev",
+            "TRACER_DISABLE_RATE_LIMIT": "true",
+            "TRACER_OAUTH2_DYNAMIC_CLIENT_REGISTRATION": "enabled",
+            "TRACER_OAUTH2_ALLOWED_REDIRECT_HOSTS": "vscode.dev,insiders.vscode.dev",
         },
         secret_configuration=_secret_configuration,
     )
@@ -1236,10 +1236,10 @@ def _app_short_grant(
     env = _oauth2_app_env(
         port=port,
         grpc_port=next(_ports),
-        database=str(tmp_path_factory.mktemp("oauth2_short_grant") / "phoenix.db"),
+        database=str(tmp_path_factory.mktemp("oauth2_short_grant") / "tracer.db"),
         extra={
-            "PHOENIX_DISABLE_RATE_LIMIT": "true",
-            "PHOENIX_OAUTH2_GRANT_EXPIRY_DAYS": str(_SHORT_GRANT_EXPIRY_SECONDS / 86400),
+            "TRACER_DISABLE_RATE_LIMIT": "true",
+            "TRACER_OAUTH2_GRANT_EXPIRY_DAYS": str(_SHORT_GRANT_EXPIRY_SECONDS / 86400),
         },
         secret_configuration=_secret_configuration,
     )
@@ -1257,11 +1257,11 @@ def _app_dcr_disabled(
     env = _oauth2_app_env(
         port=port,
         grpc_port=next(_ports),
-        database=str(tmp_path_factory.mktemp("oauth2_dcr_disabled") / "phoenix.db"),
+        database=str(tmp_path_factory.mktemp("oauth2_dcr_disabled") / "tracer.db"),
         extra={
-            "PHOENIX_DISABLE_RATE_LIMIT": "true",
-            "PHOENIX_OAUTH2_DYNAMIC_CLIENT_REGISTRATION": "disabled",
-            "PHOENIX_ENABLE_MCP_SERVER": "false",
+            "TRACER_DISABLE_RATE_LIMIT": "true",
+            "TRACER_OAUTH2_DYNAMIC_CLIENT_REGISTRATION": "disabled",
+            "TRACER_ENABLE_MCP_SERVER": "false",
         },
         secret_configuration=_secret_configuration,
     )
@@ -1278,11 +1278,11 @@ def _oauth2_app_env(
     secret_configuration: str = "configured",
 ) -> dict[str, str]:
     env = {
-        "PHOENIX_PORT": str(port),
-        "PHOENIX_GRPC_PORT": str(grpc_port),
-        "PHOENIX_MASK_INTERNAL_SERVER_ERRORS": "false",
-        "PHOENIX_SQL_DATABASE_URL": f"sqlite:///{database}",
-        "PHOENIX_CSRF_TRUSTED_ORIGINS": f",http://localhost,http://127.0.0.1:{port},",
+        "TRACER_PORT": str(port),
+        "TRACER_GRPC_PORT": str(grpc_port),
+        "TRACER_MASK_INTERNAL_SERVER_ERRORS": "false",
+        "TRACER_SQL_DATABASE_URL": f"sqlite:///{database}",
+        "TRACER_CSRF_TRUSTED_ORIGINS": f",http://localhost,http://127.0.0.1:{port},",
         **_auth_env(secret_configuration=secret_configuration),
         **extra,
     }

@@ -1,6 +1,6 @@
-import { Flex, Icon, Icons, Text, View } from "@phoenix/components";
-import { BashBlock } from "@phoenix/components/code";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
+import { Flex, Icon, Icons, Text, View } from "@tracer/components";
+import { BashBlock } from "@tracer/components/code";
+import { CompactEmptyState } from "@tracer/components/core/empty";
 
 // The playground is disabled if no LLM provider client is installed on the server.
 // This message is displayed until the user installs a provider for the server to use, and then restarts the server.

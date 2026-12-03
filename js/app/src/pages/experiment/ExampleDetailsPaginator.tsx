@@ -11,7 +11,7 @@ import {
   Tooltip,
   TooltipArrow,
   TooltipTrigger,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 const NEXT_EXAMPLE_HOTKEY = "j";
 const PREVIOUS_EXAMPLE_HOTKEY = "k";

@@ -16,11 +16,11 @@ def _record_hash(data: bytes) -> str:
 
 
 def _write_wheel(*, directory: Path, files: dict[str, bytes]) -> Path:
-    wheel_path = directory / "arize_phoenix-0-py3-none-any.whl"
-    dist_info = "arize_phoenix-0.dist-info"
+    wheel_path = directory / "tracer-0-py3-none-any.whl"
+    dist_info = "tracer-0.dist-info"
     entries = {
         **files,
-        f"{dist_info}/METADATA": b"Metadata-Version: 2.1\nName: arize-phoenix\nVersion: 0\n",
+        f"{dist_info}/METADATA": b"Metadata-Version: 2.1\nName: tracer\nVersion: 0\n",
         f"{dist_info}/WHEEL": b"Wheel-Version: 1.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
     }
     records = [f"{name},{_record_hash(data)},{len(data)}" for name, data in entries.items()]
@@ -40,10 +40,10 @@ def test_publish_wheel_check_skips_only_duplicate_files(
     wheel_path = _write_wheel(
         directory=tmp_path,
         files={
-            "phoenix/__init__.py": b"",
-            "phoenix/first_skill/SKILL.md": b"same skill\n",
-            "phoenix/second_skill/SKILL.md": b"same skill\n",
-            "phoenix/module.pyc": b"bytecode",
+            "tracer/__init__.py": b"",
+            "tracer/first_skill/SKILL.md": b"same skill\n",
+            "tracer/second_skill/SKILL.md": b"same skill\n",
+            "tracer/module.pyc": b"bytecode",
         },
     )
     # publish.yaml runs check-wheel-contents from the repo root, where it reads pyproject.toml.

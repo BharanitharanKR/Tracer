@@ -16,12 +16,12 @@ import {
   ViewportModal,
   ViewportModalOverlay,
   View,
-} from "@phoenix/components";
-import type { APIKeyFormParams } from "@phoenix/components/auth";
+} from "@tracer/components";
+import type { APIKeyFormParams } from "@tracer/components/auth";
 import {
   CreateAPIKeyDialog,
   OneTimeAPIKeyDialog,
-} from "@phoenix/components/auth";
+} from "@tracer/components/auth";
 
 import type { APIKeysCardCreateSystemAPIKeyMutation } from "./__generated__/APIKeysCardCreateSystemAPIKeyMutation.graphql";
 import type { APIKeysCardQuery } from "./__generated__/APIKeysCardQuery.graphql";
@@ -102,7 +102,7 @@ export function APIKeysCard() {
         titleExtra={
           <DocumentationHelp topic="apiKeys">
             Create system-wide credentials for automated and programmatic access
-            to Phoenix.
+            to Tracer.
           </DocumentationHelp>
         }
         extra={

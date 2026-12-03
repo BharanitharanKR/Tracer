@@ -1,5 +1,5 @@
-import type { AnnotationConfig } from "@phoenix/store/evaluatorStore";
-import { assertUnreachable } from "@phoenix/typeUtils";
+import type { AnnotationConfig } from "@tracer/store/evaluatorStore";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 import type { OutputConfigDraft } from "./types";
 

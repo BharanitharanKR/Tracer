@@ -1,6 +1,6 @@
 """Tests for substitution expansion logic."""
 
-from phoenix.server.api.helpers.substitutions import (
+from tracer.server.api.helpers.substitutions import (
     expand_config_templates,
     expand_template_placeholders,
     load_substitutions,
@@ -94,7 +94,7 @@ class TestExpandTemplatePlaceholders:
 class TestExpandConfigTemplates:
     def test_expand_config_with_substitutions(self) -> None:
         """Test that config templates are expanded when substitutions are defined."""
-        from phoenix.__generated__.classification_evaluator_configs import (
+        from tracer.__generated__.classification_evaluator_configs import (
             ClassificationEvaluatorConfig,
             PromptMessage,
         )
@@ -116,7 +116,7 @@ class TestExpandConfigTemplates:
 
     def test_expand_config_without_substitutions_unchanged(self) -> None:
         """Test that configs without substitutions are returned unchanged."""
-        from phoenix.__generated__.classification_evaluator_configs import (
+        from tracer.__generated__.classification_evaluator_configs import (
             ClassificationEvaluatorConfig,
             PromptMessage,
         )
@@ -139,7 +139,7 @@ class TestExpandConfigTemplates:
 class TestClassificationEvaluatorConfigsLoading:
     def test_tool_selection_config_has_expanded_substitutions(self) -> None:
         """Test that tool_selection config has expanded substitution placeholders."""
-        from phoenix.server.api.helpers.classification_evaluator_configs import (
+        from tracer.server.api.helpers.classification_evaluator_configs import (
             get_classification_evaluator_configs,
         )
 
@@ -154,7 +154,7 @@ class TestClassificationEvaluatorConfigsLoading:
 
     def test_non_tool_configs_unchanged(self) -> None:
         """Test that configs without substitutions have simple placeholders."""
-        from phoenix.server.api.helpers.classification_evaluator_configs import (
+        from tracer.server.api.helpers.classification_evaluator_configs import (
             get_classification_evaluator_configs,
         )
 

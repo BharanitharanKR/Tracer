@@ -3,7 +3,7 @@ import type { Ref } from "react";
 import type { BreadcrumbsProps as AriaBreadcrumbsProps } from "react-aria-components";
 import { Breadcrumbs as AriaBreadcrumbs } from "react-aria-components";
 
-import type { ComponentSize } from "@phoenix/components/core/types";
+import type { ComponentSize } from "@tracer/components/core/types";
 
 export interface BreadcrumbProps<T> extends AriaBreadcrumbsProps<T> {
   size?: ComponentSize;

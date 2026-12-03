@@ -6,7 +6,7 @@ import {
   ONE_MONTH_SEC,
   ONE_WEEK_SEC,
   ONE_YEAR_SEC,
-} from "@phoenix/constants/timeConstants";
+} from "@tracer/constants/timeConstants";
 
 /**
  * Given a time range, returns the appropriate time bin scale to use. Used for charting.

@@ -3,7 +3,7 @@ export function getTogetherCodePython({
 }: {
   projectName: string;
 }): string {
-  return `from phoenix.otel import register
+  return `from tracer.otel import register
 import os
 
 tracer_provider = register(
@@ -29,7 +29,7 @@ export function getTogetherCodeTypescript({
 }: {
   projectName: string;
 }): string {
-  return `import { register } from "@arizeai/phoenix-otel";
+  return `import { register } from "tracer-otel";
 import { OpenAIInstrumentation } from "@arizeai/openinference-instrumentation-openai";
 import OpenAI from "openai";
 

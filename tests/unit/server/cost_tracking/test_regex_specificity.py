@@ -1,6 +1,6 @@
 import pytest
 
-from phoenix.server.cost_tracking.regex_specificity import (
+from tracer.server.cost_tracking.regex_specificity import (
     _find_bracket_end,
     _has_end_anchor,
     _has_start_anchor,

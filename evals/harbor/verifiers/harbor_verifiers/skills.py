@@ -4,10 +4,10 @@ Agents load a skill in one of three ways:
 
 - Claude Code calls its ``Skill`` tool with a ``skill`` argument.
 - PXI and the MCP clients call ``load_skill`` with a ``skill_name`` argument. MCP clients
-  can prefix the tool name, for example ``mcp__phoenix__load_skill``.
+  can prefix the tool name, for example ``mcp__tracer__load_skill``.
 - Codex has no skill tool for installed skills. It reads ``<skill>/SKILL.md`` with a shell
   command, sometimes several at once with brace expansion, as in
-  ``skills/{phoenix-cli,phoenix-evals}/SKILL.md``.
+  ``skills/{tracer-cli,tracer-evals}/SKILL.md``.
 """
 
 from __future__ import annotations
@@ -21,10 +21,10 @@ from harbor_verifiers.verify import agent_steps
 _SKILL_FILE = re.compile(r"((?:[\w.-]|\{[\w.,-]*\})+)/SKILL\.md\b")
 _BRACES = re.compile(r"\{([^{}]*)\}")
 
-# Skills that describe how to read and write Phoenix data. Whether an agent loads one
+# Skills that describe how to read and write Tracer data. Whether an agent loads one
 # depends on the agent's tools, not on the task, so ``"skills_unexpected": "any_other"``
 # allows them.
-INTERFACE_SKILLS = frozenset({"phoenix-cli", "phoenix-graphql"})
+INTERFACE_SKILLS = frozenset({"tracer-cli", "tracer-graphql"})
 
 
 def _strings(value: Any) -> Iterator[str]:

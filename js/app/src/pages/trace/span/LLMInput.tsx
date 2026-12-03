@@ -5,19 +5,19 @@ import {
   CardCollapsedPreview,
   CopyToClipboardButton,
   Flex,
-} from "@phoenix/components";
-import { inlineDividerCSS } from "@phoenix/components/core/styles";
-import { GenerativeProviderIcon } from "@phoenix/components/generative";
+} from "@tracer/components";
+import { inlineDividerCSS } from "@tracer/components/core/styles";
+import { GenerativeProviderIcon } from "@tracer/components/generative";
 import {
   ConnectedMarkdownModeSelect,
   MarkdownDisplayProvider,
-} from "@phoenix/components/markdown";
+} from "@tracer/components/markdown";
 import type {
   AttributeMessage,
   AttributePromptTemplate,
-} from "@phoenix/openInference/tracing/types";
-import { isModelProvider } from "@phoenix/utils/generativeUtils";
-import { safelyParseJSON } from "@phoenix/utils/jsonUtils";
+} from "@tracer/openInference/tracing/types";
+import { isModelProvider } from "@tracer/utils/generativeUtils";
+import { safelyParseJSON } from "@tracer/utils/jsonUtils";
 
 import { useSpanInfoCardProps } from "../SpanInfoCardsContext";
 import { defaultCardProps } from "./constants";

@@ -7,7 +7,7 @@ import { createMockEnvironment } from "relay-test-utils";
 import { userEvent } from "storybook/test";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ThemeProvider } from "@phoenix/contexts/ThemeContext";
+import { ThemeProvider } from "@tracer/contexts/ThemeContext";
 
 import type { ModelFormParams } from "../ModelForm";
 import { ModelForm } from "../ModelForm";

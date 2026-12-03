@@ -29,10 +29,10 @@ jobs:
       ipynb_files: ${{ steps.filter.outputs.ipynb_files }}
       proto: ${{ steps.filter.outputs.proto }}
       prompts: ${{ steps.filter.outputs.prompts }}
-      phoenix: ${{ steps.filter.outputs.phoenix == 'true' && steps.bookkeeping.outputs.only != 'true' }}
-      phoenix_client: ${{ steps.filter.outputs.phoenix_client == 'true' && steps.bookkeeping.outputs.only != 'true' }}
-      phoenix_evals: ${{ steps.filter.outputs.phoenix_evals == 'true' && steps.bookkeeping.outputs.only != 'true' }}
-      phoenix_otel: ${{ steps.filter.outputs.phoenix_otel == 'true' && steps.bookkeeping.outputs.only != 'true' }}
+      tracer: ${{ steps.filter.outputs.tracer == 'true' && steps.bookkeeping.outputs.only != 'true' }}
+      tracer_client: ${{ steps.filter.outputs.tracer_client == 'true' && steps.bookkeeping.outputs.only != 'true' }}
+      tracer_evals: ${{ steps.filter.outputs.tracer_evals == 'true' && steps.bookkeeping.outputs.only != 'true' }}
+      tracer_otel: ${{ steps.filter.outputs.tracer_otel == 'true' && steps.bookkeeping.outputs.only != 'true' }}
       migrations: ${{ steps.filter.outputs.migrations }}
       ddl: ${{ steps.filter.outputs.ddl }}
       uv_lock: ${{ steps.filter.outputs.uv_lock }}
@@ -59,29 +59,29 @@ jobs:
             prompts:
               - "prompts/**"
               - "scripts/prompts/compile_python_prompts.py"
-            phoenix:
+            tracer:
               - "evals/**"
               - "src/**"
               - "tests/**"
               - "tutorials/**"
               - "pyproject.toml"
-            phoenix_client:
-              - "packages/phoenix-client/**"
+            tracer_client:
+              - "packages/tracer-client/**"
               - "uv.lock"
-            phoenix_evals:
-              - "packages/phoenix-evals/**"
+            tracer_evals:
+              - "packages/tracer-evals/**"
               - "uv.lock"
-            phoenix_otel:
-              - "packages/phoenix-otel/**"
+            tracer_otel:
+              - "packages/tracer-otel/**"
               - "uv.lock"
             migrations:
-              - "src/phoenix/db/migrations/versions/**"
+              - "src/tracer/db/migrations/versions/**"
             ddl:
-              - "src/phoenix/db/migrations/**"
-              - "src/phoenix/db/ddl/*.sql"
+              - "src/tracer/db/migrations/**"
+              - "src/tracer/db/ddl/*.sql"
               - "scripts/ddl/**"
             json_canonicalization_schema:
-              - "src/phoenix/vendor/json_canonicalization_scheme/**/*.py"
+              - "src/tracer/vendor/json_canonicalization_scheme/**/*.py"
             uv_lock:
               - "**/pyproject.toml"
               - "uv.lock"
@@ -92,15 +92,15 @@ jobs:
             filter_dsl:
               - "js/app/src/pages/project/traceFilterDSL.ts"
               - "js/app/src/pages/project/sessionFilterDSL.ts"
-              - "src/phoenix/trace/dsl/**"
+              - "src/tracer/trace/dsl/**"
               - "scripts/ci/check_filter_dsl_snippets.py"
             skills:
               - "skills/**"
               - ".agents/skills/**"
               - "skills-lock.json"
-              - "src/phoenix/server/mcp/skills/**"
-              - "src/phoenix/server/agents/prompts/public_skills/**"
-              - "src/phoenix/server/agents/prompts/skills/**"
+              - "src/tracer/server/mcp/skills/**"
+              - "src/tracer/server/agents/prompts/public_skills/**"
+              - "src/tracer/server/agents/prompts/skills/**"
               - "plugins/**"
               - ".cursor-plugin/**"
               - "scripts/sync_skills.py"
@@ -108,10 +108,10 @@ jobs:
             skill_graphql_examples:
               - "skills/**"
               - "skills-lock.json"
-              - "src/phoenix/server/mcp/skills/**"
-              - "src/phoenix/server/agents/prompts/skills/**"
+              - "src/tracer/server/mcp/skills/**"
+              - "src/tracer/server/agents/prompts/skills/**"
               - "js/app/schema.graphql"
-              - "src/phoenix/trace/dsl/**"
+              - "src/tracer/trace/dsl/**"
               - "scripts/ci/skill_examples.py"
               - "scripts/ci/test_skill_graphql_examples.py"
               - "scripts/ci/test_skill_filter_dsl_examples.py"
@@ -119,14 +119,14 @@ jobs:
             # CLI, or the APIs they call change, so a change to any of them runs the checks.
             skill_code_examples:
               - "skills/**"
-              - "packages/phoenix-client/src/**"
-              - "packages/phoenix-evals/src/**"
-              - "packages/phoenix-otel/src/**"
-              - "js/packages/phoenix-cli/src/**"
-              - "js/packages/phoenix-cli/package.json"
-              - "js/packages/phoenix-client/**"
-              - "js/packages/phoenix-evals/**"
-              - "js/packages/phoenix-otel/**"
+              - "packages/tracer-client/src/**"
+              - "packages/tracer-evals/src/**"
+              - "packages/tracer-otel/src/**"
+              - "js/packages/tracer-cli/src/**"
+              - "js/packages/tracer-cli/package.json"
+              - "js/packages/tracer-client/**"
+              - "js/packages/tracer-evals/**"
+              - "js/packages/tracer-otel/**"
               - "js/pnpm-lock.yaml"
               - "schemas/openapi.json"
               - "js/app/schema.graphql"
@@ -143,7 +143,7 @@ jobs:
               - "pyproject.toml"
             sync_models:
               - "scripts/cost_tracking/**"
-              - "src/phoenix/server/cost_tracking/**"
+              - "src/tracer/server/cost_tracking/**"
       # Skip suites only when every changed path is a changelog or release
       # manifest.
       - name: Detect a bookkeeping-only change
@@ -168,10 +168,10 @@ jobs:
           IPYNB: ${{ steps.filter.outputs.ipynb }}
           IPYNB_FILES: ${{ steps.filter.outputs.ipynb_files }}
           PROMPTS: ${{ steps.filter.outputs.prompts }}
-          PHOENIX: ${{ steps.filter.outputs.phoenix }}
-          PHOENIX_CLIENT: ${{ steps.filter.outputs.phoenix_client }}
-          PHOENIX_EVALS: ${{ steps.filter.outputs.phoenix_evals }}
-          PHOENIX_OTEL: ${{ steps.filter.outputs.phoenix_otel }}
+          TRACER: ${{ steps.filter.outputs.tracer }}
+          TRACER_CLIENT: ${{ steps.filter.outputs.tracer_client }}
+          TRACER_EVALS: ${{ steps.filter.outputs.tracer_evals }}
+          TRACER_OTEL: ${{ steps.filter.outputs.tracer_otel }}
           MIGRATIONS: ${{ steps.filter.outputs.migrations }}
           DDL: ${{ steps.filter.outputs.ddl }}
           UV_LOCK: ${{ steps.filter.outputs.uv_lock }}
@@ -186,10 +186,10 @@ jobs:
           echo "ipynb: $IPYNB"
           echo "ipynb_files: $IPYNB_FILES"
           echo "prompts: $PROMPTS"
-          echo "phoenix: $PHOENIX"
-          echo "phoenix_client: $PHOENIX_CLIENT"
-          echo "phoenix_evals: $PHOENIX_EVALS"
-          echo "phoenix_otel: $PHOENIX_OTEL"
+          echo "tracer: $TRACER"
+          echo "tracer_client: $TRACER_CLIENT"
+          echo "tracer_evals: $TRACER_EVALS"
+          echo "tracer_otel: $TRACER_OTEL"
           echo "migrations: $MIGRATIONS"
           echo "ddl: $DDL"
           echo "uv_lock: $UV_LOCK"
@@ -201,11 +201,11 @@ jobs:
           echo "harbor_graphql: $HARBOR_GRAPHQL"
           echo "sync_models: $SYNC_MODELS"
 
-  phoenix-client:
-    name: Phoenix Client
+  tracer-client:
+    name: Tracer Client
     runs-on: ubuntu-latest
     needs: changes
-    if: ${{ needs.changes.outputs.phoenix_client == 'true' }}
+    if: ${{ needs.changes.outputs.tracer_client == 'true' }}
     strategy:
       matrix:
         py: ["3.11", "3.14", "3.15"]
@@ -221,19 +221,19 @@ jobs:
           version-file: "pyproject.toml"
           resolution-strategy: "lowest"
           python-version: ${{ matrix.py }}
-      - run: uv sync --frozen --no-editable --package arize-phoenix-client --all-extras
+      - run: uv sync --frozen --no-editable --package tracer-client --all-extras
       - run: uv run --no-sync pyright .
-        working-directory: packages/phoenix-client
+        working-directory: packages/tracer-client
       - run: uv run --no-sync mypy --strict .
-        working-directory: packages/phoenix-client
+        working-directory: packages/tracer-client
       - run: uv run --no-sync pytest -ra -x tests/client
-        working-directory: packages/phoenix-client
+        working-directory: packages/tracer-client
 
-  phoenix-evals:
-    name: Phoenix Evals
+  tracer-evals:
+    name: Tracer Evals
     runs-on: ubuntu-latest
     needs: changes
-    if: ${{ needs.changes.outputs.phoenix_evals == 'true' }}
+    if: ${{ needs.changes.outputs.tracer_evals == 'true' }}
     strategy:
       fail-fast: false
       matrix:
@@ -250,17 +250,17 @@ jobs:
           version-file: "pyproject.toml"
           resolution-strategy: "lowest"
           python-version: ${{ matrix.py }}
-      - run: uv sync --frozen --no-editable --package arize-phoenix-evals --all-extras
+      - run: uv sync --frozen --no-editable --package tracer-evals --all-extras
       - run: uv run --no-sync mypy .
-        working-directory: packages/phoenix-evals
+        working-directory: packages/tracer-evals
       - run: uv run --no-sync pytest -ra -x .
-        working-directory: packages/phoenix-evals
+        working-directory: packages/tracer-evals
 
-  phoenix-otel:
-    name: Phoenix OTel
+  tracer-otel:
+    name: Tracer OTel
     runs-on: ubuntu-latest
     needs: changes
-    if: ${{ needs.changes.outputs.phoenix_otel == 'true' }}
+    if: ${{ needs.changes.outputs.tracer_otel == 'true' }}
     strategy:
       matrix:
         py: ["3.11", "3.15"]
@@ -276,11 +276,11 @@ jobs:
           version-file: "pyproject.toml"
           resolution-strategy: "lowest"
           python-version: ${{ matrix.py }}
-      - run: uv sync --frozen --no-editable --package arize-phoenix-otel --all-extras
+      - run: uv sync --frozen --no-editable --package tracer-otel --all-extras
       - run: uv run --no-sync mypy .
-        working-directory: packages/phoenix-otel
+        working-directory: packages/tracer-otel
       - run: uv run --no-sync pytest -ra -x .
-        working-directory: packages/phoenix-otel
+        working-directory: packages/tracer-otel
 
   test-json-canonicalization-schema:
     name: JSON Canonicalization Schema (${{ matrix.py }}, ${{ matrix.os }})
@@ -307,7 +307,7 @@ jobs:
           sparse-checkout: |
             Makefile
             scripts/ci/json-canonicalization-schema/
-            src/phoenix/
+            src/tracer/
             packages/
             evals/harbor/verifiers/
             .jcs-test-data/
@@ -356,7 +356,7 @@ jobs:
   build-graphql-schema:
     name: Build GraphQL Schema
     needs: changes
-    if: ${{ needs.changes.outputs.phoenix == 'true' }}
+    if: ${{ needs.changes.outputs.tracer == 'true' }}
     strategy:
       matrix:
         py: ["3.15"]
@@ -404,7 +404,7 @@ jobs:
   check-filter-dsl-snippets:
     name: Check Filter DSL Snippets
     needs: changes
-    if: ${{ needs.changes.outputs.phoenix == 'true' || needs.changes.outputs.filter_dsl == 'true' }}
+    if: ${{ needs.changes.outputs.tracer == 'true' || needs.changes.outputs.filter_dsl == 'true' }}
     strategy:
       matrix:
         py: ["3.15"]
@@ -418,7 +418,7 @@ jobs:
           sparse-checkout: |
             Makefile
             scripts/ci/
-            src/phoenix/
+            src/tracer/
             packages/
             evals/harbor/verifiers/
             js/app/src/pages/project/
@@ -504,10 +504,10 @@ jobs:
         working-directory: js
         run: >-
           pnpm install --frozen-lockfile
-          --filter "@arizeai/phoenix-cli..."
-          --filter "@arizeai/phoenix-client..."
-          --filter "@arizeai/phoenix-evals..."
-          --filter "@arizeai/phoenix-otel..."
+          --filter "tracer-cli..."
+          --filter "tracer-client..."
+          --filter "tracer-evals..."
+          --filter "tracer-otel..."
       - name: Type-check skill Python examples against the client packages
         run: make check-skill-python-examples
       - name: Type-check skill TypeScript examples against the client packages
@@ -533,7 +533,7 @@ jobs:
             Makefile
             scripts/cost_tracking/
             requirements/
-            src/phoenix/
+            src/tracer/
             packages/
             evals/harbor/verifiers/
       - name: Set up `uv`
@@ -548,7 +548,7 @@ jobs:
   doctests:
     name: Doctests
     needs: changes
-    if: ${{ needs.changes.outputs.phoenix == 'true' }}
+    if: ${{ needs.changes.outputs.tracer == 'true' }}
     strategy:
       matrix:
         py: ["3.15"]
@@ -571,7 +571,7 @@ jobs:
   build-openapi-schema:
     name: Build OpenAPI Schema
     needs: changes
-    if: ${{ needs.changes.outputs.phoenix == 'true' }}
+    if: ${{ needs.changes.outputs.tracer == 'true' }}
     strategy:
       matrix:
         py: ["3.11"]
@@ -715,7 +715,7 @@ jobs:
     name: Type Check Python
     runs-on: ${{ matrix.os }}
     needs: changes
-    if: ${{ needs.changes.outputs.phoenix == 'true' || needs.changes.outputs.uv_lock == 'true' }}
+    if: ${{ needs.changes.outputs.tracer == 'true' || needs.changes.outputs.uv_lock == 'true' }}
     strategy:
       fail-fast: false
       matrix:
@@ -750,14 +750,14 @@ jobs:
     name: Unit Tests (${{ matrix.db }}, ${{ matrix.py }})
     runs-on: oss-4-core-runner
     needs: changes
-    if: ${{ (needs.changes.outputs.phoenix == 'true' || needs.changes.outputs.uv_lock == 'true') && github.event_name == 'pull_request' }}
+    if: ${{ (needs.changes.outputs.tracer == 'true' || needs.changes.outputs.uv_lock == 'true') && github.event_name == 'pull_request' }}
     strategy:
       fail-fast: false
       matrix:
         py: ["3.11"]
         db: [sqlite, postgresql]
     env:
-      PHOENIX_MASK_INTERNAL_SERVER_ERRORS: "false"
+      TRACER_MASK_INTERNAL_SERVER_ERRORS: "false"
       # uv installs without bytecode by default, which leaves every xdist worker to
       # compile each module it imports on first use.
       UV_COMPILE_BYTECODE: "1"
@@ -770,7 +770,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            src/phoenix/
+            src/tracer/
             evals/
             packages/
             tests/unit/
@@ -789,7 +789,7 @@ jobs:
         # runner's Ubuntu ships: the DSL suites assert cross-dialect
         # guarantees that must hold on the oldest supported PostgreSQL, so
         # they run against it. Keep in sync with the documented floor in
-        # docs/phoenix/self-hosting/architecture.mdx.
+        # docs/tracer/self-hosting/architecture.mdx.
         run: |
           sudo apt-get -yqq install postgresql-common
           sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
@@ -815,7 +815,7 @@ jobs:
     name: Integration Tests
     runs-on: ${{ matrix.os }}
     needs: changes
-    if: ${{ needs.changes.outputs.phoenix == 'true' || needs.changes.outputs.phoenix_client == 'true' || needs.changes.outputs.uv_lock == 'true' }}
+    if: ${{ needs.changes.outputs.tracer == 'true' || needs.changes.outputs.tracer_client == 'true' || needs.changes.outputs.uv_lock == 'true' }}
     strategy:
       fail-fast: false
       matrix:
@@ -824,13 +824,13 @@ jobs:
         os: [oss-4-core-runner]
     env:
       CI_TEST_DB_BACKEND: ${{ matrix.db }}
-      PHOENIX_MASK_INTERNAL_SERVER_ERRORS: "false"
+      TRACER_MASK_INTERNAL_SERVER_ERRORS: "false"
     services:
       postgres:
         # Applying this workaround: https://github.com/actions/runner/issues/822
         image: ${{ (matrix.db == 'postgresql') && 'postgres:14' || '' }}
         env:
-          POSTGRES_PASSWORD: phoenix
+          POSTGRES_PASSWORD: tracer
         options: >-
           --name postgres
           --health-cmd pg_isready
@@ -845,7 +845,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            src/phoenix/
+            src/tracer/
             packages/
             evals/harbor/verifiers/
             tests/integration/
@@ -866,14 +866,14 @@ jobs:
       - name: Sync dependencies
         run: uv sync --frozen
       # Return the next major version in response headers so all client methods
-      # work; otherwise, some may be version-gated. Avoids importing phoenix
+      # work; otherwise, some may be version-gated. Avoids importing tracer
       # (which triggers heavy deps like pandas/numpy).
       - name: Report the next major server version
         shell: bash
         run: |
           uv run --no-sync python - <<'PY'
           import re, pathlib
-          vf = pathlib.Path("src/phoenix/version.py")
+          vf = pathlib.Path("src/tracer/version.py")
           major = int(re.search(r'"(\d+)\.', vf.read_text()).group(1))
           vf.write_text(f'__version__ = "{major + 1}.0.0"\n')
           PY
@@ -900,7 +900,7 @@ jobs:
         # Applying this workaround: https://github.com/actions/runner/issues/822
         image: ${{ (matrix.db == 'postgresql') && 'postgres:14' || '' }}
         env:
-          POSTGRES_PASSWORD: phoenix
+          POSTGRES_PASSWORD: tracer
         options: >-
           --health-cmd pg_isready
           --health-interval 10s
@@ -916,29 +916,29 @@ jobs:
       - name: Set up `uv`
         uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
-          # Literal pin: this job installs Phoenix from PyPI and only checks out
+          # Literal pin: this job installs Tracer from PyPI and only checks out
           # the repository afterwards, so there is no pyproject.toml for setup-uv
           # to read. Keep equal to the lower bound of [tool.uv] required-version in
           # pyproject.toml.
           version: "0.13.7"
           python-version: "3.11"
-      - name: Install arize-phoenix and database dependencies
+      - name: Install tracer and database dependencies
         run: |
-          uv pip install --system -qU 'arize-phoenix[pg]'
-          PHOENIX_PATH=$(python -c "import phoenix.db; print(phoenix.db.__path__[0])")
-          echo "PHOENIX_PATH=$PHOENIX_PATH" >> $GITHUB_ENV
+          uv pip install --system -qU 'tracer[pg]'
+          TRACER_PATH=$(python -c "import tracer.db; print(tracer.db.__path__[0])")
+          echo "TRACER_PATH=$TRACER_PATH" >> $GITHUB_ENV
       - name: Set database environment variable
         run: |
           if [ "${{ matrix.db }}" = "postgresql" ]; then
-            echo "PHOENIX_SQL_DATABASE_URL=postgresql://postgres:phoenix@localhost:5432/postgres" >> $GITHUB_ENV
+            echo "TRACER_SQL_DATABASE_URL=postgresql://postgres:tracer@localhost:5432/postgres" >> $GITHUB_ENV
           else
-            echo "PHOENIX_SQL_DATABASE_URL=sqlite:///phoenix_test.db" >> $GITHUB_ENV
+            echo "TRACER_SQL_DATABASE_URL=sqlite:///tracer_test.db" >> $GITHUB_ENV
           fi
           if [ "${{ matrix.concurrently }}" = "true" ]; then
-            echo "PHOENIX_MIGRATE_INDEX_CONCURRENTLY=true" >> $GITHUB_ENV
+            echo "TRACER_MIGRATE_INDEX_CONCURRENTLY=true" >> $GITHUB_ENV
           fi
-      - name: Run migrations on installed Phoenix
-        working-directory: ${{ env.PHOENIX_PATH }}
+      - name: Run migrations on installed Tracer
+        working-directory: ${{ env.TRACER_PATH }}
         run: |
           alembic history
           alembic upgrade head
@@ -947,23 +947,23 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
-          sparse-checkout: src/phoenix/
-      - name: Install Phoenix from current branch
+          sparse-checkout: src/tracer/
+      - name: Install Tracer from current branch
         run: |
-          uv pip install --system --reinstall-package arize-phoenix --no-sources .
+          uv pip install --system --reinstall-package tracer --no-sources .
       - name: Test new migrations
-        working-directory: ${{ env.PHOENIX_PATH }}
+        working-directory: ${{ env.TRACER_PATH }}
         run: |
           alembic history
           alembic upgrade head
           alembic current
       - name: Test down migrations
-        working-directory: ${{ env.PHOENIX_PATH }}
+        working-directory: ${{ env.TRACER_PATH }}
         run: |
           alembic downgrade base
           alembic current
       - name: Test up migrations
-        working-directory: ${{ env.PHOENIX_PATH }}
+        working-directory: ${{ env.TRACER_PATH }}
         run: |
           alembic upgrade head
           alembic current
@@ -973,9 +973,9 @@ jobs:
     needs:
       - format-and-lint
       - changes
-      - phoenix-client
-      - phoenix-evals
-      - phoenix-otel
+      - tracer-client
+      - tracer-evals
+      - tracer-otel
       - clean-jupyter-notebooks
       - build-graphql-schema
       - codegen-harbor-graphql

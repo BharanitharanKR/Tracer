@@ -1,5 +1,5 @@
-import type { components, paths } from "@phoenix/api/__generated__/v1";
-import { prependBasename } from "@phoenix/utils/routingUtils";
+import type { components, paths } from "@tracer/api/__generated__/v1";
+import { prependBasename } from "@tracer/utils/routingUtils";
 
 const CHAT_PATH_TEMPLATE =
   "/v1/agent_sessions/{session_id}/chat" satisfies keyof paths;

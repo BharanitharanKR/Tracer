@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 
-import { useTheme } from "@phoenix/contexts/ThemeContext";
-import { classNames } from "@phoenix/utils/classNames";
+import { useTheme } from "@tracer/contexts/ThemeContext";
+import { classNames } from "@tracer/utils/classNames";
 
 import { derivedColorCSS, inheritedStateCSS } from "../styles";
 import type { BadgeProps } from "./types";

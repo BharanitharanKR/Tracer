@@ -2,7 +2,7 @@ import { css } from "@emotion/react";
 import { graphql, usePaginationFragment } from "react-relay";
 import { useResolvedPath } from "react-router";
 
-import { Timeline, View } from "@phoenix/components";
+import { Timeline, View } from "@tracer/components";
 
 import type {
   PromptVersionsList__main$data,

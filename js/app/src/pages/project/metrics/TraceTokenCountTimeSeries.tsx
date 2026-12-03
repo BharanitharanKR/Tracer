@@ -2,7 +2,7 @@ import { graphql, useLazyLoadQuery } from "react-relay";
 import type { TooltipContentProps } from "recharts";
 import { Bar, BarChart, CartesianGrid, Tooltip, XAxis, YAxis } from "recharts";
 
-import { Text } from "@phoenix/components";
+import { Text } from "@tracer/components";
 import {
   ChartEmptyStateOverlay,
   ChartResponsiveContainer,
@@ -19,26 +19,26 @@ import {
   useBinTimeTickFormatter,
   useCategoryChartColors,
   useInteractiveLegend,
-} from "@phoenix/components/chart";
-import { useTimeBinScale } from "@phoenix/hooks/useTimeBin";
-import { useTimeFormatters } from "@phoenix/hooks/useTimeFormatters";
-import { useUTCOffsetMinutes } from "@phoenix/hooks/useUTCOffsetMinutes";
-import type { ProjectMetricViewProps } from "@phoenix/pages/project/metrics/types";
+} from "@tracer/components/chart";
+import { useTimeBinScale } from "@tracer/hooks/useTimeBin";
+import { useTimeFormatters } from "@tracer/hooks/useTimeFormatters";
+import { useUTCOffsetMinutes } from "@tracer/hooks/useUTCOffsetMinutes";
+import type { ProjectMetricViewProps } from "@tracer/pages/project/metrics/types";
 import {
   PROJECT_METRICS_CHART_SYNC_ID,
   useMetricQueryFetchOptions,
-} from "@phoenix/pages/project/metrics/types";
+} from "@tracer/pages/project/metrics/types";
 import {
   intFormatter,
   intShortFormatter,
   percentFormatter,
-} from "@phoenix/utils/numberFormatUtils";
-import type { TokenKind } from "@phoenix/utils/tokenDetailUtils";
+} from "@tracer/utils/numberFormatUtils";
+import type { TokenKind } from "@tracer/utils/tokenDetailUtils";
 import {
   compareTokenTypes,
   getTokenDetailColor,
   getTokenDetailLabel,
-} from "@phoenix/utils/tokenDetailUtils";
+} from "@tracer/utils/tokenDetailUtils";
 
 import type { TraceTokenCountTimeSeriesQuery } from "./__generated__/TraceTokenCountTimeSeriesQuery.graphql";
 import { getTokenDetailDataKey } from "./tokenDetails";

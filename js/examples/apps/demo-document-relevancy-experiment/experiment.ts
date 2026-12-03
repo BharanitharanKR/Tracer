@@ -1,11 +1,11 @@
 import { openai } from "@ai-sdk/openai";
-import { createDataset } from "@arizeai/phoenix-client/datasets";
+import { createDataset } from "tracer-client/datasets";
 import {
   asExperimentEvaluator,
   runExperiment,
-} from "@arizeai/phoenix-client/experiments";
-import type { ExperimentTask } from "@arizeai/phoenix-client/types/experiments";
-import { createRetrievalRelevanceEvaluator } from "@arizeai/phoenix-evals";
+} from "tracer-client/experiments";
+import type { ExperimentTask } from "tracer-client/types/experiments";
+import { createRetrievalRelevanceEvaluator } from "tracer-evals";
 
 import { spaceKnowledgeApplication } from "./app";
 

@@ -1,6 +1,6 @@
-arize-phoenix==12.20.0
-arize-phoenix-evals==2.7.0
-arize-phoenix-otel==0.14.0
+tracer==12.20.0
+tracer-evals==2.7.0
+tracer-otel==0.14.0
 beautifulsoup4==4.12.3
 langchain>=1.0.0
 langchain-community>=0.4.0

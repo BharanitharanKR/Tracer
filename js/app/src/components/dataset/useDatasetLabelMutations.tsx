@@ -1,9 +1,9 @@
 import { useCallback, useState } from "react";
 import { graphql, useMutation } from "react-relay";
 
-import type { useDatasetLabelMutationsAddLabelMutation } from "@phoenix/components/dataset/__generated__/useDatasetLabelMutationsAddLabelMutation.graphql";
-import type { LabelParams } from "@phoenix/components/label";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+import type { useDatasetLabelMutationsAddLabelMutation } from "@tracer/components/dataset/__generated__/useDatasetLabelMutationsAddLabelMutation.graphql";
+import type { LabelParams } from "@tracer/components/label";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 export type UseDatasetLabelMutationsParams = {
   /**

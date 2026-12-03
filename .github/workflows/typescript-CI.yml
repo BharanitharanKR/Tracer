@@ -33,7 +33,7 @@ jobs:
             ts:
               - "js/**"
               - "schemas/**"
-              - "src/phoenix/server/generative_ui/**"
+              - "src/tracer/server/generative_ui/**"
               - "tests/unit/server/agents/fixtures/ui_message_stream/**"
               - ".oxlintrc.json"
               - ".oxfmtrc.jsonc"

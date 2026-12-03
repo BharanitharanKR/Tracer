@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 import { Focusable } from "react-aria";
 
-import { TooltipTrigger } from "@phoenix/components";
+import { TooltipTrigger } from "@tracer/components";
 
 /** The tooltip's offset from its anchor, plus room for its arrow. */
 const TOOLTIP_OFFSET = 48;

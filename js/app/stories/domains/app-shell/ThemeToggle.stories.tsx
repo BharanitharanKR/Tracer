@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { View } from "@phoenix/components";
-import { ThemeToggle } from "@phoenix/components/nav";
+import { View } from "@tracer/components";
+import { ThemeToggle } from "@tracer/components/nav";
 
 /**
  * A compact segmented control for switching between light, dark, and system

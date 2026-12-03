@@ -1,7 +1,7 @@
 import { openai } from "@ai-sdk/openai";
-import { createOrGetDataset } from "@arizeai/phoenix-client/datasets";
-import type { Example } from "@arizeai/phoenix-client/types/datasets";
-import { createClassificationEvaluator } from "@arizeai/phoenix-evals";
+import { createOrGetDataset } from "tracer-client/datasets";
+import type { Example } from "tracer-client/types/datasets";
+import { createClassificationEvaluator } from "tracer-evals";
 
 import { movieAgent } from "../mastra/agents/movie-agent";
 

@@ -18,19 +18,19 @@ import type {
   AttributeMessageContent,
   AttributePromptTemplate,
   AttributeToolCall,
-} from "@phoenix/openInference/tracing/types";
-import { isAttributeMessages } from "@phoenix/openInference/tracing/types";
+} from "@tracer/openInference/tracing/types";
+import { isAttributeMessages } from "@tracer/openInference/tracing/types";
 import {
   isObject,
   isStringArray,
   isStringKeyedObject,
-} from "@phoenix/typeUtils";
+} from "@tracer/typeUtils";
 import {
   toContentPreview,
   toRecordPreview,
   toToolCallsPreview,
-} from "@phoenix/utils/contentPreviewUtils";
-import { safelyParseJSON } from "@phoenix/utils/jsonUtils";
+} from "@tracer/utils/contentPreviewUtils";
+import { safelyParseJSON } from "@tracer/utils/jsonUtils";
 
 import type {
   AttributeObject,
@@ -376,7 +376,7 @@ export type ToolSpanAttributes = {
 /**
  * Tool attributes are conventionally single string values, but an
  * instrumentation that flattens e.g. `tool.parameters.*` into dotted keys makes
- * Phoenix ingestion rebuild them as a nested object. The span view assumes a
+ * Tracer ingestion rebuild them as a nested object. The span view assumes a
  * string (it re-parses `parameters` and renders the others as text), so coerce
  * any non-string value back to its JSON text here rather than letting an object
  * reach the renderer — where it throws `Objects are not valid as a React child`.

@@ -11,8 +11,8 @@
 
 import { z } from "zod";
 
-import type { CanonicalResponseFormat } from "@phoenix/store/playground/types";
-import { assertUnreachable } from "@phoenix/typeUtils";
+import type { CanonicalResponseFormat } from "@tracer/store/playground/types";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 import type { PromptInvocationParametersReadableFragment$data } from "../__generated__/PromptInvocationParametersReadableFragment.graphql";
 import type {
@@ -335,7 +335,7 @@ function thinkingToInput(
 }
 
 /**
- * Build Phoenix's GraphQL prompt invocation input from canonical config. The
+ * Build Tracer's GraphQL prompt invocation input from canonical config. The
  * serializer normalizes first and refuses to serialize if `validateForSubmit`
  * returns any errors. Undefined keys are omitted entirely so "unset" remains
  * distinguishable from an explicit provider value.
@@ -374,7 +374,7 @@ export function anthropicConfigToPromptInput(
 // ---------- fromPromptInvocationParameters -----------------------------------
 
 /**
- * Read Phoenix's GraphQL prompt invocation union into canonical config. Only
+ * Read Tracer's GraphQL prompt invocation union into canonical config. Only
  * accepts the Anthropic branch; throws for other branches because the caller
  * should be dispatching on `__typename` before reaching this adapter.
  *

@@ -19,14 +19,14 @@ import {
   MenuTrigger,
   SearchField,
   Text,
-} from "@phoenix/components";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
-import { SearchIcon } from "@phoenix/components/core/field";
-import type { ModelMenuValue } from "@phoenix/components/generative/ModelMenu";
-import { applyBedrockModelPrefix } from "@phoenix/components/generative/modelProviderUtils";
-import { useModelMenuData } from "@phoenix/components/generative/useModelMenuData";
-import { usePreferencesContext } from "@phoenix/contexts";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
+} from "@tracer/components";
+import { CompactEmptyState } from "@tracer/components/core/empty";
+import { SearchIcon } from "@tracer/components/core/field";
+import type { ModelMenuValue } from "@tracer/components/generative/ModelMenu";
+import { applyBedrockModelPrefix } from "@tracer/components/generative/modelProviderUtils";
+import { useModelMenuData } from "@tracer/components/generative/useModelMenuData";
+import { usePreferencesContext } from "@tracer/contexts";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
 
 import { getCuratedBuiltInModels } from "./agentCuratedModels";
 import {

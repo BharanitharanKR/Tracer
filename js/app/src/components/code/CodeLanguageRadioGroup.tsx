@@ -1,7 +1,7 @@
-import { SegmentedControl, SegmentedControlItem } from "@phoenix/components";
-import type { SizingProps } from "@phoenix/components/core/types";
-import type { ProgrammingLanguage } from "@phoenix/types/code";
-import { isProgrammingLanguage } from "@phoenix/types/code";
+import { SegmentedControl, SegmentedControlItem } from "@tracer/components";
+import type { SizingProps } from "@tracer/components/core/types";
+import type { ProgrammingLanguage } from "@tracer/types/code";
+import { isProgrammingLanguage } from "@tracer/types/code";
 
 export function CodeLanguageRadioGroup({
   language,

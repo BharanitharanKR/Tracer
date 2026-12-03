@@ -8,8 +8,8 @@ import {
   Icons,
   Text,
   Toolbar,
-} from "@phoenix/components";
-import { Group } from "@phoenix/components/core/layout/Group";
+} from "@tracer/components";
+import { Group } from "@tracer/components/core/layout/Group";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

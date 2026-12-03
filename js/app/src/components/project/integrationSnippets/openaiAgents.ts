@@ -3,7 +3,7 @@ export function getOpenaiAgentsCodePython({
 }: {
   projectName: string;
 }): string {
-  return `from phoenix.otel import register
+  return `from tracer.otel import register
 
 tracer_provider = register(
   project_name="${projectName}",
@@ -22,7 +22,7 @@ export function getOpenaiAgentsCodeTypescript({
 }: {
   projectName: string;
 }): string {
-  return `import { register } from "@arizeai/phoenix-otel";
+  return `import { register } from "tracer-otel";
 import { OpenAIAgentsInstrumentation } from "@arizeai/openinference-instrumentation-openai-agents";
 import * as agents from "@openai/agents";
 

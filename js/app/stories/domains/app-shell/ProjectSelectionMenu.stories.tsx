@@ -6,8 +6,8 @@ import {
   Icon,
   Icons,
   Popover,
-} from "@phoenix/components";
-import { ProjectSelectionMenu } from "@phoenix/components/project";
+} from "@tracer/components";
+import { ProjectSelectionMenu } from "@tracer/components/project";
 
 const PROJECTS = [
   {

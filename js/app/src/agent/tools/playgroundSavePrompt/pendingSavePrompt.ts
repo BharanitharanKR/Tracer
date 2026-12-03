@@ -1,5 +1,5 @@
-import { approvalOutcome } from "@phoenix/agent/shared/pendingApproval";
-import { isPlainObject } from "@phoenix/utils/jsonUtils";
+import { approvalOutcome } from "@tracer/agent/shared/pendingApproval";
+import { isPlainObject } from "@tracer/utils/jsonUtils";
 
 import type { BindPendingSavePromptOptions, PendingSavePrompt } from "./types";
 

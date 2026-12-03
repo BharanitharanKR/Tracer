@@ -1,23 +1,23 @@
 import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 
-import { Divider, Text, TextSkeleton } from "@phoenix/components";
+import { Divider, Text, TextSkeleton } from "@tracer/components";
 import type {
   BreakdownDimension,
   BreakdownSegment,
-} from "@phoenix/components/chart";
+} from "@tracer/components/chart";
 import {
   BreakdownBars,
   BreakdownBarsSkeleton,
   BreakdownTable,
   BreakdownTableSkeleton,
   useCategoryChartColors,
-} from "@phoenix/components/chart";
+} from "@tracer/components/chart";
 import {
   costPreciseFormatter,
   numberFormatter,
-} from "@phoenix/utils/numberFormatUtils";
-import { isPositiveNumber } from "@phoenix/utils/numberUtils";
+} from "@tracer/utils/numberFormatUtils";
+import { isPositiveNumber } from "@tracer/utils/numberUtils";
 import {
   compareTokenTypes,
   getTokenDetailLabelForKind,
@@ -25,7 +25,7 @@ import {
   getTokenDetailValuesWithRemainder,
   getTokenKind,
   getTokenKindLabel,
-} from "@phoenix/utils/tokenDetailUtils";
+} from "@tracer/utils/tokenDetailUtils";
 
 /**
  * Values keyed by token type, e.g. `{ input: 12, cache_read: 4 }`.
@@ -337,7 +337,7 @@ function getHeading(measures: TokenMeasure[], totalLabel?: string) {
 /**
  * The prompt and completion totals of the first measure that has both, as
  * "48,210 prompt → 1,284 completion", so the split the bar marker points at
- * is also given in numbers, in the words the rest of Phoenix uses for it.
+ * is also given in numbers, in the words the rest of Tracer uses for it.
  */
 function getSplitSummary(measures: TokenMeasure[]): string | null {
   for (const { formatter, data } of measures) {

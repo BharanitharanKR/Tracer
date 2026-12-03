@@ -1,8 +1,8 @@
 import type { RowData } from "@tanstack/react-table";
 import { graphql, useFragment } from "react-relay";
 
-import type { Column } from "@phoenix/components/table/tableFeatures";
-import { useTracingContext } from "@phoenix/contexts/TracingContext";
+import type { Column } from "@tracer/components/table/tableFeatures";
+import { useTracingContext } from "@tracer/contexts/TracingContext";
 
 import type { SpanColumnSelector_annotations$key } from "./__generated__/SpanColumnSelector_annotations.graphql";
 import type { SpanColumnSelector_traceAnnotations$key } from "./__generated__/SpanColumnSelector_traceAnnotations.graphql";

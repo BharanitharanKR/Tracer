@@ -9,11 +9,11 @@ import {
   Text,
   TooltipTrigger,
   TriggerWrap,
-} from "@phoenix/components";
-import type { StatusCategory } from "@phoenix/components";
-import { PythonSVG, TypeScriptSVG } from "@phoenix/components/core/icon/Icons";
-import { assertUnreachable } from "@phoenix/typeUtils";
-import { getDependencyPackages } from "@phoenix/utils/packageSpecUtils";
+} from "@tracer/components";
+import type { StatusCategory } from "@tracer/components";
+import { PythonSVG, TypeScriptSVG } from "@tracer/components/core/icon/Icons";
+import { assertUnreachable } from "@tracer/typeUtils";
+import { getDependencyPackages } from "@tracer/utils/packageSpecUtils";
 
 import type { SandboxConfigVariantInput } from "./__generated__/SandboxConfigDialogCreateSandboxConfigMutation.graphql";
 import type {
@@ -98,16 +98,16 @@ export function hostingTypeLabel(hostingType: HostingType) {
 
 const HOSTING_TYPE_TOOLTIP: Record<HostingType, string> = {
   LOCAL:
-    "Runs on the same machine as the Phoenix server. Code is sandboxed, but " +
-    "execution consumes Phoenix's CPU and memory.",
+    "Runs on the same machine as the Tracer server. Code is sandboxed, but " +
+    "execution consumes Tracer's CPU and memory.",
   HOSTED:
     "Code runs on an external provider's infrastructure. Execution happens " +
-    "off-server — Phoenix only orchestrates the run.",
+    "off-server — Tracer only orchestrates the run.",
 };
 
 /**
  * A badge identifying whether a sandbox backend executes locally (on the
- * Phoenix server) or on a hosted provider, with a tooltip explaining the
+ * Tracer server) or on a hosted provider, with a tooltip explaining the
  * resource trade-off.
  */
 export function SandboxHostingTypeBadge({
@@ -200,7 +200,7 @@ export function SandboxLanguageDialectBadge({
  *     resolvable; suppressing the warning when the provider is `UNAVAILABLE`
  *     or `NOT_INSTALLED` avoids alarming users about a provider they cannot
  *     even select.
- *  2. The Phoenix instance is self-hosted — managed deployments inject
+ *  2. The Tracer instance is self-hosted — managed deployments inject
  *     `window.Config.managementUrl`, where the host runtime is operator-owned
  *     and the user cannot install additional binaries.
  *

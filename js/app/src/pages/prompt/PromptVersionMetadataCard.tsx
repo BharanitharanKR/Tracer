@@ -1,7 +1,7 @@
 import { graphql, useFragment } from "react-relay";
 
-import { Card, CopyToClipboardButton } from "@phoenix/components";
-import { JSONBlock } from "@phoenix/components/code";
+import { Card, CopyToClipboardButton } from "@tracer/components";
+import { JSONBlock } from "@tracer/components/code";
 
 import type { PromptVersionMetadataCard__main$key } from "./__generated__/PromptVersionMetadataCard__main.graphql";
 

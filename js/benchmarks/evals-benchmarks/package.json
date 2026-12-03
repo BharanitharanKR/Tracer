@@ -2,18 +2,18 @@
   "name": "evals-benchmarks",
   "version": "1.0.0",
   "private": true,
-  "description": "Benchmark suites for the Phoenix evaluators, run as Phoenix eval tests with vitest.",
+  "description": "Benchmark suites for the Tracer evaluators, run as Tracer eval tests with vitest.",
   "type": "module",
   "scripts": {
     "build": "tsc",
-    "evals": "vitest run --config phoenix.vitest.config.ts",
-    "evals:local": "PHOENIX_TEST_TRACKING=false vitest run --config phoenix.vitest.config.ts",
-    "evals:watch": "vitest watch --config phoenix.vitest.config.ts"
+    "evals": "vitest run --config tracer.vitest.config.ts",
+    "evals:local": "TRACER_TEST_TRACKING=false vitest run --config tracer.vitest.config.ts",
+    "evals:watch": "vitest watch --config tracer.vitest.config.ts"
   },
   "dependencies": {
     "@ai-sdk/openai": "^3.0.141",
-    "@arizeai/phoenix-client": "workspace:*",
-    "@arizeai/phoenix-evals": "workspace:*"
+    "tracer-client": "workspace:*",
+    "tracer-evals": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

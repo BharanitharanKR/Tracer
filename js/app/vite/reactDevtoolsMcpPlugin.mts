@@ -19,7 +19,7 @@ export function reactDevtoolsMcpPlugin({ entry }: { entry: string }): Plugin {
   // Vite module ids use forward slashes on every platform
   const entryId = normalizePath(entry);
   return {
-    name: "phoenix:react-devtools-mcp",
+    name: "tracer:react-devtools-mcp",
     apply: "serve",
     enforce: "pre",
     // The dependency scanner reads the entry before this transform runs, so

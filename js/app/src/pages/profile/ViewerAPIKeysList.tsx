@@ -1,8 +1,8 @@
 import { startTransition } from "react";
 import { graphql, useMutation, useRefetchableFragment } from "react-relay";
 
-import { APIKeysList } from "@phoenix/components/auth";
-import { useNotifySuccess } from "@phoenix/contexts";
+import { APIKeysList } from "@tracer/components/auth";
+import { useNotifySuccess } from "@tracer/contexts";
 
 import type { ViewerAPIKeysListFragment$key } from "./__generated__/ViewerAPIKeysListFragment.graphql";
 import type { ViewerAPIKeysListQuery } from "./__generated__/ViewerAPIKeysListQuery.graphql";

@@ -149,7 +149,7 @@ async function closeGracefully(signal: string): Promise<void> {
 
 async function main(): Promise<void> {
   try {
-    console.log("🚀 Starting Phoenix Development SMTP Server...");
+    console.log("🚀 Starting Tracer Development SMTP Server...");
     console.log("================================================");
     console.log(`📧 SMTP Port: ${config.smtpPort}`);
     console.log(`🌐 Web Port: ${config.webPort}`);

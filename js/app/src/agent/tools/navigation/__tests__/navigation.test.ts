@@ -1,9 +1,9 @@
-import { registerRouteInfoCatalog } from "@phoenix/agent/tools/getRouteInfo/routeCatalogRegistry";
+import { registerRouteInfoCatalog } from "@tracer/agent/tools/getRouteInfo/routeCatalogRegistry";
 import {
   grantScriptApproval,
   revokeScriptApproval,
-} from "@phoenix/agent/uiOperations/scriptApprovalGrant";
-import { createAgentStore } from "@phoenix/store/agentStore";
+} from "@tracer/agent/uiOperations/scriptApprovalGrant";
+import { createAgentStore } from "@tracer/store/agentStore";
 
 import { createNavigationGoToClientAction } from "../clientActions";
 import {
@@ -325,8 +325,8 @@ describe("createDataRouterNavigationStateSource", () => {
 
   it("strips the basename from the router's pathname", () => {
     const source = createDataRouterNavigationStateSource({
-      router: createStubRouter("/phoenix/playground"),
-      basename: "/phoenix",
+      router: createStubRouter("/tracer/playground"),
+      basename: "/tracer",
     });
     expect(source.getPathname()).toBe("/playground");
   });
@@ -341,9 +341,9 @@ describe("createDataRouterNavigationStateSource", () => {
 
   it("does not strip a same-prefix segment that is not a basename boundary", () => {
     const source = createDataRouterNavigationStateSource({
-      router: createStubRouter("/phoenixette/playground"),
-      basename: "/phoenix",
+      router: createStubRouter("/tracerette/playground"),
+      basename: "/tracer",
     });
-    expect(source.getPathname()).toBe("/phoenixette/playground");
+    expect(source.getPathname()).toBe("/tracerette/playground");
   });
 });

@@ -3,12 +3,12 @@
 // docs:start main
 import { openai } from "@ai-sdk/openai";
 import { generateText } from "ai";
-import { createClient } from "@arizeai/phoenix-client";
-import { createDataset } from "@arizeai/phoenix-client/datasets";
-import { asExperimentEvaluator, runExperiment } from "@arizeai/phoenix-client/experiments";
-import { createClassificationEvaluator } from "@arizeai/phoenix-evals/llm/createClassificationEvaluator";
+import { createClient } from "tracer-client";
+import { createDataset } from "tracer-client/datasets";
+import { asExperimentEvaluator, runExperiment } from "tracer-client/experiments";
+import { createClassificationEvaluator } from "tracer-evals/llm/createClassificationEvaluator";
 
-const client = createClient(); // reads PHOENIX_ENDPOINT, default http://localhost:6006
+const client = createClient(); // reads TRACER_ENDPOINT, default http://localhost:6006
 const model = openai("gpt-5-mini");
 
 const dataset = await createDataset({

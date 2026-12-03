@@ -1,6 +1,6 @@
-import { ColorSwatch } from "@phoenix/components/color/ColorSwatch";
-import type { SizingProps } from "@phoenix/components/core/types";
-import { useWordColor } from "@phoenix/hooks/useWordColor";
+import { ColorSwatch } from "@tracer/components/color/ColorSwatch";
+import type { SizingProps } from "@tracer/components/core/types";
+import { useWordColor } from "@tracer/hooks/useWordColor";
 
 export function AnnotationColorSwatch({
   annotationName,

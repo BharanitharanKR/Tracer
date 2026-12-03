@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 
-import { Card, Counter, Flex } from "@phoenix/components";
+import { Card, Counter, Flex } from "@tracer/components";
 import {
   JSONViewBody,
   JSONViewProvider,
   JSONViewToolbar,
   useJSONView,
-} from "@phoenix/components/code";
+} from "@tracer/components/code";
 
 /**
  * A JSON view renders any JSON value two ways behind a segmented control:
@@ -29,7 +29,7 @@ import {
  * toolbar above the content, or — as the span detail "Attributes" card does —
  * the controls in a card header with nothing but the content below.
  *
- * The view is composed from pure functions in `@phoenix/utils/jsonUtils`
+ * The view is composed from pure functions in `@tracer/utils/jsonUtils`
  * (`expandStringifiedJSON`, `toFlatJSONEntries`, `filterFlatJSONEntries`), so
  * the same flattening can be reused anywhere without the components.
  */

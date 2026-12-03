@@ -2,8 +2,8 @@ import {
   buildDatasetSelectionSnapshot,
   buildSelectionRevision,
   parseLoadDatasetInput,
-} from "@phoenix/agent/tools/playgroundLoadDataset";
-import { _resetInstanceId, _resetMessageId } from "@phoenix/store/playground";
+} from "@tracer/agent/tools/playgroundLoadDataset";
+import { _resetInstanceId, _resetMessageId } from "@tracer/store/playground";
 
 describe("playground load dataset agent tool", () => {
   beforeEach(() => {

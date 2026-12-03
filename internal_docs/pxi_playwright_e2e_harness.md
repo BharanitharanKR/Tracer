@@ -1,13 +1,13 @@
 # PXI Playwright E2E Harness Proposal
 
-This proposal describes a Playwright harness for evaluating PXI through the Phoenix frontend, grounded in the current PXI request flow and Phoenix experiment APIs.
+This proposal describes a Playwright harness for evaluating PXI through the Tracer frontend, grounded in the current PXI request flow and Tracer experiment APIs.
 
 ## Goals
 
 - Make PXI E2E tests easy to author for complex, frontend-driven agent scenarios.
-- Run Phoenix in an isolated test environment with deterministic seed data.
+- Run Tracer in an isolated test environment with deterministic seed data.
 - Exercise PXI through the real UI, including route context, model selection, streaming, and browser-executed tools.
-- Persist each test case as a Phoenix experiment run with an LLM-as-judge evaluation.
+- Persist each test case as a Tracer experiment run with an LLM-as-judge evaluation.
 - Capture enough artifacts to debug agent failures without rerunning locally.
 
 ## Current PXI Mechanisms
@@ -17,23 +17,23 @@ PXI chat is owned by the frontend runtime but server-defined at the model bounda
 - `js/app/src/components/agent/useAgentChat.ts` creates an AI SDK `Chat` runtime and binds it to React with `useChat`.
 - `js/app/src/components/agent/useAgentChatPanelState.ts` builds the chat URL as `/chat?provider_type=...&provider=...&model_name=...` or `/chat?provider_type=custom&provider_id=...&model_name=...`.
 - `js/app/src/agent/chat/buildAgentChatRequestBody.ts` adds PXI-specific request fields: `userInstructions`, `traceNameSuffix`, `sessionId`, `ingestTraces`, `exportRemoteTraces`, `contexts`, and `capabilities`.
-- `src/phoenix/server/api/routers/chat.py` handles `POST /chat`, builds the model from query params, injects Phoenix context into the message history, resolves server-owned tools, and streams the response.
-- `src/phoenix/server/agents/tools/registry.py` advertises external tools and context-gated tools. External tools currently include `ask_user` and `bash`; contextual tools currently include `set_spans_filter` when required UI context is present.
+- `src/tracer/server/api/routers/chat.py` handles `POST /chat`, builds the model from query params, injects Tracer context into the message history, resolves server-owned tools, and streams the response.
+- `src/tracer/server/agents/tools/registry.py` advertises external tools and context-gated tools. External tools currently include `ask_user` and `bash`; contextual tools currently include `set_spans_filter` when required UI context is present.
 - `js/app/src/agent/extensions/toolRegistry.ts` dispatches browser-executed tools by name, validates tool inputs, checks capabilities, and returns tool outputs through the AI SDK runtime.
-- `js/app/src/store/agentStore.ts` persists sessions in local storage under `arize-phoenix-agent` and stores ephemeral runtime state for contexts, client actions, pending elicitations, and chat status.
+- `js/app/src/store/agentStore.ts` persists sessions in local storage under `tracer-agent` and stores ephemeral runtime state for contexts, client actions, pending elicitations, and chat status.
 
 The harness should not duplicate tool schemas in tests. It should observe the same user-visible transcript and, where needed, instrument the existing stream/store/request surfaces.
 
 ## Current Experiment APIs
 
-Phoenix already has the REST endpoints needed to persist PXI test results as experiments.
+Tracer already has the REST endpoints needed to persist PXI test results as experiments.
 
-- Create or update a dataset with examples: `POST /v1/datasets/upload?sync=true` from `src/phoenix/server/api/routers/v1/datasets.py`.
-- Create an experiment for a dataset: `POST /v1/datasets/{dataset_id}/experiments` from `src/phoenix/server/api/routers/v1/experiments.py`.
-- Create an experiment run: `POST /v1/experiments/{experiment_id}/runs` from `src/phoenix/server/api/routers/v1/experiment_runs.py`.
-- Upsert an experiment evaluation: `POST /v1/experiment_evaluations` from `src/phoenix/server/api/routers/v1/experiment_evaluations.py`.
+- Create or update a dataset with examples: `POST /v1/datasets/upload?sync=true` from `src/tracer/server/api/routers/v1/datasets.py`.
+- Create an experiment for a dataset: `POST /v1/datasets/{dataset_id}/experiments` from `src/tracer/server/api/routers/v1/experiments.py`.
+- Create an experiment run: `POST /v1/experiments/{experiment_id}/runs` from `src/tracer/server/api/routers/v1/experiment_runs.py`.
+- Upsert an experiment evaluation: `POST /v1/experiment_evaluations` from `src/tracer/server/api/routers/v1/experiment_evaluations.py`.
 
-The TypeScript client already wraps most of this flow for normal task experiments in `js/packages/phoenix-client/src/experiments/runExperiment.ts`, but PXI tests should use direct REST calls or small wrappers because the task is an already-completed browser interaction, not a function that the experiment runner owns.
+The TypeScript client already wraps most of this flow for normal task experiments in `js/packages/tracer-client/src/experiments/runExperiment.ts`, but PXI tests should use direct REST calls or small wrappers because the task is an already-completed browser interaction, not a function that the experiment runner owns.
 
 ## Harness Architecture
 
@@ -43,61 +43,61 @@ Add a PXI-specific Playwright fixture under `js/app/tests/pxi/`.
 import { test as base } from "@playwright/test";
 
 export const test = base.extend<{
-  phoenix: PhoenixE2EApp;
+  tracer: TracerE2EApp;
   pxi: PxiDriver;
 }>({
-  phoenix: async ({}, use, testInfo) => {
-    const app = await startPhoenixForPxiTest(testInfo);
+  tracer: async ({}, use, testInfo) => {
+    const app = await startTracerForPxiTest(testInfo);
     await use(app);
     await app.stop();
   },
-  pxi: async ({ page, phoenix }, use, testInfo) => {
-    const driver = new PxiDriver({ page, phoenix, testInfo });
+  pxi: async ({ page, tracer }, use, testInfo) => {
+    const driver = new PxiDriver({ page, tracer, testInfo });
     await use(driver);
     await driver.attachArtifactsOnFailure();
   },
 });
 ```
 
-`PhoenixE2EApp` should encapsulate server lifecycle and API access.
+`TracerE2EApp` should encapsulate server lifecycle and API access.
 
 ```ts
-type PhoenixE2EApp = {
+type TracerE2EApp = {
   baseURL: string;
   databaseURL: string;
-  api: PhoenixApiClient;
+  api: TracerApiClient;
   seed(seed: PxiSeedSpec): Promise<PxiSeedResult>;
   logs(): Promise<string[]>;
   stop(): Promise<void>;
 };
 ```
 
-The first implementation can reuse the existing Playwright `webServer` path when practical, but the target state should be a per-worker Phoenix server so PXI tests can opt into LLM credentials, isolated DB paths, and seed scripts without affecting the rest of `js/app/tests`.
+The first implementation can reuse the existing Playwright `webServer` path when practical, but the target state should be a per-worker Tracer server so PXI tests can opt into LLM credentials, isolated DB paths, and seed scripts without affecting the rest of `js/app/tests`.
 
 ## Skill Layer
 
 The PXI E2E workflow should also be packaged as an agent skill, but the skill should complement the concrete harness rather than replace it.
 
-The harness is required for deterministic runtime behavior: starting Phoenix, isolating SQLite, seeding data, driving Playwright, observing PXI turns, judging outcomes, persisting experiment records, and collecting artifacts. A skill cannot provide those guarantees by itself because tests still need importable code that runs in CI without an agent interpreting instructions.
+The harness is required for deterministic runtime behavior: starting Tracer, isolating SQLite, seeding data, driving Playwright, observing PXI turns, judging outcomes, persisting experiment records, and collecting artifacts. A skill cannot provide those guarantees by itself because tests still need importable code that runs in CI without an agent interpreting instructions.
 
 The skill should provide the authoring layer: reusable guidance, templates, examples, and scaffolding scripts for humans or coding agents adding new PXI E2E scenarios.
 
 Recommended skill name:
 
 ```txt
-phoenix-pxi-playwright
+tracer-pxi-playwright
 ```
 
 Recommended location:
 
 ```txt
-.agents/skills/phoenix-pxi-playwright/
+.agents/skills/tracer-pxi-playwright/
 ```
 
 Recommended structure:
 
 ```txt
-.agents/skills/phoenix-pxi-playwright/
+.agents/skills/tracer-pxi-playwright/
   SKILL.md
   resources/
     authoring-guide.md
@@ -117,8 +117,8 @@ The skill metadata should trigger when someone asks to add, update, debug, or re
 
 ```yaml
 ---
-name: phoenix-pxi-playwright
-description: Write, extend, and debug PXI Playwright E2E tests for Phoenix. Use when adding PXI agent frontend tests, authoring LLM-as-judge outcomes, creating seed fixtures, persisting PXI test runs as Phoenix experiments, or debugging PXI E2E failures.
+name: tracer-pxi-playwright
+description: Write, extend, and debug PXI Playwright E2E tests for Tracer. Use when adding PXI agent frontend tests, authoring LLM-as-judge outcomes, creating seed fixtures, persisting PXI test runs as Tracer experiments, or debugging PXI E2E failures.
 ---
 ```
 
@@ -130,7 +130,7 @@ The skill should include:
 - How to choose or create a seed fixture.
 - How to write deterministic assertions before judge assertions.
 - How to write a rubric for `assertOutcome()`.
-- How to persist a run as a Phoenix experiment.
+- How to persist a run as a Tracer experiment.
 - How to inspect artifacts and experiment records after failure.
 - What PXI internals matter: `POST /chat`, `buildAgentChatRequestBody`, `agentStore`, `resolve_tools`, and frontend tool dispatch.
 
@@ -147,7 +147,7 @@ The intended split is:
 js/app/tests/pxi/*
   Runtime code used by Playwright, CI, and humans.
 
-.agents/skills/phoenix-pxi-playwright/*
+.agents/skills/tracer-pxi-playwright/*
   Authoring workflow used by coding agents and teammates.
 ```
 
@@ -160,14 +160,14 @@ Example skill-driven workflow:
 5. The test persists its result through `pxi.persistExperiment()`.
 6. The agent runs the relevant Playwright command and reports experiment IDs or artifacts.
 
-## Phoenix Startup
+## Tracer Startup
 
-The harness should start Phoenix with an isolated SQLite database.
+The harness should start Tracer with an isolated SQLite database.
 
-Use a temporary file-backed SQLite database by default rather than literal `sqlite:///:memory:`. A file-backed DB is still isolated and disposable, but it avoids cross-process visibility issues if the test runner, seed script, and Phoenix server do not share a process.
+Use a temporary file-backed SQLite database by default rather than literal `sqlite:///:memory:`. A file-backed DB is still isolated and disposable, but it avoids cross-process visibility issues if the test runner, seed script, and Tracer server do not share a process.
 
 ```ts
-type PhoenixStartupOptions = {
+type TracerStartupOptions = {
   database: "temp-sqlite" | { sqlitePath: string };
   seedScript?: string;
   seedDatabasePath?: string;
@@ -178,9 +178,9 @@ type PhoenixStartupOptions = {
 Set environment variables explicitly.
 
 ```txt
-PHOENIX_SQL_DATABASE_URL=sqlite:////tmp/pxi-e2e/worker-0/phoenix.db
-PHOENIX_AGENTS_ASSISTANT_PROJECT_NAME=pxi-e2e-agent-{workerIndex}
-PHOENIX_DISABLE_RATE_LIMIT=True
+TRACER_SQL_DATABASE_URL=sqlite:////tmp/pxi-e2e/worker-0/tracer.db
+TRACER_AGENTS_ASSISTANT_PROJECT_NAME=pxi-e2e-agent-{workerIndex}
+TRACER_DISABLE_RATE_LIMIT=True
 ```
 
 LLM credentials should be opt-in per run.
@@ -259,7 +259,7 @@ type PxiTurn = {
 
 The initial implementation can parse `AgentUIMessage.parts` from local storage or from an exposed test hook. A more robust implementation should add test-only instrumentation that records each PXI request, streamed assistant parts, tool calls, and tool outputs without relying on DOM text alone.
 
-`enumerateTools()` cannot be implemented reliably from the visible DOM today. It should come from instrumentation around the chat request/response path or a test-only server debug surface that captures the `ToolDefinition`s resolved by `src/phoenix/server/agents/tools/registry.py` for the current contexts.
+`enumerateTools()` cannot be implemented reliably from the visible DOM today. It should come from instrumentation around the chat request/response path or a test-only server debug surface that captures the `ToolDefinition`s resolved by `src/tracer/server/agents/tools/registry.py` for the current contexts.
 
 ## Test Instrumentation
 
@@ -297,7 +297,7 @@ await pxi.assertOutcome({
   name: "latency-root-cause",
   rubric: `
     The assistant identifies the slowest span as the root cause of latency.
-    It cites evidence from the trace or visible Phoenix context.
+    It cites evidence from the trace or visible Tracer context.
     It does not invent services, spans, or errors that are not present.
   `,
   scoreThreshold: 0.8,
@@ -338,9 +338,9 @@ type PxiModelConfig = {
 };
 ```
 
-## Persisting As Phoenix Experiments
+## Persisting As Tracer Experiments
 
-Each PXI test case should map to one Phoenix dataset example. Each Playwright execution should map to one experiment run and one LLM evaluation annotation.
+Each PXI test case should map to one Tracer dataset example. Each Playwright execution should map to one experiment run and one LLM evaluation annotation.
 
 Dataset name:
 
@@ -475,7 +475,7 @@ type PxiSeedResult = {
 };
 ```
 
-Seed scripts can either copy a prepared SQLite DB into the worker temp directory or run a script against `PHOENIX_SQL_DATABASE_URL` before the server starts.
+Seed scripts can either copy a prepared SQLite DB into the worker temp directory or run a script against `TRACER_SQL_DATABASE_URL` before the server starts.
 
 ## Example Test
 
@@ -518,7 +518,7 @@ On failure, the harness should attach:
 - Playwright trace.
 - Browser console logs.
 - Network failures and failed `POST /chat` responses.
-- Phoenix server logs.
+- Tracer server logs.
 - PXI request body snapshots.
 - Streamed PXI message snapshots.
 - Tool calls and tool outputs.
@@ -527,8 +527,8 @@ On failure, the harness should attach:
 
 ## Implementation Plan
 
-1. Add `js/app/tests/pxi/fixtures.ts` with `PhoenixE2EApp` and `PxiDriver` fixtures.
-2. Add per-worker Phoenix startup with temp file-backed SQLite and env injection.
+1. Add `js/app/tests/pxi/fixtures.ts` with `TracerE2EApp` and `PxiDriver` fixtures.
+2. Add per-worker Tracer startup with temp file-backed SQLite and env injection.
 3. Add seed fixture convention and one `trace-with-slow-span` seed.
 4. Add test-only PXI instrumentation for request, turn, tool, and context snapshots.
 5. Implement `open`, `acknowledgeConsent`, `sendMessage`, `waitForTurn`, `askAndWait`, `expectNoAgentError`, and transcript extraction.
@@ -539,6 +539,6 @@ On failure, the harness should attach:
 ## Open Questions
 
 - Should PXI E2E tests live in the normal `js/app/tests` Playwright project or in a separate project that only runs on demand/nightly because it requires LLM credentials?
-- Should experiment persistence go to the same isolated Phoenix instance under test, or optionally to a long-lived Phoenix instance for trend tracking across CI runs?
+- Should experiment persistence go to the same isolated Tracer instance under test, or optionally to a long-lived Tracer instance for trend tracking across CI runs?
 - Should test-only PXI instrumentation be browser-global, or should it be exposed through a small app-level testing provider to avoid globals?
 - Should `recorded` mode replay the full AI SDK data stream, or should it stub at the model provider layer before the stream protocol?

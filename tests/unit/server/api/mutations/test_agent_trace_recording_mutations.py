@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from phoenix.server.settings.registry import AgentTraceRecordingSetting
+from tracer.server.settings.registry import AgentTraceRecordingSetting
 from tests.unit.graphql import AsyncGraphQLClient
 
 _AGENT_TRACE_QUERY = """

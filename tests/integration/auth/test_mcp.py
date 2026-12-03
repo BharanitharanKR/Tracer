@@ -1,10 +1,10 @@
 """Integration tests for the MCP mount's OAuth2 wiring.
 
-An MCP host discovers and authorizes against Phoenix in three steps, each covered
+An MCP host discovers and authorizes against Tracer in three steps, each covered
 here against a real server process: (1) an unauthenticated request to /mcp gets an
 HTTP 401 whose WWW-Authenticate header names the protected-resource metadata — the
 signal MCP clients bootstrap their OAuth flow from; (2) the path-inserted RFC 9728
-document describes /mcp as the resource and Phoenix as its authorization server;
+document describes /mcp as the resource and Tracer as its authorization server;
 (3) the authorization-code flow accepts the MCP endpoint as an RFC 8707 resource
 indicator, and the minted token authorizes real MCP tool calls end to end. The
 resource indicator is also binding: a code or grant authorized for /mcp cannot be
@@ -25,7 +25,7 @@ import pytest
 from fastmcp import Client
 from fastmcp.client.transports import StreamableHttpTransport
 
-from phoenix.server.api.input_types.UserRoleInput import UserRoleInput
+from tracer.server.api.input_types.UserRoleInput import UserRoleInput
 from tests.integration._helpers import (
     _ADMIN,
     _MEMBER,
@@ -128,7 +128,7 @@ class TestMcpProtectedResourceMetadata:
         assert metadata["authorization_servers"] == [_base_url(_app)]
 
     def test_absent_when_mcp_server_is_disabled(self, _app_dcr_disabled: _AppInfo) -> None:
-        # _app_dcr_disabled sets PHOENIX_ENABLE_MCP_SERVER=false explicitly (its DCR
+        # _app_dcr_disabled sets TRACER_ENABLE_MCP_SERVER=false explicitly (its DCR
         # dial is otherwise unrelated).
         response = _httpx_client(_app_dcr_disabled).get(".well-known/oauth-protected-resource/mcp")
 
@@ -447,20 +447,20 @@ def _app_mcp_code_mode(
     _ports: Iterator[int],
     tmp_path_factory: pytest.TempPathFactory,
 ) -> Iterator[_AppInfo]:
-    """A server with auth, the /mcp mount, and PHOENIX_ENABLE_MCP_CODE_MODE all enabled.
+    """A server with auth, the /mcp mount, and TRACER_ENABLE_MCP_CODE_MODE all enabled.
 
     Code mode replaces the tool surface, so it cannot share the package app.
     """
     env = {
         **_env_database,
         **_env_auth,
-        "PHOENIX_PORT": str(next(_ports)),
-        "PHOENIX_GRPC_PORT": str(next(_ports)),
-        "PHOENIX_MASK_INTERNAL_SERVER_ERRORS": "false",
-        "PHOENIX_CSRF_TRUSTED_ORIGINS": ",http://localhost,http://127.0.0.1,",
-        "PHOENIX_ENABLE_MCP_SERVER": "true",
-        "PHOENIX_ENABLE_MCP_CODE_MODE": "true",
-        "PHOENIX_DISABLE_RATE_LIMIT": "true",
+        "TRACER_PORT": str(next(_ports)),
+        "TRACER_GRPC_PORT": str(next(_ports)),
+        "TRACER_MASK_INTERNAL_SERVER_ERRORS": "false",
+        "TRACER_CSRF_TRUSTED_ORIGINS": ",http://localhost,http://127.0.0.1,",
+        "TRACER_ENABLE_MCP_SERVER": "true",
+        "TRACER_ENABLE_MCP_CODE_MODE": "true",
+        "TRACER_DISABLE_RATE_LIMIT": "true",
     }
     with _isolated_database(env, tmp_path_factory, "mcp-code-mode") as env:
         with _server(_AppInfo(env)) as app:

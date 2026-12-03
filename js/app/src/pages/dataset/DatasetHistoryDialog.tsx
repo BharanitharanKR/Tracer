@@ -1,14 +1,14 @@
 import { css } from "@emotion/react";
 import { graphql, useLazyLoadQuery } from "react-relay";
 
-import { Dialog, Modal, ModalOverlay } from "@phoenix/components";
+import { Dialog, Modal, ModalOverlay } from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
+} from "@tracer/components/core/dialog";
 
 import type { DatasetHistoryDialogQuery } from "./__generated__/DatasetHistoryDialogQuery.graphql";
 import { DatasetHistoryTable } from "./DatasetHistoryTable";

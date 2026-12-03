@@ -2,7 +2,7 @@
   "name": "langchain-quickstart",
   "version": "1.0.0",
   "private": true,
-  "description": "Simple LangChain TypeScript application with Phoenix tracing",
+  "description": "Simple LangChain TypeScript application with Tracer tracing",
   "type": "module",
   "scripts": {
     "build": "tsc",
@@ -13,9 +13,9 @@
   "dependencies": {
     "@ai-sdk/openai": "^3.0.141",
     "@arizeai/openinference-instrumentation-langchain": "^4.2.1",
-    "@arizeai/phoenix-client": "workspace:*",
-    "@arizeai/phoenix-evals": "workspace:*",
-    "@arizeai/phoenix-otel": "workspace:*",
+    "tracer-client": "workspace:*",
+    "tracer-evals": "workspace:*",
+    "tracer-otel": "workspace:*",
     "@langchain/core": "1.2.2",
     "@langchain/openai": "1.5.5",
     "dotenv": "^17.4.2",

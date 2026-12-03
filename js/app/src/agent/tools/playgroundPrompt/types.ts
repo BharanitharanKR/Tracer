@@ -1,8 +1,8 @@
 import type { z } from "zod";
 
-import type { ApprovalSource } from "@phoenix/agent/tools/approval";
-import type { UIOperationResultEmitter } from "@phoenix/agent/uiOperations/types";
-import type { ChatMessage, PlaygroundStore } from "@phoenix/store/playground";
+import type { ApprovalSource } from "@tracer/agent/tools/approval";
+import type { UIOperationResultEmitter } from "@tracer/agent/uiOperations/types";
+import type { ChatMessage, PlaygroundStore } from "@tracer/store/playground";
 
 import type {
   addPromptInstanceInputSchema,

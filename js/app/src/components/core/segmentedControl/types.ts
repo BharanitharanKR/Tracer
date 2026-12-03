@@ -8,7 +8,7 @@ import type {
 import type {
   SizingProps,
   StylableProps,
-} from "@phoenix/components/core/types";
+} from "@tracer/components/core/types";
 
 /** Selection, orientation, and layout are the control's, not the caller's. */
 type InheritedGroupProps = Omit<

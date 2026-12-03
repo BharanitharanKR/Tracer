@@ -6,8 +6,8 @@ from typing import Any, Iterator, Literal, Mapping, Optional
 
 import pytest
 
-import phoenix.server.api.routers.v1 as v1
-from phoenix.server.api.routers.v1.models import (
+import tracer.server.api.routers.v1 as v1
+from tracer.server.api.routers.v1.models import (
     IsoDatetime,
     V1RoutesBaseModel,
     datetime_encoder,
@@ -62,7 +62,7 @@ class TestIsoDatetime:
 def _v1_route_models() -> Iterator[type[V1RoutesBaseModel]]:
     for module in pkgutil.iter_modules(v1.__path__):
         importlib.import_module(f"{v1.__name__}.{module.name}")
-    importlib.import_module("phoenix.server.api.routers.agents")
+    importlib.import_module("tracer.server.api.routers.agents")
 
     def subclasses(cls: type[V1RoutesBaseModel]) -> Iterator[type[V1RoutesBaseModel]]:
         for sub in cls.__subclasses__():

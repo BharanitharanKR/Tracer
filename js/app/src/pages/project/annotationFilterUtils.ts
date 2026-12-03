@@ -1,5 +1,5 @@
-import type { AnnotationTargetType } from "@phoenix/components/annotation/types";
-import { getDslStringLiteral } from "@phoenix/utils/filterConditionUtils";
+import type { AnnotationTargetType } from "@tracer/components/annotation/types";
+import { getDslStringLiteral } from "@tracer/utils/filterConditionUtils";
 
 /** The subset of an annotation a tooltip filter can be built from. */
 export type AnnotationFilterInput = {

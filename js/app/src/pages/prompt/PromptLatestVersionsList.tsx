@@ -1,7 +1,7 @@
 import { graphql, useFragment } from "react-relay";
 import { useResolvedPath } from "react-router";
 
-import { Flex, Link, Timeline } from "@phoenix/components";
+import { Flex, Link, Timeline } from "@tracer/components";
 
 import type { PromptLatestVersionsListFragment$key } from "./__generated__/PromptLatestVersionsListFragment.graphql";
 import { PromptVersionTimelineItem } from "./PromptVersionSummary";

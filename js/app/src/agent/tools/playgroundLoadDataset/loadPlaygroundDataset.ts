@@ -1,6 +1,6 @@
 import { fetchQuery, graphql } from "react-relay";
 
-import RelayEnvironment from "@phoenix/RelayEnvironment";
+import RelayEnvironment from "@tracer/RelayEnvironment";
 
 import type { loadPlaygroundDatasetExampleCountQuery } from "./__generated__/loadPlaygroundDatasetExampleCountQuery.graphql";
 import type { loadPlaygroundDatasetResolveQuery } from "./__generated__/loadPlaygroundDatasetResolveQuery.graphql";

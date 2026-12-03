@@ -1,8 +1,8 @@
 """
-Updates the Helm chart for a new Phoenix release version.
+Updates the Helm chart for a new Tracer release version.
 
 Usage:
-    python scripts/update_helm.py <new_phoenix_version>
+    python scripts/update_helm.py <new_tracer_version>
 
 Example:
     python scripts/update_helm.py 13.0.0
@@ -59,7 +59,7 @@ def update_helm_chart(new_version: str) -> None:
     new_app_major, _, _ = parse_semver(new_version)
     helm_major, helm_minor, helm_patch = parse_semver(old_chart_version)
 
-    # Bump the helm chart major version when the Phoenix major version increases;
+    # Bump the helm chart major version when the Tracer major version increases;
     # otherwise, bump the patch version.
     if new_app_major > old_app_major:
         new_chart_version = f"{helm_major + 1}.0.0"
@@ -86,11 +86,11 @@ def update_helm_chart(new_version: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Update the Helm chart for a new Phoenix version.",
+        description="Update the Helm chart for a new Tracer version.",
     )
     parser.add_argument(
         "version",
-        help="New Phoenix version (e.g. 13.0.0)",
+        help="New Tracer version (e.g. 13.0.0)",
     )
     args = parser.parse_args()
 

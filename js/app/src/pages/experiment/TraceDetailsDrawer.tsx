@@ -6,19 +6,19 @@ import {
   Flex,
   LinkButton,
   TitleWithID,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
+} from "@tracer/components/core/dialog";
 import {
   DRAWER_DEFAULT_MIN_SIZE,
   useDefaultDrawerSize,
-} from "@phoenix/components/core/overlay";
-import { TraceDetails, TraceDetailsSkeleton } from "@phoenix/pages/trace";
+} from "@tracer/components/core/overlay";
+import { TraceDetails, TraceDetailsSkeleton } from "@tracer/pages/trace";
 
 /**
  * The trace a compare view has selected for inspection in the drawer.

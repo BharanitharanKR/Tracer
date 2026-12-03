@@ -1,17 +1,17 @@
 name: Plugin Evals
 
-# Runs the claude plugin eval suite for the arize-phoenix Claude Code plugin
+# Runs the claude plugin eval suite for the tracer Claude Code plugin
 # whenever the plugin or any of the three skills it ships changes, and on
-# workflow_dispatch. See plugins/claude/arize-phoenix/evals/README.md for the
+# workflow_dispatch. See plugins/claude/tracer/evals/README.md for the
 # suite and its flags.
 #
 # One matrix leg per skill, selected with `--tag <skill>`, so a regression is
 # reported per skill (and each skill gets its own cost ceiling, timeout and
 # uplift gate instead of sharing one). On a PR a leg only runs when the change
 # touches its skill, its cases, or shared plugin/harness files
-# (evals/leg_is_affected.sh), so a phoenix-cli edit does not pay for the Opus
-# phoenix-evals leg. REQUIREMENT: every case must carry its skill's tag in
-# prompt.md front matter (`tags: [phoenix-evals]`, etc.). A leg whose tag matches
+# (evals/leg_is_affected.sh), so a tracer-cli edit does not pay for the Opus
+# tracer-evals leg. REQUIREMENT: every case must carry its skill's tag in
+# prompt.md front matter (`tags: [tracer-evals]`, etc.). A leg whose tag matches
 # no cases skips cleanly, so skills whose cases are not tagged yet are simply not
 # evaluated here until they are.
 
@@ -20,7 +20,7 @@ on:
     paths:
       # The plugin ships the public skills as symlinks into skills/.
       - "skills/**"
-      - "plugins/claude/arize-phoenix/**"
+      - "plugins/claude/tracer/**"
       - ".github/workflows/plugin-evals.yml"
   workflow_dispatch:
 
@@ -52,29 +52,29 @@ jobs:
         # failing on a partial result. Re-measure when cases, runs or the model
         # change.
         include:
-          # phoenix-cli: 0.15 headroom under its measured +0.25 baseline.
-          - skill: phoenix-cli
+          # tracer-cli: 0.15 headroom under its measured +0.25 baseline.
+          - skill: tracer-cli
             model: claude-sonnet-5
             min_delta: "0.15"
             gate: block
             # Measured: ~$17 per full run.
             max_cost_usd: "25"
             timeout_minutes: 40
-          # phoenix-evals: held to Opus on purpose. Eval authoring (LLM-judge
+          # tracer-evals: held to Opus on purpose. Eval authoring (LLM-judge
           # code, pytest CI gates) is a harder task class where sonnet-5 is both
           # noisy and unreliable at a 0.8-per-case bar; Opus is stable. min_delta
           # is ~0.14 headroom under the measured +0.44 Opus baseline (one 3-run
-          # pass, so wider than usual; see evals/phoenix-evals/README.md).
-          - skill: phoenix-evals
+          # pass, so wider than usual; see evals/tracer-evals/README.md).
+          - skill: tracer-evals
             model: claude-opus-4-8
             min_delta: "0.30"
             gate: block
             # Measured: $18.93 and 27 minutes per full run.
             max_cost_usd: "30"
             timeout_minutes: 45
-          # phoenix-tracing: no cases yet, so the leg skips before setup.
+          # tracer-tracing: no cases yet, so the leg skips before setup.
           # `warn` until its Δ is calibrated.
-          - skill: phoenix-tracing
+          - skill: tracer-tracing
             model: claude-sonnet-5
             min_delta: "0.15"
             gate: warn
@@ -96,19 +96,19 @@ jobs:
           SKILL: ${{ matrix.skill }}
           EVENT_NAME: ${{ github.event_name }}
         # A leg only runs if at least one case carries this skill's tag in its
-        # prompt.md front matter (inline list form, e.g. `tags: [phoenix-evals]`)
+        # prompt.md front matter (inline list form, e.g. `tags: [tracer-evals]`)
         # and, on a PR, the change affects this skill. Skills whose cases are not
         # tagged yet — or not built yet — are skipped rather than failing the run
         # on a zero-match tag. workflow_dispatch runs every leg that has cases.
         # The output keeps the name `has_cases` so later steps gate on one flag.
         run: |
-          if ! grep -rqsE "^tags:.*\b${SKILL}\b" plugins/claude/arize-phoenix/evals --include=prompt.md; then
+          if ! grep -rqsE "^tags:.*\b${SKILL}\b" plugins/claude/tracer/evals --include=prompt.md; then
             echo "has_cases=false" >> "${GITHUB_OUTPUT}"
             echo "::notice::no cases tagged '${SKILL}' found under evals/; skipping this leg"
             exit 0
           fi
           if [ "${EVENT_NAME}" = "pull_request" ] && [ "$(git diff --name-only HEAD^1 HEAD \
-              | plugins/claude/arize-phoenix/evals/leg_is_affected.sh "${SKILL}")" = "false" ]; then
+              | plugins/claude/tracer/evals/leg_is_affected.sh "${SKILL}")" = "false" ]; then
             echo "has_cases=false" >> "${GITHUB_OUTPUT}"
             echo "::notice::this change does not touch '${SKILL}' or shared plugin files; skipping this leg"
             exit 0
@@ -137,7 +137,7 @@ jobs:
 
       - name: Run eval suite
         if: steps.detect.outputs.has_cases == 'true'
-        working-directory: plugins/claude/arize-phoenix
+        working-directory: plugins/claude/tracer
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           WORKSPACE: ${{ github.workspace }}
@@ -160,7 +160,7 @@ jobs:
             --model "${MODEL}" \
             --judge-model claude-sonnet-5 \
             --allow-tools Write \
-              "Read(//${WORKSPACE}/plugins/claude/arize-phoenix/**)" \
+              "Read(//${WORKSPACE}/plugins/claude/tracer/**)" \
               "Read(//${WORKSPACE}/skills/**)" \
             --no-publish \
             --max-cost-usd "${MAX_COST_USD}" \
@@ -168,7 +168,7 @@ jobs:
 
       - name: Gate on uplift (Δ)
         if: steps.detect.outputs.has_cases == 'true'
-        working-directory: plugins/claude/arize-phoenix
+        working-directory: plugins/claude/tracer
         # Δ = with-plugin score minus without-plugin score. Should-not-fire
         # cases (neg-*) score 1.0 in both arms by design, so they are left out
         # of the mean. MIN_DELTA is per skill (set in the matrix) and leaves
@@ -213,5 +213,5 @@ jobs:
           name: plugin-eval-results-${{ matrix.skill }}
           if-no-files-found: ignore
           path: |
-            plugins/claude/arize-phoenix/evals/results/ci-results.json
-            plugins/claude/arize-phoenix/evals/results/**/report.html
+            plugins/claude/tracer/evals/results/ci-results.json
+            plugins/claude/tracer/evals/results/**/report.html

@@ -6,7 +6,7 @@ const iconWrapCSS = css`
   flex-shrink: 0;
 `;
 
-import type { SandboxBackendType } from "@phoenix/types";
+import type { SandboxBackendType } from "@tracer/types";
 
 type IconProps = { height: number };
 

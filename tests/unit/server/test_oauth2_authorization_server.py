@@ -4,7 +4,7 @@ import hashlib
 import pytest
 from starlette.requests import Request
 
-from phoenix.server.oauth2_authorization_server import (
+from tracer.server.oauth2_authorization_server import (
     DENIED_PRIVATE_USE_SCHEMES,
     HttpsRegistered,
     Loopback,
@@ -245,7 +245,7 @@ def test_canonical_resource_identifier_normalizes_url(url: str, expected: str) -
 def test_canonical_resource_identifier_includes_configured_root_path(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("PHOENIX_HOST_ROOT_PATH", "/phoenix")
+    monkeypatch.setenv("TRACER_HOST_ROOT_PATH", "/tracer")
 
     assert canonical_resource_identifier("https://phoenix.example.com") == (
         "https://phoenix.example.com/phoenix"
@@ -272,8 +272,8 @@ def test_canonical_resource_identifier_rejects_invalid_resource_urls(url: str) -
 
 
 def test_public_origin_prefers_configured_root_url(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("PHOENIX_ROOT_URL", "https://public.example.com/phoenix")
-    monkeypatch.setenv("PHOENIX_HOST_ROOT_PATH", "/phoenix")
+    monkeypatch.setenv("TRACER_ROOT_URL", "https://public.example.com/phoenix")
+    monkeypatch.setenv("TRACER_HOST_ROOT_PATH", "/tracer")
     request = Request(
         {
             "type": "http",
@@ -290,13 +290,13 @@ def test_public_origin_prefers_configured_root_url(monkeypatch: pytest.MonkeyPat
 
 
 def test_public_origin_falls_back_to_request_base_url(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("PHOENIX_ROOT_URL", raising=False)
+    monkeypatch.delenv("TRACER_ROOT_URL", raising=False)
     request = Request(
         {
             "type": "http",
             "method": "GET",
             "path": "/",
-            "root_path": "/phoenix",
+            "root_path": "/tracer",
             "headers": [(b"host", b"localhost:6006")],
             "server": ("localhost", 6006),
             "scheme": "http",
@@ -304,4 +304,4 @@ def test_public_origin_falls_back_to_request_base_url(monkeypatch: pytest.Monkey
         }
     )
 
-    assert public_origin(request) == "http://localhost:6006/phoenix"
+    assert public_origin(request) == "http://localhost:6006/tracer"

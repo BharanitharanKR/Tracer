@@ -3,21 +3,21 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.db.types.model_provider import ModelProvider
-from phoenix.server.agents.exceptions import ProviderNotFoundError
-from phoenix.server.agents.model_selection import (
+from tracer.db import models
+from tracer.db.types.model_provider import ModelProvider
+from tracer.server.agents.exceptions import ProviderNotFoundError
+from tracer.server.agents.model_selection import (
     BuiltInProviderModelSelection,
     CustomProviderModelSelection,
 )
-from phoenix.server.api.helpers.agent_sessions import (
+from tracer.server.api.helpers.agent_sessions import (
     get_agent_session_model,
     get_otel_session_id,
     resolve_model_routing,
     set_session_model,
 )
-from phoenix.server.encryption import EncryptionService
-from phoenix.server.types import DbSessionFactory
+from tracer.server.encryption import EncryptionService
+from tracer.server.types import DbSessionFactory
 
 
 def test_get_otel_session_id_fingerprints_session_creation_time() -> None:

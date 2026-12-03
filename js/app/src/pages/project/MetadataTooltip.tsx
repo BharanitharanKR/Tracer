@@ -8,9 +8,9 @@ import {
   TooltipTrigger,
   TriggerWrap,
   View,
-} from "@phoenix/components";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { toPythonPrimitiveStr } from "@phoenix/utils/pythonUtils";
+} from "@tracer/components";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { toPythonPrimitiveStr } from "@tracer/utils/pythonUtils";
 
 export const makeMetadataTooltipFilterCondition = (
   key: string,

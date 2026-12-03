@@ -8,9 +8,9 @@ import {
   ChartTooltipItem,
   getCategoryChartColor,
   useCategoryChartColors,
-} from "@phoenix/components/chart";
-import { percentFormatter } from "@phoenix/utils/numberFormatUtils";
-import { storageSizeFormatter } from "@phoenix/utils/storageSizeFormatUtils";
+} from "@tracer/components/chart";
+import { percentFormatter } from "@tracer/utils/numberFormatUtils";
+import { storageSizeFormatter } from "@tracer/utils/storageSizeFormatUtils";
 
 import type { DBUsagePieChart_data$key } from "./__generated__/DBUsagePieChart_data.graphql";
 

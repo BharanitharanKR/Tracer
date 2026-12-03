@@ -1,8 +1,8 @@
 import type { Meta, StoryFn } from "@storybook/react";
 import { useState } from "react";
 
-import { Button, Flex, Timer } from "@phoenix/components";
-import type { TextColorValue, TextSize } from "@phoenix/components/core/types";
+import { Button, Flex, Timer } from "@tracer/components";
+import type { TextColorValue, TextSize } from "@tracer/components/core/types";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

@@ -9,11 +9,11 @@ import {
   TabPanel,
   Tabs,
   Text,
-} from "@phoenix/components";
-import { Icon } from "@phoenix/components/core/icon/Icon";
-import { PythonSVG, TypeScriptSVG } from "@phoenix/components/core/icon/Icons";
-import { usePreferencesContext } from "@phoenix/contexts";
-import { useStreamState } from "@phoenix/contexts/StreamStateContext";
+} from "@tracer/components";
+import { Icon } from "@tracer/components/core/icon/Icon";
+import { PythonSVG, TypeScriptSVG } from "@tracer/components/core/icon/Icons";
+import { usePreferencesContext } from "@tracer/contexts";
+import { useStreamState } from "@tracer/contexts/StreamStateContext";
 
 import { hasSnippets, type OnboardingTab } from "./integrationDefinitions";
 import { ONBOARDING_INTEGRATIONS } from "./integrationRegistry";

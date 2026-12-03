@@ -20,11 +20,11 @@ from opentelemetry.trace import (
 from sqlalchemy import select
 from sqlalchemy.orm import joinedload
 
-from phoenix.db import models
-from phoenix.server.cost_tracking.span_cost_calculator import SpanCostCalculator
-from phoenix.server.daemons.generative_model_store import GenerativeModelStore
-from phoenix.server.types import DbSessionFactory
-from phoenix.tracers import (
+from tracer.db import models
+from tracer.server.cost_tracking.span_cost_calculator import SpanCostCalculator
+from tracer.server.daemons.generative_model_store import GenerativeModelStore
+from tracer.server.types import DbSessionFactory
+from tracer.tracers import (
     Tracer,
     _build_remote_http_span_exporter,
     build_synthetic_readable_span,
@@ -453,7 +453,7 @@ class TestTracer:
         monkeypatch: pytest.MonkeyPatch,
         span_cost_calculator: SpanCostCalculator,
     ) -> None:
-        monkeypatch.setenv("PHOENIX_AGENTS_COLLECTOR_ENDPOINT", "https://env-collector.example")
+        monkeypatch.setenv("TRACER_AGENTS_COLLECTOR_ENDPOINT", "https://env-collector.example")
         tracer = Tracer(span_cost_calculator=span_cost_calculator)
         with tracer.start_as_current_span("evaluator"):
             pass
@@ -523,7 +523,7 @@ class TestTracer:
             captured_endpoint = endpoint
             return FakeRemoteExporter()
 
-        monkeypatch.setenv("PHOENIX_AGENTS_COLLECTOR_ENDPOINT", "https://env-collector.example")
+        monkeypatch.setenv("TRACER_AGENTS_COLLECTOR_ENDPOINT", "https://env-collector.example")
 
         Tracer(
             span_cost_calculator=span_cost_calculator,
@@ -555,7 +555,7 @@ class TestTracer:
             captured_endpoint = endpoint
             return FakeRemoteExporter()
 
-        monkeypatch.setenv("PHOENIX_AGENTS_COLLECTOR_ENDPOINT", "https://env-collector.example")
+        monkeypatch.setenv("TRACER_AGENTS_COLLECTOR_ENDPOINT", "https://env-collector.example")
 
         Tracer(
             span_cost_calculator=span_cost_calculator,
@@ -578,7 +578,7 @@ class TestTracer:
                 captured_headers = headers
 
         monkeypatch.setattr(otlp_http_trace_exporter, "OTLPSpanExporter", FakeOTLPSpanExporter)
-        monkeypatch.setenv("PHOENIX_AGENTS_COLLECTOR_API_KEY", "test-api-key")
+        monkeypatch.setenv("TRACER_AGENTS_COLLECTOR_API_KEY", "test-api-key")
 
         _build_remote_http_span_exporter("collector.example")
 

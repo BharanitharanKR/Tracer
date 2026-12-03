@@ -2,8 +2,8 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { installTestMatchMedia } from "@phoenix/__tests__/installTestMatchMedia";
-import { ThemeProvider } from "@phoenix/contexts";
+import { installTestMatchMedia } from "@tracer/__tests__/installTestMatchMedia";
+import { ThemeProvider } from "@tracer/contexts";
 
 import { Counter, type CounterProps } from "../Counter";
 

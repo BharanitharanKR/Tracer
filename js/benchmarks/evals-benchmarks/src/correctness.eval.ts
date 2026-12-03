@@ -5,8 +5,8 @@
  * the incorrect answer — and the suite is gated on how accurately the
  * correctness evaluator labels them.
  */
-import * as px from "@arizeai/phoenix-client/vitest";
-import { createCorrectnessEvaluator } from "@arizeai/phoenix-evals";
+import * as px from "tracer-client/vitest";
+import { createCorrectnessEvaluator } from "tracer-evals";
 
 import {
   createLabelAccumulator,

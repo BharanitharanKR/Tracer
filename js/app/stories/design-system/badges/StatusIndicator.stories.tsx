@@ -3,10 +3,10 @@ import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 import type { ReactNode } from "react";
 import { fn } from "storybook/test";
 
-import type { StatusCategory } from "@phoenix/components";
-import { MarkerTrigger, StatusIndicator } from "@phoenix/components";
-import { ExperimentStatus } from "@phoenix/components/experiment";
-import { SpanStatusIndicator } from "@phoenix/components/trace";
+import type { StatusCategory } from "@tracer/components";
+import { MarkerTrigger, StatusIndicator } from "@tracer/components";
+import { ExperimentStatus } from "@tracer/components/experiment";
+import { SpanStatusIndicator } from "@tracer/components/trace";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 
@@ -320,7 +320,7 @@ const TRIGGERS: {
     label: "Explanation",
     render: (isDisabled) => (
       <MarkerTrigger
-        explanation="Install Phoenix with the `e2b` extra."
+        explanation="Install Tracer with the `e2b` extra."
         isDisabled={isDisabled}
       >
         <StatusIndicator category="unavailable" label="Not installed" />

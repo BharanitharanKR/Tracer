@@ -3,7 +3,7 @@ import type { Ref } from "react";
 import type { HeadingProps as AriaHeadingProps } from "react-aria-components";
 import { Heading as AriaHeading } from "react-aria-components";
 
-import { classNames } from "@phoenix/utils/classNames";
+import { classNames } from "@tracer/utils/classNames";
 
 import { headingBaseCSS, textBaseCSS } from "./styles";
 import type { Weight } from "./types";

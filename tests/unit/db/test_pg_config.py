@@ -4,9 +4,9 @@ import pytest
 from smtpdfix.certs import Cert, _generate_certs
 from sqlalchemy import make_url
 
-from phoenix.db.pg_config import get_pg_config
+from tracer.db.pg_config import get_pg_config
 
-BASE = make_url("postgresql://postgres:phoenix@localhost:5432/postgres")
+BASE = make_url("postgresql://postgres:tracer@localhost:5432/postgres")
 
 
 class TestPgConfig:

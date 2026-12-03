@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   smoke-test:
-    name: Default install and boot latest PyPI Phoenix (${{ matrix.name }})
+    name: Default install and boot latest PyPI Tracer (${{ matrix.name }})
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     strategy:
@@ -44,8 +44,8 @@ jobs:
       # [tool.uv] required-version in pyproject.toml.
       UV_VERSION: "0.13.7"
       PIP_DISABLE_PIP_VERSION_CHECK: "1"
-      PHOENIX_HOST: "127.0.0.1"
-      PHOENIX_PORT: "6606"
+      TRACER_HOST: "127.0.0.1"
+      TRACER_PORT: "6606"
     steps:
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
         with:
@@ -55,10 +55,10 @@ jobs:
         with:
           version: ${{ env.UV_VERSION }}
 
-      - name: Install latest Phoenix from PyPI and verify startup
+      - name: Install latest Tracer from PyPI and verify startup
         env:
-          PHOENIX_WORKING_DIR: ${{ runner.temp }}/phoenix-smoke
-          PHOENIX_SMOKE_LOG: ${{ runner.temp }}/phoenix-smoke-${{ matrix.mode }}.log
+          TRACER_WORKING_DIR: ${{ runner.temp }}/tracer-smoke
+          TRACER_SMOKE_LOG: ${{ runner.temp }}/tracer-smoke-${{ matrix.mode }}.log
         run: |
           set -euo pipefail
 
@@ -67,25 +67,25 @@ jobs:
           if [ "${{ matrix.mode }}" = "pip-install" ]; then
             python -m venv .pypi-smoke
             .pypi-smoke/bin/python -m pip install --upgrade pip
-            .pypi-smoke/bin/python -m pip install arize-phoenix
-            SERVER_CMD=".pypi-smoke/bin/arize-phoenix serve"
+            .pypi-smoke/bin/python -m pip install tracer
+            SERVER_CMD=".pypi-smoke/bin/tracer serve"
           elif [ "${{ matrix.mode }}" = "uv-pip-install" ]; then
             python -m venv .pypi-smoke
-            uv pip install --python .pypi-smoke/bin/python arize-phoenix
-            SERVER_CMD=".pypi-smoke/bin/arize-phoenix serve"
+            uv pip install --python .pypi-smoke/bin/python tracer
+            SERVER_CMD=".pypi-smoke/bin/tracer serve"
           else
-            SERVER_CMD="uv tool run arize-phoenix serve"
+            SERVER_CMD="uv tool run tracer serve"
           fi
 
           FAIL=0
 
           if [ "${{ matrix.verify_latest }}" = "true" ]; then
-            INDEX_OUTPUT=$(python -m pip index versions arize-phoenix 2>&1)
-            LATEST_VERSION=$(INDEX_OUTPUT="${INDEX_OUTPUT}" python -c 'import os, re; output = os.environ["INDEX_OUTPUT"]; match = re.search(r"arize-phoenix \(([^)]+)\)", output); print(match.group(1)) if match else (_ for _ in ()).throw(SystemExit("Could not determine latest version from `pip index versions` output:\n" + output))')
+            INDEX_OUTPUT=$(python -m pip index versions tracer 2>&1)
+            LATEST_VERSION=$(INDEX_OUTPUT="${INDEX_OUTPUT}" python -c 'import os, re; output = os.environ["INDEX_OUTPUT"]; match = re.search(r"tracer \(([^)]+)\)", output); print(match.group(1)) if match else (_ for _ in ()).throw(SystemExit("Could not determine latest version from `pip index versions` output:\n" + output))')
 
             echo "Latest installer-visible version: ${LATEST_VERSION}"
 
-            INSTALLED_VERSION=$(.pypi-smoke/bin/python -c 'from importlib.metadata import version; print(version("arize-phoenix"))')
+            INSTALLED_VERSION=$(.pypi-smoke/bin/python -c 'from importlib.metadata import version; print(version("tracer"))')
 
             echo "Installed version: ${INSTALLED_VERSION}"
 
@@ -95,22 +95,22 @@ jobs:
             fi
           fi
 
-          mkdir -p "${PHOENIX_WORKING_DIR}"
-          bash -lc "${SERVER_CMD}" > "${PHOENIX_SMOKE_LOG}" 2>&1 &
+          mkdir -p "${TRACER_WORKING_DIR}"
+          bash -lc "${SERVER_CMD}" > "${TRACER_SMOKE_LOG}" 2>&1 &
           SERVER_PID=$!
           trap 'kill "${SERVER_PID}" >/dev/null 2>&1 || true' EXIT
 
           HEALTHY=0
           for _ in $(seq 1 90); do
             if ! kill -0 "${SERVER_PID}" 2>/dev/null; then
-              echo "::error::Phoenix exited before the server became healthy."
+              echo "::error::Tracer exited before the server became healthy."
               FAIL=1
               break
             fi
 
-            STATUS=$(curl --silent --show-error --output /dev/null --write-out "%{http_code}" "http://${PHOENIX_HOST}:${PHOENIX_PORT}/healthz" || true)
+            STATUS=$(curl --silent --show-error --output /dev/null --write-out "%{http_code}" "http://${TRACER_HOST}:${TRACER_PORT}/healthz" || true)
             if [ "${STATUS}" = "200" ]; then
-              echo "Phoenix responded successfully on /healthz"
+              echo "Tracer responded successfully on /healthz"
               HEALTHY=1
               break
             fi
@@ -119,7 +119,7 @@ jobs:
           done
 
           if [ "${HEALTHY}" -ne 1 ]; then
-            echo "::error::Phoenix did not become healthy on http://${PHOENIX_HOST}:${PHOENIX_PORT}/healthz"
+            echo "::error::Tracer did not become healthy on http://${TRACER_HOST}:${TRACER_PORT}/healthz"
             FAIL=1
           fi
 
@@ -129,8 +129,8 @@ jobs:
           fi
 
           if [ "${FAIL}" -ne 0 ]; then
-            echo "Phoenix smoke log follows:"
-            cat "${PHOENIX_SMOKE_LOG}"
+            echo "Tracer smoke log follows:"
+            cat "${TRACER_SMOKE_LOG}"
             exit 1
           fi
 
@@ -139,7 +139,7 @@ jobs:
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
           name: pypi-smoke-log-${{ matrix.mode }}
-          path: ${{ runner.temp }}/phoenix-smoke-${{ matrix.mode }}.log
+          path: ${{ runner.temp }}/tracer-smoke-${{ matrix.mode }}.log
           if-no-files-found: ignore
 
   slack-notification:

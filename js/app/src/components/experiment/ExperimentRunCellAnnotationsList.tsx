@@ -20,20 +20,20 @@ import {
   TooltipArrow,
   TooltipTrigger,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   type Annotation,
   type AnnotationConfig,
   getOptimizationBounds,
   getOptimizationValueFromConfig,
-} from "@phoenix/components/annotation";
-import { AnnotationDetailsContent } from "@phoenix/components/annotation/AnnotationDetailsContent";
-import { Skeleton } from "@phoenix/components/core/loading";
-import type { ExecutionState } from "@phoenix/components/core/types";
-import { ExperimentAnnotationButton } from "@phoenix/components/experiment/ExperimentAnnotationButton";
-import { ExperimentRunAnnotationFiltersList } from "@phoenix/pages/experiment/ExperimentRunAnnotationFiltersList";
-import { assertUnreachable } from "@phoenix/typeUtils";
-import { floatFormatter } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/components/annotation";
+import { AnnotationDetailsContent } from "@tracer/components/annotation/AnnotationDetailsContent";
+import { Skeleton } from "@tracer/components/core/loading";
+import type { ExecutionState } from "@tracer/components/core/types";
+import { ExperimentAnnotationButton } from "@tracer/components/experiment/ExperimentAnnotationButton";
+import { ExperimentRunAnnotationFiltersList } from "@tracer/pages/experiment/ExperimentRunAnnotationFiltersList";
+import { assertUnreachable } from "@tracer/typeUtils";
+import { floatFormatter } from "@tracer/utils/numberFormatUtils";
 
 import {
   computeLabelDelta,

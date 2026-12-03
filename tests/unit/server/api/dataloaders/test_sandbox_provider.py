@@ -2,10 +2,10 @@ from secrets import token_hex
 
 import sqlalchemy
 
-from phoenix.db import models
-from phoenix.server.api.dataloaders.sandbox_provider import SandboxProviderDataLoader
-from phoenix.server.sandbox.sync import sync_languages
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.api.dataloaders.sandbox_provider import SandboxProviderDataLoader
+from tracer.server.sandbox.sync import sync_languages
+from tracer.server.types import DbSessionFactory
 
 
 async def test_sandbox_provider_batches_lookups(db: DbSessionFactory) -> None:

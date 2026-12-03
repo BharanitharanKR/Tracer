@@ -1,7 +1,7 @@
 import type { Spec } from "@json-render/core";
 import { buildSpecFromParts, type DataPart } from "@json-render/react";
 
-import { isPlainObject } from "@phoenix/utils/jsonUtils";
+import { isPlainObject } from "@tracer/utils/jsonUtils";
 
 import {
   GENERATIVE_UI_TOOL_NAME,

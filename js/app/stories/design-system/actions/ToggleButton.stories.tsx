@@ -1,14 +1,14 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 import type { ComponentProps, ReactNode } from "react";
 
-import type { ToggleButtonProps } from "@phoenix/components";
+import type { ToggleButtonProps } from "@tracer/components";
 import {
   Flex,
   Icon,
   Icons,
   ToggleButton,
   ToggleButtonGroup,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

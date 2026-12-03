@@ -12,9 +12,9 @@ from sqlalchemy.dialects import postgresql as postgresql_dialect
 from sqlalchemy.dialects import sqlite as sqlite_dialect
 from sqlalchemy.orm import RelationshipDirection, selectinload
 
-from phoenix.db import models
-from phoenix.db.helpers import SupportedSQLDialect
-from phoenix.db.types.annotation_configs import (
+from tracer.db import models
+from tracer.db.helpers import SupportedSQLDialect
+from tracer.db.types.annotation_configs import (
     AnnotationConfigType,
     CategoricalAnnotationConfig,
     CategoricalAnnotationValue,
@@ -23,17 +23,17 @@ from phoenix.db.types.annotation_configs import (
     OptimizationDirection,
     OutputConfigType,
 )
-from phoenix.db.types.evaluators import InputMapping
-from phoenix.db.types.identifier import Identifier
-from phoenix.db.types.model_provider import ModelProvider
-from phoenix.db.types.prompts import (
+from tracer.db.types.evaluators import InputMapping
+from tracer.db.types.identifier import Identifier
+from tracer.db.types.model_provider import ModelProvider
+from tracer.db.types.prompts import (
     PromptOpenAIInvocationParameters,
     PromptOpenAIInvocationParametersContent,
     PromptStringTemplate,
     PromptTemplateFormat,
     PromptTemplateType,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 
 
 async def test_projects_with_session_injection(

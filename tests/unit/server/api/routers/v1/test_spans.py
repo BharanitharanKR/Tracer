@@ -9,16 +9,16 @@ from faker import Faker
 from sqlalchemy import insert, select
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.server.api.routers.v1.spans import (
+from tracer.db import models
+from tracer.server.api.routers.v1.spans import (
     OtlpAnyValue,
     OtlpSpan,
     OtlpStatus,
     Span,
 )
-from phoenix.server.dml_event import DmlEvent, SpanDeleteEvent
-from phoenix.server.dml_event_handler import DmlEventHandler
-from phoenix.server.types import DbSessionFactory
+from tracer.server.dml_event import DmlEvent, SpanDeleteEvent
+from tracer.server.dml_event_handler import DmlEventHandler
+from tracer.server.types import DbSessionFactory
 
 
 @pytest.mark.parametrize("sync", [False, True])
@@ -1560,7 +1560,7 @@ async def test_span_events_conversion(
     assert event.attributes["float_attr"] == 3.14
 
 
-async def test_phoenix_attribute_flattening(
+async def test_tracer_attribute_flattening(
     httpx_client: httpx2.AsyncClient, project_with_nested_attributes: None
 ) -> None:
     resp = await httpx_client.get("v1/projects/nested-attrs/spans")
@@ -1589,7 +1589,7 @@ async def test_phoenix_attribute_flattening(
     assert span.attributes["mixed.numbers"] == [10, 20]
 
 
-async def test_phoenix_openinference_span_kind_extraction(
+async def test_tracer_openinference_span_kind_extraction(
     httpx_client: httpx2.AsyncClient, project_with_nested_attributes: None
 ) -> None:
     resp = await httpx_client.get("v1/projects/nested-attrs/spans")

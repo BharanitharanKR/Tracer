@@ -19,9 +19,9 @@ import {
   Tabs,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
-import { CreateDatasetForm } from "@phoenix/components/dataset/CreateDatasetForm";
-import { useNotifySuccess } from "@phoenix/contexts";
+} from "@tracer/components";
+import { CreateDatasetForm } from "@tracer/components/dataset/CreateDatasetForm";
+import { useNotifySuccess } from "@tracer/contexts";
 
 import {
   DatasetFromFileForm,

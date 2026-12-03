@@ -7,7 +7,7 @@ import {
   Icons,
   MenuContainer,
   MenuItem,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 import { LABELS, LONG_PROMPT_NAMES } from "../../constants/menuFixtures";
 import {

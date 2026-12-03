@@ -11,14 +11,14 @@ from pydantic_ai.models.test import TestModel
 from pydantic_ai.tools import RunContext
 from pydantic_ai.usage import RunUsage
 
-from phoenix.server.agents.capabilities.tools.internal.bash import (
+from tracer.server.agents.capabilities.tools.internal.bash import (
     BashToolResult,
     BashToolset,
     get_bash_tool_error,
 )
-from phoenix.server.api.context import Context
-from phoenix.server.api.graphql_execute import MAX_QUERY_BYTES
-from phoenix.server.mcp.skills import PXI_SKILLS_ROOT
+from tracer.server.api.context import Context
+from tracer.server.api.graphql_execute import MAX_QUERY_BYTES
+from tracer.server.mcp.skills import PXI_SKILLS_ROOT
 
 
 @strawberry.type
@@ -143,7 +143,7 @@ async def test_result_reports_execution_metadata(run_bash: RunBash) -> None:
 
 
 async def test_query_returns_data_payload(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql '{ hello }'")
+    result = await run_bash("tracer-gql '{ hello }'")
 
     assert result["exitCode"] == 0
     assert json.loads(result["stdout"]) == {"data": {"hello": "world"}}
@@ -151,7 +151,7 @@ async def test_query_returns_data_payload(run_bash: RunBash) -> None:
 
 
 async def test_data_only_flag_unwraps_the_data_field(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql --data-only '{ hello }'")
+    result = await run_bash("tracer-gql --data-only '{ hello }'")
 
     assert result["exitCode"] == 0
     assert json.loads(result["stdout"]) == {"hello": "world"}
@@ -160,7 +160,7 @@ async def test_data_only_flag_unwraps_the_data_field(run_bash: RunBash) -> None:
 
 async def test_variables_are_passed_to_query(run_bash: RunBash) -> None:
     result = await run_bash(
-        "phoenix-gql 'query($text: String!) { echo(text: $text) }' --vars '{\"text\": \"hi\"}'"
+        "tracer-gql 'query($text: String!) { echo(text: $text) }' --vars '{\"text\": \"hi\"}'"
     )
 
     assert result["exitCode"] == 0
@@ -170,7 +170,7 @@ async def test_variables_are_passed_to_query(run_bash: RunBash) -> None:
 
 async def test_variables_flag_is_accepted_as_alias_for_vars(run_bash: RunBash) -> None:
     result = await run_bash(
-        "phoenix-gql 'query($text: String!) { echo(text: $text) }' "
+        "tracer-gql 'query($text: String!) { echo(text: $text) }' "
         '--variables \'{"text": "aliased"}\''
     )
 
@@ -180,7 +180,7 @@ async def test_variables_flag_is_accepted_as_alias_for_vars(run_bash: RunBash) -
 
 
 async def test_non_object_variables_are_rejected(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql '{ hello }' --vars '[1, 2]'")
+    result = await run_bash("tracer-gql '{ hello }' --vars '[1, 2]'")
 
     assert result["exitCode"] == 1
     assert result["stdout"] == ""
@@ -188,7 +188,7 @@ async def test_non_object_variables_are_rejected(run_bash: RunBash) -> None:
 
 
 async def test_query_from_stdin(run_bash: RunBash) -> None:
-    result = await run_bash("echo '{ hello }' | phoenix-gql")
+    result = await run_bash("echo '{ hello }' | tracer-gql")
 
     assert result["exitCode"] == 0
     assert json.loads(result["stdout"]) == {"data": {"hello": "world"}}
@@ -199,7 +199,7 @@ async def test_query_from_file(run_bash: RunBash) -> None:
     await run_bash("mkdir -p /home/user/workspace")
     await run_bash("printf '{ hello }' > /home/user/workspace/q.graphql")
 
-    result = await run_bash("phoenix-gql /home/user/workspace/q.graphql")
+    result = await run_bash("tracer-gql /home/user/workspace/q.graphql")
 
     assert result["exitCode"] == 0
     assert json.loads(result["stdout"]) == {"data": {"hello": "world"}}
@@ -213,7 +213,7 @@ async def test_long_inline_query_is_not_probed_as_a_file_path(run_bash: RunBash)
     query = f"query {{ hello }} {padding}"
     assert len(query) > 255
 
-    result = await run_bash(f"phoenix-gql '{query}'")
+    result = await run_bash(f"tracer-gql '{query}'")
 
     assert result["exitCode"] == 0
     assert json.loads(result["stdout"]) == {"data": {"hello": "world"}}
@@ -221,7 +221,7 @@ async def test_long_inline_query_is_not_probed_as_a_file_path(run_bash: RunBash)
 
 
 async def test_mutation_rejected_when_disabled(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql 'mutation { deleteEverything }'")
+    result = await run_bash("tracer-gql 'mutation { deleteEverything }'")
 
     assert result["exitCode"] == 1
     assert result["stdout"] == ""
@@ -229,7 +229,7 @@ async def test_mutation_rejected_when_disabled(run_bash: RunBash) -> None:
 
 
 async def test_mutation_allowed_when_enabled(run_bash_with_mutations: RunBash) -> None:
-    result = await run_bash_with_mutations("phoenix-gql 'mutation { deleteEverything }'")
+    result = await run_bash_with_mutations("tracer-gql 'mutation { deleteEverything }'")
 
     assert result["exitCode"] == 0
     assert json.loads(result["stdout"]) == {"data": {"deleteEverything": "deleted"}}
@@ -239,7 +239,7 @@ async def test_mutation_allowed_when_enabled(run_bash_with_mutations: RunBash) -
 async def test_subscription_rejected_even_when_mutations_enabled(
     run_bash_with_mutations: RunBash,
 ) -> None:
-    result = await run_bash_with_mutations("phoenix-gql 'subscription { hello }'")
+    result = await run_bash_with_mutations("tracer-gql 'subscription { hello }'")
 
     assert result["exitCode"] == 1
     assert result["stdout"] == ""
@@ -247,7 +247,7 @@ async def test_subscription_rejected_even_when_mutations_enabled(
 
 
 async def test_resolver_errors_are_reported(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql '{ boom }'")
+    result = await run_bash("tracer-gql '{ boom }'")
 
     assert result["exitCode"] == 1
     assert "GraphQL errors:" in result["stderr"]
@@ -258,14 +258,14 @@ async def test_resolver_errors_are_reported(run_bash: RunBash) -> None:
 
 
 async def test_error_lines_carry_their_location_and_path(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql 'query {\n  hello\n  boom\n}'")
+    result = await run_bash("tracer-gql 'query {\n  hello\n  boom\n}'")
 
     assert result["exitCode"] == 1
     assert "- [3:3] kaboom (at boom)" in result["stderr"]
 
 
 async def test_a_document_with_several_operations_needs_a_name(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql 'query A { hello } query B { echo(text: \"b\") }'")
+    result = await run_bash("tracer-gql 'query A { hello } query B { echo(text: \"b\") }'")
 
     assert result["exitCode"] == 1
     assert result["stdout"] == ""
@@ -274,7 +274,7 @@ async def test_a_document_with_several_operations_needs_a_name(run_bash: RunBash
 
 async def test_operation_name_selects_one_operation(run_bash: RunBash) -> None:
     result = await run_bash(
-        "phoenix-gql 'query A { hello } query B { echo(text: \"b\") }' --operation-name B"
+        "tracer-gql 'query A { hello } query B { echo(text: \"b\") }' --operation-name B"
     )
 
     assert result["exitCode"] == 0
@@ -283,7 +283,7 @@ async def test_operation_name_selects_one_operation(run_bash: RunBash) -> None:
 
 
 async def test_a_missing_query_file_is_not_sent_as_a_query(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql scorcard.graphql")
+    result = await run_bash("tracer-gql scorcard.graphql")
 
     assert result["exitCode"] == 1
     assert result["stdout"] == ""
@@ -291,7 +291,7 @@ async def test_a_missing_query_file_is_not_sent_as_a_query(run_bash: RunBash) ->
 
 
 async def test_malformed_variables_point_at_vars_file(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql '{ hello }' --vars '{\"text\": hi}'")
+    result = await run_bash("tracer-gql '{ hello }' --vars '{\"text\": hi}'")
 
     assert result["exitCode"] == 1
     assert result["stdout"] == ""
@@ -300,7 +300,7 @@ async def test_malformed_variables_point_at_vars_file(run_bash: RunBash) -> None
 
 
 async def test_unknown_option_errors(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql --bogus")
+    result = await run_bash("tracer-gql --bogus")
 
     assert result["exitCode"] == 1
     assert result["stdout"] == ""
@@ -310,21 +310,21 @@ async def test_unknown_option_errors(run_bash: RunBash) -> None:
 async def test_the_size_limit_is_stated_where_pxi_reads_it(run_bash: RunBash) -> None:
     """A mutation refused for size has already cost the user an approval."""
     stated = f"{MAX_QUERY_BYTES // 1024} KiB"
-    assert stated in (await run_bash("phoenix-gql --help"))["stdout"]
-    assert stated in (PXI_SKILLS_ROOT / "phoenix-graphql" / "SKILL.md").read_text()
+    assert stated in (await run_bash("tracer-gql --help"))["stdout"]
+    assert stated in (PXI_SKILLS_ROOT / "tracer-graphql" / "SKILL.md").read_text()
 
 
 async def test_help_reflects_permissions(
     run_bash: RunBash, run_bash_with_mutations: RunBash
 ) -> None:
-    queries_only = await run_bash("phoenix-gql --help")
-    with_mutations = await run_bash_with_mutations("phoenix-gql --help")
-    with_approval = await _build_run_bash_with_context()("phoenix-gql --help", _context())
+    queries_only = await run_bash("tracer-gql --help")
+    with_mutations = await run_bash_with_mutations("tracer-gql --help")
+    with_approval = await _build_run_bash_with_context()("tracer-gql --help", _context())
     search_advice = 'the word "mutations"'
     approval_advice = "keep mutations in their own bash call"
 
     assert queries_only["exitCode"] == 0
-    assert "Usage: phoenix-gql" in queries_only["stdout"]
+    assert "Usage: tracer-gql" in queries_only["stdout"]
     assert "queries only (mutations are disabled)" in queries_only["stdout"]
     assert search_advice not in queries_only["stdout"]
     assert approval_advice not in queries_only["stdout"]
@@ -340,25 +340,25 @@ async def test_help_reflects_permissions(
 
 
 async def test_schema_search_finds_a_field(run_bash: RunBash) -> None:
-    result = await run_bash('phoenix-gql schema --search "echo"')
+    result = await run_bash('tracer-gql schema --search "echo"')
     assert result["exitCode"] == 0
     assert result["stdout"].startswith("Query\n  echo(text: String!): String!")
 
 
 async def test_schema_with_no_flags_prints_the_query_root(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql schema")
+    result = await run_bash("tracer-gql schema")
     assert result["exitCode"] == 0
     assert result["stdout"].startswith("type Query {")
 
 
 async def test_schema_rejects_bare_words(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql schema echo")
+    result = await run_bash("tracer-gql schema echo")
     assert result["exitCode"] == 1
     assert "unexpected argument 'echo': use --search <text> and --names <A,B>" in result["stderr"]
 
 
 async def test_schema_looks_up_names_and_searches_in_one_call(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql schema --names Query,Query.echo --search hello")
+    result = await run_bash("tracer-gql schema --names Query,Query.echo --search hello")
     assert result["exitCode"] == 0
     blocks = result["stdout"].split("\n\n")
     assert blocks[0].startswith("type Query {")
@@ -367,33 +367,33 @@ async def test_schema_looks_up_names_and_searches_in_one_call(run_bash: RunBash)
 
 
 async def test_schema_labels_several_searches(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql schema --search hello --search=echo")
+    result = await run_bash("tracer-gql schema --search hello --search=echo")
     assert result["exitCode"] == 0
     assert result["stdout"].startswith("# search: hello\n")
     assert "\n\n# search: echo\n" in result["stdout"]
 
 
 async def test_schema_flag_without_a_value_is_an_error(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql schema --search hello --names")
+    result = await run_bash("tracer-gql schema --search hello --names")
     assert result["exitCode"] == 1
     assert "--names needs a value" in result["stderr"]
 
 
 async def test_schema_lookup_prints_a_type(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql schema --names Query")
+    result = await run_bash("tracer-gql schema --names Query")
     assert result["exitCode"] == 0
     assert "type Query {" in result["stdout"]
     assert "hello: String!" in result["stdout"]
 
 
 async def test_schema_search_with_no_match_says_so(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql schema --search zzqx")
+    result = await run_bash("tracer-gql schema --search zzqx")
     assert result["exitCode"] == 0
     assert result["stdout"].startswith("-- No type")
 
 
 async def test_schema_search_omits_mutations_when_disabled(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql schema --names deleteEverything")
+    result = await run_bash("tracer-gql schema --names deleteEverything")
     assert result["exitCode"] == 0
     assert "mutation deleteEverything" not in result["stdout"]
     assert "Mutations are disabled for this session" in result["stdout"]
@@ -402,17 +402,17 @@ async def test_schema_search_omits_mutations_when_disabled(run_bash: RunBash) ->
 async def test_schema_search_lists_mutations_when_enabled(
     run_bash_with_mutations: RunBash,
 ) -> None:
-    result = await run_bash_with_mutations("phoenix-gql schema --names deleteEverything")
+    result = await run_bash_with_mutations("tracer-gql schema --names deleteEverything")
     assert result["stdout"].startswith("mutation deleteEverything: String!")
 
 
 async def test_help_mentions_schema_search(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql --help")
-    assert "phoenix-gql schema" in result["stdout"]
+    result = await run_bash("tracer-gql --help")
+    assert "tracer-gql schema" in result["stdout"]
 
 
 async def test_output_path_writes_file(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql '{ hello }' --output /home/user/workspace/out.json")
+    result = await run_bash("tracer-gql '{ hello }' --output /home/user/workspace/out.json")
 
     assert result["exitCode"] == 0
     assert result["stderr"] == ""
@@ -425,7 +425,7 @@ async def test_output_path_writes_file(run_bash: RunBash) -> None:
 
 
 async def test_large_response_returned_inline(run_bash: RunBash) -> None:
-    result = await run_bash("phoenix-gql '{ big(size: 200000) }'")
+    result = await run_bash("tracer-gql '{ big(size: 200000) }'")
 
     assert result["exitCode"] == 0
     assert json.loads(result["stdout"]) == {"data": {"big": "x" * 200000}}
@@ -437,7 +437,7 @@ async def test_large_response_returned_inline(run_bash: RunBash) -> None:
 async def test_oversized_response_truncated(run_bash: RunBash) -> None:
     # A payload large enough to exceed bashkit's internal per-stream output cap.
     oversized_payload_chars = 2_000_000
-    result = await run_bash(f"phoenix-gql '{{ big(size: {oversized_payload_chars}) }}'")
+    result = await run_bash(f"tracer-gql '{{ big(size: {oversized_payload_chars}) }}'")
 
     assert result["exitCode"] == 0
     # bashkit caps the stream, so the agent sees less than the full payload.
@@ -453,7 +453,7 @@ async def test_output_to_disk_is_not_truncated(run_bash: RunBash) -> None:
     oversized_payload_chars = 2_000_000
     await run_bash("mkdir -p /home/user/workspace")
     write = await run_bash(
-        f"phoenix-gql '{{ big(size: {oversized_payload_chars}) }}' "
+        f"tracer-gql '{{ big(size: {oversized_payload_chars}) }}' "
         "--output /home/user/workspace/big.json"
     )
 
@@ -558,7 +558,7 @@ def _context(*, tool_call_approved: bool = False) -> RunContext[Any]:
     )
 
 
-DELETE_EVERYTHING = "phoenix-gql 'mutation { deleteEverything }' --data-only"
+DELETE_EVERYTHING = "tracer-gql 'mutation { deleteEverything }' --data-only"
 DESCRIPTION = "This command will delete everything."
 
 
@@ -646,7 +646,7 @@ async def test_concurrent_calls_do_not_share_one_call_s_approval() -> None:
 
 async def test_manual_mode_queries_run_without_approval() -> None:
     run_bash = _build_run_bash_with_context()
-    result = await run_bash("phoenix-gql '{ hello }' --data-only", _context())
+    result = await run_bash("tracer-gql '{ hello }' --data-only", _context())
     assert result["exitCode"] == 0
     assert json.loads(result["stdout"]) == {"hello": "world"}
 
@@ -731,8 +731,8 @@ class TestRegressionsFromTheDigestEraApprovalFlow:
         # The read-back sees a different count once the mutation has run, which
         # is what made the old digest-matched approval loop forever.
         command = (
-            "phoenix-gql 'mutation { deleteEverything }' --data-only ; "
-            "N=$(phoenix-gql '{ deletionCount }' --data-only | tr -dc '0-9') ; "
+            "tracer-gql 'mutation { deleteEverything }' --data-only ; "
+            "N=$(tracer-gql '{ deletionCount }' --data-only | tr -dc '0-9') ; "
             'echo "count=$N"'
         )
 
@@ -750,7 +750,7 @@ class TestRegressionsFromTheDigestEraApprovalFlow:
     async def test_a_nondeterministic_mutation_still_executes_once(self) -> None:
         run_bash = _build_run_bash_with_context()
         command = (
-            "phoenix-gql 'mutation($tag: String!) { tagEverything(tag: $tag) }' "
+            "tracer-gql 'mutation($tag: String!) { tagEverything(tag: $tag) }' "
             '--vars "{\\"tag\\": \\"$RANDOM\\"}" --data-only'
         )
 
@@ -765,7 +765,7 @@ class TestRegressionsFromTheDigestEraApprovalFlow:
 
 
 def test_schema_flag_values_are_bounded() -> None:
-    from phoenix.server.agents.capabilities.tools.internal.bash import (
+    from tracer.server.agents.capabilities.tools.internal.bash import (
         _MAX_VALUE_CHARS,
         _parse_schema_args,
     )
@@ -775,7 +775,7 @@ def test_schema_flag_values_are_bounded() -> None:
 
 
 def test_schema_flag_count_is_bounded() -> None:
-    from phoenix.server.agents.capabilities.tools.internal.bash import _MAX_ARGS, _parse_schema_args
+    from tracer.server.agents.capabilities.tools.internal.bash import _MAX_ARGS, _parse_schema_args
 
     _, names = _parse_schema_args(["--names", "id"] * 1000)
     assert len(names) == _MAX_ARGS // 2

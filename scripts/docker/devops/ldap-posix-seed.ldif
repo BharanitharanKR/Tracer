@@ -1,4 +1,4 @@
-# Phoenix LDAP POSIX Groups Seed Data
+# Tracer LDAP POSIX Groups Seed Data
 # This file creates POSIX groups (using memberUid) WITHOUT the memberOf overlay
 # Used to test GROUP_SEARCH_FILTER mode for LDAP servers that don't support memberOf
 
@@ -30,7 +30,7 @@ dn: cn=admins,ou=posix-groups,dc=example,dc=com
 objectClass: posixGroup
 cn: admins
 gidNumber: 20001
-description: Phoenix Administrators (POSIX)
+description: Tracer Administrators (POSIX)
 memberUid: admin
 memberUid: multigroup
 memberUid: duplicate
@@ -39,7 +39,7 @@ dn: cn=members,ou=posix-groups,dc=example,dc=com
 objectClass: posixGroup
 cn: members
 gidNumber: 20002
-description: Phoenix Members (POSIX)
+description: Tracer Members (POSIX)
 memberUid: alice
 memberUid: bob
 memberUid: multigroup
@@ -48,7 +48,7 @@ dn: cn=viewers,ou=posix-groups,dc=example,dc=com
 objectClass: posixGroup
 cn: viewers
 gidNumber: 20003
-description: Phoenix Viewers (POSIX)
+description: Tracer Viewers (POSIX)
 memberUid: charlie
 memberUid: nodisplay
 memberUid: multigroup

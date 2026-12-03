@@ -2,8 +2,8 @@ from datetime import datetime, timezone
 
 from sqlalchemy import select
 
-from phoenix.db import models
-from phoenix.db.trace_aggregates import (
+from tracer.db import models
+from tracer.db.trace_aggregates import (
     cost_summary_by_trace,
     error_count_by_trace,
     num_spans_by_trace,
@@ -11,7 +11,7 @@ from phoenix.db.trace_aggregates import (
     span_kind_count_by_trace,
     token_counts_by_trace,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 from tests.unit._helpers import _add_project, _add_span, _add_trace
 
 

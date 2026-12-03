@@ -1,9 +1,9 @@
 #!/usr/bin/env tsx
 /**
- * Stops the Phoenix dev services started from this checkout.
+ * Stops the Tracer dev services started from this checkout.
  *
  * Stops the dekit stack (`pnpm dev`), then terminates any remaining Vite,
- * Storybook, and Phoenix server/datagen processes whose working directory is
+ * Storybook, and Tracer server/datagen processes whose working directory is
  * inside this checkout. Processes from other clones are never touched.
  *
  * Run: `pnpm dev:down`, or `pnpm dev:down --dry-run` to only list them.
@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 const APP_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REPO_ROOT = resolve(APP_DIR, "../..");
 const DEV_SERVICE_RE =
-  /\bvite\b|\bstorybook\b|phoenix\.server\.main|\bphoenix (?:serve|datagen)\b|testServer\.mjs/;
+  /\bvite\b|\bstorybook\b|tracer\.server\.main|\btracer (?:serve|datagen)\b|testServer\.mjs/;
 const DEFAULT_GRACE_PERIOD_MS = 5_000;
 const POLL_INTERVAL_MS = 200;
 

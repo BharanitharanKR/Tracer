@@ -12,23 +12,23 @@ import {
   Link,
   Modal,
   ModalOverlay,
-} from "@phoenix/components";
-import { Counter } from "@phoenix/components/core/counter";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { RoleSelect } from "@phoenix/components/settings/RoleSelect";
-import { LoadMoreRow } from "@phoenix/components/table";
+} from "@tracer/components";
+import { Counter } from "@tracer/components/core/counter";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { RoleSelect } from "@tracer/components/settings/RoleSelect";
+import { LoadMoreRow } from "@tracer/components/table";
 import {
   getCommonPinningStyles,
   selectableTableCSS,
-} from "@phoenix/components/table/styles";
-import { TableEmpty } from "@phoenix/components/table/TableEmpty";
-import type { ColumnDef } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { TimestampCell } from "@phoenix/components/table/TimestampCell";
-import { UserPicture } from "@phoenix/components/user/UserPicture";
-import type { UserRole } from "@phoenix/constants";
-import { isUserRole, normalizeUserRole } from "@phoenix/constants";
-import { useViewer } from "@phoenix/contexts/ViewerContext";
+} from "@tracer/components/table/styles";
+import { TableEmpty } from "@tracer/components/table/TableEmpty";
+import type { ColumnDef } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { TimestampCell } from "@tracer/components/table/TimestampCell";
+import { UserPicture } from "@tracer/components/user/UserPicture";
+import type { UserRole } from "@tracer/constants";
+import { isUserRole, normalizeUserRole } from "@tracer/constants";
+import { useViewer } from "@tracer/contexts/ViewerContext";
 
 import type { UsersTable_users$key } from "./__generated__/UsersTable_users.graphql";
 import type { UsersTableQuery } from "./__generated__/UsersTableQuery.graphql";

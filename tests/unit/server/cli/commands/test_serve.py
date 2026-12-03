@@ -15,37 +15,37 @@ from opentelemetry.trace import SpanKind as OtelSpanKind
 from pytest_postgresql.janitor import DatabaseJanitor
 from sqlalchemy import URL, make_url, text
 
-from phoenix.db import models
-from phoenix.db.insertion.types import Precursors
-from phoenix.server.agents.config import AgentsEnvConfig
-from phoenix.server.cli import boot_message as boot_message_module
-from phoenix.server.cli.boot_message import BootMessage
-from phoenix.server.cli.commands import serve
-from phoenix.server.cli.commands.serve import (
+from tracer.db import models
+from tracer.db.insertion.types import Precursors
+from tracer.server.agents.config import AgentsEnvConfig
+from tracer.server.cli import boot_message as boot_message_module
+from tracer.server.cli.boot_message import BootMessage
+from tracer.server.cli.commands import serve
+from tracer.server.cli.commands.serve import (
     _create_db_session_factory,
     _join_url_path,
     _load_trace_fixture_initial_batches,
     _render_boot_message,
     _resolve_grpc_port,
 )
-from phoenix.server.settings.registry import (
+from tracer.server.settings.registry import (
     AgentAssistantEnabledSetting,
     AgentGitHubSetting,
     AgentTraceRecordingSetting,
 )
-from phoenix.server.telemetry import ServerTelemetry, bind_server_span
-from phoenix.trace.schemas import Span, SpanContext, SpanKind, SpanStatusCode
-from phoenix.trace.trace_dataset import TraceDataset
+from tracer.server.telemetry import ServerTelemetry, bind_server_span
+from tracer.trace.schemas import Span, SpanContext, SpanKind, SpanStatusCode
+from tracer.trace.trace_dataset import TraceDataset
 
 
 def test_resolve_grpc_port_uses_cli_flag(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("PHOENIX_GRPC_PORT", "4318")
+    monkeypatch.setenv("TRACER_GRPC_PORT", "4318")
 
     assert _resolve_grpc_port(Namespace(grpc_port=9000)) == 9000
 
 
 def test_resolve_grpc_port_uses_env_when_cli_flag_missing(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("PHOENIX_GRPC_PORT", "4318")
+    monkeypatch.setenv("TRACER_GRPC_PORT", "4318")
 
     assert _resolve_grpc_port(Namespace(grpc_port=None)) == 4318
 
@@ -53,14 +53,14 @@ def test_resolve_grpc_port_uses_env_when_cli_flag_missing(monkeypatch: pytest.Mo
 @pytest.mark.parametrize(
     "path, expected_url",
     [
-        ("v1", "http://localhost:6006/phoenix/v1"),
-        ("graphql", "http://localhost:6006/phoenix/graphql"),
-        ("/mcp", "http://localhost:6006/phoenix/mcp"),
-        ("v1/traces", "http://localhost:6006/phoenix/v1/traces"),
+        ("v1", "http://localhost:6006/tracer/v1"),
+        ("graphql", "http://localhost:6006/tracer/graphql"),
+        ("/mcp", "http://localhost:6006/tracer/mcp"),
+        ("v1/traces", "http://localhost:6006/tracer/v1/traces"),
     ],
 )
 def test_join_url_path_preserves_deployment_root(path: str, expected_url: str) -> None:
-    assert _join_url_path("http://localhost:6006/phoenix", path) == expected_url
+    assert _join_url_path("http://localhost:6006/tracer", path) == expected_url
 
 
 @pytest.fixture
@@ -80,7 +80,7 @@ def _boot_message(**changes: Any) -> BootMessage:
             read_only=False,
             otlp_grpc_url="http://localhost:4317",
             otlp_http_url="http://localhost:6006/v1/traces",
-            database="sqlite:///phoenix.db",
+            database="sqlite:///tracer.db",
             database_schema=None,
             read_replica=None,
             storage_capacity_gibibytes=None,
@@ -249,8 +249,8 @@ class PostgresPrimaryAndReplicaUrls(NamedTuple):
 def postgresql_primary_and_replica_urls(
     postgresql_proc: Any,
 ) -> Iterator[PostgresPrimaryAndReplicaUrls]:
-    primary_db_name = f"phoenix_primary_{token_hex(4)}"
-    replica_db_name = f"phoenix_replica_{token_hex(4)}"
+    primary_db_name = f"tracer_primary_{token_hex(4)}"
+    replica_db_name = f"tracer_replica_{token_hex(4)}"
     janitors: list[DatabaseJanitor] = []
 
     for db_name in (primary_db_name, replica_db_name):

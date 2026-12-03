@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { Alert, Badge, Flex, Text, Token, View } from "@phoenix/components";
+import { Alert, Badge, Flex, Text, Token, View } from "@tracer/components";
 
 import { GLOBAL_COLORS } from "../../constants/colorConstants";
 import { OptionGrid } from "../../utils/OptionGrid";

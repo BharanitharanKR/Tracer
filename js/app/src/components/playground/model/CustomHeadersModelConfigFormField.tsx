@@ -1,12 +1,12 @@
 import type { JSONSchema7 } from "json-schema";
 import { useCallback } from "react";
 
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
 import {
   httpHeadersJSONSchema,
   stringToHttpHeadersSchema,
-} from "@phoenix/schemas/httpHeadersSchema";
-import type { PlaygroundNormalizedInstance } from "@phoenix/store";
+} from "@tracer/schemas/httpHeadersSchema";
+import type { PlaygroundNormalizedInstance } from "@tracer/store";
 
 import type { JSONObjectFieldCodec } from "./JSONObjectModelConfigFormField";
 import { JSONObjectModelConfigFormField } from "./JSONObjectModelConfigFormField";

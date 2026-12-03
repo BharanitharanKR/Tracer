@@ -1,6 +1,6 @@
 import { useState, type ReactNode, type RefObject } from "react";
 
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
 
 import {
   DEFAULT_FLOATING_AGENT_CHAT_SIZE,

@@ -5,8 +5,8 @@ from typing import Sequence
 
 import httpx
 import pytest
-from phoenix.client import AsyncClient
-from phoenix.client import Client as SyncClient
+from tracer.client import AsyncClient
+from tracer.client import Client as SyncClient
 
 from .._helpers import _AppInfo, _await_or_return, _ExistingSpan
 

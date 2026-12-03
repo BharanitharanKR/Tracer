@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 
-import type { TokenProps } from "@phoenix/components/core/token";
-import { Token } from "@phoenix/components/core/token";
-import type { EvaluatorKind } from "@phoenix/types";
+import type { TokenProps } from "@tracer/components/core/token";
+import { Token } from "@tracer/components/core/token";
+import type { EvaluatorKind } from "@tracer/types";
 
 export function EvaluatorKindToken(props: {
   kind: EvaluatorKind;

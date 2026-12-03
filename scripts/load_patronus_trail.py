@@ -1,12 +1,12 @@
 # /// script
 # requires-python = ">=3.14"
 # dependencies = [
-#   "arize-phoenix-client==2.7.0",
+#   "tracer-client==2.7.0",
 #   "datasets==4.8.5",
 # ]
 # ///
 """
-Load the Patronus TRAIL benchmark into a running Phoenix instance.
+Load the Patronus TRAIL benchmark into a running Tracer instance.
 
 TRAIL (https://huggingface.co/datasets/PatronusAI/TRAIL) is a gated Hugging Face
 dataset of 148 annotated agent execution traces (~118 GAIA + 30 SWE-Bench),
@@ -26,8 +26,8 @@ Pipeline (per row):
      ``client.spans.log_spans`` into ``trail-gaia`` / ``trail-swebench``.
      LLM token counts are cast from TRAIL's strings to ints, and swe_bench's
      ``anthropic/claude-3-7-sonnet-latest`` alias is mapped to the dated model
-     name, so Phoenix computes span costs — it records none otherwise.
-  3. Once Phoenix has ingested every span, emit annotations (disable with
+     name, so Tracer computes span costs — it records none otherwise.
+  3. Once Tracer has ingested every span, emit annotations (disable with
      ``--no-annotations``):
        - ``labels.errors`` → span annotations on the offending spans
          (``name="trail_error"``, ``label=<category>``, score from impact).
@@ -45,8 +45,8 @@ Defaults applied unless opted out:
     relative timing. Disable with ``--no-shift-to-now``.
 
 Usage:
-    # load both sub-corpora into Phoenix (the client reads PHOENIX_HOST /
-    # PHOENIX_PORT / PHOENIX_COLLECTOR_ENDPOINT / PHOENIX_API_KEY from the env,
+    # load both sub-corpora into Tracer (the client reads TRACER_HOST /
+    # TRACER_PORT / TRACER_COLLECTOR_ENDPOINT / TRACER_API_KEY from the env,
     # falling back to http://localhost:6006).
     uv run scripts/load_patronus_trail.py
 
@@ -73,19 +73,19 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from phoenix.client import Client
+from tracer.client import Client
 
 logger = logging.getLogger("load_trail")
 
 DATASET_REPO = "PatronusAI/TRAIL"
 
-# Per-source: (HF datasets split name, target Phoenix project name)
+# Per-source: (HF datasets split name, target Tracer project name)
 SOURCES: dict[str, tuple[str, str]] = {
     "gaia": ("gaia", "trail-gaia"),
     "swe_bench": ("swe_bench", "trail-swebench"),
 }
 
-# TRAIL error.impact → Phoenix annotation score (higher = more severe).
+# TRAIL error.impact → Tracer annotation score (higher = more severe).
 IMPACT_SCORES: dict[str, float] = {"low": 0.3, "medium": 0.6, "high": 1.0}
 
 # TRAIL per-trace metrics live under labels.scores (1-5 scale, with *_reasoning).
@@ -96,15 +96,15 @@ TRAIL_SCORE_METRICS: tuple[str, ...] = (
     "plan_opt",
 )
 
-# TRAIL encodes token counts as JSON strings ("436"). Phoenix's span insertion
+# TRAIL encodes token counts as JSON strings ("436"). Tracer's span insertion
 # coerces those into its token-count columns, but the cost calculator type-checks
 # instead (server/cost_tracking/helpers.py), reads a string as 0 tokens, and so
 # writes no span_costs row at all. Cast them on the way in.
 _TOKEN_COUNT_PREFIX = "llm.token_count."
 
 # TRAIL's swe_bench traces name the model "anthropic/claude-3-7-sonnet-latest",
-# a provider-prefixed alias that matches no built-in Phoenix cost model. Map it
-# onto the dated name Phoenix prices, and keep the provider as its own attribute.
+# a provider-prefixed alias that matches no built-in Tracer cost model. Map it
+# onto the dated name Tracer prices, and keep the provider as its own attribute.
 _MODEL_ALIASES: dict[str, tuple[str, str]] = {
     "anthropic/claude-3-7-sonnet-latest": ("anthropic", "claude-3-7-sonnet-20250219"),
 }
@@ -197,10 +197,10 @@ def _map_status(raw: str) -> str:
 
 
 def _normalize_cost_attributes(attrs: dict[str, Any]) -> None:
-    """Make TRAIL's LLM attributes legible to Phoenix cost tracking, in place.
+    """Make TRAIL's LLM attributes legible to Tracer cost tracking, in place.
 
     Without this, spans land with token counts but no cost: the counts arrive as
-    strings, and swe_bench's model name is an alias Phoenix prices nothing for.
+    strings, and swe_bench's model name is an alias Tracer prices nothing for.
     """
     for key, value in attrs.items():
         if key.startswith(_TOKEN_COUNT_PREFIX) and isinstance(value, str):
@@ -215,20 +215,20 @@ def _normalize_cost_attributes(attrs: dict[str, Any]) -> None:
         attrs.setdefault("llm.provider", provider)
 
 
-def _phoenix_span_kind(raw_span: dict[str, Any]) -> str:
+def _tracer_span_kind(raw_span: dict[str, Any]) -> str:
     """Prefer the OpenInference kind embedded in span_attributes."""
     attrs = raw_span.get("span_attributes") or {}
     return str(attrs.get("openinference.span.kind") or "UNKNOWN")
 
 
-def _to_phoenix_span(raw: dict[str, Any], mapper: IdMapper) -> dict[str, Any]:
-    """Convert a TRAIL/Patronus span dict to a Phoenix v1.Span-shaped payload."""
+def _to_tracer_span(raw: dict[str, Any], mapper: IdMapper) -> dict[str, Any]:
+    """Convert a TRAIL/Patronus span dict to a Tracer v1.Span-shaped payload."""
     start = _parse_timestamp(raw["timestamp"])
     end = start + _parse_iso8601_duration(raw["duration"])
 
     span_attrs = dict(raw.get("span_attributes") or {})
     _normalize_cost_attributes(span_attrs)
-    # Carry resource and scope context into Phoenix attributes for visibility.
+    # Carry resource and scope context into Tracer attributes for visibility.
     if resource_attrs := raw.get("resource_attributes"):
         span_attrs.setdefault("resource", dict(resource_attrs))
     if service := raw.get("service_name"):
@@ -251,7 +251,7 @@ def _to_phoenix_span(raw: dict[str, Any], mapper: IdMapper) -> dict[str, Any]:
             "trace_id": mapper.map_trace(str(raw["trace_id"])),
             "span_id": mapper.map_span(str(raw["span_id"])),
         },
-        "span_kind": _phoenix_span_kind(raw),
+        "span_kind": _tracer_span_kind(raw),
         "start_time": start.isoformat(),
         "end_time": end.isoformat(),
         "status_code": _map_status(raw.get("status_code", "")),
@@ -334,7 +334,7 @@ def _scores_to_annotations(
 
 
 def _find_root_span_id(spans: list[dict[str, Any]]) -> str | None:
-    """Return the ``span_id`` of the first parentless span (Phoenix Span shape)."""
+    """Return the ``span_id`` of the first parentless span (Tracer Span shape)."""
     for s in spans:
         if not s.get("parent_id"):
             return str((s.get("context") or {}).get("span_id") or "") or None
@@ -452,7 +452,7 @@ def _load_source(
         labels = _loads_tolerant(row["labels"])
         original_trace_id = str(trace_doc.get("trace_id") or labels.get("trace_id") or "")
         trace_id = mapper.map_trace(original_trace_id)
-        spans = [_to_phoenix_span(s, mapper) for s in _walk_spans(trace_doc.get("spans") or [])]
+        spans = [_to_tracer_span(s, mapper) for s in _walk_spans(trace_doc.get("spans") or [])]
         if shift_to_now:
             _shift_spans_to_now(spans, i)
 
@@ -487,7 +487,7 @@ def _load_source(
         n_span_annos += len(span_annos)
         n_trace_annos += len(trace_annos)
 
-    # Phoenix inserts spans asynchronously and drops annotations whose span or trace it
+    # Tracer inserts spans asynchronously and drops annotations whose span or trace it
     # has not inserted yet, so post annotations only after every span is queryable.
     if pending_span_annos or pending_trace_annos:
         _wait_for_spans(client, project, span_ids, trace_ids)
@@ -508,7 +508,7 @@ def _load_source(
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description="Load the Patronus TRAIL benchmark into Phoenix.")
+    p = argparse.ArgumentParser(description="Load the Patronus TRAIL benchmark into Tracer.")
     p.add_argument(
         "--source",
         choices=("gaia", "swe_bench", "both"),
@@ -555,7 +555,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--project",
         default=None,
-        help="Phoenix project to load into (default: trail-gaia / trail-swebench per source)",
+        help="Tracer project to load into (default: trail-gaia / trail-swebench per source)",
     )
     p.add_argument("--verbose", "-v", action="store_true")
     return p

@@ -4,8 +4,8 @@
  * Runs the refusal evaluator across refusal / answer categories and gates the
  * suite on how accurately it labels each response as refused vs answered.
  */
-import * as px from "@arizeai/phoenix-client/vitest";
-import { createRefusalEvaluator } from "@arizeai/phoenix-evals";
+import * as px from "tracer-client/vitest";
+import { createRefusalEvaluator } from "tracer-evals";
 
 import {
   createLabelAccumulator,

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import type { AnnotationSummary } from "@phoenix/components/annotation/types";
-import { SpanAnnotationBadges } from "@phoenix/components/trace/SpanAnnotationBadges";
+import type { AnnotationSummary } from "@tracer/components/annotation/types";
+import { SpanAnnotationBadges } from "@tracer/components/trace/SpanAnnotationBadges";
 
 import {
   annotationConfigsByName,

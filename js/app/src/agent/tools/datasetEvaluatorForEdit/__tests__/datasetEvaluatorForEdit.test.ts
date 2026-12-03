@@ -1,7 +1,7 @@
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
-import { EDIT_CODE_EVALUATOR_DRAFT_TOOL_NAME } from "@phoenix/agent/tools/codeEvaluatorDraft";
-import type { EvaluatorItem } from "@phoenix/components/evaluators/EvaluatorSelectMenuItem";
-import { createAgentStore } from "@phoenix/store/agentStore";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
+import { EDIT_CODE_EVALUATOR_DRAFT_TOOL_NAME } from "@tracer/agent/tools/codeEvaluatorDraft";
+import type { EvaluatorItem } from "@tracer/components/evaluators/EvaluatorSelectMenuItem";
+import { createAgentStore } from "@tracer/store/agentStore";
 
 import { createOpenDatasetEvaluatorForEditClientAction } from "../clientActions";
 

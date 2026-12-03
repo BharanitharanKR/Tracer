@@ -34,7 +34,7 @@ function escapeRegex(value: string) {
 }
 
 /**
- * Pick an option from a `<Select>` by its visible text. Some Phoenix Selects
+ * Pick an option from a `<Select>` by its visible text. Some Tracer Selects
  * render compound option content (provider icon + name); WebKit then exposes
  * the icon's `<title>` text alongside the visible label in the option's
  * accessible name. Match on a substring regex so we don't have to keep both
@@ -57,7 +57,7 @@ async function selectFromSelect(
 
 /**
  * Pick an option from a `<ComboBox>` (filterable input) by its visible text.
- * Some Phoenix ComboBoxes render compound option content (icon + label +
+ * Some Tracer ComboBoxes render compound option content (icon + label +
  * adjacent metadata badge), so the option's accessible name often contains
  * the option's textValue *plus* the surrounding text. Match on a substring
  * regex anchored on word boundaries instead of `exact: true`.

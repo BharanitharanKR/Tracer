@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from harbor_verifiers.phoenix_api import client, project_spans, write_answer
+from harbor_verifiers.tracer_api import client, project_spans, write_answer
 
 PROJECT = "support-bot"
 ANNOTATION = "grounded"

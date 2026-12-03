@@ -5,14 +5,14 @@ import pytest
 from httpx2 import AsyncClient
 from strawberry.relay.types import GlobalID
 
-from phoenix.db import models
-from phoenix.db.types.annotation_configs import (
+from tracer.db import models
+from tracer.db.types.annotation_configs import (
     AnnotationType,
     CategoricalAnnotationConfig,
     CategoricalAnnotationValue,
     OptimizationDirection,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 
 
 @pytest.mark.parametrize(

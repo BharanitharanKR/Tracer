@@ -9329,15 +9329,15 @@
   },
   {
     "upstreamTag": "ai@7.0.152",
-    "source": "phoenix",
-    "name": "Phoenix custom chunks > durable error part and standard error",
+    "source": "tracer",
+    "name": "Tracer custom chunks > durable error part and standard error",
     "input": {
-      "messageId": "phoenix-error-message",
+      "messageId": "tracer-error-message",
       "lastMessage": null,
       "chunks": [
         {
           "type": "start",
-          "messageId": "phoenix-error-message"
+          "messageId": "tracer-error-message"
         },
         {
           "type": "data-error",
@@ -9353,12 +9353,12 @@
     },
     "writes": [
       {
-        "id": "phoenix-error-message",
+        "id": "tracer-error-message",
         "role": "assistant",
         "parts": []
       },
       {
-        "id": "phoenix-error-message",
+        "id": "tracer-error-message",
         "role": "assistant",
         "parts": [
           {
@@ -9373,15 +9373,15 @@
   },
   {
     "upstreamTag": "ai@7.0.152",
-    "source": "phoenix",
-    "name": "Phoenix custom chunks > transient session and persistence events",
+    "source": "tracer",
+    "name": "Tracer custom chunks > transient session and persistence events",
     "input": {
-      "messageId": "phoenix-transient-message",
+      "messageId": "tracer-transient-message",
       "lastMessage": null,
       "chunks": [
         {
           "type": "start",
-          "messageId": "phoenix-transient-message"
+          "messageId": "tracer-transient-message"
         },
         {
           "type": "data-session-summary",
@@ -9391,7 +9391,7 @@
         {
           "type": "data-transcript-persisted",
           "data": {
-            "messageId": "phoenix-transient-message"
+            "messageId": "tracer-transient-message"
           },
           "transient": true
         }
@@ -9399,7 +9399,7 @@
     },
     "writes": [
       {
-        "id": "phoenix-transient-message",
+        "id": "tracer-transient-message",
         "role": "assistant",
         "parts": []
       }
@@ -9407,15 +9407,15 @@
   },
   {
     "upstreamTag": "ai@7.0.152",
-    "source": "phoenix",
-    "name": "Phoenix protocol passthrough > abort and done do not change the message",
+    "source": "tracer",
+    "name": "Tracer protocol passthrough > abort and done do not change the message",
     "input": {
-      "messageId": "phoenix-passthrough-message",
+      "messageId": "tracer-passthrough-message",
       "lastMessage": null,
       "chunks": [
         {
           "type": "start",
-          "messageId": "phoenix-passthrough-message"
+          "messageId": "tracer-passthrough-message"
         },
         {
           "type": "abort",
@@ -9428,7 +9428,7 @@
     },
     "writes": [
       {
-        "id": "phoenix-passthrough-message",
+        "id": "tracer-passthrough-message",
         "role": "assistant",
         "parts": []
       }
@@ -9436,10 +9436,10 @@
   },
   {
     "upstreamTag": "ai@7.0.152",
-    "source": "phoenix",
-    "name": "Phoenix protocol coverage > source document",
+    "source": "tracer",
+    "name": "Tracer protocol coverage > source document",
     "input": {
-      "messageId": "phoenix-source-document-message",
+      "messageId": "tracer-source-document-message",
       "lastMessage": null,
       "chunks": [
         {
@@ -9453,7 +9453,7 @@
     },
     "writes": [
       {
-        "id": "phoenix-source-document-message",
+        "id": "tracer-source-document-message",
         "role": "assistant",
         "parts": [
           {
@@ -9469,15 +9469,15 @@
   },
   {
     "upstreamTag": "ai@7.0.152",
-    "source": "phoenix",
-    "name": "Phoenix stream > interleaved preliminary subagent output",
+    "source": "tracer",
+    "name": "Tracer stream > interleaved preliminary subagent output",
     "input": {
-      "messageId": "phoenix-subagent-message",
+      "messageId": "tracer-subagent-message",
       "lastMessage": null,
       "chunks": [
         {
           "type": "start",
-          "messageId": "phoenix-subagent-message"
+          "messageId": "tracer-subagent-message"
         },
         {
           "type": "start-step"
@@ -9487,7 +9487,7 @@
           "toolCallId": "call-subagent-1",
           "toolName": "call_subagent",
           "input": {
-            "name": "Phoenix data",
+            "name": "Tracer data",
             "task": "Summarize latency"
           }
         },
@@ -9529,12 +9529,12 @@
     },
     "writes": [
       {
-        "id": "phoenix-subagent-message",
+        "id": "tracer-subagent-message",
         "role": "assistant",
         "parts": []
       },
       {
-        "id": "phoenix-subagent-message",
+        "id": "tracer-subagent-message",
         "role": "assistant",
         "parts": [
           {
@@ -9545,14 +9545,14 @@
             "toolCallId": "call-subagent-1",
             "state": "input-available",
             "input": {
-              "name": "Phoenix data",
+              "name": "Tracer data",
               "task": "Summarize latency"
             }
           }
         ]
       },
       {
-        "id": "phoenix-subagent-message",
+        "id": "tracer-subagent-message",
         "role": "assistant",
         "parts": [
           {
@@ -9563,7 +9563,7 @@
             "toolCallId": "call-subagent-1",
             "state": "output-available",
             "input": {
-              "name": "Phoenix data",
+              "name": "Tracer data",
               "task": "Summarize latency"
             },
             "output": {
@@ -9584,7 +9584,7 @@
         ]
       },
       {
-        "id": "phoenix-subagent-message",
+        "id": "tracer-subagent-message",
         "role": "assistant",
         "parts": [
           {
@@ -9595,7 +9595,7 @@
             "toolCallId": "call-subagent-1",
             "state": "output-available",
             "input": {
-              "name": "Phoenix data",
+              "name": "Tracer data",
               "task": "Summarize latency"
             },
             "output": {
@@ -9621,7 +9621,7 @@
         ]
       },
       {
-        "id": "phoenix-subagent-message",
+        "id": "tracer-subagent-message",
         "role": "assistant",
         "parts": [
           {
@@ -9632,7 +9632,7 @@
             "toolCallId": "call-subagent-1",
             "state": "output-available",
             "input": {
-              "name": "Phoenix data",
+              "name": "Tracer data",
               "task": "Summarize latency"
             },
             "output": {
@@ -9658,7 +9658,7 @@
         ]
       },
       {
-        "id": "phoenix-subagent-message",
+        "id": "tracer-subagent-message",
         "role": "assistant",
         "parts": [
           {
@@ -9669,7 +9669,7 @@
             "toolCallId": "call-subagent-1",
             "state": "output-available",
             "input": {
-              "name": "Phoenix data",
+              "name": "Tracer data",
               "task": "Summarize latency"
             },
             "output": {
@@ -9698,15 +9698,15 @@
   },
   {
     "upstreamTag": "ai@7.0.152",
-    "source": "phoenix",
-    "name": "Phoenix stream > forced skill step before model output",
+    "source": "tracer",
+    "name": "Tracer stream > forced skill step before model output",
     "input": {
-      "messageId": "phoenix-forced-skill-message",
+      "messageId": "tracer-forced-skill-message",
       "lastMessage": null,
       "chunks": [
         {
           "type": "start",
-          "messageId": "phoenix-forced-skill-message"
+          "messageId": "tracer-forced-skill-message"
         },
         {
           "type": "start-step"
@@ -9750,12 +9750,12 @@
     },
     "writes": [
       {
-        "id": "phoenix-forced-skill-message",
+        "id": "tracer-forced-skill-message",
         "role": "assistant",
         "parts": []
       },
       {
-        "id": "phoenix-forced-skill-message",
+        "id": "tracer-forced-skill-message",
         "role": "assistant",
         "parts": [
           {
@@ -9772,7 +9772,7 @@
         ]
       },
       {
-        "id": "phoenix-forced-skill-message",
+        "id": "tracer-forced-skill-message",
         "role": "assistant",
         "parts": [
           {
@@ -9790,7 +9790,7 @@
         ]
       },
       {
-        "id": "phoenix-forced-skill-message",
+        "id": "tracer-forced-skill-message",
         "role": "assistant",
         "parts": [
           {
@@ -9816,7 +9816,7 @@
         ]
       },
       {
-        "id": "phoenix-forced-skill-message",
+        "id": "tracer-forced-skill-message",
         "role": "assistant",
         "parts": [
           {
@@ -9842,7 +9842,7 @@
         ]
       },
       {
-        "id": "phoenix-forced-skill-message",
+        "id": "tracer-forced-skill-message",
         "role": "assistant",
         "parts": [
           {
@@ -9871,20 +9871,20 @@
   },
   {
     "upstreamTag": "ai@7.0.152",
-    "source": "phoenix",
-    "name": "Phoenix stream > typed assistant metadata",
+    "source": "tracer",
+    "name": "Tracer stream > typed assistant metadata",
     "input": {
-      "messageId": "phoenix-metadata-message",
+      "messageId": "tracer-metadata-message",
       "lastMessage": null,
       "chunks": [
         {
           "type": "start",
-          "messageId": "phoenix-metadata-message"
+          "messageId": "tracer-metadata-message"
         },
         {
           "type": "message-metadata",
           "messageMetadata": {
-            "phoenix": {
+            "tracer": {
               "type": "assistant",
               "sessionId": "session-1",
               "usage": {
@@ -9897,14 +9897,14 @@
     },
     "writes": [
       {
-        "id": "phoenix-metadata-message",
+        "id": "tracer-metadata-message",
         "role": "assistant",
         "parts": []
       },
       {
-        "id": "phoenix-metadata-message",
+        "id": "tracer-metadata-message",
         "metadata": {
-          "phoenix": {
+          "tracer": {
             "type": "assistant",
             "sessionId": "session-1",
             "usage": {
@@ -9919,12 +9919,12 @@
   },
   {
     "upstreamTag": "ai@7.0.152",
-    "source": "phoenix",
-    "name": "Phoenix stream > client tool continuation",
+    "source": "tracer",
+    "name": "Tracer stream > client tool continuation",
     "input": {
-      "messageId": "phoenix-continuation-message",
+      "messageId": "tracer-continuation-message",
       "lastMessage": {
-        "id": "phoenix-continuation-message",
+        "id": "tracer-continuation-message",
         "role": "assistant",
         "parts": [
           {
@@ -9940,7 +9940,7 @@
       "chunks": [
         {
           "type": "start",
-          "messageId": "phoenix-continuation-message"
+          "messageId": "tracer-continuation-message"
         },
         {
           "type": "tool-output-available",
@@ -9972,7 +9972,7 @@
     },
     "writes": [
       {
-        "id": "phoenix-continuation-message",
+        "id": "tracer-continuation-message",
         "role": "assistant",
         "parts": [
           {
@@ -9986,7 +9986,7 @@
         ]
       },
       {
-        "id": "phoenix-continuation-message",
+        "id": "tracer-continuation-message",
         "role": "assistant",
         "parts": [
           {
@@ -10003,7 +10003,7 @@
         ]
       },
       {
-        "id": "phoenix-continuation-message",
+        "id": "tracer-continuation-message",
         "role": "assistant",
         "parts": [
           {
@@ -10028,7 +10028,7 @@
         ]
       },
       {
-        "id": "phoenix-continuation-message",
+        "id": "tracer-continuation-message",
         "role": "assistant",
         "parts": [
           {
@@ -10053,7 +10053,7 @@
         ]
       },
       {
-        "id": "phoenix-continuation-message",
+        "id": "tracer-continuation-message",
         "role": "assistant",
         "parts": [
           {

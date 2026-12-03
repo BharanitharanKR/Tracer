@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   clearSelectionScopedParams,
   getTraceDetailsPath,
-} from "@phoenix/utils/urlUtils";
+} from "@tracer/utils/urlUtils";
 
 describe("urlUtils", () => {
   it("clears selection-scoped params while preserving recreatable state", () => {

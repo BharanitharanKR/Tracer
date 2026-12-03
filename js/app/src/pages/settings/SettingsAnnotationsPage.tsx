@@ -16,14 +16,14 @@ import {
   Icons,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
-import { AnnotationConfigDialog } from "@phoenix/components/annotation/AnnotationConfigDialog";
-import type { settingsAnnotationsPageLoaderQuery } from "@phoenix/pages/settings/__generated__/settingsAnnotationsPageLoaderQuery.graphql";
-import { AnnotationConfigTable } from "@phoenix/pages/settings/AnnotationConfigTable";
-import type { SettingsAnnotationsPageLoaderType } from "@phoenix/pages/settings/settingsAnnotationsPageLoader";
-import { settingsAnnotationsPageLoaderGql } from "@phoenix/pages/settings/settingsAnnotationsPageLoader";
-import type { AnnotationConfig } from "@phoenix/pages/settings/types";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components";
+import { AnnotationConfigDialog } from "@tracer/components/annotation/AnnotationConfigDialog";
+import type { settingsAnnotationsPageLoaderQuery } from "@tracer/pages/settings/__generated__/settingsAnnotationsPageLoaderQuery.graphql";
+import { AnnotationConfigTable } from "@tracer/pages/settings/AnnotationConfigTable";
+import type { SettingsAnnotationsPageLoaderType } from "@tracer/pages/settings/settingsAnnotationsPageLoader";
+import { settingsAnnotationsPageLoaderGql } from "@tracer/pages/settings/settingsAnnotationsPageLoader";
+import type { AnnotationConfig } from "@tracer/pages/settings/types";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { SettingsAnnotationsPageFragment$key } from "./__generated__/SettingsAnnotationsPageFragment.graphql";
 

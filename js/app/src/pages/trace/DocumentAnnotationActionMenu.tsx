@@ -16,14 +16,14 @@ import {
   Popover,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@phoenix/components/core/dialog";
-import { StopPropagation } from "@phoenix/components/StopPropagation";
-import { useNotifySuccess } from "@phoenix/contexts";
+} from "@tracer/components/core/dialog";
+import { StopPropagation } from "@tracer/components/StopPropagation";
+import { useNotifySuccess } from "@tracer/contexts";
 
 import type { DocumentAnnotationActionMenuDeleteMutation } from "./__generated__/DocumentAnnotationActionMenuDeleteMutation.graphql";
 

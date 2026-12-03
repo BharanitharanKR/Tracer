@@ -15,24 +15,24 @@ import {
   TooltipTrigger,
   truncateSingleCSS,
   View,
-} from "@phoenix/components";
-import type { AnnotationConfig } from "@phoenix/components/annotation";
+} from "@tracer/components";
+import type { AnnotationConfig } from "@tracer/components/annotation";
 import {
   AnnotationColorSwatch,
   getAnnotationScoreColorProps,
   getOptimizationBounds,
   getOptimizationValueFromConfig,
-} from "@phoenix/components/annotation";
-import { AnnotationDetailsContent } from "@phoenix/components/annotation/AnnotationDetailsContent";
-import { ExperimentAnnotationButton } from "@phoenix/components/experiment/ExperimentAnnotationButton";
-import { MISSING_VALUE_TEXT } from "@phoenix/components/experiment/experimentDeltaUtils";
+} from "@tracer/components/annotation";
+import { AnnotationDetailsContent } from "@tracer/components/annotation/AnnotationDetailsContent";
+import { ExperimentAnnotationButton } from "@tracer/components/experiment/ExperimentAnnotationButton";
+import { MISSING_VALUE_TEXT } from "@tracer/components/experiment/experimentDeltaUtils";
 import {
   ExperimentLabelDelta,
   ExperimentMetricDelta,
-} from "@phoenix/components/experiment/ExperimentMetricDelta";
-import { useWordColor } from "@phoenix/hooks";
-import { assertUnreachable } from "@phoenix/typeUtils";
-import { floatFormatter } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/components/experiment/ExperimentMetricDelta";
+import { useWordColor } from "@tracer/hooks";
+import { assertUnreachable } from "@tracer/typeUtils";
+import { floatFormatter } from "@tracer/utils/numberFormatUtils";
 
 import type {
   AnnotationRepetitionCell,

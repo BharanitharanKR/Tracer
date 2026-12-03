@@ -14,18 +14,18 @@ import {
   Skeleton,
   Text,
   TitleWithID,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DRAWER_DEFAULT_MIN_SIZE,
   useDefaultDrawerSize,
   useOverlayFrame,
-} from "@phoenix/components/core/overlay";
-import { ErrorBoundary } from "@phoenix/components/exception";
-import { useExperimentColors } from "@phoenix/components/experiment";
-import { indexAnnotationConfigsByName } from "@phoenix/components/experiment/experimentDeltaUtils";
-import { ExampleDetailsPaginator } from "@phoenix/pages/experiment/ExampleDetailsPaginator";
-import type { SelectedTraceDetails } from "@phoenix/pages/experiment/TraceDetailsDrawer";
-import { datasetEvaluatorsToAnnotationConfigs } from "@phoenix/utils/datasetEvaluatorUtils";
+} from "@tracer/components/core/overlay";
+import { ErrorBoundary } from "@tracer/components/exception";
+import { useExperimentColors } from "@tracer/components/experiment";
+import { indexAnnotationConfigsByName } from "@tracer/components/experiment/experimentDeltaUtils";
+import { ExampleDetailsPaginator } from "@tracer/pages/experiment/ExampleDetailsPaginator";
+import type { SelectedTraceDetails } from "@tracer/pages/experiment/TraceDetailsDrawer";
+import { datasetEvaluatorsToAnnotationConfigs } from "@tracer/utils/datasetEvaluatorUtils";
 
 import type { ExperimentCompareSlideoverQuery } from "./__generated__/ExperimentCompareSlideoverQuery.graphql";
 import { getAnnotationNameUnion } from "./experimentCompareAnnotationRows";

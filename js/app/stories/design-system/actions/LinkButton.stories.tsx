@@ -1,7 +1,7 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 import type { ComponentProps } from "react";
 
-import { Icon, Icons, LinkButton } from "@phoenix/components";
+import { Icon, Icons, LinkButton } from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

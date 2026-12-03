@@ -1,8 +1,8 @@
-import * as px from "@arizeai/phoenix-client/vitest";
+import * as px from "tracer-client/vitest";
 import { describe, expect, it } from "vitest";
 
-import { generateFilterCondition } from "@phoenix/components/filter/ai/generateFilterCondition";
-import { experimentRunFilterAIQueryDSL } from "@phoenix/pages/experiment/experimentRunFilterDSL";
+import { generateFilterCondition } from "@tracer/components/filter/ai/generateFilterCondition";
+import { experimentRunFilterAIQueryDSL } from "@tracer/pages/experiment/experimentRunFilterDSL";
 
 import { createFilterEquivalenceJudge } from "./equivalenceJudge";
 import { experimentRunFilterCases } from "./experimentRunFilterCases";

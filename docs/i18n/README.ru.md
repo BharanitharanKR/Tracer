@@ -2,7 +2,7 @@
     <a target="_blank" href="https://phoenix.arize.com" style="background:none">
         <picture>
             <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arize-ai/phoenix/main/assets/brand/arize-phoenix-banner-dark.svg">
-            <img alt="phoenix banner" src="https://raw.githubusercontent.com/Arize-ai/phoenix/main/assets/brand/arize-phoenix-banner-light.svg" width="100%">
+            <img alt="tracer banner" src="https://raw.githubusercontent.com/Arize-ai/phoenix/main/assets/brand/arize-phoenix-banner-light.svg" width="100%">
         </picture>
     </a>
     <br/>
@@ -40,13 +40,13 @@
     <a target="_blank" href="https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server">
         <img src="https://badge.mcpx.dev?status=on" title="MCP Enabled"/>
     </a>
-    <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=phoenix&config=eyJ1cmwiOiJodHRwOi8vbG9jYWxob3N0OjYwMDYvbWNwIn0%3D"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Arize Phoenix MCP server to Cursor" height=20 /></a>
+    <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=tracer&config=eyJ1cmwiOiJodHRwOi8vbG9jYWxob3N0OjYwMDYvbWNwIn0%3D"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Tracer MCP server to Cursor" height=20 /></a>
     <img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=8e8e8b34-7900-43fa-a38f-1f070bd48c64&page=README.ru.md" />
 </p>
 
 <p align="center">
     <a target="_blank" href="https://github.com/Arize-ai/phoenix/stargazers">
-        <img alt="Star Arize Phoenix on GitHub" src="https://img.shields.io/github/stars/Arize-ai/phoenix?style=social&label=Star%20on%20GitHub" />
+        <img alt="Star Tracer on GitHub" src="https://img.shields.io/github/stars/Arize-ai/phoenix?style=social&label=Star%20on%20GitHub" />
     </a>
 </p>
 
@@ -64,16 +64,16 @@ Arize Phoenix — это open-source платформа наблюдаемост
 - [**_Эксперименты_**](https://arize.com/docs/phoenix/datasets-and-experiments/overview-datasets#experiments) — отслеживайте и оценивайте изменения промптов, LLM и извлечения.
 - [**_Playground_**](https://arize.com/docs/phoenix/prompt-engineering/overview-prompts)— оптимизируйте промпты, сравнивайте модели, настраивайте параметры и воспроизводите трассированные вызовы LLM.
 - [**_Управление промптами_**](https://arize.com/docs/phoenix/prompt-engineering/overview-prompts/prompt-management)— систематически управляйте изменениями промптов и тестируйте их с помощью контроля версий, тегов и экспериментов.
-- [**_PXI (Phoenix Intelligence)_**](https://arize.com/docs/phoenix/pxi) — встроенный в Phoenix ИИ-агент для инженерных задач: отладка трейсов, итерации над промптами и навигация по продукту.
-- [**_Удалённый MCP-сервер_**](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server) — подключайте Claude Code, Cursor и другие MCP-клиенты напрямую к эндпоинту `/mcp` Вашего экземпляра Phoenix, чтобы запрашивать трейсы, датасеты, эксперименты и многое другое.
+- [**_PXI (Tracer Intelligence)_**](https://arize.com/docs/phoenix/pxi) — встроенный в Tracer ИИ-агент для инженерных задач: отладка трейсов, итерации над промптами и навигация по продукту.
+- [**_Удалённый MCP-сервер_**](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server) — подключайте Claude Code, Cursor и другие MCP-клиенты напрямую к эндпоинту `/mcp` Вашего экземпляра Tracer, чтобы запрашивать трейсы, датасеты, эксперименты и многое другое.
 
 <p align="center">
     <video src="https://storage.googleapis.com/arize-phoenix-assets/assets/videos/tracing_realtime.mp4" controls muted loop playsinline width="800"></video>
 </p>
 
-Phoenix не зависит от поставщика и языка и из коробки поддерживает популярные фреймворки ([OpenAI Agents SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai-agents-sdk), [Claude Agent SDK](https://arize.com/docs/phoenix/integrations/python/claude-agent-sdk), [LangGraph](https://arize.com/docs/phoenix/tracing/integrations-tracing/langchain), [Vercel AI SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/vercel-ai-sdk), [Mastra](https://arize.com/docs/phoenix/integrations/typescript/mastra), [CrewAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/crewai), [LlamaIndex](https://arize.com/docs/phoenix/tracing/integrations-tracing/llamaindex), [DSPy](https://arize.com/docs/phoenix/tracing/integrations-tracing/dspy)) и LLM-провайдеров ([OpenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai), [Anthropic](https://arize.com/docs/phoenix/tracing/integrations-tracing/anthropic), [Google GenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/google-genai), [Google ADK](https://arize.com/docs/phoenix/integrations/llm-providers/google-gen-ai/google-adk-tracing), [AWS Bedrock](https://arize.com/docs/phoenix/tracing/integrations-tracing/bedrock), [OpenRouter](https://arize.com/docs/phoenix/integrations/python/openrouter), [LiteLLM](https://arize.com/docs/phoenix/tracing/integrations-tracing/litellm) и других). Подробнее об автоматическом инструментировании см. проект [OpenInference](https://github.com/Arize-ai/openinference).
+Tracer не зависит от поставщика и языка и из коробки поддерживает популярные фреймворки ([OpenAI Agents SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai-agents-sdk), [Claude Agent SDK](https://arize.com/docs/phoenix/integrations/python/claude-agent-sdk), [LangGraph](https://arize.com/docs/phoenix/tracing/integrations-tracing/langchain), [Vercel AI SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/vercel-ai-sdk), [Mastra](https://arize.com/docs/phoenix/integrations/typescript/mastra), [CrewAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/crewai), [LlamaIndex](https://arize.com/docs/phoenix/tracing/integrations-tracing/llamaindex), [DSPy](https://arize.com/docs/phoenix/tracing/integrations-tracing/dspy)) и LLM-провайдеров ([OpenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai), [Anthropic](https://arize.com/docs/phoenix/tracing/integrations-tracing/anthropic), [Google GenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/google-genai), [Google ADK](https://arize.com/docs/phoenix/integrations/llm-providers/google-gen-ai/google-adk-tracing), [AWS Bedrock](https://arize.com/docs/phoenix/tracing/integrations-tracing/bedrock), [OpenRouter](https://arize.com/docs/phoenix/integrations/python/openrouter), [LiteLLM](https://arize.com/docs/phoenix/tracing/integrations-tracing/litellm) и других). Подробнее об автоматическом инструментировании см. проект [OpenInference](https://github.com/Arize-ai/openinference).
 
-Phoenix работает практически где угодно: на Вашем локальном компьютере, в контейнерном развёртывании или в облаке. Описание каждого варианта см. в разделе [Окружения](https://arize.com/docs/phoenix/self-hosting) или сразу переходите к [краткому руководству по трассировке](https://arize.com/docs/phoenix/get-started/get-started-tracing).
+Tracer работает практически где угодно: на Вашем локальном компьютере, в контейнерном развёртывании или в облаке. Описание каждого варианта см. в разделе [Окружения](https://arize.com/docs/phoenix/self-hosting) или сразу переходите к [краткому руководству по трассировке](https://arize.com/docs/phoenix/get-started/get-started-tracing).
 
 > [!NOTE]
 > Phoenix — это open-source решение с самостоятельным размещением. В качестве управляемой платформы Arize предлагает [Arize AX](https://arize.com/products/ax/?utm_source=github&utm_medium=community&utm_campaign=px-to-ax&utm_content=readme-ru) — одно и то же инструментирование OpenTelemetry/OpenInference работает с обоими. См. [полное сравнение](https://arize.com/docs/phoenix/resources/frequently-asked-questions/what-is-the-difference-between-phoenix-and-arize).
@@ -92,17 +92,17 @@ Phoenix работает практически где угодно: на Ваш
 
 ## Локальный запуск
 
-Установите Phoenix через `pip` или `conda` и получите полнофункциональный Phoenix. Все варианты установки и размещения описаны в [руководстве по установке](https://arize.com/docs/phoenix).
+Установите Tracer через `pip` или `conda` и получите полнофункциональный Tracer. Все варианты установки и размещения описаны в [руководстве по установке](https://arize.com/docs/phoenix).
 
 ```shell
-pip install arize-phoenix
-phoenix serve
+pip install tracer
+tracer serve
 ```
 
 Или запустите его без установки с помощью [`uvx`](https://docs.astral.sh/uv/):
 
 ```shell
-uvx arize-phoenix serve
+uvx tracer serve
 ```
 
 ## Трассировка приложения
@@ -110,15 +110,15 @@ uvx arize-phoenix serve
 Самый быстрый способ отправлять трейсы — поручить инструментирование приложения Вашему [ИИ-агенту для программирования](https://arize.com/docs/phoenix/integrations/developer-tools/coding-agents) (Claude Code, Codex, Cursor и другим). Выполните в каталоге проекта:
 
 ```shell
-npx @arizeai/phoenix-cli setup
-# или, если Phoenix установлен: px setup
+npx tracer-cli setup
+# или, если Tracer установлен: px setup
 ```
 
 Setup определяет Ваш фреймворк и LLM-провайдера, устанавливает подходящее инструментирование [OpenInference](https://github.com/Arize-ai/openinference) и настраивает экспорт трейсов. Предпочитаете настроить всё в коде? См. [документацию по трассировке](https://arize.com/docs/phoenix/tracing/llm-traces).
 
 ## Развёртывание
 
-Образы контейнеров Phoenix доступны на [Docker Hub](https://hub.docker.com/r/arizephoenix/phoenix) и могут быть развёрнуты с помощью Docker или в Kubernetes через [Helm-чарт](https://github.com/Arize-ai/phoenix/tree/main/helm).
+Образы контейнеров Tracer доступны на [Docker Hub](https://hub.docker.com/r/arizephoenix/phoenix) и могут быть развёрнуты с помощью Docker или в Kubernetes через [Helm-чарт](https://github.com/Arize-ai/phoenix/tree/main/helm).
 
 Docker Compose, Kubernetes/Helm и другие варианты развёртывания описаны в [документации по самостоятельному размещению](https://arize.com/docs/phoenix/self-hosting).
 
@@ -135,32 +135,32 @@ Docker Compose, Kubernetes/Helm и другие варианты развёрт�
 </p>
 
 > [!NOTE]
-> Кнопка Google Cloud собирает Phoenix из исходного кода в Cloud Shell, а не развёртывает готовый образ с Docker Hub. Шаблон Azure обслуживает обычный HTTP (Azure Container Instances не терминирует TLS) — перед использованием в production разместите перед ним TLS-прокси, например Application Gateway.
+> Кнопка Google Cloud собирает Tracer из исходного кода в Cloud Shell, а не развёртывает готовый образ с Docker Hub. Шаблон Azure обслуживает обычный HTTP (Azure Container Instances не терминирует TLS) — перед использованием в production разместите перед ним TLS-прокси, например Application Gateway.
 
 ## Пакеты
 
-Пакет `arize-phoenix` включает всю платформу Phoenix. Однако если платформа Phoenix у Вас уже развёрнута, существуют облегчённые Python-подпакеты и TypeScript-пакеты, которые можно использовать вместе с платформой.
+Пакет `tracer` включает всю платформу Tracer. Однако если платформа Tracer у Вас уже развёрнута, существуют облегчённые Python-подпакеты и TypeScript-пакеты, которые можно использовать вместе с платформой.
 
 ### Python-подпакеты
 
 | Пакет                                                                                       | Версия и документация                                                                                                                                                                                                                                                                      | Описание                                                                                |
 | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| [arize-phoenix-otel](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-otel)     | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-otel)](https://pypi.org/project/arize-phoenix-otel/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/otel/en/latest/index.html)       | Облегчённая обёртка над примитивами OpenTelemetry с настройками по умолчанию для Phoenix |
-| [arize-phoenix-client](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-client) | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-client)](https://pypi.org/project/arize-phoenix-client/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/client/en/latest/index.html) | Облегчённый клиент для взаимодействия с сервером Phoenix через его REST-интерфейс OpenAPI  |
-| [arize-phoenix-evals](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-evals)   | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-evals)](https://pypi.org/project/arize-phoenix-evals/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/evals/en/latest/index.html)    | Инструменты для оценки LLM-приложений, включая релевантность RAG, релевантность ответов и многое другое   |
+| [tracer-otel](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-otel)     | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-otel)](https://pypi.org/project/arize-phoenix-otel/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/otel/en/latest/index.html)       | Облегчённая обёртка над примитивами OpenTelemetry с настройками по умолчанию для Tracer |
+| [tracer-client](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-client) | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-client)](https://pypi.org/project/arize-phoenix-client/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/client/en/latest/index.html) | Облегчённый клиент для взаимодействия с сервером Tracer через его REST-интерфейс OpenAPI  |
+| [tracer-evals](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-evals)   | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-evals)](https://pypi.org/project/arize-phoenix-evals/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/evals/en/latest/index.html)    | Инструменты для оценки LLM-приложений, включая релевантность RAG, релевантность ответов и многое другое   |
 
 ### TypeScript-подпакеты
 
 | Пакет                                                                                             | Версия и документация                                                                                                                                                                                                                                                                                 | Описание                                                                                                  |
 | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| [@arizeai/phoenix-otel](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-otel)     | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-otel)](https://www.npmjs.com/package/@arizeai/phoenix-otel) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                           | Облегчённая обёртка над примитивами OpenTelemetry с настройками по умолчанию для Phoenix                   |
-| [@arizeai/phoenix-client](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-client) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-client)](https://www.npmjs.com/package/@arizeai/phoenix-client) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                       | Клиент для API Arize Phoenix                                                                             |
-| [@arizeai/phoenix-evals](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-evals)   | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-evals)](https://www.npmjs.com/package/@arizeai/phoenix-evals) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                         | Библиотека оценки LLM-приложений на TypeScript (альфа-версия)                                           |
-| [@arizeai/phoenix-cli](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-cli)       | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-cli)](https://www.npmjs.com/package/@arizeai/phoenix-cli) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli) | CLI для получения трейсов, датасетов и экспериментов для использования с Claude Code, Cursor и другими ИИ-агентами для программирования |
+| [tracer-otel](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-otel)     | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-otel)](https://www.npmjs.com/package/@arizeai/phoenix-otel) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                           | Облегчённая обёртка над примитивами OpenTelemetry с настройками по умолчанию для Tracer                   |
+| [tracer-client](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-client) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-client)](https://www.npmjs.com/package/@arizeai/phoenix-client) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                       | Клиент для API Tracer                                                                             |
+| [tracer-evals](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-evals)   | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-evals)](https://www.npmjs.com/package/@arizeai/phoenix-evals) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                         | Библиотека оценки LLM-приложений на TypeScript (альфа-версия)                                           |
+| [tracer-cli](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-cli)       | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-cli)](https://www.npmjs.com/package/@arizeai/phoenix-cli) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli) | CLI для получения трейсов, датасетов и экспериментов для использования с Claude Code, Cursor и другими ИИ-агентами для программирования |
 
 ## Интеграции трассировки
 
-Phoenix построен на OpenTelemetry и не зависит от поставщика, языка и фреймворка. Подробнее об интеграциях трассировки и примерах приложений см. проект [OpenInference](https://github.com/Arize-ai/openinference) и [документацию по интеграциям](https://arize.com/docs/phoenix/integrations).
+Tracer построен на OpenTelemetry и не зависит от поставщика, языка и фреймворка. Подробнее об интеграциях трассировки и примерах приложений см. проект [OpenInference](https://github.com/Arize-ai/openinference) и [документацию по интеграциям](https://arize.com/docs/phoenix/integrations).
 
 **Интеграции для Python**
 | | Интеграция | Пакет | Версия |
@@ -264,7 +264,7 @@ Phoenix построен на OpenTelemetry и не зависит от пост
 
 ## Песочницы
 
-Запускайте [кодовые оценщики](https://arize.com/docs/phoenix/evaluation/server-evals/code-evaluators) Phoenix у провайдеров размещённых песочниц для изоляции на уровне ядра и установки зависимостей во время выполнения.
+Запускайте [кодовые оценщики](https://arize.com/docs/phoenix/evaluation/server-evals/code-evaluators) Tracer у провайдеров размещённых песочниц для изоляции на уровне ядра и установки зависимостей во время выполнения.
 
 | Интеграция                                                                     | Описание                                                    | Документация                                                                            |
 | --------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -276,19 +276,19 @@ Phoenix построен на OpenTelemetry и не зависит от пост
 
 ## Для людей и ИИ-агентов для программирования
 
-Phoenix создан для работы как с людьми, так и с ИИ-агентами для программирования. Три интерфейса позволяют агентам (Claude Code, Codex, Cursor и другим) работать с Вашими трейсами, датасетами и экспериментами:
+Tracer создан для работы как с людьми, так и с ИИ-агентами для программирования. Три интерфейса позволяют агентам (Claude Code, Codex, Cursor и другим) работать с Вашими трейсами, датасетами и экспериментами:
 
-- **[CLI](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli)** — `npx @arizeai/phoenix-cli` получает трейсы, датасеты и эксперименты и инструментирует Ваше приложение (`setup`), так что агент может получать контекст и действовать на его основе прямо из терминала.
-- **[Навыки (Skills)](https://docs.anthropic.com/en/docs/claude-code/skills)** — [`skills/`](../../skills/) упаковывает рабочие процессы, которые учат агентов отлаживать, оценивать и трассировать с помощью Phoenix.
-- **[Удалённый MCP-сервер](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server)** — подключите любой MCP-клиент к эндпоинту `/mcp` Вашего экземпляра, чтобы напрямую выполнять запросы к Phoenix.
+- **[CLI](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli)** — `npx tracer-cli` получает трейсы, датасеты и эксперименты и инструментирует Ваше приложение (`setup`), так что агент может получать контекст и действовать на его основе прямо из терминала.
+- **[Навыки (Skills)](https://docs.anthropic.com/en/docs/claude-code/skills)** — [`skills/`](../../skills/) упаковывает рабочие процессы, которые учат агентов отлаживать, оценивать и трассировать с помощью Tracer.
+- **[Удалённый MCP-сервер](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server)** — подключите любой MCP-клиент к эндпоинту `/mcp` Вашего экземпляра, чтобы напрямую выполнять запросы к Tracer.
 
 Настройка и использование описаны в [документации по ИИ-агентам для программирования](https://arize.com/docs/phoenix/integrations/developer-tools/coding-agents).
 
 | Навык                                              | Описание                                                                                                                |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| [phoenix-cli](../../skills/phoenix-cli/)         | Отладка LLM-приложений с помощью Phoenix CLI — получение трейсов, анализ ошибок, просмотр экспериментов и запросы к GraphQL API |
-| [phoenix-evals](../../skills/phoenix-evals/)     | Создание и запуск оценщиков для AI/LLM-приложений с помощью Phoenix                                                             |
-| [phoenix-tracing](../../skills/phoenix-tracing/) | Семантические соглашения OpenInference и инструментирование для трассировки LLM-приложений                                        |
+| [tracer-cli](../../skills/tracer-cli/)         | Отладка LLM-приложений с помощью Tracer CLI — получение трейсов, анализ ошибок, просмотр экспериментов и запросы к GraphQL API |
+| [tracer-evals](../../skills/tracer-evals/)     | Создание и запуск оценщиков для AI/LLM-приложений с помощью Tracer                                                             |
+| [tracer-tracing](../../skills/tracer-tracing/) | Семантические соглашения OpenInference и инструментирование для трассировки LLM-приложений                                        |
 
 ## Безопасность и конфиденциальность
 
@@ -296,9 +296,9 @@ Phoenix создан для работы как с людьми, так и с И
 
 ### Телеметрия
 
-По умолчанию Phoenix собирает базовую веб-аналитику (например, просмотры страниц, взаимодействия с интерфейсом), чтобы помочь нам понять, как используется Phoenix, и улучшить продукт. **Ваши данные трейсов, результаты оценок и любая конфиденциальная информация никогда не собираются.**
+По умолчанию Tracer собирает базовую веб-аналитику (например, просмотры страниц, взаимодействия с интерфейсом), чтобы помочь нам понять, как используется Tracer, и улучшить продукт. **Ваши данные трейсов, результаты оценок и любая конфиденциальная информация никогда не собираются.**
 
-Вы можете отказаться от телеметрии, установив переменную окружения: `PHOENIX_TELEMETRY_ENABLED=false`
+Вы можете отказаться от телеметрии, установив переменную окружения: `TRACER_TELEMETRY_ENABLED=false`
 
 ## Сообщество
 
@@ -326,7 +326,7 @@ Copyright 2025 Arize AI, Inc. Все права защищены.
 
 ## Star History
 
-Phoenix is fully open source and built in the open. If it helps you, please [⭐ star the repo](https://github.com/Arize-ai/phoenix) to support the project.
+Tracer is fully open source and built in the open. If it helps you, please [⭐ star the repo](https://github.com/Arize-ai/phoenix) to support the project.
 
 <a href="https://www.star-history.com/?repos=arize-ai%2Fphoenix&type=date&legend=top-left">
  <picture>

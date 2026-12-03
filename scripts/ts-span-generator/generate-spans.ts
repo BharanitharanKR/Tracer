@@ -1,22 +1,22 @@
 /**
- * Deterministic agent trace generator for Phoenix.
+ * Deterministic agent trace generator for Tracer.
  *
- * Sends a realistic agent trace to a Phoenix instance: an "incident
+ * Sends a realistic agent trace to a Tracer instance: an "incident
  * copilot" investigating a checkout outage across ten LLM steps with
  * growing message history, tool calls, and tool results.
  *
  * Usage:
  *   npm start                        # sends to http://localhost:6006
- *   PHOENIX_COLLECTOR_ENDPOINT=...  npm start
- *   PHOENIX_PROJECT_NAME=...        npm start
+ *   TRACER_COLLECTOR_ENDPOINT=...  npm start
+ *   TRACER_PROJECT_NAME=...        npm start
  *
  * The traces land in the `incident-copilot` project by default.
  */
 
 import { context as otelContext, trace, type Span } from "@opentelemetry/api";
-import { register } from "@arizeai/phoenix-otel";
+import { register } from "tracer-otel";
 
-const PROJECT_NAME = process.env.PHOENIX_PROJECT_NAME ?? "incident-copilot";
+const PROJECT_NAME = process.env.TRACER_PROJECT_NAME ?? "incident-copilot";
 const SESSION_ID = "incident-2026-08-06-checkout";
 const USER_ID = "oncall@example.com";
 const MODEL = "gpt-5.6-luna";
@@ -411,7 +411,7 @@ function toolAttributes(tc: ToolCall, result: string): Attributes {
 
 async function main() {
   const endpoint = (
-    process.env.PHOENIX_COLLECTOR_ENDPOINT ?? "http://localhost:6006"
+    process.env.TRACER_COLLECTOR_ENDPOINT ?? "http://localhost:6006"
   ).replace(/\/$/, "");
 
   const provider = register({ projectName: PROJECT_NAME });

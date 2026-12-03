@@ -16,30 +16,30 @@ import {
   TabList,
   Tabs,
   View,
-} from "@phoenix/components";
-import { Counter } from "@phoenix/components/core/counter";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { EditBuiltInDatasetEvaluatorSlideover } from "@phoenix/components/dataset/EditBuiltInDatasetEvaluatorSlideover";
-import { EditCodeDatasetEvaluatorSlideover } from "@phoenix/components/dataset/EditCodeDatasetEvaluatorSlideover";
-import { EditLLMDatasetEvaluatorSlideover } from "@phoenix/components/dataset/EditLLMDatasetEvaluatorSlideover";
+} from "@tracer/components";
+import { Counter } from "@tracer/components/core/counter";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { EditBuiltInDatasetEvaluatorSlideover } from "@tracer/components/dataset/EditBuiltInDatasetEvaluatorSlideover";
+import { EditCodeDatasetEvaluatorSlideover } from "@tracer/components/dataset/EditCodeDatasetEvaluatorSlideover";
+import { EditLLMDatasetEvaluatorSlideover } from "@tracer/components/dataset/EditLLMDatasetEvaluatorSlideover";
 import {
   ConnectedTimeRangeSelector,
   TimeRangeProvider,
-} from "@phoenix/components/datetime";
-import { TopNavActions } from "@phoenix/components/nav";
-import { TableSkeleton } from "@phoenix/components/table";
-import { useOwnedPreloadedQuery } from "@phoenix/hooks";
-import type { datasetEvaluatorDetailsLoaderQuery } from "@phoenix/pages/dataset/evaluators/__generated__/datasetEvaluatorDetailsLoaderQuery.graphql";
-import { BuiltInDatasetEvaluatorDetails } from "@phoenix/pages/dataset/evaluators/BuiltInDatasetEvaluatorDetails";
-import { CodeDatasetEvaluatorDetails } from "@phoenix/pages/dataset/evaluators/CodeDatasetEvaluatorDetails";
+} from "@tracer/components/datetime";
+import { TopNavActions } from "@tracer/components/nav";
+import { TableSkeleton } from "@tracer/components/table";
+import { useOwnedPreloadedQuery } from "@tracer/hooks";
+import type { datasetEvaluatorDetailsLoaderQuery } from "@tracer/pages/dataset/evaluators/__generated__/datasetEvaluatorDetailsLoaderQuery.graphql";
+import { BuiltInDatasetEvaluatorDetails } from "@tracer/pages/dataset/evaluators/BuiltInDatasetEvaluatorDetails";
+import { CodeDatasetEvaluatorDetails } from "@tracer/pages/dataset/evaluators/CodeDatasetEvaluatorDetails";
 import {
   CodeDatasetEvaluatorVersions,
   CodeDatasetEvaluatorVersionsSkeleton,
-} from "@phoenix/pages/dataset/evaluators/CodeDatasetEvaluatorVersions";
-import type { datasetEvaluatorDetailsLoader } from "@phoenix/pages/dataset/evaluators/datasetEvaluatorDetailsLoader";
-import { datasetEvaluatorDetailsLoaderGQL } from "@phoenix/pages/dataset/evaluators/datasetEvaluatorDetailsLoader";
-import { DatasetEvaluatorSpans } from "@phoenix/pages/dataset/evaluators/DatasetEvaluatorSpans";
-import { LLMDatasetEvaluatorDetails } from "@phoenix/pages/dataset/evaluators/LLMDatasetEvaluatorDetails";
+} from "@tracer/pages/dataset/evaluators/CodeDatasetEvaluatorVersions";
+import type { datasetEvaluatorDetailsLoader } from "@tracer/pages/dataset/evaluators/datasetEvaluatorDetailsLoader";
+import { datasetEvaluatorDetailsLoaderGQL } from "@tracer/pages/dataset/evaluators/datasetEvaluatorDetailsLoader";
+import { DatasetEvaluatorSpans } from "@tracer/pages/dataset/evaluators/DatasetEvaluatorSpans";
+import { LLMDatasetEvaluatorDetails } from "@tracer/pages/dataset/evaluators/LLMDatasetEvaluatorDetails";
 
 const mainCSS = css`
   display: flex;

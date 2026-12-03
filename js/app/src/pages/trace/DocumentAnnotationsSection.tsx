@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 
-import type { TokenProps, ViewProps } from "@phoenix/components";
-import { Button, Flex, Heading, Icon, Icons, View } from "@phoenix/components";
+import type { TokenProps, ViewProps } from "@tracer/components";
+import { Button, Flex, Heading, Icon, Icons, View } from "@tracer/components";
 
 import {
   DocumentAnnotationForm,

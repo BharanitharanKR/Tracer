@@ -16,29 +16,29 @@ from unittest.mock import patch
 import pytest
 from asgi_lifespan import LifespanManager
 
-from phoenix.db.facilitator import _ensure_enums
-from phoenix.server.app import create_app
-from phoenix.server.cost_tracking.apply_manifest import get_applied_manifest_version
-from phoenix.server.cost_tracking.manifest import (
+from tracer.db.facilitator import _ensure_enums
+from tracer.server.app import create_app
+from tracer.server.cost_tracking.apply_manifest import get_applied_manifest_version
+from tracer.server.cost_tracking.manifest import (
     DEFAULT_MANIFEST_URL,
     SUPPORTED_SCHEMA_VERSION,
     ManifestError,
 )
-from phoenix.server.daemons import model_cost_manifest_fetcher as fetcher_module
-from phoenix.server.daemons.model_cost_manifest_fetcher import (
+from tracer.server.daemons import model_cost_manifest_fetcher as fetcher_module
+from tracer.server.daemons.model_cost_manifest_fetcher import (
     _MAX_MANIFEST_BYTES,
     ModelCostManifestFetcher,
     _download,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 from tests.unit.conftest import TestBulkInserter, patch_dml_event_handler, patch_grpc_server
 from tests.unit.server.cost_tracking.test_apply_manifest import _active_built_in_prices
 
 # The suite stubs the fetcher's loop; these tests drive the real one.
 pytestmark = pytest.mark.real_model_cost_fetcher
 
-_URLOPEN = "phoenix.server.daemons.model_cost_manifest_fetcher.urllib.request.urlopen"
-_SLEEP = "phoenix.server.daemons.model_cost_manifest_fetcher.sleep"
+_URLOPEN = "tracer.server.daemons.model_cost_manifest_fetcher.urllib.request.urlopen"
+_SLEEP = "tracer.server.daemons.model_cost_manifest_fetcher.sleep"
 _URL = "https://example.com/manifests/v1.json"
 
 
@@ -238,10 +238,10 @@ class TestAppWiring:
             pytest.param({}, False, DEFAULT_MANIFEST_URL, id="default"),
             pytest.param({}, True, None, id="read-only"),
             pytest.param(
-                {"PHOENIX_DISABLE_MODEL_COST_AUTO_UPDATE": "true"}, False, None, id="disabled"
+                {"TRACER_DISABLE_MODEL_COST_AUTO_UPDATE": "true"}, False, None, id="disabled"
             ),
             pytest.param(
-                {"PHOENIX_ALLOW_EXTERNAL_RESOURCES": "false"}, False, None, id="no-external"
+                {"TRACER_ALLOW_EXTERNAL_RESOURCES": "false"}, False, None, id="no-external"
             ),
         ],
     )
@@ -254,13 +254,13 @@ class TestAppWiring:
         expected_url: Optional[str],
     ) -> None:
         for name in (
-            "PHOENIX_ALLOW_EXTERNAL_RESOURCES",
-            "PHOENIX_DISABLE_MODEL_COST_AUTO_UPDATE",
+            "TRACER_ALLOW_EXTERNAL_RESOURCES",
+            "TRACER_DISABLE_MODEL_COST_AUTO_UPDATE",
         ):
             monkeypatch.delenv(name, raising=False)
         for name, value in env.items():
             monkeypatch.setenv(name, value)
-        with patch("phoenix.server.app.ModelCostManifestFetcher") as fetcher_cls:
+        with patch("tracer.server.app.ModelCostManifestFetcher") as fetcher_cls:
             create_app(
                 db=db,
                 authentication_enabled=False,
@@ -279,8 +279,8 @@ class TestAppWiring:
         db: DbSessionFactory,
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
-        monkeypatch.delenv("PHOENIX_ALLOW_EXTERNAL_RESOURCES", raising=False)
-        monkeypatch.delenv("PHOENIX_DISABLE_MODEL_COST_AUTO_UPDATE", raising=False)
+        monkeypatch.delenv("TRACER_ALLOW_EXTERNAL_RESOURCES", raising=False)
+        monkeypatch.delenv("TRACER_DISABLE_MODEL_COST_AUTO_UPDATE", raising=False)
         fetch_started = threading.Event()
         release = threading.Event()
         urls: list[str] = []

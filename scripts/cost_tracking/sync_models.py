@@ -11,8 +11,8 @@ from urllib.request import urlopen
 from pydantic import AfterValidator, BaseModel, Field
 from typing_extensions import TypeGuard
 
-from phoenix.db.models import GenerativeModelType
-from phoenix.server.cost_tracking.manifest import (
+from tracer.db.models import GenerativeModelType
+from tracer.server.cost_tracking.manifest import (
     BUNDLED_MANIFEST_PATH,
     SUPPORTED_SCHEMA_VERSION,
     compute_models_sha256,
@@ -128,7 +128,7 @@ def parse_provider_prefix(model_id: str) -> tuple[bool, str | None, str]:
 @dataclass
 class LiteLLMPricingEntry:
     name: str  # Full LiteLLM ID (e.g., "groq/llama-3.3-70b-versatile")
-    provider: str | None  # Phoenix provider string (e.g., "groq") or None
+    provider: str | None  # Tracer provider string (e.g., "groq") or None
     name_pattern: str  # Stripped name for regex (e.g., "llama-3.3-70b-versatile")
     token_prices: list[TokenPrice]
     type: GenerativeModelType = "LLM"
@@ -250,9 +250,9 @@ OUTPUT_RATE_FIELDS: tuple[str, ...] = (
 
 def _output_rate_field(model_info: dict[str, Any]) -> Optional[str]:
     """
-    Resolve which LiteLLM field prices Phoenix's ``output`` token type.
+    Resolve which LiteLLM field prices Tracer's ``output`` token type.
 
-    Phoenix bills every completion token that has no more specific price at the ``output``
+    Tracer bills every completion token that has no more specific price at the ``output``
     rate, and the cost calculator requires that rate whenever any completion price is
     configured. LiteLLM publishes a text rate (``output_cost_per_token``) for chat models,
     but image generation models such as gpt-image-2 emit only image tokens and carry just

@@ -1,4 +1,4 @@
-import { batchSpanAnnotateInputSchema } from "@phoenix/agent/tools/batchSpanAnnotate/schemas";
+import { batchSpanAnnotateInputSchema } from "@tracer/agent/tools/batchSpanAnnotate/schemas";
 
 import type { UIOperationDescriptor } from "../types";
 import { defineUIOperation } from "../types";
@@ -14,7 +14,7 @@ import { defineUIOperation } from "../types";
 export const batchSpanAnnotateOperation = defineUIOperation({
   name: "spans.annotate",
   description:
-    "Write structured feedback annotations to one or more Phoenix spans. Use this only when " +
+    "Write structured feedback annotations to one or more Tracer spans. Use this only when " +
     "the user wants annotations saved, not for ordinary analysis. Each entry targets a span " +
     "by spanId or spanNodeId (use ids from context or prior results — never guess), with a " +
     "stable lowercase snake_case name for the metric dimension (e.g. code_quality — put " +

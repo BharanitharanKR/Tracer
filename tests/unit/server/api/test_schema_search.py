@@ -1,9 +1,9 @@
 """Tests for the schema search index.
 
 Behaviour is tested against ``TOY_SDL``, a schema these tests own, so a change
-to Phoenix's schema cannot break them. The real schema is used only for
+to Tracer's schema cannot break them. The real schema is used only for
 properties that hold for every type and field, and for invariants of the index
-itself. Do not pin a Phoenix type, field, or argument name here: when the
+itself. Do not pin a Tracer type, field, or argument name here: when the
 schema moves, convert the assertion, do not re-pin it.
 """
 
@@ -32,8 +32,8 @@ from graphql.language import ValueNode, parse_const_value, parse_value, print_as
 from graphql.pyutils import Undefined
 from graphql.utilities import ast_from_value, value_from_ast_untyped
 
-from phoenix.server.api.schema import build_graphql_schema
-from phoenix.server.api.schema_search import (
+from tracer.server.api.schema import build_graphql_schema
+from tracer.server.api.schema_search import (
     READ_ROOTS,
     Index,
     _first_sentence,
@@ -447,7 +447,7 @@ def test_a_grouped_type_is_not_listed_twice(toy: Index) -> None:
 
 
 def test_omitted_note_without_names_is_the_bare_count() -> None:
-    from phoenix.server.api.schema_search import _omitted
+    from tracer.server.api.schema_search import _omitted
 
     assert _omitted(["# A: x", "# B: y"], limit=0) == "# ... 2 more sections omitted"
     assert _omitted(["# A: x", "# B: y"], limit=1) == "# ... 2 more sections omitted: A +1"
@@ -457,7 +457,7 @@ def test_omitted_note_without_names_is_the_bare_count() -> None:
 def test_the_query_root_fits_the_builtin_budget(index: Index) -> None:
     # A root cut short hides entry points. If this fails, raise the builtin's
     # schema budget rather than accept the cut.
-    from phoenix.server.agents.capabilities.tools.internal.bash import _SCHEMA_BUDGET
+    from tracer.server.agents.capabilities.tools.internal.bash import _SCHEMA_BUDGET
 
     root = lookup(index, index.query_root, budget=_SCHEMA_BUDGET)
     assert "more lines omitted" not in root.split("\n}", 1)[0]
@@ -888,7 +888,7 @@ def test_messages_honour_a_budget_smaller_than_themselves(toy: Index) -> None:
 
 
 def test_the_term_limit_holds_after_compound_words_expand() -> None:
-    from phoenix.server.api.schema_search import _MAX_QUERY_TERMS, _query_terms
+    from tracer.server.api.schema_search import _MAX_QUERY_TERMS, _query_terms
 
     assert len(_query_terms("a1" * 250)) == _MAX_QUERY_TERMS
 
@@ -984,7 +984,7 @@ def test_a_custom_scalar_default_renders_as_a_graphql_literal() -> None:
 
 
 def test_a_cold_query_stems_no_more_than_the_term_limit(toy: Index) -> None:
-    from phoenix.server.api.schema_search import _MAX_QUERY_TERMS
+    from tracer.server.api.schema_search import _MAX_QUERY_TERMS
 
     words = " ".join("q" + chr(97 + i // 26) + chr(97 + i % 26) for i in range(100))
     before = _stem_cached.cache_info().misses
@@ -1027,7 +1027,7 @@ def test_a_list_that_fits_whole_is_never_cut_for_a_trailer() -> None:
 
 
 def test_requests_past_the_cap_are_omitted_before_any_is_served(toy: Index) -> None:
-    from phoenix.server.api.schema_search import _MAX_REQUESTS
+    from tracer.server.api.schema_search import _MAX_REQUESTS
 
     text = describe(toy, names=["Span"] * (_MAX_REQUESTS + 4), budget=10**6)
     assert text.endswith("-- 4 more requests omitted; ask for fewer at once.")
@@ -1776,7 +1776,7 @@ def test_connection_guidance_names_a_page_info_field_the_schema_has() -> None:
 
 
 def test_an_overlong_name_is_never_cut_onto_another_name() -> None:
-    from phoenix.server.api.schema_search import _MAX_QUERY_CHARS
+    from tracer.server.api.schema_search import _MAX_QUERY_CHARS
 
     short, long = "a" * (_MAX_QUERY_CHARS - 6), "a" * (_MAX_QUERY_CHARS - 5)
     index = build_index(build_schema(f"type Query {{ {short}: Int {long}: String }}"))
@@ -2454,7 +2454,7 @@ def test_a_rendered_default_is_cached_per_definition() -> None:
         GraphQLString,
     )
 
-    from phoenix.server.api.schema_search import _DEFAULTS
+    from tracer.server.api.schema_search import _DEFAULTS
 
     big = {f"k{i}": i for i in range(800)}
     arg = GraphQLArgument(GraphQLScalarType("JSON"), big)

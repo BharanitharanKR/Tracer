@@ -2,7 +2,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ThemeProvider } from "@phoenix/contexts/ThemeContext";
+import { ThemeProvider } from "@tracer/contexts/ThemeContext";
 
 import { DatasetFromFileForm } from "../DatasetFromFileForm";
 

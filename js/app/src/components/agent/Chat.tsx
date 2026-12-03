@@ -18,29 +18,29 @@ import {
   getCompactionSummary,
   isCompactionMessage,
   type AgentUIMessage,
-} from "@phoenix/agent/chat/types";
-import { useAgentQuickActions } from "@phoenix/agent/quickActions/quickActions";
-import type { PromptCommandContext } from "@phoenix/agent/slashCommands/promptCommands";
-import { runPromptCommands } from "@phoenix/agent/slashCommands/runPromptCommands";
+} from "@tracer/agent/chat/types";
+import { useAgentQuickActions } from "@tracer/agent/quickActions/quickActions";
+import type { PromptCommandContext } from "@tracer/agent/slashCommands/promptCommands";
+import { runPromptCommands } from "@tracer/agent/slashCommands/runPromptCommands";
 import type {
   ElicitToolOutput,
   PendingElicitation,
-} from "@phoenix/agent/tools/elicit";
-import { Alert } from "@phoenix/components";
-import { ElicitationCarousel } from "@phoenix/components/ai/elicitation";
-import { PromptInput } from "@phoenix/components/ai/prompt-input";
-import { Shimmer } from "@phoenix/components/ai/shimmer";
-import { ExpandableContent } from "@phoenix/components/core/content/ExpandableContent";
-import type { ModelMenuValue } from "@phoenix/components/generative/ModelMenu";
-import { MarkdownBlock } from "@phoenix/components/markdown";
-import { useTheme } from "@phoenix/contexts";
-import { useAgentContext, useAgentStore } from "@phoenix/contexts/AgentContext";
+} from "@tracer/agent/tools/elicit";
+import { Alert } from "@tracer/components";
+import { ElicitationCarousel } from "@tracer/components/ai/elicitation";
+import { PromptInput } from "@tracer/components/ai/prompt-input";
+import { Shimmer } from "@tracer/components/ai/shimmer";
+import { ExpandableContent } from "@tracer/components/core/content/ExpandableContent";
+import type { ModelMenuValue } from "@tracer/components/generative/ModelMenu";
+import { MarkdownBlock } from "@tracer/components/markdown";
+import { useTheme } from "@tracer/contexts";
+import { useAgentContext, useAgentStore } from "@tracer/contexts/AgentContext";
 import {
   DRAFT_SESSION_ID,
   hasAcknowledgedCurrentTraceConsent,
   selectIsSessionOccupied,
   selectSessionNotice,
-} from "@phoenix/store/agentStore";
+} from "@tracer/store/agentStore";
 
 import { AgentChatInput } from "./AgentChatInput";
 import { AgentConsentGate } from "./AgentConsentGate";

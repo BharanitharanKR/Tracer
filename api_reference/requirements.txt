@@ -3,6 +3,6 @@ sphinx==7.3.7
 pydata-sphinx-theme
 linkify-it-py
 sphinx_design
-packages/phoenix-evals
+packages/tracer-evals
 
 -e .

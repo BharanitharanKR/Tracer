@@ -1,8 +1,8 @@
 import { motion, type MotionProps, useReducedMotion } from "motion/react";
 import React, { type JSX } from "react";
 
-import { getTextColor } from "@phoenix/components/core/content/textUtils";
-import { classNames } from "@phoenix/utils/classNames";
+import { getTextColor } from "@tracer/components/core/content/textUtils";
+import { classNames } from "@tracer/utils/classNames";
 
 import { shimmerBaseCSS } from "./styles";
 import type { ShimmerProps } from "./types";

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { listPlaygroundModelTargetsInputSchema } from "@phoenix/agent/tools/playgroundModel/schemas";
+import { listPlaygroundModelTargetsInputSchema } from "@tracer/agent/tools/playgroundModel/schemas";
 
 import type { UIOperationDescriptor } from "../types";
 import { defineUIOperation } from "../types";
@@ -10,10 +10,10 @@ const PLAYGROUND_ROUTE_HINT =
   "the Prompt Playground page (a /playground route)";
 
 /**
- * Target for selecting a Phoenix built-in model provider.
+ * Target for selecting a Tracer built-in model provider.
  *
  * The Python schema (`set_playground_model.py`) computes the `provider` enum
- * at runtime from `phoenix.db.types.model_provider.ModelProvider`, so there
+ * at runtime from `tracer.db.types.model_provider.ModelProvider`, so there
  * is no static list to port here. `provider` is a plain string and the model
  * is directed to `playground.model.list` to discover valid keys; the handler
  * validates the provider against the live playground context.
@@ -21,7 +21,7 @@ const PLAYGROUND_ROUTE_HINT =
 const builtinModelTargetSchema = z.strictObject({
   type: z
     .literal("builtin")
-    .describe("Select a built-in Phoenix model provider."),
+    .describe("Select a built-in Tracer model provider."),
   provider: z
     .string()
     .describe(
@@ -49,7 +49,7 @@ const customModelTargetSchema = z.strictObject({
 /**
  * Input schema for `playground.model.set`. Ported from the Python JSON
  * schema in
- * `src/phoenix/server/agents/capabilities/tools/external/set_playground_model.py`
+ * `src/tracer/server/agents/capabilities/tools/external/set_playground_model.py`
  * (the `oneOf` becomes a discriminated union on `type`). Strict to match
  * `additionalProperties: false`.
  */
@@ -86,7 +86,7 @@ export const setPlaygroundModelOperation = defineUIOperation({
     "multiple comparison instances, pass the numeric `instanceId` from the " +
     "playground context. Take `target` verbatim from a `playground.model.list` " +
     "result (`builtinModels[].target` or `customProviderModels[].target`): " +
-    "{type: 'builtin', provider, modelName} for Phoenix built-in providers, " +
+    "{type: 'builtin', provider, modelName} for Tracer built-in providers, " +
     "{type: 'custom', customProviderId, modelName} for a configured custom " +
     "provider.",
   inputSchema: setPlaygroundModelInputSchema,

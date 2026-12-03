@@ -1,9 +1,9 @@
 import { create } from "zustand";
 import { devtools, persist } from "zustand/middleware";
 
-import { EXPERIMENT_COMPARE_CHARTS_STORAGE_KEY } from "@phoenix/constants/storageConstants";
-import type { ExperimentMetricChartKey } from "@phoenix/pages/dataset/constants";
-import { sanitizeExperimentMetricChartKeys } from "@phoenix/pages/dataset/constants";
+import { EXPERIMENT_COMPARE_CHARTS_STORAGE_KEY } from "@tracer/constants/storageConstants";
+import type { ExperimentMetricChartKey } from "@tracer/pages/dataset/constants";
+import { sanitizeExperimentMetricChartKeys } from "@tracer/pages/dataset/constants";
 
 export interface ExperimentCompareChartsState {
   /**

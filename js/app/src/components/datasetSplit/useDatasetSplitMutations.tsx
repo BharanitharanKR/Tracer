@@ -1,11 +1,11 @@
 import { useCallback } from "react";
 import { ConnectionHandler, graphql, useMutation } from "react-relay";
 
-import type { useDatasetSplitMutationsCreateSplitMutation } from "@phoenix/components/datasetSplit/__generated__/useDatasetSplitMutationsCreateSplitMutation.graphql";
-import type { useDatasetSplitMutationsCreateSplitWithExamplesMutation } from "@phoenix/components/datasetSplit/__generated__/useDatasetSplitMutationsCreateSplitWithExamplesMutation.graphql";
-import type { DatasetSplitParams } from "@phoenix/components/datasetSplit/NewDatasetSplitForm";
-import { useNotifySuccess } from "@phoenix/contexts";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+import type { useDatasetSplitMutationsCreateSplitMutation } from "@tracer/components/datasetSplit/__generated__/useDatasetSplitMutationsCreateSplitMutation.graphql";
+import type { useDatasetSplitMutationsCreateSplitWithExamplesMutation } from "@tracer/components/datasetSplit/__generated__/useDatasetSplitMutationsCreateSplitWithExamplesMutation.graphql";
+import type { DatasetSplitParams } from "@tracer/components/datasetSplit/NewDatasetSplitForm";
+import { useNotifySuccess } from "@tracer/contexts";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 export const useDatasetSplitMutations = ({
   onCompleted,

@@ -46,7 +46,7 @@ export function parseBatchSpanAnnotateInput(
  * Parses the runtime-only context required to resolve a pending annotation
  * batch.
  *
- * The context is assembled by Phoenix rather than the agent model, so this
+ * The context is assembled by Tracer rather than the agent model, so this
  * guards the local action plumbing: the owning tool call, session, and callback
  * used to send the eventual accept/reject output.
  */

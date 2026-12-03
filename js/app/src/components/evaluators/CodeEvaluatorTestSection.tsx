@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { graphql, useMutation } from "react-relay";
 
-import { createTestCodeEvaluatorDraftClientAction } from "@phoenix/agent/tools/codeEvaluatorDraft";
-import { registerUIOperations } from "@phoenix/agent/uiOperations/catalog";
-import { testCodeEvaluatorDraftOperation } from "@phoenix/agent/uiOperations/operations/codeEvaluatorDraft";
+import { createTestCodeEvaluatorDraftClientAction } from "@tracer/agent/tools/codeEvaluatorDraft";
+import { registerUIOperations } from "@tracer/agent/uiOperations/catalog";
+import { testCodeEvaluatorDraftOperation } from "@tracer/agent/uiOperations/operations/codeEvaluatorDraft";
 import {
   Alert,
   Button,
@@ -17,20 +17,20 @@ import {
   Skeleton,
   Text,
   View,
-} from "@phoenix/components";
-import type { Annotation } from "@phoenix/components/annotation";
-import { AnnotationDetailsContent } from "@phoenix/components/annotation/AnnotationDetailsContent";
-import { JSONBlock } from "@phoenix/components/code";
-import type { CodeEvaluatorTestSectionMutation } from "@phoenix/components/evaluators/__generated__/CodeEvaluatorTestSectionMutation.graphql";
+} from "@tracer/components";
+import type { Annotation } from "@tracer/components/annotation";
+import { AnnotationDetailsContent } from "@tracer/components/annotation/AnnotationDetailsContent";
+import { JSONBlock } from "@tracer/components/code";
+import type { CodeEvaluatorTestSectionMutation } from "@tracer/components/evaluators/__generated__/CodeEvaluatorTestSectionMutation.graphql";
 import {
   buildOutputConfigsInput,
   getOutputConfigOptimizationValue,
-} from "@phoenix/components/evaluators/utils";
-import { ExperimentAnnotationButton } from "@phoenix/components/experiment/ExperimentAnnotationButton";
-import { useAgentStore } from "@phoenix/contexts/AgentContext";
-import { useEvaluatorStore } from "@phoenix/contexts/EvaluatorContext";
-import type { CodeEvaluatorLanguage } from "@phoenix/types";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components/evaluators/utils";
+import { ExperimentAnnotationButton } from "@tracer/components/experiment/ExperimentAnnotationButton";
+import { useAgentStore } from "@tracer/contexts/AgentContext";
+import { useEvaluatorStore } from "@tracer/contexts/EvaluatorContext";
+import type { CodeEvaluatorLanguage } from "@tracer/types";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 type EvaluationPreviewResult =
   | { kind: "success"; annotation: Annotation }

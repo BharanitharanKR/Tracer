@@ -1,11 +1,11 @@
 import { css } from "@emotion/react";
 import { graphql } from "react-relay";
 
-import { Flex, Radio, RadioGroup, Text } from "@phoenix/components";
-import { EDIT_PERMISSION_MODES } from "@phoenix/components/agent/AgentEditPermissionMenu";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
-import { useIsAdminOrAuthDisabled } from "@phoenix/contexts/ViewerContext";
-import type { AgentEditPermissionMode } from "@phoenix/store";
+import { Flex, Radio, RadioGroup, Text } from "@tracer/components";
+import { EDIT_PERMISSION_MODES } from "@tracer/components/agent/AgentEditPermissionMenu";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
+import { useIsAdminOrAuthDisabled } from "@tracer/contexts/ViewerContext";
+import type { AgentEditPermissionMode } from "@tracer/store";
 
 import type { SettingsAgentsPermissionsTabSetAgentAssistantEnabledMutation } from "./__generated__/SettingsAgentsPermissionsTabSetAgentAssistantEnabledMutation.graphql";
 import {
@@ -64,7 +64,7 @@ const editApprovalRadioGroupCSS = css`
 `;
 
 /**
- * System-scoped switch controlling whether anyone on this Phoenix instance
+ * System-scoped switch controlling whether anyone on this Tracer instance
  * can open the assistant. Rendered only for admins.
  */
 function AssistantAccessSystemSetting() {
@@ -156,7 +156,7 @@ export function SettingsAgentsPermissionsTab() {
       {isAdmin ? (
         <SettingsAgentsSection
           title="Access"
-          description="Who can use the assistant on this Phoenix instance."
+          description="Who can use the assistant on this Tracer instance."
         >
           <ul css={settingsRowsCSS}>
             <AssistantAccessSystemSetting />
@@ -165,7 +165,7 @@ export function SettingsAgentsPermissionsTab() {
       ) : null}
       <SettingsAgentsSection
         title="Edit approvals"
-        description="How the assistant applies edits to prompts, datasets, annotations, and other Phoenix resources. You can also change this from the chat prompt input (Ctrl+T)."
+        description="How the assistant applies edits to prompts, datasets, annotations, and other Tracer resources. You can also change this from the chat prompt input (Ctrl+T)."
       >
         <EditApprovalSetting />
       </SettingsAgentsSection>

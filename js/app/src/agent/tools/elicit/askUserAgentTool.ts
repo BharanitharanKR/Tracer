@@ -1,5 +1,5 @@
-import { defineTool } from "@phoenix/agent/extensions/registry/defineTool";
-import { requireToolSession } from "@phoenix/agent/extensions/registry/requireToolSession";
+import { defineTool } from "@tracer/agent/extensions/registry/defineTool";
+import { requireToolSession } from "@tracer/agent/extensions/registry/requireToolSession";
 
 import { ASK_USER_TOOL_NAME } from "./constants";
 import { parseElicitToolInput } from "./elicitToolSchema";

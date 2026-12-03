@@ -4,7 +4,7 @@ import json
 import re
 from typing import Any
 
-from phoenix.evals import create_evaluator
+from tracer.evals import create_evaluator
 
 from evals.pxi.evaluators.filters import filter_matches
 
@@ -301,7 +301,7 @@ def evaluate_tool_call_count(output: Any, expected: Any) -> dict[str, Any]:
 
 @create_evaluator(name="correct_tools_called", kind="code")
 def correct_tools_called(output: Any, expected: Any) -> dict[str, Any]:
-    """Phoenix evaluator entrypoint for tool- and UI-operation-selection correctness.
+    """Tracer evaluator entrypoint for tool- and UI-operation-selection correctness.
 
     Delegates to :func:`evaluate_tools_called`; see that function for label
     semantics and precedence. Tool expectations live in ``expected.tools``;
@@ -316,7 +316,7 @@ def correct_tools_called(output: Any, expected: Any) -> dict[str, Any]:
 
 @create_evaluator(name="tool_call_count_within_limit", kind="code")
 def tool_call_count_within_limit(output: Any, expected: Any) -> dict[str, Any]:
-    """Phoenix evaluator entrypoint for per-example tool-call budgets."""
+    """Tracer evaluator entrypoint for per-example tool-call budgets."""
     return evaluate_tool_call_count(output, expected)
 
 
@@ -401,7 +401,7 @@ def evaluate_bash_command_substrings(output: Any, expected: Any) -> dict[str, An
 
 @create_evaluator(name="bash_command_substrings_match", kind="code")
 def bash_command_substrings_match(output: Any, expected: Any) -> dict[str, Any]:
-    """Phoenix evaluator entrypoint for coarse bash command-shape matching."""
+    """Tracer evaluator entrypoint for coarse bash command-shape matching."""
     return evaluate_bash_command_substrings(output, expected)
 
 

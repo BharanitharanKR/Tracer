@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 
-import { useExperimentColors } from "@phoenix/components/experiment";
-import { EXPERIMENT_METRICS_EXPERIMENT_COUNT } from "@phoenix/pages/dataset/constants";
+import { useExperimentColors } from "@tracer/components/experiment";
+import { EXPERIMENT_METRICS_EXPERIMENT_COUNT } from "@tracer/pages/dataset/constants";
 
 import {
   type ExperimentReferenceLabel,

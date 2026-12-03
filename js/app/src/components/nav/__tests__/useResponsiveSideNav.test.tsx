@@ -2,7 +2,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { vi } from "vitest";
 
-import { PreferencesProvider } from "@phoenix/contexts/PreferencesContext";
+import { PreferencesProvider } from "@tracer/contexts/PreferencesContext";
 
 import { SideNavToggleButton } from "../SideNavToggleButton";
 import {

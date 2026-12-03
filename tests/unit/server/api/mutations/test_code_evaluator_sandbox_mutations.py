@@ -11,13 +11,13 @@ import sqlalchemy as sa
 from sqlalchemy import select
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.db.types.identifier import Identifier
-from phoenix.server import sandbox as sandbox_module
-from phoenix.server.sandbox.e2b_backend import E2BAdapter
-from phoenix.server.sandbox.types import SandboxValidationUnavailable
-from phoenix.server.sandbox.wasm_backend import WASMAdapter
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.db.types.identifier import Identifier
+from tracer.server import sandbox as sandbox_module
+from tracer.server.sandbox.e2b_backend import E2BAdapter
+from tracer.server.sandbox.types import SandboxValidationUnavailable
+from tracer.server.sandbox.wasm_backend import WASMAdapter
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 _e2b_adapter = E2BAdapter()
@@ -334,8 +334,8 @@ class TestDeleteSandboxConfig:
     ) -> None:
         # Seed real defaults, then confirm one cannot be deleted via the API: the
         # seeder owns it and would recreate it, so deletion is refused.
-        from phoenix.server.sandbox import SANDBOX_ADAPTER_METADATA
-        from phoenix.server.sandbox.sync import sync_sandbox_default_configs
+        from tracer.server.sandbox import SANDBOX_ADAPTER_METADATA
+        from tracer.server.sandbox.sync import sync_sandbox_default_configs
 
         async with db() as session:
             await sync_sandbox_default_configs(session, SANDBOX_ADAPTER_METADATA)

@@ -1,4 +1,4 @@
-import { getTimeZone, toLocalISOWithOffset } from "@phoenix/utils/timeUtils";
+import { getTimeZone, toLocalISOWithOffset } from "@tracer/utils/timeUtils";
 
 import type { AgentMessageMetadata } from "./types";
 
@@ -9,7 +9,7 @@ export function buildUserMessageMetadata(): AgentMessageMetadata {
   const now = new Date();
   const timeZone = getTimeZone();
   return {
-    phoenix: {
+    tracer: {
       type: "user",
       currentDateTime: toLocalISOWithOffset(now, timeZone),
       timeZone,

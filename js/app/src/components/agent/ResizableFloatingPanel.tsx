@@ -11,10 +11,10 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import {
   APP_FLOATING_CONTROL_Z_INDEX,
   APP_FLOATING_Z_INDEX,
-} from "@phoenix/components/core/zIndex";
-import type { AgentFabPlacement } from "@phoenix/store/agentStore";
-import type { Bounds, Point, Size } from "@phoenix/types/geometry";
-import { assertUnreachable } from "@phoenix/typeUtils";
+} from "@tracer/components/core/zIndex";
+import type { AgentFabPlacement } from "@tracer/store/agentStore";
+import type { Bounds, Point, Size } from "@tracer/types/geometry";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 import { FAB_INSET } from "./agentFabPositioning";
 

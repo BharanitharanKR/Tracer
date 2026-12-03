@@ -13,10 +13,10 @@ import {
   Text,
   Tooltip,
   TooltipTrigger,
-} from "@phoenix/components";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
-import { StopPropagation } from "@phoenix/components/StopPropagation";
-import { formatRelativeShort } from "@phoenix/utils/timeFormatUtils";
+} from "@tracer/components";
+import { CompactEmptyState } from "@tracer/components/core/empty";
+import { StopPropagation } from "@tracer/components/StopPropagation";
+import { formatRelativeShort } from "@tracer/utils/timeFormatUtils";
 
 import { EMPTY_SESSION_DISPLAY_NAME } from "./sessionTitleUtils";
 import { TemporarySessionIcon } from "./TemporarySessionIcon";

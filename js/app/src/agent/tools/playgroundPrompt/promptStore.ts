@@ -1,4 +1,4 @@
-import { NUM_MAX_PLAYGROUND_INSTANCES } from "@phoenix/pages/playground/constants";
+import { NUM_MAX_PLAYGROUND_INSTANCES } from "@tracer/pages/playground/constants";
 import {
   type ChatMessage,
   type PlaygroundNormalizedInstance,
@@ -6,7 +6,7 @@ import {
   generateInstanceId,
   generateMessageId,
   type PlaygroundStore,
-} from "@phoenix/store/playground";
+} from "@tracer/store/playground";
 
 import { parsePromptMessageRole } from "./roles";
 import type {

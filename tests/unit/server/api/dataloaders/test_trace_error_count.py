@@ -3,9 +3,9 @@ from datetime import datetime, timedelta
 import pytest
 from sqlalchemy import insert
 
-from phoenix.db import models
-from phoenix.server.api.dataloaders.trace_error_count import TraceErrorCountDataLoader
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.api.dataloaders.trace_error_count import TraceErrorCountDataLoader
+from tracer.server.types import DbSessionFactory
 
 
 @pytest.fixture

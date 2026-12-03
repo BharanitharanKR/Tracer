@@ -10,7 +10,7 @@ import {
 } from "../scripts/setup-remote-export";
 
 describe("setup-remote-export", () => {
-  it("provides Phoenix development defaults", () => {
+  it("provides Tracer development defaults", () => {
     expect(DEFAULT_COLLECTOR_ENDPOINT).toBe(
       "https://app.phoenix.arize.com/s/phoenix-devs"
     );
@@ -19,10 +19,10 @@ describe("setup-remote-export", () => {
 
   it("updates assignments while preserving unrelated content", () => {
     const contents = [
-      "# Local Phoenix settings",
+      "# Local Tracer settings",
       "export OTHER=value",
-      "export PHOENIX_AGENTS_COLLECTOR_ENDPOINT=old",
-      "PHOENIX_AGENTS_COLLECTOR_ENDPOINT=duplicate",
+      "export TRACER_AGENTS_COLLECTOR_ENDPOINT=old",
+      "TRACER_AGENTS_COLLECTOR_ENDPOINT=duplicate",
       "",
     ].join("\n");
 
@@ -31,20 +31,20 @@ describe("setup-remote-export", () => {
         contents,
         values: new Map([
           [
-            "PHOENIX_AGENTS_COLLECTOR_ENDPOINT",
+            "TRACER_AGENTS_COLLECTOR_ENDPOINT",
             "https://example.com/collector",
           ],
-          ["PHOENIX_AGENTS_COLLECTOR_API_KEY", "secret"],
-          ["PHOENIX_AGENTS_FORCE_TRACING", "true"],
+          ["TRACER_AGENTS_COLLECTOR_API_KEY", "secret"],
+          ["TRACER_AGENTS_FORCE_TRACING", "true"],
         ]),
       })
     ).toBe(
       [
-        "# Local Phoenix settings",
+        "# Local Tracer settings",
         "export OTHER=value",
-        "export PHOENIX_AGENTS_COLLECTOR_ENDPOINT='https://example.com/collector'",
-        "export PHOENIX_AGENTS_COLLECTOR_API_KEY='secret'",
-        "export PHOENIX_AGENTS_FORCE_TRACING='true'",
+        "export TRACER_AGENTS_COLLECTOR_ENDPOINT='https://example.com/collector'",
+        "export TRACER_AGENTS_COLLECTOR_API_KEY='secret'",
+        "export TRACER_AGENTS_FORCE_TRACING='true'",
         "",
       ].join("\n")
     );
@@ -54,9 +54,9 @@ describe("setup-remote-export", () => {
     expect(
       updateEnvVariables({
         contents: "",
-        values: new Map([["PHOENIX_AGENTS_COLLECTOR_API_KEY", ""]]),
+        values: new Map([["TRACER_AGENTS_COLLECTOR_API_KEY", ""]]),
       })
-    ).toBe("export PHOENIX_AGENTS_COLLECTOR_API_KEY=''\n");
+    ).toBe("export TRACER_AGENTS_COLLECTOR_API_KEY=''\n");
   });
 
   it("quotes and reads shell-safe values", () => {

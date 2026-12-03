@@ -9,10 +9,10 @@ from sqlalchemy.dialects import postgresql, sqlite
 from sqlalchemy.engine.interfaces import Dialect
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from phoenix.db import models
-from phoenix.server.types import DbSessionFactory
-from phoenix.trace.dsl.filter import SPAN_BINDINGS, SpanFilter
-from phoenix.trace.dsl.session_filter import (
+from tracer.db import models
+from tracer.server.types import DbSessionFactory
+from tracer.trace.dsl.filter import SPAN_BINDINGS, SpanFilter
+from tracer.trace.dsl.session_filter import (
     SESSION_BINDINGS,
     SESSION_FILTER_DESCRIPTIONS,
     FilterLowering,
@@ -151,7 +151,7 @@ def test_session_filter_rejects_any_input_misuse(condition: str) -> None:
 def test_session_filter_io_glosses_describe_mechanics_not_a_turn_model() -> None:
     """The served vocabulary is a public contract, so it states what the compiler does.
 
-    One trace per exchange is an ingestion convention Phoenix does not enforce, so the turn
+    One trace per exchange is an ingestion convention Tracer does not enforce, so the turn
     model may appear only as a labeled approximation, never as a term's meaning.
     """
     for name in ("any_input", "any_output"):

@@ -5,10 +5,10 @@ import pandas as pd
 import pytest
 from sqlalchemy import func, select
 
-from phoenix.db import models
-from phoenix.server.api.dataloaders.annotation_summaries import AnnotationSummaryDataLoader, Key
-from phoenix.server.api.input_types.TimeRange import TimeRange
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.api.dataloaders.annotation_summaries import AnnotationSummaryDataLoader, Key
+from tracer.server.api.input_types.TimeRange import TimeRange
+from tracer.server.types import DbSessionFactory
 
 from ...._helpers import _add_project, _add_project_session, _add_span, _add_trace
 

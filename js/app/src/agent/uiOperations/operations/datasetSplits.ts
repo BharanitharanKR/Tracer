@@ -3,7 +3,7 @@ import {
   deleteDatasetSplitsInputSchema,
   patchDatasetSplitInputSchema,
   setDatasetExampleSplitsInputSchema,
-} from "@phoenix/agent/tools/datasetSplits/schemas";
+} from "@tracer/agent/tools/datasetSplits/schemas";
 
 import type { UIOperationDescriptor } from "../types";
 import { defineUIOperation } from "../types";
@@ -28,7 +28,7 @@ export const createDatasetSplitOperation = defineUIOperation({
   description:
     "Create a new split, optionally seeded with rows from the dataset the user is viewing. A " +
     "split is a named slice of dataset rows (e.g. train/validation/test). Split names are " +
-    "unique across this Phoenix instance; if the name is taken the call fails and you should " +
+    "unique across this Tracer instance; if the name is taken the call fails and you should " +
     "pick a different name. To put existing rows into a split that already exists, use " +
     "dataset.split.setExampleSplits instead.",
   inputSchema: createDatasetSplitInputSchema,

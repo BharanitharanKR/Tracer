@@ -16,8 +16,8 @@ permissions:
 
 env:
   ACTIONS_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-  MANIFEST_PATH: src/phoenix/server/cost_tracking/manifests/v1.json
-  PLAYGROUND_CLIENTS_PATH: src/phoenix/server/api/helpers/playground_clients.py
+  MANIFEST_PATH: src/tracer/server/cost_tracking/manifests/v1.json
+  PLAYGROUND_CLIENTS_PATH: src/tracer/server/api/helpers/playground_clients.py
   PLAYGROUND_CLIENTS_TEST_PATH: tests/unit/server/api/helpers/test_playground_clients.py
   MANIFEST_TEST_PATH: tests/unit/server/cost_tracking/test_model_cost_manifest.py
   AUDIT_DIR: .scratch/model-audit
@@ -160,7 +160,7 @@ jobs:
           # registered secrets. Note: logs are public.
           show_full_output: 'true'
           prompt: |
-            You are keeping Phoenix's hard-coded playground model dropdowns current.
+            You are keeping Tracer's hard-coded playground model dropdowns current.
             The price sync already ran; its uncommitted change to
             `${{ env.MANIFEST_PATH }}` is in the working tree. Do NOT edit that file.
 
@@ -218,7 +218,7 @@ jobs:
             ## 3. Do not touch (report instead)
             Curated and default model choices are product decisions. Do not edit
             `js/app/src/components/agent/agentCuratedModels.ts`,
-            `js/packages/phoenix-cli/src/pxi/preflight.ts`,
+            `js/packages/tracer-cli/src/pxi/preflight.ts`,
             `js/app/src/constants/generativeConstants.ts`,
             `js/app/src/components/agent/agentModelConfig.ts`, or
             `js/app/src/store/agentStore.ts`. If any of them names a model you removed,

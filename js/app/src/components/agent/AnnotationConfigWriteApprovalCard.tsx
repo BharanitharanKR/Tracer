@@ -1,7 +1,7 @@
 import type {
   AnnotationConfigDraft,
   PendingAnnotationConfigWrite,
-} from "@phoenix/agent/tools/annotationConfig";
+} from "@tracer/agent/tools/annotationConfig";
 
 import {
   ApprovalCard,

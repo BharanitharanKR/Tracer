@@ -4,7 +4,7 @@ import { Suspense, useState } from "react";
 import { Form } from "react-aria-components";
 import { graphql, useLazyLoadQuery, useMutation } from "react-relay";
 
-import type { DateValue } from "@phoenix/components";
+import type { DateValue } from "@tracer/components";
 import {
   Alert,
   Button,
@@ -32,8 +32,8 @@ import {
   Switch,
   Text,
   View,
-} from "@phoenix/components";
-import { AnnotationLabel } from "@phoenix/components/annotation";
+} from "@tracer/components";
+import { AnnotationLabel } from "@tracer/components/annotation";
 import {
   DialogCloseButton,
   DialogContent,
@@ -41,12 +41,12 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
-import { tableCSS } from "@phoenix/components/table/styles";
+} from "@tracer/components/core/dialog";
+import { tableCSS } from "@tracer/components/table/styles";
 import {
   useNotifySuccess,
   useViewerCanDeleteProjectAnnotations,
-} from "@phoenix/contexts";
+} from "@tracer/contexts";
 
 import type {
   AnnotationTimeRangeField,

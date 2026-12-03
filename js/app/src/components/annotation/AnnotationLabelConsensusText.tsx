@@ -1,10 +1,10 @@
 import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 
-import type { TextProps } from "@phoenix/components";
-import { Text } from "@phoenix/components";
-import { truncateSingleCSS } from "@phoenix/components/core/utility/Truncate";
-import { formatPercentShort } from "@phoenix/utils/numberFormatUtils";
+import type { TextProps } from "@tracer/components";
+import { Text } from "@tracer/components";
+import { truncateSingleCSS } from "@tracer/components/core/utility/Truncate";
+import { formatPercentShort } from "@tracer/utils/numberFormatUtils";
 
 import { getAnnotationLabelConsensus } from "./annotationSummaryUtils";
 import type { AnnotationSummary } from "./types";

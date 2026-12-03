@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   createDefaultAgentCapabilities,
   type AgentCapabilities,
-} from "@phoenix/agent/extensions/capabilities";
+} from "@tracer/agent/extensions/capabilities";
 
 import {
   buildAgentChatRequestBody,
@@ -337,7 +337,7 @@ describe("buildAgentChatRequestBody", () => {
       id: "compaction-1",
       role: "user",
       metadata: {
-        phoenix: {
+        tracer: {
           type: "user",
           currentDateTime: "2026-01-01T00:00:00Z",
           timeZone: "UTC",
@@ -391,7 +391,7 @@ describe("buildAgentChatRequestBody", () => {
           input: {},
           output: { ok: true },
           callProviderMetadata: {
-            phoenix: {
+            tracer: {
               toolExecutionEnvironment: "client",
               toolInputEmittedAt: "2026-07-10T12:00:00Z",
             },
@@ -404,7 +404,7 @@ describe("buildAgentChatRequestBody", () => {
           input: {},
           output: "<skill/>",
           callProviderMetadata: {
-            phoenix: { toolExecutionEnvironment: "server" },
+            tracer: { toolExecutionEnvironment: "server" },
           },
         },
       ],
@@ -453,7 +453,7 @@ describe("buildAgentChatRequestBody", () => {
           input: {},
           errorText: "The user has interrupted this tool call.",
           callProviderMetadata: {
-            phoenix: {
+            tracer: {
               toolExecutionEnvironment: "client",
               toolInputEmittedAt: "2026-07-10T12:00:00Z",
             },
@@ -614,7 +614,7 @@ describe("enrichMessageWithClientToolMetadata", () => {
           input: { id: 1 },
           output: { name: "prompt" },
           callProviderMetadata: {
-            phoenix: {
+            tracer: {
               toolExecutionEnvironment: "client",
               toolInputEmittedAt: "2026-07-10T11:59:59Z",
             },
@@ -635,7 +635,7 @@ describe("enrichMessageWithClientToolMetadata", () => {
     expect(enriched.parts[0]).toMatchObject({
       callProviderMetadata: {
         provider: { retained: true },
-        phoenix: {
+        tracer: {
           toolExecutionEnvironment: "client",
           toolInputEmittedAt: "2026-07-10T11:59:59Z",
           clientStartedAt: "2026-07-10T12:00:00.000Z",
@@ -684,7 +684,7 @@ describe("enrichMessageWithClientToolMetadata", () => {
           input: {},
           errorText: "The user has interrupted this tool call.",
           callProviderMetadata: {
-            phoenix: {
+            tracer: {
               toolExecutionEnvironment: "client",
               toolInputEmittedAt: "2026-07-10T11:59:59Z",
             },
@@ -697,7 +697,7 @@ describe("enrichMessageWithClientToolMetadata", () => {
           input: {},
           output: "done",
           callProviderMetadata: {
-            phoenix: { toolExecutionEnvironment: "client" },
+            tracer: { toolExecutionEnvironment: "client" },
           },
         },
       ],
@@ -711,7 +711,7 @@ describe("enrichMessageWithClientToolMetadata", () => {
 
     expect(enriched.parts[0]).toMatchObject({
       callProviderMetadata: {
-        phoenix: {
+        tracer: {
           toolExecutionEnvironment: "client",
           toolInputEmittedAt: "2026-07-10T11:59:59Z",
           outcome: "interrupted",

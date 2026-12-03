@@ -1,4 +1,4 @@
-import type { TableViewSetting } from "@phoenix/components/table";
+import type { TableViewSetting } from "@tracer/components/table";
 
 /**
  * The table view setting that shows or hides a metric charts strip

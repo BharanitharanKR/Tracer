@@ -1,4 +1,4 @@
-import type { AnnotationConfig } from "@phoenix/components/annotation";
+import type { AnnotationConfig } from "@tracer/components/annotation";
 
 /**
  * The shape of a dataset evaluator's output config from GraphQL.

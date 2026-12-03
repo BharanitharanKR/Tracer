@@ -7,7 +7,7 @@ import {
   MenuButton,
   MenuButtonValue,
   SelectChevronUpDownIcon,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

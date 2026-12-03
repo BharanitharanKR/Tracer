@@ -12,16 +12,16 @@ import {
   Flex,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   CodeLanguageRadioGroup,
   PythonBlock,
   TypeScriptBlock,
-} from "@phoenix/components/code";
-import { usePreferencesContext } from "@phoenix/contexts";
-import { readPromptInvocationParameters } from "@phoenix/pages/playground/PromptInvocationParametersReadableFragment";
-import type { ProgrammingLanguage } from "@phoenix/types/code";
-import { assertUnreachable } from "@phoenix/typeUtils";
+} from "@tracer/components/code";
+import { usePreferencesContext } from "@tracer/contexts";
+import { readPromptInvocationParameters } from "@tracer/pages/playground/PromptInvocationParametersReadableFragment";
+import type { ProgrammingLanguage } from "@tracer/types/code";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 import type { PromptCodeExportCard__main$key } from "./__generated__/PromptCodeExportCard__main.graphql";
 import {

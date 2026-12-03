@@ -27,11 +27,11 @@ import pytest
 import sqlean
 from sqlalchemy import text
 
-# Importing the engine module applies Phoenix's extension configuration. Calling
+# Importing the engine module applies Tracer's extension configuration. Calling
 # sqlean.extensions.enable() here would *replace* that set rather than add to it,
 # silently disabling extensions other code depends on for the rest of the session.
-import phoenix.db.engines  # noqa: F401  (imported for its extension setup)
-from phoenix.server.types import DbSessionFactory
+import tracer.db.engines  # noqa: F401  (imported for its extension setup)
+from tracer.server.types import DbSessionFactory
 
 pytestmark = pytest.mark.postgres_only
 

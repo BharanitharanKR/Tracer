@@ -11,8 +11,8 @@ import {
   PopoverArrow,
   TimeRangeForm,
   View,
-} from "@phoenix/components";
-import { createTimeRangeFormatter } from "@phoenix/utils/timeFormatUtils";
+} from "@tracer/components";
+import { createTimeRangeFormatter } from "@tracer/utils/timeFormatUtils";
 
 const meta: Meta = {
   title: "Design System/Dates and times/Time Range Form",

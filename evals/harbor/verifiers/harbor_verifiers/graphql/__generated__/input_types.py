@@ -255,7 +255,7 @@ class PromptToolFunctionDefinitionInput(BaseModel):
 
 
 class PromptToolInput(BaseModel):
-    """A single tool on a prompt — set exactly one of `function` or `raw`. `function` is a normalized JSON-Schema-typed function tool that Phoenix converts to each provider's native format. `raw` is a vendor passthrough tool: an opaque JSON object forwarded to the provider SDK as-is (e.g. OpenAI Responses `web_search`, Anthropic `computer_use`)."""
+    """A single tool on a prompt — set exactly one of `function` or `raw`. `function` is a normalized JSON-Schema-typed function tool that Tracer converts to each provider's native format. `raw` is a vendor passthrough tool: an opaque JSON object forwarded to the provider SDK as-is (e.g. OpenAI Responses `web_search`, Anthropic `computer_use`)."""
 
     function: Optional["PromptToolFunctionDefinitionInput"] = None
     "Normalized function tool — provider-agnostic, converted at request time."

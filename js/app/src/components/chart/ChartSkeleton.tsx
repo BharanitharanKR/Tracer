@@ -2,7 +2,7 @@ import { css } from "@emotion/react";
 import type { HTMLAttributes, Ref } from "react";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
-import { classNames } from "@phoenix/utils/classNames";
+import { classNames } from "@tracer/utils/classNames";
 
 import { ChartResponsiveContainer } from "./ChartResponsiveContainer";
 import {

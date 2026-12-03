@@ -1,14 +1,14 @@
 import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 
-import { Text } from "@phoenix/components";
-import type { AnnotationOptimizationConfig } from "@phoenix/components/annotation/optimizationUtils";
-import type { AnnotationSummary } from "@phoenix/components/annotation/types";
-import { RowPreviewCard } from "@phoenix/components/trace/RowPreviewCard";
-import { SpanPreviewAnnotations } from "@phoenix/components/trace/SpanPreviewAnnotations";
-import { SpanStatusIndicator } from "@phoenix/components/trace/SpanStatusIndicator";
-import type { TokenDetailsBreakdownProps } from "@phoenix/components/trace/TokenDetailsBreakdown";
-import type { SpanStatusCodeType } from "@phoenix/components/trace/types";
+import { Text } from "@tracer/components";
+import type { AnnotationOptimizationConfig } from "@tracer/components/annotation/optimizationUtils";
+import type { AnnotationSummary } from "@tracer/components/annotation/types";
+import { RowPreviewCard } from "@tracer/components/trace/RowPreviewCard";
+import { SpanPreviewAnnotations } from "@tracer/components/trace/SpanPreviewAnnotations";
+import { SpanStatusIndicator } from "@tracer/components/trace/SpanStatusIndicator";
+import type { TokenDetailsBreakdownProps } from "@tracer/components/trace/TokenDetailsBreakdown";
+import type { SpanStatusCodeType } from "@tracer/components/trace/types";
 
 /**
  * Rows shown of each eval group. The preview closes when the pointer leaves

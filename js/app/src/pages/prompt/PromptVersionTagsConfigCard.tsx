@@ -2,13 +2,13 @@ import { flexRender, useTable } from "@tanstack/react-table";
 import { useMemo } from "react";
 import { graphql, useFragment } from "react-relay";
 
-import { Card, Flex, Icon, Icons, Link } from "@phoenix/components";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { TextCell } from "@phoenix/components/table";
-import { tableCSS } from "@phoenix/components/table/styles";
-import { TableEmpty } from "@phoenix/components/table/TableEmpty";
-import type { ColumnDef } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
+import { Card, Flex, Icon, Icons, Link } from "@tracer/components";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { TextCell } from "@tracer/components/table";
+import { tableCSS } from "@tracer/components/table/styles";
+import { TableEmpty } from "@tracer/components/table/TableEmpty";
+import type { ColumnDef } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
 
 import type { PromptVersionTagsConfigCard_data$key } from "./__generated__/PromptVersionTagsConfigCard_data.graphql";
 import { DeletePromptVersionTagButton } from "./DeletePromptVersionTagButton";

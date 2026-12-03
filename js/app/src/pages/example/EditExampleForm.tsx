@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { graphql, useMutation } from "react-relay";
 
-import type { CardProps } from "@phoenix/components";
+import type { CardProps } from "@tracer/components";
 import {
   Alert,
   Button,
@@ -21,9 +21,9 @@ import {
   TextField,
   TitleWithID,
   View,
-} from "@phoenix/components";
-import { JSONEditor } from "@phoenix/components/code";
-import { isJSONObjectString } from "@phoenix/utils/jsonUtils";
+} from "@tracer/components";
+import { JSONEditor } from "@tracer/components/code";
+import { isJSONObjectString } from "@tracer/utils/jsonUtils";
 
 import type { EditExampleFormMutation } from "./__generated__/EditExampleFormMutation.graphql";
 

@@ -11,11 +11,11 @@ import {
   DisclosureTrigger,
   Flex,
   Text,
-} from "@phoenix/components";
-import { truncateSingleCSS } from "@phoenix/components/core/utility/Truncate";
-import { ConnectedMarkdownBlock } from "@phoenix/components/markdown";
-import type { AttributeMessageContent } from "@phoenix/openInference/tracing/types";
-import { formatContentAsString } from "@phoenix/utils/jsonUtils";
+} from "@tracer/components";
+import { truncateSingleCSS } from "@tracer/components/core/utility/Truncate";
+import { ConnectedMarkdownBlock } from "@tracer/components/markdown";
+import type { AttributeMessageContent } from "@tracer/openInference/tracing/types";
+import { formatContentAsString } from "@tracer/utils/jsonUtils";
 
 import { getReasoningPreview } from "./utils";
 

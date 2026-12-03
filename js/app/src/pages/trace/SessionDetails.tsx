@@ -28,17 +28,17 @@ import {
   TooltipTrigger,
   TriggerWrap,
   View,
-} from "@phoenix/components";
-import type { AnnotationOptimizationConfig } from "@phoenix/components/annotation/optimizationUtils";
-import { SessionAnnotationSummaryGroupStacks } from "@phoenix/components/annotation/SessionAnnotationSummaryGroup";
-import { useProjectAnnotationConfigsByName } from "@phoenix/components/annotation/useProjectAnnotationConfigsByName";
-import { compactResizeHandleCSS } from "@phoenix/components/resize";
-import { TableSkeleton } from "@phoenix/components/table";
-import { LatencyText } from "@phoenix/components/trace/LatencyText";
-import { SessionAnnotationsEditor } from "@phoenix/components/trace/SessionAnnotationsEditor";
-import { SessionTokenCount } from "@phoenix/components/trace/SessionTokenCount";
-import { SESSION_VIEW_PARAM } from "@phoenix/constants/searchParams";
-import { SESSION_DETAILS_PAGE_SIZE } from "@phoenix/pages/trace/constants";
+} from "@tracer/components";
+import type { AnnotationOptimizationConfig } from "@tracer/components/annotation/optimizationUtils";
+import { SessionAnnotationSummaryGroupStacks } from "@tracer/components/annotation/SessionAnnotationSummaryGroup";
+import { useProjectAnnotationConfigsByName } from "@tracer/components/annotation/useProjectAnnotationConfigsByName";
+import { compactResizeHandleCSS } from "@tracer/components/resize";
+import { TableSkeleton } from "@tracer/components/table";
+import { LatencyText } from "@tracer/components/trace/LatencyText";
+import { SessionAnnotationsEditor } from "@tracer/components/trace/SessionAnnotationsEditor";
+import { SessionTokenCount } from "@tracer/components/trace/SessionTokenCount";
+import { SESSION_VIEW_PARAM } from "@tracer/constants/searchParams";
+import { SESSION_DETAILS_PAGE_SIZE } from "@tracer/pages/trace/constants";
 
 import { costFormatter } from "../../utils/numberFormatUtils";
 import type {

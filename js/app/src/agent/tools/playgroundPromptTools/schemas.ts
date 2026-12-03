@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { normalizeAliases } from "@phoenix/agent/tools/playgroundPrompt";
+import { normalizeAliases } from "@tracer/agent/tools/playgroundPrompt";
 
 export const readPromptToolsInputSchema = z
   .preprocess(

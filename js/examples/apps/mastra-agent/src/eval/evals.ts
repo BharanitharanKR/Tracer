@@ -2,8 +2,8 @@
 
 import assert from "assert";
 import { openai } from "@ai-sdk/openai";
-import { getSpans, logSpanAnnotations } from "@arizeai/phoenix-client/spans";
-import { createClassificationEvaluator } from "@arizeai/phoenix-evals";
+import { getSpans, logSpanAnnotations } from "tracer-client/spans";
+import { createClassificationEvaluator } from "tracer-evals";
 
 import "dotenv/config";
 
@@ -294,15 +294,15 @@ async function logEvaluationResults({
 
 async function main() {
   if (
-    !process.env.PHOENIX_ENDPOINT &&
-    !process.env.PHOENIX_COLLECTOR_ENDPOINT
+    !process.env.TRACER_ENDPOINT &&
+    !process.env.TRACER_COLLECTOR_ENDPOINT
   ) {
     throw new Error(
-      "PHOENIX_ENDPOINT (or PHOENIX_COLLECTOR_ENDPOINT) environment variable is required"
+      "TRACER_ENDPOINT (or TRACER_COLLECTOR_ENDPOINT) environment variable is required"
     );
   }
   const spans = await fetchRecentSpans(
-    process.env.PHOENIX_PROJECT_NAME || "mastra-project"
+    process.env.TRACER_PROJECT_NAME || "mastra-project"
   );
   const toolSpans = getToolSpans(spans);
   const toolCases = toEvaluationCases(toolSpans);

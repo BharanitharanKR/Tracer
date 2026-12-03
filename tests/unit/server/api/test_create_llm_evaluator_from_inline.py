@@ -1,7 +1,7 @@
 from unittest.mock import MagicMock
 
-from phoenix.db.types.model_provider import ModelProvider
-from phoenix.db.types.prompts import (
+from tracer.db.types.model_provider import ModelProvider
+from tracer.db.types.prompts import (
     PromptChatTemplate,
     PromptMessage,
     PromptOpenAIInvocationParameters,
@@ -11,7 +11,7 @@ from phoenix.db.types.prompts import (
     PromptToolFunctionDefinition,
     PromptTools,
 )
-from phoenix.server.api.evaluators import create_llm_evaluator_from_inline
+from tracer.server.api.evaluators import create_llm_evaluator_from_inline
 
 
 def _make_prompt_version_orm() -> MagicMock:

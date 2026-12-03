@@ -1,7 +1,7 @@
 """Mock LDAP server for integration testing.
 
 This module provides a lightweight LDAP server implementing minimal RFC 4511
-operations (Bind, Search) for Phoenix authentication testing. The server runs
+operations (Bind, Search) for Tracer authentication testing. The server runs
 in a separate thread and handles real LDAP protocol connections.
 
 Design Principles:
@@ -34,7 +34,7 @@ from ldap3.utils.dn import parse_dn
 from pyasn1.codec.ber import decoder, encoder
 from typing_extensions import Self
 
-from phoenix.server.ldap import canonicalize_dn
+from tracer.server.ldap import canonicalize_dn
 
 # Configure debug logging
 logger = logging.getLogger(__name__)

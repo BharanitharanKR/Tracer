@@ -4,16 +4,16 @@ import { RelayEnvironmentProvider } from "react-relay";
 import { createMockEnvironment } from "relay-test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { installTestMatchMedia } from "@phoenix/__tests__/installTestMatchMedia";
-import { ThemeProvider } from "@phoenix/contexts";
-import { PreferencesProvider } from "@phoenix/contexts/PreferencesContext";
+import { installTestMatchMedia } from "@tracer/__tests__/installTestMatchMedia";
+import { ThemeProvider } from "@tracer/contexts";
+import { PreferencesProvider } from "@tracer/contexts/PreferencesContext";
 
 import type { SpanMetricsDetailsQuery as SpanMetricsDetailsQueryType } from "../__generated__/SpanMetricsDetailsQuery.graphql";
 import { RowPreviewCard } from "../RowPreviewCard";
 import { RowPreviewQuery } from "../RowPreviewQuery";
 import { SpanMetricsDetailsQuery } from "../SpanMetricsDetails";
 
-vi.mock("@phoenix/utils/reportClientError", () => ({
+vi.mock("@tracer/utils/reportClientError", () => ({
   reportClientError: vi.fn(),
 }));
 

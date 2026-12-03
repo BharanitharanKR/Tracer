@@ -13,8 +13,8 @@ import {
   Modal,
   ModalOverlay,
   Popover,
-} from "@phoenix/components";
-import { StopPropagation } from "@phoenix/components/StopPropagation";
+} from "@tracer/components";
+import { StopPropagation } from "@tracer/components/StopPropagation";
 
 import type { AuthMethod } from "./__generated__/UsersTable_users.graphql";
 import { DeleteUserDialog } from "./DeleteUserDialog";

@@ -4,7 +4,7 @@
 from collections import Counter
 from datetime import UTC, datetime, timedelta
 
-from harbor_verifiers.phoenix_api import project_spans, spans_by_trace, write_answer
+from harbor_verifiers.tracer_api import project_spans, spans_by_trace, write_answer
 
 windows: Counter[datetime] = Counter()
 for spans in spans_by_trace(project_spans("research-assistant")).values():

@@ -2,8 +2,8 @@ import { css } from "@emotion/react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 
-import { SlashCommandMenu } from "@phoenix/components/agent/SlashCommandMenu";
-import type { SlashMenuItem } from "@phoenix/components/agent/usePromptSkillCommand";
+import { SlashCommandMenu } from "@tracer/components/agent/SlashCommandMenu";
+import type { SlashMenuItem } from "@tracer/components/agent/usePromptSkillCommand";
 
 const containerCSS = css`
   position: relative;

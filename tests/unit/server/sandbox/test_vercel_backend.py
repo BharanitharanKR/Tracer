@@ -8,14 +8,14 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 from pydantic import BaseModel, SecretStr
 
-from phoenix.db.models import LanguageName
-from phoenix.server.sandbox import vercel_backend as _vercel_backend
-from phoenix.server.sandbox.types import (
+from tracer.db.models import LanguageName
+from tracer.server.sandbox import vercel_backend as _vercel_backend
+from tracer.server.sandbox.types import (
     VercelConfig,
     VercelCredentials,
     VercelDeployment,
 )
-from phoenix.server.sandbox.vercel_backend import VercelSandboxBackend
+from tracer.server.sandbox.vercel_backend import VercelSandboxBackend
 
 
 @pytest.fixture(autouse=True)
@@ -301,7 +301,7 @@ _LANGUAGES: list[LanguageName] = ["PYTHON", "TYPESCRIPT"]
 
 
 def _vercel_creds() -> "VercelCredentials":
-    from phoenix.server.sandbox.types import VercelCredentials
+    from tracer.server.sandbox.types import VercelCredentials
 
     return VercelCredentials(VERCEL_TOKEN="t", VERCEL_PROJECT_ID="p", VERCEL_TEAM_ID="m")
 
@@ -312,7 +312,7 @@ def _vercel_config(payload: dict[str, Any], language: LanguageName) -> "BaseMode
 
 @pytest.mark.parametrize("language", _LANGUAGES)
 def test_adapter_build_backend_maps_internet_access_allow(language: LanguageName) -> None:
-    from phoenix.server.sandbox.vercel_backend import VercelAdapter
+    from tracer.server.sandbox.vercel_backend import VercelAdapter
 
     adapter = VercelAdapter()
     backend = adapter.build_backend(
@@ -329,7 +329,7 @@ def test_adapter_build_backend_maps_internet_access_allow(language: LanguageName
 def test_adapter_build_backend_maps_internet_access_deny_no_packages(
     language: LanguageName,
 ) -> None:
-    from phoenix.server.sandbox.vercel_backend import VercelAdapter
+    from tracer.server.sandbox.vercel_backend import VercelAdapter
 
     adapter = VercelAdapter()
     backend = adapter.build_backend(
@@ -345,7 +345,7 @@ def test_adapter_build_backend_maps_internet_access_deny_no_packages(
 def test_adapter_build_backend_omits_internet_access_when_absent(
     language: LanguageName,
 ) -> None:
-    from phoenix.server.sandbox.vercel_backend import VercelAdapter
+    from tracer.server.sandbox.vercel_backend import VercelAdapter
 
     adapter = VercelAdapter()
     backend = adapter.build_backend(
@@ -359,8 +359,8 @@ def test_adapter_build_backend_omits_internet_access_when_absent(
 
 @pytest.mark.parametrize("language", _LANGUAGES)
 def test_adapter_build_backend_fails_closed_on_missing_triple(language: LanguageName) -> None:
-    from phoenix.server.sandbox.types import VercelCredentials
-    from phoenix.server.sandbox.vercel_backend import VercelAdapter
+    from tracer.server.sandbox.types import VercelCredentials
+    from tracer.server.sandbox.vercel_backend import VercelAdapter
 
     adapter = VercelAdapter()
     partial_creds = VercelCredentials(
@@ -518,7 +518,7 @@ def test_run_command_has_no_timeout_kwarg() -> None:
 
 @pytest.mark.parametrize("language", _LANGUAGES)
 def test_build_backend_wires_packages_to_backend(language: LanguageName) -> None:
-    from phoenix.server.sandbox.vercel_backend import VercelAdapter
+    from tracer.server.sandbox.vercel_backend import VercelAdapter
 
     adapter = VercelAdapter()
     packages = ["requests", "numpy"]

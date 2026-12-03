@@ -1,6 +1,6 @@
 import pytest
 
-from phoenix.db.ddl import load_dialect_schema, parse_schema_asset
+from tracer.db.ddl import load_dialect_schema, parse_schema_asset
 
 
 def test_generated_assets_have_unique_marker_delimited_table_sections() -> None:

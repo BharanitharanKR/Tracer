@@ -1,6 +1,6 @@
 import pytest
 
-from phoenix.server.grpc_server import _bind_address
+from tracer.server.grpc_server import _bind_address
 
 _PORT = 4317
 

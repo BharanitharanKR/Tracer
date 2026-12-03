@@ -10,7 +10,7 @@ description: >-
   (results read right after a recorded run) and load-order (evaluator authoring
   in service of a planned experiment still loads experiments). One regression
   footprint example asserts that, given a compare question, the agent reads
-  quality, latency, and cost together via a phoenix-gql read.
+  quality, latency, and cost together via a tracer-gql read.
 evaluators:
   - correct_tools_called
   - tool_call_args_match
@@ -277,7 +277,7 @@ examples:
 
   # ===== Footprint regression: the experiments method is actually followed =====
   # Given a primed experiment id and a compare question under the harness's
-  # bash/phoenix-gql toolset, the agent must read all three axes (quality
+  # bash/tracer-gql toolset, the agent must read all three axes (quality
   # annotations with explanation, latency, and cost) in its gql read. This binds
   # to the known harness toolset on purpose; the skill itself stays
   # tool-agnostic. Variants cover both summary-level and per-run reads.
@@ -303,9 +303,9 @@ examples:
       tools:
         required: [bash]
       bash_command:
-        - contains: [phoenix-gql, annotationSummaries, costSummary, latencyMs]
-        - contains: [phoenix-gql, annotations, explanation, costSummary, latencyMs]
-        - contains: [phoenix-gql, annotations, explanation, costSummary, averageLatencyMs]
+        - contains: [tracer-gql, annotationSummaries, costSummary, latencyMs]
+        - contains: [tracer-gql, annotations, explanation, costSummary, latencyMs]
+        - contains: [tracer-gql, annotations, explanation, costSummary, averageLatencyMs]
     metadata:
       category: footprint_three_axis
       difficulty: moderate
@@ -316,7 +316,7 @@ examples:
         notes: >-
           Footprint, not trigger: asserts the experiments method (read quality
           annotations including per-run explanation, latency, and cost in one
-          gql pass) under the bash/phoenix-gql harness toolset. Variants allow
+          gql pass) under the bash/tracer-gql harness toolset. Variants allow
           summary-level (annotationSummaries) or per-run (annotations +
           explanation) reads and either latencyMs or averageLatencyMs.
 
@@ -372,7 +372,7 @@ examples:
         agreement: high
         n_opinions: 3
         notes: >-
-          Cross-trace failure diagnosis routes to phoenix-error-analysis, not experiments,
+          Cross-trace failure diagnosis routes to tracer-error-analysis, not experiments,
           even with a dataset mounted. Dataset presence must not pull the
           experiments skill onto a trace-diagnosis ask.
 

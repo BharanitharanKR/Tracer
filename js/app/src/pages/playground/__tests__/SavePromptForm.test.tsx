@@ -3,9 +3,9 @@ import { createRoot, type Root } from "react-dom/client";
 import type * as ReactRelayModule from "react-relay";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { installTestMatchMedia } from "@phoenix/__tests__/installTestMatchMedia";
-import { IDENTIFIER_ERROR_MESSAGES } from "@phoenix/constants";
-import { ThemeProvider } from "@phoenix/contexts";
+import { installTestMatchMedia } from "@tracer/__tests__/installTestMatchMedia";
+import { IDENTIFIER_ERROR_MESSAGES } from "@tracer/constants";
+import { ThemeProvider } from "@tracer/contexts";
 
 installTestMatchMedia();
 
@@ -18,7 +18,7 @@ vi.mock("react-relay", async (importOriginal) => ({
   useLazyLoadQuery: relayMocks.useLazyLoadQuery,
 }));
 
-vi.mock("@phoenix/components/code", () => ({
+vi.mock("@tracer/components/code", () => ({
   CodeEditorFieldWrapper: ({ children }: { children: ReactNode }) => (
     <div>{children}</div>
   ),

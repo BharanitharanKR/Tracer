@@ -3,14 +3,14 @@ services:
     environment:
       - OIDC_CLIENT_AUTH_METHOD=pkce-public
 
-  phoenix:
+  tracer:
     environment:
-      - PHOENIX_OAUTH2_DEV_USE_PKCE=true
-      - PHOENIX_OAUTH2_DEV_CLIENT_SECRET=
-      - PHOENIX_OAUTH2_DEV_TOKEN_ENDPOINT_AUTH_METHOD=none
-      - PHOENIX_OAUTH2_DEV_SCOPES=groups
-      - PHOENIX_OAUTH2_DEV_GROUPS_ATTRIBUTE_PATH=groups
-      - PHOENIX_OAUTH2_DEV_ALLOWED_GROUPS=phoenix-admins,phoenix-members,phoenix-viewers
+      - TRACER_OAUTH2_DEV_USE_PKCE=true
+      - TRACER_OAUTH2_DEV_CLIENT_SECRET=
+      - TRACER_OAUTH2_DEV_TOKEN_ENDPOINT_AUTH_METHOD=none
+      - TRACER_OAUTH2_DEV_SCOPES=groups
+      - TRACER_OAUTH2_DEV_GROUPS_ATTRIBUTE_PATH=groups
+      - TRACER_OAUTH2_DEV_ALLOWED_GROUPS=tracer-admins,tracer-members,tracer-viewers
 
   grafana:
     profiles: ["pkce-public"]
@@ -21,7 +21,7 @@ services:
       - GF_AUTH_GENERIC_OAUTH_TOKEN_URL=http://oidc-dev:9000/token
       - GF_AUTH_GENERIC_OAUTH_API_URL=http://oidc-dev:9000/userinfo
       - GF_AUTH_GENERIC_OAUTH_GROUPS_ATTRIBUTE_PATH=groups
-      - GF_AUTH_GENERIC_OAUTH_ALLOWED_GROUPS=phoenix-admins
+      - GF_AUTH_GENERIC_OAUTH_ALLOWED_GROUPS=tracer-admins
     labels:
       - "grafana.oauth.mode=pkce-public"
       - "grafana.oauth.pkce=enabled"

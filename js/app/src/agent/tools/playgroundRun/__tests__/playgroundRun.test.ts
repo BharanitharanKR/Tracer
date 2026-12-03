@@ -1,13 +1,13 @@
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
 import {
   createCancelPlaygroundRunClientAction,
   createRunPlaygroundClientAction,
-} from "@phoenix/agent/tools/playgroundRun";
+} from "@tracer/agent/tools/playgroundRun";
 import {
   _resetInstanceId,
   _resetMessageId,
   createPlaygroundStore,
-} from "@phoenix/store/playground";
+} from "@tracer/store/playground";
 
 installTestStorage();
 

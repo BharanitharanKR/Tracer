@@ -1,33 +1,33 @@
 import { useCallback } from "react";
 
-import { Dialog, ExternalLink, Text, View } from "@phoenix/components";
-import { IsAdmin, IsAuthenticated } from "@phoenix/components/auth";
-import { CodeLanguageRadioGroup } from "@phoenix/components/code";
-import { CodeWrap } from "@phoenix/components/code/CodeWrap";
-import { PackageManagerCommandBlock } from "@phoenix/components/code/PackageManagerCommandBlock";
-import { PythonBlockWithCopy } from "@phoenix/components/code/PythonBlockWithCopy";
-import { TypeScriptBlockWithCopy } from "@phoenix/components/code/TypeScriptBlockWithCopy";
+import { Dialog, ExternalLink, Text, View } from "@tracer/components";
+import { IsAdmin, IsAuthenticated } from "@tracer/components/auth";
+import { CodeLanguageRadioGroup } from "@tracer/components/code";
+import { CodeWrap } from "@tracer/components/code/CodeWrap";
+import { PackageManagerCommandBlock } from "@tracer/components/code/PackageManagerCommandBlock";
+import { PythonBlockWithCopy } from "@tracer/components/code/PythonBlockWithCopy";
+import { TypeScriptBlockWithCopy } from "@tracer/components/code/TypeScriptBlockWithCopy";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
-import { BASE_URL } from "@phoenix/config";
-import { usePreferencesContext } from "@phoenix/contexts";
-import { assertUnreachable } from "@phoenix/typeUtils";
+} from "@tracer/components/core/dialog";
+import { BASE_URL } from "@tracer/config";
+import { usePreferencesContext } from "@tracer/contexts";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 function getSetBaseUrlPython({ isAuthEnabled }: { isAuthEnabled: boolean }) {
   let setBaseURLPython =
     `import os\n` +
-    `# Point Phoenix at your instance \n` +
-    `os.environ["PHOENIX_ENDPOINT"] = "${BASE_URL}"`;
+    `# Point Tracer at your instance \n` +
+    `os.environ["TRACER_ENDPOINT"] = "${BASE_URL}"`;
   if (isAuthEnabled) {
     setBaseURLPython +=
       `\n` +
       `# Configure access\n` +
-      `os.environ["PHOENIX_API_KEY"] = "<your-api-key>"`;
+      `os.environ["TRACER_API_KEY"] = "<your-api-key>"`;
   }
   return setBaseURLPython;
 }
@@ -55,15 +55,15 @@ const RUN_EXPERIMENT_PYTHON =
   `)`;
 
 function getDatasetTypeScriptCode(datasetId: string, experimentName: string) {
-  return `import { createClient } from "@arizeai/phoenix-client";
+  return `import { createClient } from "tracer-client";
 import {
   asEvaluator,
   runExperiment,
-} from "@arizeai/phoenix-client/experiments";
-import type { Example } from "@arizeai/phoenix-client/types/datasets";
+} from "tracer-client/experiments";
+import type { Example } from "tracer-client/types/datasets";
 import OpenAI from "openai";
 
-const phoenix = createClient();
+const tracer = createClient();
 const openai = new OpenAI();
 
 /** Your AI Task  */
@@ -95,7 +95,7 @@ const exactMatch = asEvaluator({
 await runExperiment({
   dataset: { datasetId: "${datasetId}" },
   experimentName: "${experimentName}",
-  client: phoenix,
+  client: tracer,
   task,
   evaluators: [exactMatch],
 });`;
@@ -128,8 +128,8 @@ function RunExperimentPythonExample({
 
   const getDatasetPythonCode = useCallback(() => {
     return (
-      `from phoenix.client import Client\n` +
-      `# Initialize a phoenix client\n` +
+      `from tracer.client import Client\n` +
+      `# Initialize a tracer client\n` +
       `client = Client()\n` +
       `# Get the current dataset version. You can omit the version for the latest.\n` +
       `dataset = client.datasets.get_dataset(dataset="${datasetName}"${version ? `, version_id="${version.id}"` : ""})`
@@ -139,14 +139,14 @@ function RunExperimentPythonExample({
   return (
     <View overflow="auto">
       <View paddingBottom="size-100">
-        <Text>Install the Phoenix Client</Text>
+        <Text>Install the Tracer Client</Text>
       </View>
       <PackageManagerCommandBlock
         language="Python"
-        packages={["arize-phoenix-client"]}
+        packages={["tracer-client"]}
       />
       <View paddingTop="size-100" paddingBottom="size-100">
-        <Text>Point to a running instance of Phoenix</Text>
+        <Text>Point to a running instance of Tracer</Text>
       </View>
       <CodeWrap>
         <PythonBlockWithCopy value={getSetBaseUrlPython({ isAuthEnabled })} />
@@ -202,11 +202,11 @@ function RunExperimentTypeScriptExample({
   return (
     <View overflow="auto">
       <View paddingBottom="size-100">
-        <Text>Install Phoenix Client</Text>
+        <Text>Install Tracer Client</Text>
       </View>
       <PackageManagerCommandBlock
         language="TypeScript"
-        packages={["@arizeai/phoenix-client"]}
+        packages={["tracer-client"]}
       />
       <View paddingTop="size-100" paddingBottom="size-100">
         <Text>Run an experiment</Text>

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { CHAT_PARAMETERS_STORAGE_BASE_KEY } from "@phoenix/constants/storageConstants";
-import { createScopedStorageItem } from "@phoenix/utils/storageUtils";
+import { CHAT_PARAMETERS_STORAGE_BASE_KEY } from "@tracer/constants/storageConstants";
+import { createScopedStorageItem } from "@tracer/utils/storageUtils";
 
 import type { ChatParameters } from "./chatParameters";
 import { DEFAULT_CHAT_PARAMETERS } from "./chatParameters";

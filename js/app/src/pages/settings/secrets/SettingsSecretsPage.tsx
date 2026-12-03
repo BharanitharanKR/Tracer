@@ -24,11 +24,11 @@ import {
   SelectChevronUpDownIcon,
   SelectItem,
   SelectValue,
-} from "@phoenix/components";
-import { PublicEncryptionKeyWarning } from "@phoenix/components/settings/PublicEncryptionKeyWarning";
-import { SecretOwnerFilterOptions } from "@phoenix/constants";
-import { useViewer } from "@phoenix/contexts";
-import { useFunctionality } from "@phoenix/contexts/FunctionalityContext";
+} from "@tracer/components";
+import { PublicEncryptionKeyWarning } from "@tracer/components/settings/PublicEncryptionKeyWarning";
+import { SecretOwnerFilterOptions } from "@tracer/constants";
+import { useViewer } from "@tracer/contexts";
+import { useFunctionality } from "@tracer/contexts/FunctionalityContext";
 
 import type { SettingsSecretsPageFragment$key } from "./__generated__/SettingsSecretsPageFragment.graphql";
 import type { settingsSecretsPageLoaderQuery } from "./__generated__/settingsSecretsPageLoaderQuery.graphql";

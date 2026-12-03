@@ -1,8 +1,8 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 import { userEvent, within } from "storybook/test";
 
-import type { CopyActionMenuProps } from "@phoenix/components";
-import { CopyActionMenu, View } from "@phoenix/components";
+import type { CopyActionMenuProps } from "@tracer/components";
+import { CopyActionMenu, View } from "@tracer/components";
 
 const meta: Meta = {
   title: "Design System/Actions/Copy Action Menu",

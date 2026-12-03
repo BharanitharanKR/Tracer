@@ -4,11 +4,11 @@ import type { GraphQLTaggedNode } from "react-relay";
 import { useMutation } from "react-relay";
 import type { MutationParameters } from "relay-runtime";
 
-import { Badge, Flex, Heading, Icon, Switch, Text } from "@phoenix/components";
-import { useNotifyError } from "@phoenix/contexts";
-import { useAgentStore } from "@phoenix/contexts/AgentContext";
-import type { AgentState } from "@phoenix/store/agentStore";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+import { Badge, Flex, Heading, Icon, Switch, Text } from "@tracer/components";
+import { useNotifyError } from "@tracer/contexts";
+import { useAgentStore } from "@tracer/contexts/AgentContext";
+import type { AgentState } from "@tracer/store/agentStore";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 /**
  * The topical tabs of the assistant settings page, in display order. Each tab
@@ -43,7 +43,7 @@ export function settingsAgentsTabPath(tabId: SettingsAgentsTabId): string {
 /**
  * Whether the server-side agent runtime (bash tool, subagents, experimental
  * capabilities) is enabled for this deployment. False when
- * PHOENIX_AGENTS_DISABLE_BASH is set, which prevents those capabilities from
+ * TRACER_AGENTS_DISABLE_BASH is set, which prevents those capabilities from
  * being constructed server-side — settings that only configure them are
  * hidden rather than offered as inert switches. Does not affect the frontend
  * bash tool.
@@ -165,7 +165,7 @@ const settingsSwitchCSS = css`
 `;
 
 /**
- * Marks a setting that applies to everyone using this Phoenix instance and
+ * Marks a setting that applies to everyone using this Tracer instance and
  * can only be changed by admins.
  */
 export function SystemBadge() {

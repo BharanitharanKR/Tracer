@@ -9,12 +9,12 @@ import {
   YAxis,
 } from "recharts";
 
-import { Text } from "@phoenix/components";
+import { Text } from "@tracer/components";
 import {
   AnnotationScoreText,
   type AnnotationOptimizationConfig,
   getOptimizationValueFromConfig,
-} from "@phoenix/components/annotation";
+} from "@tracer/components/annotation";
 import {
   ChartEmptyStateOverlay,
   ChartResponsiveContainer,
@@ -30,11 +30,11 @@ import {
   TimeRangeChartBrush,
   useBinTimeTickFormatter,
   useInteractiveLegend,
-} from "@phoenix/components/chart";
-import { useTimeFormatters } from "@phoenix/hooks/useTimeFormatters";
-import { useWordColor } from "@phoenix/hooks/useWordColor";
-import { PROJECT_METRICS_CHART_SYNC_ID } from "@phoenix/pages/project/metrics/types";
-import { formatFloat } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/components/chart";
+import { useTimeFormatters } from "@tracer/hooks/useTimeFormatters";
+import { useWordColor } from "@tracer/hooks/useWordColor";
+import { PROJECT_METRICS_CHART_SYNC_ID } from "@tracer/pages/project/metrics/types";
+import { formatFloat } from "@tracer/utils/numberFormatUtils";
 
 export type AnnotationScoreTimeSeriesDatum = {
   readonly timestamp: string;

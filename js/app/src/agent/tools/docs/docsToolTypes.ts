@@ -1,12 +1,12 @@
 /**
- * Input shape for the search_phoenix tool.
+ * Input shape for the search_tracer tool.
  */
 export type DocsSearchInput = {
   query: string;
 };
 
 /**
- * Input shape for the query_docs_filesystem_phoenix tool.
+ * Input shape for the query_docs_filesystem_tracer tool.
  */
 export type DocsFileSystemQueryInput = {
   command: string;
@@ -18,8 +18,8 @@ export type DocsFileSystemQueryInput = {
  */
 export type DocsToolOutput = string;
 
-export const DOCS_SEARCH_TOOL_NAME = "search_phoenix";
-export const DOCS_FILESYSTEM_QUERY_TOOL_NAME = "query_docs_filesystem_phoenix";
+export const DOCS_SEARCH_TOOL_NAME = "search_tracer";
+export const DOCS_FILESYSTEM_QUERY_TOOL_NAME = "query_docs_filesystem_tracer";
 
 /**
  * Names of backend docs tools. Used for rendering dispatch.
@@ -35,7 +35,7 @@ export function isDocsToolName(name: string): name is DocsToolName {
 }
 
 /**
- * Parse the search_phoenix tool input from the raw AI SDK part input.
+ * Parse the search_tracer tool input from the raw AI SDK part input.
  */
 export function parseDocsSearchInput(input: unknown): DocsSearchInput | null {
   if (
@@ -50,7 +50,7 @@ export function parseDocsSearchInput(input: unknown): DocsSearchInput | null {
 }
 
 /**
- * Parse the query_docs_filesystem_phoenix tool input from the raw AI SDK part input.
+ * Parse the query_docs_filesystem_tracer tool input from the raw AI SDK part input.
  */
 export function parseDocsFileSystemQueryInput(
   input: unknown

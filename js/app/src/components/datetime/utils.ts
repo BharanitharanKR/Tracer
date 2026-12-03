@@ -12,8 +12,8 @@ import {
   TIME_RANGE_END_PARAM,
   TIME_RANGE_KEY_PARAM,
   TIME_RANGE_START_PARAM,
-} from "@phoenix/constants/searchParams";
-import { assertUnreachable } from "@phoenix/typeUtils";
+} from "@tracer/constants/searchParams";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 import { LAST_N_TIME_RANGES_MAP } from "./constants";
 import type {

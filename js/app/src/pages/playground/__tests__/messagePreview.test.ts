@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { ChatMessage } from "@phoenix/store";
+import type { ChatMessage } from "@tracer/store";
 
 import { getMessagePreview } from "../messagePreview";
 

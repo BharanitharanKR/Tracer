@@ -12,23 +12,23 @@ from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from opentelemetry.trace import StatusCode, Tracer
 
-from phoenix.db.types.annotation_configs import (
+from tracer.db.types.annotation_configs import (
     CategoricalAnnotationValue,
     CategoricalOutputConfig,
     ContinuousOutputConfig,
     OptimizationDirection,
 )
-from phoenix.db.types.evaluators import InputMapping
-from phoenix.server.api.evaluators import CodeEvaluatorRunner
-from phoenix.server.api.helpers.sandbox_redaction import SandboxSecretMasker
-from phoenix.server.monty_runtime import MontyBusy, MontyRuntime
-from phoenix.server.sandbox.monty_backend import MontySandboxBackend
-from phoenix.server.sandbox.result_protocol import (
-    PHOENIX_RESULT_BEGIN,
-    PHOENIX_RESULT_END,
+from tracer.db.types.evaluators import InputMapping
+from tracer.server.api.evaluators import CodeEvaluatorRunner
+from tracer.server.api.helpers.sandbox_redaction import SandboxSecretMasker
+from tracer.server.monty_runtime import MontyBusy, MontyRuntime
+from tracer.server.sandbox.monty_backend import MontySandboxBackend
+from tracer.server.sandbox.result_protocol import (
+    TRACER_RESULT_BEGIN,
+    TRACER_RESULT_END,
 )
-from phoenix.server.sandbox.session_manager import SandboxSessionManager
-from phoenix.server.sandbox.types import BaseNoSessionBackend, ExecutionResult
+from tracer.server.sandbox.session_manager import SandboxSessionManager
+from tracer.server.sandbox.types import BaseNoSessionBackend, ExecutionResult
 
 
 class _StatelessTestBackend(BaseNoSessionBackend):
@@ -63,7 +63,7 @@ class _StatelessTestBackend(BaseNoSessionBackend):
 
 
 def _fenced(payload: str) -> str:
-    return f"{PHOENIX_RESULT_BEGIN}\n{payload}\n{PHOENIX_RESULT_END}\n"
+    return f"{TRACER_RESULT_BEGIN}\n{payload}\n{TRACER_RESULT_END}\n"
 
 
 OPENINFERENCE_SPAN_KIND = SpanAttributes.OPENINFERENCE_SPAN_KIND
@@ -195,10 +195,10 @@ class TestHarnessGeneration:
     def test_typescript_harness_wraps_result_in_sentinels(self) -> None:
         runner, _ = _make_runner(language="TYPESCRIPT")
         harness = runner._build_typescript_harness({"k": "v"})
-        assert PHOENIX_RESULT_BEGIN in harness
-        assert PHOENIX_RESULT_END in harness
-        begin_idx = harness.index(PHOENIX_RESULT_BEGIN)
-        end_idx = harness.index(PHOENIX_RESULT_END)
+        assert TRACER_RESULT_BEGIN in harness
+        assert TRACER_RESULT_END in harness
+        begin_idx = harness.index(TRACER_RESULT_BEGIN)
+        end_idx = harness.index(TRACER_RESULT_END)
         between = harness[begin_idx:end_idx]
         assert "JSON.stringify(_result)" in between
 
@@ -608,7 +608,7 @@ class TestBackendConfiguration:
         self,
     ) -> None:
         polluted = (
-            f"{PHOENIX_RESULT_BEGIN}\n0.5\n{PHOENIX_RESULT_END}\n"
+            f"{TRACER_RESULT_BEGIN}\n0.5\n{TRACER_RESULT_END}\n"
             "npm notice\n"
             "npm notice New minor version of npm available! 11.8.0 -> 11.14.1\n"
             "npm notice\n"
@@ -645,8 +645,8 @@ class TestBackendConfiguration:
         code_arg = call_args.args[0] if call_args.args else call_args.kwargs.get("code", "")
         assert "_inputs = " in code_arg
         assert "print(_json.dumps(_result))" in code_arg
-        assert PHOENIX_RESULT_BEGIN in code_arg
-        assert PHOENIX_RESULT_END in code_arg
+        assert TRACER_RESULT_BEGIN in code_arg
+        assert TRACER_RESULT_END in code_arg
 
 
 class TestMultiOutputEvaluate:
@@ -1123,7 +1123,7 @@ class TestRedactionContracts:
         def _boom(**_: object) -> dict[str, object]:
             raise RuntimeError(f"path resolution failed for {secret}")
 
-        monkeypatch.setattr("phoenix.server.api.evaluators.apply_input_mapping", _boom)
+        monkeypatch.setattr("tracer.server.api.evaluators.apply_input_mapping", _boom)
         tracer, exporter = _make_tracer()
 
         await runner.evaluate(
@@ -1185,7 +1185,7 @@ class TestSandboxSpanContract:
     async def test_happy_path_dict_result_lands_as_json_with_debug_in_metadata(self) -> None:
         result_dict = {"label": "good", "explanation": 'She said "hi"'}
         stdout = (
-            f"debug line\n{PHOENIX_RESULT_BEGIN}\n{json.dumps(result_dict)}\n{PHOENIX_RESULT_END}\n"
+            f"debug line\n{TRACER_RESULT_BEGIN}\n{json.dumps(result_dict)}\n{TRACER_RESULT_END}\n"
         )
         runner, _ = _make_runner(backend_stdout=stdout, fence_stdout=False)
         tracer, exporter = _make_tracer()

@@ -44,7 +44,7 @@ from pydantic_ai.providers.anthropic import AnthropicProvider
 from pydantic_ai.settings import ModelSettings
 from pydantic_ai.tools import ToolDefinition
 
-from phoenix.server.agents.pydantic_ai import OpenInferenceModelWrapper
+from tracer.server.agents.pydantic_ai import OpenInferenceModelWrapper
 from tests.unit.vcr import CustomVCR
 
 
@@ -116,7 +116,7 @@ def native_tool_model(tracer: OITracer) -> OpenInferenceModelWrapper:
                 parts=[
                     NativeToolCallPart(
                         tool_name="web_search",
-                        args={"query": "phoenix tracing"},
+                        args={"query": "tracer tracing"},
                         tool_call_id="native-call-1",
                     )
                 ]
@@ -380,7 +380,7 @@ async def test_request_emits_llm_span_for_native_tool_call_response(
         f"{LLM_OUTPUT_MESSAGES}.0.{MESSAGE_TOOL_CALLS}.0.{TOOL_CALL_FUNCTION_ARGUMENTS_JSON}"
     )
     assert isinstance(args_attr, str)
-    assert json.loads(args_attr) == {"query": "phoenix tracing"}
+    assert json.loads(args_attr) == {"query": "tracer tracing"}
 
     assert attributes.pop(LLM_TOKEN_COUNT_PROMPT) == 0
     assert attributes.pop(LLM_TOKEN_COUNT_COMPLETION) == 0
@@ -407,7 +407,7 @@ async def test_request_emits_llm_span_for_native_tool_call_response(
     (output_part,) = parsed_output["parts"]
     assert output_part["part_kind"] == "builtin-tool-call"
     assert output_part["tool_name"] == "web_search"
-    assert output_part["args"] == {"query": "phoenix tracing"}
+    assert output_part["args"] == {"query": "tracer tracing"}
     assert output_part["tool_call_id"] == "native-call-1"
     assert attributes.pop(OUTPUT_MIME_TYPE) == JSON
 

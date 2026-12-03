@@ -2,13 +2,13 @@ import type { Chat } from "@ai-sdk/react";
 import { useRef, useState } from "react";
 import { ConnectionHandler, graphql, useMutation } from "react-relay";
 
-import { buildAgentChatApiUrl } from "@phoenix/agent/chat/agentChatApi";
-import type { AgentUIMessage } from "@phoenix/agent/chat/types";
-import { buildUserMessageMetadata } from "@phoenix/agent/chat/userMessageMetadata";
-import { useAgentChatRuntime } from "@phoenix/contexts/AgentChatRuntimeContext";
-import { useAgentStore } from "@phoenix/contexts/AgentContext";
-import { DRAFT_SESSION_ID } from "@phoenix/store/agentStore";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+import { buildAgentChatApiUrl } from "@tracer/agent/chat/agentChatApi";
+import type { AgentUIMessage } from "@tracer/agent/chat/types";
+import { buildUserMessageMetadata } from "@tracer/agent/chat/userMessageMetadata";
+import { useAgentChatRuntime } from "@tracer/contexts/AgentChatRuntimeContext";
+import { useAgentStore } from "@tracer/contexts/AgentContext";
+import { DRAFT_SESSION_ID } from "@tracer/store/agentStore";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { useDraftSessionCreationCreateAgentSessionMutation } from "./__generated__/useDraftSessionCreationCreateAgentSessionMutation.graphql";
 import {

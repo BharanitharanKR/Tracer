@@ -14,8 +14,8 @@ from _pytest.tmpdir import TempPathFactory
 from faker import Faker
 from opentelemetry.trace import format_span_id, format_trace_id
 from pandas.core.dtypes.common import is_datetime64_any_dtype
-from phoenix.client import Client as _PhoenixClient
-from phoenix.client.types.spans import SpanQuery
+from tracer.client import Client as _TracerClient
+from tracer.client.types.spans import SpanQuery
 from sqlalchemy import URL
 
 from .._helpers import (
@@ -44,14 +44,14 @@ async def _env_sql_database(
 ) -> AsyncIterator[dict[str, str]]:
     if _sql_database_url.get_backend_name() == "sqlite":
         tmp = tmp_path_factory.mktemp(token_hex(8))
-        database = str(tmp / "phoenix.db")
+        database = str(tmp / "tracer.db")
         _sql_database_url = URL.create("sqlite", database=database)
-    env = {"PHOENIX_SQL_DATABASE_URL": _sql_database_url.render_as_string()}
+    env = {"TRACER_SQL_DATABASE_URL": _sql_database_url.render_as_string()}
     if not _sql_database_url.get_backend_name().startswith("postgresql"):
         yield env
     else:
         async with _random_schema(_sql_database_url) as schema:
-            yield {**env, "PHOENIX_SQL_DATABASE_SCHEMA": schema}
+            yield {**env, "TRACER_SQL_DATABASE_SCHEMA": schema}
 
 
 @pytest.fixture
@@ -61,8 +61,8 @@ def _env(
 ) -> dict[str, str]:
     return {
         **_env_sql_database,
-        "PHOENIX_PORT": str(next(_ports)),
-        "PHOENIX_GRPC_PORT": str(next(_ports)),
+        "TRACER_PORT": str(next(_ports)),
+        "TRACER_GRPC_PORT": str(next(_ports)),
     }
 
 
@@ -84,11 +84,11 @@ class TestDbMigrate:
         from sqlalchemy.ext.asyncio import create_async_engine
         from sqlalchemy.pool import NullPool
 
-        import phoenix.db as _phoenix_db
-        from phoenix.db.engines import get_async_db_url
+        import tracer.db as _tracer_db
+        from tracer.db.engines import get_async_db_url
 
-        raw_url = _env_sql_database["PHOENIX_SQL_DATABASE_URL"]
-        schema = _env_sql_database.get("PHOENIX_SQL_DATABASE_SCHEMA") or None
+        raw_url = _env_sql_database["TRACER_SQL_DATABASE_URL"]
+        schema = _env_sql_database.get("TRACER_SQL_DATABASE_SCHEMA") or None
         url = sqlalchemy.make_url(raw_url)
         if url.get_backend_name() == "postgresql":
             async_url = get_async_db_url(url.render_as_string(hide_password=False))
@@ -109,7 +109,7 @@ class TestDbMigrate:
             await conn.run_sync(_check_fresh)
         await async_engine.dispose()
 
-        command = [sys.executable, "-m", "phoenix.server.main", "db", "migrate"]
+        command = [sys.executable, "-m", "tracer.server.main", "db", "migrate"]
         env = (
             {**os.environ, **_env_sql_database}
             if sys.platform == "win32"
@@ -137,7 +137,7 @@ class TestDbMigrate:
             actual = await conn.run_sync(_get_version)
         await async_engine.dispose()
 
-        scripts_dir = str(Path(_phoenix_db.__file__).parent / "migrations")
+        scripts_dir = str(Path(_tracer_db.__file__).parent / "migrations")
         cfg = Config()
         cfg.set_main_option("script_location", scripts_dir)
         expected = ScriptDirectory.from_config(cfg).get_current_head()
@@ -182,7 +182,7 @@ class TestLaunchApp:
                 assert gql_span_names == span_names
 
                 q = SpanQuery()
-                _client = _PhoenixClient(base_url=app.base_url)
+                _client = _TracerClient(base_url=app.base_url)
                 results = [
                     _client.spans.get_spans_dataframe(query=q, project_name=project_name),
                     _client.spans.get_spans_dataframe(query=q, project_name=project_name),

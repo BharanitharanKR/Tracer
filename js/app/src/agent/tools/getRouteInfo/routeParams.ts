@@ -1,6 +1,6 @@
 import { generatePath } from "react-router";
 
-import type { AgentContext } from "@phoenix/agent/context/agentContextTypes";
+import type { AgentContext } from "@tracer/agent/context/agentContextTypes";
 
 import type { RouteCatalogEntry, RouteInfoMatch } from "./types";
 
@@ -18,7 +18,7 @@ function getRequiredParams(path: string): string[] {
 /**
  * Restores only encoded `=` padding in generated route links.
  *
- * React Router percent-encodes dynamic params, but Phoenix's existing internal
+ * React Router percent-encodes dynamic params, but Tracer's existing internal
  * links render Relay-style IDs with raw `=` padding. Keep generated assistant
  * links consistent with that convention without broadly decoding escapes like
  * `%2F`, `%3F`, or `%23`, which would change the URL structure.

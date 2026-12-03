@@ -1,4 +1,4 @@
-import { BASE_URL } from "@phoenix/config";
+import { BASE_URL } from "@tracer/config";
 
 import { createLoginRedirectUrl } from "./utils/routingUtils";
 
@@ -7,13 +7,13 @@ const REFRESH_TIMEOUT_MS = 10_000;
 
 declare global {
   interface Window {
-    __PHOENIX_AUTH_REFRESH_TIMEOUT_MS__?: number;
+    __TRACER_AUTH_REFRESH_TIMEOUT_MS__?: number;
   }
 }
 
 function getRefreshTimeoutMs() {
   // primarily exercised by tests, not production code
-  return window.__PHOENIX_AUTH_REFRESH_TIMEOUT_MS__ ?? REFRESH_TIMEOUT_MS;
+  return window.__TRACER_AUTH_REFRESH_TIMEOUT_MS__ ?? REFRESH_TIMEOUT_MS;
 }
 
 class UnauthorizedError extends Error {

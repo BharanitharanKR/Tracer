@@ -7,10 +7,10 @@ import {
   PopoverArrow,
   PreviewTrigger,
   VisuallyHidden,
-} from "@phoenix/components";
-import { AnnotationDetailsList } from "@phoenix/components/annotation/AnnotationDetailsList";
-import { StopPropagation } from "@phoenix/components/StopPropagation";
-import { SpanAnnotationTooltipFilterActions } from "@phoenix/pages/project/AnnotationTooltipFilterActions";
+} from "@tracer/components";
+import { AnnotationDetailsList } from "@tracer/components/annotation/AnnotationDetailsList";
+import { StopPropagation } from "@tracer/components/StopPropagation";
+import { SpanAnnotationTooltipFilterActions } from "@tracer/pages/project/AnnotationTooltipFilterActions";
 
 import type { AnnotationOptimizationConfig } from "./optimizationUtils";
 import type { Annotation, AnnotationTargetType } from "./types";

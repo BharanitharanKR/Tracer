@@ -5,15 +5,15 @@ import type { Key } from "react-aria-components";
 import { Collection } from "react-aria-components";
 import { Navigate, Outlet, useMatch, useNavigate } from "react-router";
 
-import { Icon, Icons, Tab, TabList, TabPanel, Tabs } from "@phoenix/components";
-import { PxiGlyphOutline } from "@phoenix/components/agent";
-import { McpSVG } from "@phoenix/components/project/IntegrationIcons";
+import { Icon, Icons, Tab, TabList, TabPanel, Tabs } from "@tracer/components";
+import { PxiGlyphOutline } from "@tracer/components/agent";
+import { McpSVG } from "@tracer/components/project/IntegrationIcons";
 import {
   useIsAuthenticatedAdmin,
   useViewerCanViewSandboxes,
   useViewerCanManageSecrets,
-} from "@phoenix/contexts";
-import { useMediaQuery } from "@phoenix/hooks";
+} from "@tracer/contexts";
+import { useMediaQuery } from "@tracer/hooks";
 
 import { SettingsCardSkeleton } from "./SettingsCardSkeleton";
 

@@ -21,22 +21,22 @@ from pydantic_ai.usage import RequestUsage
 from starlette.types import ASGIApp
 from strawberry.relay import GlobalID
 
-import phoenix.server.api.routers.v1.chat_completions as chat_completions_module
-from phoenix.db import models
-from phoenix.db.types.model_provider import (
+import tracer.server.api.routers.v1.chat_completions as chat_completions_module
+from tracer.db import models
+from tracer.db.types.model_provider import (
     AuthenticationMethodApiKey,
     GenerativeModelCustomerProviderConfig,
     ModelProvider,
     OpenAIClientKwargs,
     OpenAICustomProviderConfig,
 )
-from phoenix.server.agents.model_selection import (
+from tracer.server.agents.model_selection import (
     AgentModelSelection,
     BuiltInProviderModelSelection,
     CustomProviderModelSelection,
 )
-from phoenix.server.encryption import EncryptionService
-from phoenix.server.types import DbSessionFactory
+from tracer.server.encryption import EncryptionService
+from tracer.server.types import DbSessionFactory
 
 _ANSWER = "span_kind == 'LLM'"
 _STREAM_DELTAS = ("span_kind ", "== ", "'LLM'")

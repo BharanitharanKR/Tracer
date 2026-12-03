@@ -14,21 +14,21 @@ import {
   Icons,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   JSONViewBody,
   JSONViewProvider,
   JSONViewToolbar,
   PreBlock,
-} from "@phoenix/components/code";
+} from "@tracer/components/code";
 import {
   EmptyState,
   EmptyStateArea,
   EmptyStateGraphic,
-} from "@phoenix/components/core/empty";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { useTimeFormatters } from "@phoenix/hooks";
-import { isPlainObject } from "@phoenix/utils/jsonUtils";
+} from "@tracer/components/core/empty";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { useTimeFormatters } from "@tracer/hooks";
+import { isPlainObject } from "@tracer/utils/jsonUtils";
 
 import type { SpanEventsListQuery } from "./__generated__/SpanEventsListQuery.graphql";
 

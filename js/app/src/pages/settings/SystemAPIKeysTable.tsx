@@ -3,19 +3,19 @@ import { flexRender, useTable } from "@tanstack/react-table";
 import { startTransition, useCallback, useMemo, useState } from "react";
 import { graphql, useMutation, useRefetchableFragment } from "react-relay";
 
-import { Alert, Flex, Icon, Icons, View } from "@phoenix/components";
-import { DeleteAPIKeyButton } from "@phoenix/components/auth";
-import { EmptyState, EmptyStateGraphic } from "@phoenix/components/core/empty";
-import { TextCell } from "@phoenix/components/table";
+import { Alert, Flex, Icon, Icons, View } from "@tracer/components";
+import { DeleteAPIKeyButton } from "@tracer/components/auth";
+import { EmptyState, EmptyStateGraphic } from "@tracer/components/core/empty";
+import { TextCell } from "@tracer/components/table";
 import {
   getCommonPinningStyles,
   tableCSS,
-} from "@phoenix/components/table/styles";
-import type { ColumnDef } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { TimestampCell } from "@phoenix/components/table/TimestampCell";
-import { useNotifySuccess } from "@phoenix/contexts";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components/table/styles";
+import type { ColumnDef } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { TimestampCell } from "@tracer/components/table/TimestampCell";
+import { useNotifySuccess } from "@tracer/contexts";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { SystemAPIKeysTableFragment$key } from "./__generated__/SystemAPIKeysTableFragment.graphql";
 import type { SystemAPIKeysTableQuery } from "./__generated__/SystemAPIKeysTableQuery.graphql";

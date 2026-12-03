@@ -1,8 +1,8 @@
 # Deployment tutorials (deprecated)
 
 The AWS CloudFormation deployment tutorial that used to live here has moved into
-the documentation. The CloudFormation templates (`phoenix-network.yml`,
-`phoenix-auth.yml`, `app.yml`) and the IAM policy document (`permissions.json`)
+the documentation. The CloudFormation templates (`tracer-network.yml`,
+`tracer-auth.yml`, `app.yml`) and the IAM policy document (`permissions.json`)
 are now inlined in the guide itself, so there is nothing left to clone from this
 directory:
 

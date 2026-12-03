@@ -1,10 +1,10 @@
-import { createEvaluatorHostSubmit } from "@phoenix/agent/tools/approval";
+import { createEvaluatorHostSubmit } from "@tracer/agent/tools/approval";
 import {
   applyDraftOperations,
   type CodeEvaluatorDraftSnapshot,
   type EvaluatorSubmitResult,
   parseEditCodeEvaluatorDraftInput,
-} from "@phoenix/agent/tools/codeEvaluatorDraft";
+} from "@tracer/agent/tools/codeEvaluatorDraft";
 
 function makeSnapshot(
   overrides: Partial<CodeEvaluatorDraftSnapshot> = {}

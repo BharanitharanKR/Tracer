@@ -8,9 +8,9 @@ import {
 } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { SELECTED_SPAN_NODE_ID_PARAM } from "@phoenix/constants/searchParams";
-import { AgentProvider } from "@phoenix/contexts/AgentContext";
-import { PreferencesProvider } from "@phoenix/contexts/PreferencesContext";
+import { SELECTED_SPAN_NODE_ID_PARAM } from "@tracer/constants/searchParams";
+import { AgentProvider } from "@tracer/contexts/AgentContext";
+import { PreferencesProvider } from "@tracer/contexts/PreferencesContext";
 
 import {
   type TimeRangeContextType,

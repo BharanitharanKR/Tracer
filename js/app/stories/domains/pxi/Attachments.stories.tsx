@@ -2,20 +2,20 @@ import { css } from "@emotion/react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 
-import { Flex, Text } from "@phoenix/components";
+import { Flex, Text } from "@tracer/components";
 import {
   Attachment,
   AttachmentInfo,
   AttachmentPreview,
   AttachmentRemove,
   Attachments,
-} from "@phoenix/components/ai/attachment";
+} from "@tracer/components/ai/attachment";
 import type {
   AttachmentContextData,
   AttachmentData,
   AttachmentFileData,
   AttachmentSourceData,
-} from "@phoenix/components/ai/attachment";
+} from "@tracer/components/ai/attachment";
 
 const containerCSS = css`
   width: 600px;
@@ -93,8 +93,8 @@ const SOURCE_DOC: AttachmentSourceData = {
   id: "src-1",
   sourceId: "src-1",
   mediaType: "text/plain",
-  title: "Phoenix Observability Whitepaper",
-  filename: "phoenix.pdf",
+  title: "Tracer Observability Whitepaper",
+  filename: "tracer.pdf",
 };
 
 // ---------------------------------------------------------------------------
@@ -103,7 +103,7 @@ const SOURCE_DOC: AttachmentSourceData = {
 
 /**
  * Inline pills for non-removable agent contexts. This is the shape used by
- * `AgentContextPills` to advertise what Phoenix state the agent can see for
+ * `AgentContextPills` to advertise what Tracer state the agent can see for
  * the next chat turn. Omitting `onRemove` hides the close button.
  */
 export const ContextPills: Story = {

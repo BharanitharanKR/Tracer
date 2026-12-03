@@ -6,7 +6,7 @@ export function getOpenLLMetryCodePython({
   return `from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.resources import Resource
 from openinference.instrumentation.openllmetry import OpenInferenceSpanProcessor
-from phoenix.otel import SimpleSpanProcessor
+from tracer.otel import SimpleSpanProcessor
 from opentelemetry.instrumentation.openai import OpenAIInstrumentor
 from opentelemetry import trace
 

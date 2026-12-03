@@ -1,4 +1,4 @@
-import type { PlaygroundInstance } from "@phoenix/store/playground";
+import type { PlaygroundInstance } from "@tracer/store/playground";
 
 import type { ChatPromptVersionInput } from "../__generated__/UpsertPromptFromTemplateDialogCreateMutation.graphql";
 import { buildPromptVersionInput } from "../playgroundUtils";

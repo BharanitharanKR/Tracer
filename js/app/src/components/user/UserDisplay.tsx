@@ -1,9 +1,9 @@
 import type { CSSProperties } from "react";
 
-import { Flex, Text, View } from "@phoenix/components";
-import type { TextProps } from "@phoenix/components/core/content/Text";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { UserPicture } from "@phoenix/components/user/UserPicture";
+import { Flex, Text, View } from "@tracer/components";
+import type { TextProps } from "@tracer/components/core/content/Text";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { UserPicture } from "@tracer/components/user/UserPicture";
 
 export interface UserDisplayUser {
   username: string;

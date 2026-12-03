@@ -7,9 +7,9 @@ import {
   SelectChevronUpDownIcon,
   SelectItem,
   SelectValue,
-} from "@phoenix/components";
-import { DEFAULT_OPENAI_API_TYPE } from "@phoenix/constants/generativeConstants";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
+} from "@tracer/components";
+import { DEFAULT_OPENAI_API_TYPE } from "@tracer/constants/generativeConstants";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
 
 const API_TYPE_OPTIONS: { id: OpenAIApiType; label: string }[] = [
   { id: "CHAT_COMPLETIONS", label: "Chat Completions" },

@@ -3,7 +3,7 @@ import type { XAxisProps, YAxisProps } from "recharts";
 import {
   compactCategoryXAxisProps,
   compactYAxisProps,
-} from "@phoenix/components/chart";
+} from "@tracer/components/chart";
 
 import { makeExperimentAxisTick } from "./ExperimentBaselineReference";
 

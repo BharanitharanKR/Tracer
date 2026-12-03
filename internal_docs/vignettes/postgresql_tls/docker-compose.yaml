@@ -5,7 +5,7 @@ services:
     image: postgres:latest
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: phoenix
+      POSTGRES_PASSWORD: tracer
       POSTGRES_DB: postgres
     ports:
       - "5432:5432"

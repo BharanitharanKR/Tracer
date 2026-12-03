@@ -11,10 +11,10 @@ import {
   SelectItem,
   SelectValue,
   Text,
-} from "@phoenix/components";
-import { PythonSVG, TypeScriptSVG } from "@phoenix/components/core/icon/Icons";
-import { SandboxProviderIcon } from "@phoenix/components/sandbox/SandboxProviderIcon";
-import type { CodeEvaluatorLanguage, SandboxBackendType } from "@phoenix/types";
+} from "@tracer/components";
+import { PythonSVG, TypeScriptSVG } from "@tracer/components/core/icon/Icons";
+import { SandboxProviderIcon } from "@tracer/components/sandbox/SandboxProviderIcon";
+import type { CodeEvaluatorLanguage, SandboxBackendType } from "@tracer/types";
 
 /** Structural shape of ``SandboxConfig.config`` as returned by GraphQL. */
 export type SandboxConfigOptionConfig = {

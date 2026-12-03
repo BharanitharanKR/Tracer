@@ -6,11 +6,11 @@ import { useLazyLoadQuery, useRelayEnvironment } from "react-relay";
 import type { OperationType } from "relay-runtime";
 import { createOperationDescriptor, getRequest } from "relay-runtime";
 
-import { ErrorBoundary } from "@phoenix/components";
-import { TextErrorBoundaryFallback } from "@phoenix/components/exception";
-import type { ErrorBoundaryFallbackComponent } from "@phoenix/components/exception/types";
-import { useRetainQuery } from "@phoenix/contexts/QueryRetentionContext";
-import { useSettled } from "@phoenix/hooks";
+import { ErrorBoundary } from "@tracer/components";
+import { TextErrorBoundaryFallback } from "@tracer/components/exception";
+import type { ErrorBoundaryFallbackComponent } from "@tracer/components/exception/types";
+import { useRetainQuery } from "@tracer/contexts/QueryRetentionContext";
+import { useSettled } from "@tracer/hooks";
 
 /**
  * How long a row preview stays open before its details are fetched. React

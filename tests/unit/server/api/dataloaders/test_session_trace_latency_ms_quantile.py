@@ -2,12 +2,12 @@ import numpy as np
 import pandas as pd
 from sqlalchemy import select
 
-from phoenix.db import models
-from phoenix.server.api.dataloaders.session_trace_latency_ms_quantile import (
+from tracer.db import models
+from tracer.server.api.dataloaders.session_trace_latency_ms_quantile import (
     Key,
     SessionTraceLatencyMsQuantileDataLoader,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 
 
 async def test_session_trace_latency_ms_quantile(

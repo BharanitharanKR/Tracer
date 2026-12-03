@@ -12,13 +12,13 @@ import {
   Separator,
   Text,
   Toolbar,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 
 /**
  * A row or column of controls that the arrow keys move between, so the whole
- * set is one tab stop. Every Phoenix toolbar acts on a table selection and
+ * set is one tab stop. Every Tracer toolbar acts on a table selection and
  * floats over the table in a `FloatingToolbarContainer`.
  *
  * A `Separator` divides groups of controls; give it the orientation opposite

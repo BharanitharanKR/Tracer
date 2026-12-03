@@ -7,21 +7,21 @@ from fastapi import FastAPI
 from sqlalchemy import func, select
 from strawberry.relay import GlobalID
 
-from phoenix.config import EPHEMERAL_AGENT_SESSION_TIME_TO_LIVE_HOURS
-from phoenix.db import models
-from phoenix.db.types.data_stream_protocol import (
-    PhoenixUIMessage,
+from tracer.config import EPHEMERAL_AGENT_SESSION_TIME_TO_LIVE_HOURS
+from tracer.db import models
+from tracer.db.types.data_stream_protocol import (
+    TracerUIMessage,
     TextUIPart,
 )
-from phoenix.server.agents.session_titles import MAX_AGENT_SESSION_TITLE_LENGTH
-from phoenix.server.api.helpers.agent_sessions import TURN_LOCK_STALENESS, get_otel_session_id
-from phoenix.server.api.routers.agents import (
+from tracer.server.agents.session_titles import MAX_AGENT_SESSION_TITLE_LENGTH
+from tracer.server.api.helpers.agent_sessions import TURN_LOCK_STALENESS, get_otel_session_id
+from tracer.server.api.routers.agents import (
     _build_compaction_message,
     _load_agent_session_history,
 )
-from phoenix.server.authorization import insufficient_storage_message
-from phoenix.server.settings.registry import AgentAssistantEnabledSetting
-from phoenix.server.types import DbSessionFactory
+from tracer.server.authorization import insufficient_storage_message
+from tracer.server.settings.registry import AgentAssistantEnabledSetting
+from tracer.server.types import DbSessionFactory
 from tests.unit._helpers import _agent_session_model_kwargs, _message_uuid
 from tests.unit.graphql import AsyncGraphQLClient
 
@@ -159,25 +159,25 @@ async def test_agent_session_mutation_requires_enabled_agent_assistant(
     assert response.errors[0].message == "Agents are disabled"
 
 
-def _transcript_messages() -> list[PhoenixUIMessage]:
+def _transcript_messages() -> list[TracerUIMessage]:
     """A two-turn transcript."""
     return [
-        PhoenixUIMessage(
+        TracerUIMessage(
             id=_message_uuid("user-1"),
             role="user",
             parts=[TextUIPart(text="How do I trace OpenAI?")],
         ),
-        PhoenixUIMessage(
+        TracerUIMessage(
             id=_message_uuid("assistant-1"),
             role="assistant",
             parts=[TextUIPart(text="Use register().")],
         ),
-        PhoenixUIMessage(
+        TracerUIMessage(
             id=_message_uuid("user-2"),
             role="user",
             parts=[TextUIPart(text="Show "), TextUIPart(text="an example")],
         ),
-        PhoenixUIMessage(
+        TracerUIMessage(
             id=_message_uuid("assistant-2"),
             role="assistant",
             parts=[TextUIPart(text="Here is an example.")],
@@ -366,12 +366,12 @@ async def test_truncate_agent_session_restores_the_latest_surviving_compaction_p
             _build_compaction_message(
                 message_id=_message_uuid("compaction-1"), summary="first summary"
             ),
-            PhoenixUIMessage(
+            TracerUIMessage(
                 id=_message_uuid("user-3"),
                 role="user",
                 parts=[TextUIPart(text="Continue")],
             ),
-            PhoenixUIMessage(
+            TracerUIMessage(
                 id=_message_uuid("assistant-3"),
                 role="assistant",
                 parts=[TextUIPart(text="Continued")],
@@ -379,12 +379,12 @@ async def test_truncate_agent_session_restores_the_latest_surviving_compaction_p
             _build_compaction_message(
                 message_id=_message_uuid("compaction-2"), summary="second summary"
             ),
-            PhoenixUIMessage(
+            TracerUIMessage(
                 id=_message_uuid("user-4"),
                 role="user",
                 parts=[TextUIPart(text="Continue again")],
             ),
-            PhoenixUIMessage(
+            TracerUIMessage(
                 id=_message_uuid("assistant-4"),
                 role="assistant",
                 parts=[TextUIPart(text="Continued again")],
@@ -470,7 +470,7 @@ async def test_branch_agent_session_copies_the_truncated_transcript(
 ) -> None:
     source_agent_session_id = await _seed_session_with_transcript(db)
     configured_project_name = "configured-assistant-project"
-    monkeypatch.setenv("PHOENIX_AGENTS_ASSISTANT_PROJECT_NAME", configured_project_name)
+    monkeypatch.setenv("TRACER_AGENTS_ASSISTANT_PROJECT_NAME", configured_project_name)
 
     response = await gql_client.execute(
         query=_BRANCH_MUTATION,
@@ -555,7 +555,7 @@ async def test_branch_agent_session_copies_durable_compaction_points(
         )
         assistant_row = models.AgentSessionMessage(
             agent_session_id=source_session_rowid,
-            message=PhoenixUIMessage(
+            message=TracerUIMessage(
                 id=_message_uuid("assistant-after-compaction"),
                 role="assistant",
                 parts=[TextUIPart(text="retained answer")],
@@ -577,7 +577,7 @@ async def test_branch_agent_session_copies_durable_compaction_points(
     copied_compaction = next(
         message
         for message in branch_messages
-        if message.get("metadata", {}).get("phoenix", {}).get("isCompactionMessage") is True
+        if message.get("metadata", {}).get("tracer", {}).get("isCompactionMessage") is True
     )
     assert copied_compaction["id"] != _message_uuid("source-compaction")
     async with db() as session:
@@ -1118,7 +1118,7 @@ async def test_delete_agent_session_cascades_snapshot(
         session.add(
             models.AgentSessionMessage(
                 agent_session_id=agent_session.id,
-                message=PhoenixUIMessage(id=_message_uuid("m1"), role="user", parts=[]),
+                message=TracerUIMessage(id=_message_uuid("m1"), role="user", parts=[]),
             )
         )
 

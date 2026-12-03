@@ -1,10 +1,10 @@
 import { useMatches } from "react-router";
 
-import type { CopyActionMenuItem } from "@phoenix/components";
+import type { CopyActionMenuItem } from "@tracer/components";
 
 export type CrumbFn = (data: unknown) => string;
 /**
- * @deprecated Use CopyActionMenuItem from @phoenix/components instead
+ * @deprecated Use CopyActionMenuItem from @tracer/components instead
  */
 export type CopyItem = CopyActionMenuItem;
 export type CopyFn = (data: unknown) => CopyActionMenuItem[];

@@ -24,7 +24,7 @@ from evals.harbor.scripts.fixture_inputs import (  # noqa: E402
     STAGE_STATUS,
     compute_environment_key,
     compute_fixture_key,
-    hash_phoenix_sources,
+    hash_tracer_sources,
     list_fixture_inputs,
 )
 
@@ -53,11 +53,11 @@ def prepare_fixture(task: Path, key: str, reseed: bool) -> Path:
     cache = HERE / ".cache/fixtures" / key
     cache.mkdir(parents=True, exist_ok=True)
     current = cache / "current"
-    if not reseed and (current / "phoenix.db").is_file():
-        return current / "phoenix.db"
+    if not reseed and (current / "tracer.db").is_file():
+        return current / "tracer.db"
     generation = Path(tempfile.mkdtemp(prefix="generation-", dir=cache))
     inputs = list_fixture_inputs(task)
-    if inputs[0].name == "phoenix_seed.json":
+    if inputs[0].name == "tracer_seed.json":
         command = [
             "uv",
             "run",
@@ -66,18 +66,18 @@ def prepare_fixture(task: Path, key: str, reseed: bool) -> Path:
             "--seed",
             str(inputs[0]),
             "--output",
-            str(generation / "phoenix.db"),
+            str(generation / "tracer.db"),
         ]
     else:
         script = next(path for path in inputs if path.name == "fixture.sh")
         command = ["bash", str(script), str(generation)]
     subprocess.run(command, cwd=ROOT, check=True)
-    if not (generation / "phoenix.db").is_file():
-        raise ValueError(f"Fixture for {task} did not produce phoenix.db")
+    if not (generation / "tracer.db").is_file():
+        raise ValueError(f"Fixture for {task} did not produce tracer.db")
     pointer = generation / "current"
     pointer.symlink_to(generation, target_is_directory=True)
     pointer.replace(current)
-    return generation / "phoenix.db"
+    return generation / "tracer.db"
 
 
 def stage_task(task: Path, context: Path, database: Path, key: str) -> None:
@@ -94,7 +94,7 @@ def stage_task(task: Path, context: Path, database: Path, key: str) -> None:
     if not any((staged / "workdir").iterdir()):
         (staged / "workdir/.keep").touch()
     (staged / "data").mkdir()
-    shutil.copy2(database, staged / "data/phoenix.db")
+    shutil.copy2(database, staged / "data/tracer.db")
     (staged / STAGE_STATUS).write_text(key)
     publish_directory(staged, task / "environment", cache)
 
@@ -112,11 +112,11 @@ def build_client_wheel() -> None:
     cache.mkdir(parents=True, exist_ok=True)
     wheels = Path(tempfile.mkdtemp(prefix="client-", dir=cache))
     subprocess.run(
-        ["uv", "build", "--wheel", "packages/phoenix-client", "--out-dir", str(wheels)],
+        ["uv", "build", "--wheel", "packages/tracer-client", "--out-dir", str(wheels)],
         cwd=ROOT,
         check=True,
     )
-    publish_directory(wheels, ROOT / "dist/phoenix-client", cache)
+    publish_directory(wheels, ROOT / "dist/tracer-client", cache)
 
 
 def mark_tasks_incomplete(tasks: list[Path]) -> None:
@@ -128,7 +128,7 @@ def mark_tasks_incomplete(tasks: list[Path]) -> None:
 
 def prepare_tasks(tasks: list[Path], reseed: bool) -> None:
     mark_tasks_incomplete(tasks)
-    source_hash = hash_phoenix_sources()
+    source_hash = hash_tracer_sources()
     keys = {task: compute_fixture_key(task, source_hash) for task in tasks}
     context = build_context()
     databases: dict[str, Path] = {}
@@ -159,7 +159,7 @@ def main() -> int:
         if not os.environ.get("HARBOR_CLIENT_VERSION"):
             build_client_wheel()
         if cli == "1" or (cli == "auto" and requires_cli_archive(job, args.agents_replaced)):
-            subprocess.run([str(HERE / "scripts/build_phoenix_cli_archive.sh")], check=True)
+            subprocess.run([str(HERE / "scripts/build_tracer_cli_archive.sh")], check=True)
         complete = True
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         print(str(error), file=sys.stderr)

@@ -1,14 +1,14 @@
 import { commitMutation, graphql } from "react-relay";
 import type { GraphQLTaggedNode } from "relay-runtime";
 
-import type { PromptSnapshot } from "@phoenix/agent/tools/playgroundPrompt";
-import { getPromptSnapshot } from "@phoenix/agent/tools/playgroundPrompt/promptStore";
+import type { PromptSnapshot } from "@tracer/agent/tools/playgroundPrompt";
+import { getPromptSnapshot } from "@tracer/agent/tools/playgroundPrompt/promptStore";
 import {
   getInstancePromptParamsFromStore,
   toPromptVersionTagInputs,
-} from "@phoenix/pages/playground/playgroundPromptUtils";
-import RelayEnvironment from "@phoenix/RelayEnvironment";
-import { getIdentifier } from "@phoenix/utils/identifierUtils";
+} from "@tracer/pages/playground/playgroundPromptUtils";
+import RelayEnvironment from "@tracer/RelayEnvironment";
+import { getIdentifier } from "@tracer/utils/identifierUtils";
 
 import type {
   savePlaygroundPromptCreateMutation,

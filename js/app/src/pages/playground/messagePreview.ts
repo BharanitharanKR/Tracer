@@ -1,12 +1,12 @@
 import {
   findToolCallArguments,
   findToolCallName,
-} from "@phoenix/schemas/toolCallSchemas";
-import type { ChatMessage } from "@phoenix/store";
+} from "@tracer/schemas/toolCallSchemas";
+import type { ChatMessage } from "@tracer/store";
 import {
   toContentPreview,
   toToolCallsPreview,
-} from "@phoenix/utils/contentPreviewUtils";
+} from "@tracer/utils/contentPreviewUtils";
 
 /**
  * A one-line excerpt of a message for its card's collapsed header, so a

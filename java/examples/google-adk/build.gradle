@@ -40,7 +40,7 @@ java {
 }
 
 application {
-    mainClass = 'com.arize.phoenix.examples.adk.WeatherAgent'
+    mainClass = 'com.arize.tracer.examples.adk.WeatherAgent'
 }
 
 tasks.named('run') {

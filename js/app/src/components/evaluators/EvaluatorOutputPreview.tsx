@@ -2,9 +2,9 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { graphql, useMutation } from "react-relay";
 import invariant from "tiny-invariant";
 
-import { createTestLlmEvaluatorDraftClientAction } from "@phoenix/agent/tools/llmEvaluatorDraft";
-import { registerUIOperations } from "@phoenix/agent/uiOperations/catalog";
-import { testLlmEvaluatorDraftOperation } from "@phoenix/agent/uiOperations/operations/llmEvaluatorDraft";
+import { createTestLlmEvaluatorDraftClientAction } from "@tracer/agent/tools/llmEvaluatorDraft";
+import { registerUIOperations } from "@tracer/agent/uiOperations/catalog";
+import { testLlmEvaluatorDraftOperation } from "@tracer/agent/uiOperations/operations/llmEvaluatorDraft";
 import {
   Alert,
   Button,
@@ -19,28 +19,28 @@ import {
   Skeleton,
   Text,
   View,
-} from "@phoenix/components";
-import type { Annotation } from "@phoenix/components/annotation";
-import { AnnotationDetailsContent } from "@phoenix/components/annotation/AnnotationDetailsContent";
-import { JSONBlock } from "@phoenix/components/code";
+} from "@tracer/components";
+import type { Annotation } from "@tracer/components/annotation";
+import { AnnotationDetailsContent } from "@tracer/components/annotation/AnnotationDetailsContent";
+import { JSONBlock } from "@tracer/components/code";
 import type {
   EvaluatorOutputPreviewMutation,
   InlineLLMEvaluatorInput,
-} from "@phoenix/components/evaluators/__generated__/EvaluatorOutputPreviewMutation.graphql";
+} from "@tracer/components/evaluators/__generated__/EvaluatorOutputPreviewMutation.graphql";
 import {
   createLLMEvaluatorPayload,
   getOutputConfigOptimizationValue,
-} from "@phoenix/components/evaluators/utils";
-import { ExperimentAnnotationButton } from "@phoenix/components/experiment/ExperimentAnnotationButton";
-import { useAgentStore } from "@phoenix/contexts/AgentContext";
-import { useCredentialsContext } from "@phoenix/contexts/CredentialsContext";
+} from "@tracer/components/evaluators/utils";
+import { ExperimentAnnotationButton } from "@tracer/components/experiment/ExperimentAnnotationButton";
+import { useAgentStore } from "@tracer/contexts/AgentContext";
+import { useCredentialsContext } from "@tracer/contexts/CredentialsContext";
 import {
   useEvaluatorStore,
   useEvaluatorStoreInstance,
-} from "@phoenix/contexts/EvaluatorContext";
-import { usePlaygroundStore } from "@phoenix/contexts/PlaygroundContext";
-import { toGqlCredentials } from "@phoenix/pages/playground/playgroundUtils";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/contexts/EvaluatorContext";
+import { usePlaygroundStore } from "@tracer/contexts/PlaygroundContext";
+import { toGqlCredentials } from "@tracer/pages/playground/playgroundUtils";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 type EvaluationPreviewResult =
   | { kind: "success"; annotation: Annotation }

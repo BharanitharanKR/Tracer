@@ -1,9 +1,9 @@
 import {
   createAnnotationConfigOperation,
   updateAnnotationConfigOperation,
-} from "@phoenix/agent/uiOperations/operations/annotationConfig";
-import type { UIOperationHandler } from "@phoenix/agent/uiOperations/types";
-import type { AgentStore } from "@phoenix/store/agentStore";
+} from "@tracer/agent/uiOperations/operations/annotationConfig";
+import type { UIOperationHandler } from "@tracer/agent/uiOperations/types";
+import type { AgentStore } from "@tracer/store/agentStore";
 
 import { toAnnotationConfigDraft } from "./buildAnnotationConfigInput";
 import { commitCreateAnnotationConfig } from "./createAnnotationConfig";

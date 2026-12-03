@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { stringToHttpHeadersSchema } from "@phoenix/schemas/httpHeadersSchema";
+import { stringToHttpHeadersSchema } from "@tracer/schemas/httpHeadersSchema";
 
 /**
  * HTTP headers field schema with RFC 7230 validation.

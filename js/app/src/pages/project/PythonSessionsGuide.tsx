@@ -1,9 +1,9 @@
-import { ExternalLink, Heading, Text, View } from "@phoenix/components";
+import { ExternalLink, Heading, Text, View } from "@tracer/components";
 import {
   CodeWrap,
   PackageManagerCommandBlock,
   PythonBlockWithCopy,
-} from "@phoenix/components/code";
+} from "@tracer/components/code";
 const ADD_SESSION_ID_PYTHON = `import uuid
 
 import openai

@@ -1,0 +1,36 @@
+---
+title: "VertexAI Evals"
+description: Configure and run VertexAI for evals
+---
+
+### Using Google Vertex AI with Tracer Evals
+
+<Info>
+Requires `google-genai`
+
+```sh
+pip install "tracer-evals>=3" google-genai
+```
+</Info>
+
+Create an `LLM` instance with the Google provider:
+
+```python
+from tracer.evals import LLM
+
+llm = LLM(provider="google", model="gemini-3.6-flash")
+```
+
+The `LLM` wrapper reads your API key from the `GOOGLE_API_KEY` environment variable, or you can authenticate via Application Default Credentials for Vertex AI.
+
+### Using with evaluators
+
+```python
+from tracer.evals import LLM, evaluate_dataframe
+from tracer.evals.metrics import FaithfulnessEvaluator
+
+llm = LLM(provider="google", model="gemini-3.6-flash")
+evaluator = FaithfulnessEvaluator(llm=llm)
+
+results_df = evaluate_dataframe(dataframe=df, evaluators=[evaluator])
+```

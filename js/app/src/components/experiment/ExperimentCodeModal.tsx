@@ -1,4 +1,4 @@
-import type { ButtonProps } from "@phoenix/components";
+import type { ButtonProps } from "@tracer/components";
 import {
   Button,
   DialogTrigger,
@@ -6,7 +6,7 @@ import {
   Icons,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 import type { RunExperimentCodeDialogProps } from "./RunExperimentCodeDialog";
 import { RunExperimentCodeDialogContent } from "./RunExperimentCodeDialog";

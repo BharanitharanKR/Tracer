@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import { Focusable } from "react-aria";
 
-import type { TextProps } from "@phoenix/components";
-import { RichTooltip, TooltipArrow, TooltipTrigger } from "@phoenix/components";
+import type { TextProps } from "@tracer/components";
+import { RichTooltip, TooltipArrow, TooltipTrigger } from "@tracer/components";
 
 import { SpanTokenCostsDetails } from "./SpanTokenCostsDetails";
 import { TokenCosts } from "./TokenCosts";

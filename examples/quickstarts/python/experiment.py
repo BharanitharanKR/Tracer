@@ -1,13 +1,13 @@
 """Evaluate a Prompt Change in Code: two tasks, one code evaluator. Needs no model key."""
 
 # docs:start main
-from phoenix.client import Client
+from tracer.client import Client
 
 client = Client()
 
 dataset = client.datasets.create_dataset(
     name="support-quickstart",
-    dataset_description="Support reply examples from the Phoenix quickstart.",
+    dataset_description="Support reply examples from the Tracer quickstart.",
     examples=[
         {
             "id": "invoice-change",

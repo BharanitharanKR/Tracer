@@ -5,7 +5,7 @@ from openinference.instrumentation.langchain import LangChainInstrumentor
 from openinference.instrumentation.litellm import LiteLLMInstrumentor
 from openinference.instrumentation.llama_index import LlamaIndexInstrumentor
 from openinference.instrumentation.openai import OpenAIInstrumentor
-from phoenix.otel import register
+from tracer.otel import register
 
 
 class Framework(Enum):
@@ -17,9 +17,9 @@ class Framework(Enum):
 
 
 def instrument(project_name="code-based-agent", framework=Framework.CODE_BASED):
-    if os.environ.get("PHOENIX_COLLECTOR_ENDPOINT") is None:
+    if os.environ.get("TRACER_COLLECTOR_ENDPOINT") is None:
         raise ValueError(
-            "PHOENIX_COLLECTOR_ENDPOINT environment variable is not set. "
+            "TRACER_COLLECTOR_ENDPOINT environment variable is not set. "
             "Please set it before running the agent."
         )
     tracer_provider = register(project_name=project_name)

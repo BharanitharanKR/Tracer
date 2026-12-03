@@ -9,8 +9,8 @@ from urllib.parse import parse_qs, urlparse
 import httpx2
 import pytest
 
-from phoenix.db.facilitator import PHOENIX_CLI_OAUTH2_CLIENT_ID
-from phoenix.server.api.exceptions import Unauthorized
+from tracer.db.facilitator import TRACER_CLI_OAUTH2_CLIENT_ID
+from tracer.server.api.exceptions import Unauthorized
 from tests.integration._helpers import _ADMIN, _MEMBER, _AppInfo, _GetUser, _httpx_client
 
 from .conftest import _SHORT_GRANT_EXPIRY_SECONDS, _active_grants, _OAuthPublicClient
@@ -34,7 +34,7 @@ class TestDiscovery:
         discovery order MCP clients follow (RFC 8414 path-inserted, OIDC
         path-inserted, OIDC path-appended) then never requests the path-appended
         ``oauth-authorization-server`` URL — the path-appended OIDC location is
-        the only candidate that reaches Phoenix without proxy configuration."""
+        the only candidate that reaches Tracer without proxy configuration."""
         oidc = _httpx_client(_app).get(".well-known/openid-configuration")
         rfc8414 = _httpx_client(_app).get(".well-known/oauth-authorization-server")
 
@@ -257,7 +257,7 @@ class TestAuthorizationCodeFlow:
         # authorization time. Neither rejected attempt may consume the code.
         wrong_client = _httpx_client(_app).post(
             "oauth2/token",
-            data={**base_form, "client_id": "phoenix-cli"},
+            data={**base_form, "client_id": "tracer-cli"},
         )
         assert wrong_client.status_code == 400
         assert wrong_client.json()["error"] == "invalid_grant"
@@ -567,7 +567,7 @@ class TestTokenLifecycle:
             data={
                 "grant_type": "refresh_token",
                 "refresh_token": token_response["refresh_token"],
-                "client_id": "phoenix-cli",
+                "client_id": "tracer-cli",
             },
         )
         assert wrong_client.status_code == 400
@@ -715,7 +715,7 @@ class TestDynamicClientRegistration:
         user = _get_user(_app, _MEMBER).log_in(_app)
 
         # Every URI submitted at registration must be independently usable, not
-        # just the first: a client picks one per login and Phoenix binds against
+        # just the first: a client picks one per login and Tracer binds against
         # the whole registered list.
         for redirect_uri in redirect_uris:
             client = _OAuthPublicClient(
@@ -893,8 +893,8 @@ class TestDynamicClientRegistration:
         # a flow, including the one it seeds itself.
         user = _get_user(_app_dcr_disabled, _MEMBER).log_in(_app_dcr_disabled)
         seeded_cli = _OAuthPublicClient(
-            client_id=PHOENIX_CLI_OAUTH2_CLIENT_ID,
-            name="phoenix-cli",
+            client_id=TRACER_CLI_OAUTH2_CLIENT_ID,
+            name="tracer-cli",
             redirect_uri="http://127.0.0.1:8765/callback",
             app=_app_dcr_disabled,
         )

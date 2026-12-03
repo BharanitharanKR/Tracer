@@ -1,7 +1,7 @@
 import {
   getBashToolInput,
   getBashToolSummary,
-} from "@phoenix/agent/tools/bash/bashToolSchema";
+} from "@tracer/agent/tools/bash/bashToolSchema";
 
 describe("getBashToolSummary", () => {
   it("returns the summary from a complete input", () => {
@@ -33,11 +33,11 @@ describe("getBashToolInput", () => {
   it("passes through mutation_description when it is a string", () => {
     expect(
       getBashToolInput({
-        command: "phoenix-gql 'mutation { deleteDataset }'",
+        command: "tracer-gql 'mutation { deleteDataset }'",
         mutation_description: "This command will delete the dataset.",
       })
     ).toEqual({
-      command: "phoenix-gql 'mutation { deleteDataset }'",
+      command: "tracer-gql 'mutation { deleteDataset }'",
       mutation_description: "This command will delete the dataset.",
     });
     expect(

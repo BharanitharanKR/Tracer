@@ -17,17 +17,17 @@ import {
   Popover,
   SelectChevronUpDownIcon,
   Text,
-} from "@phoenix/components";
-import { ColorSwatch } from "@phoenix/components/color/ColorSwatch";
-import { fieldBaseCSS } from "@phoenix/components/core/field/styles";
-import { selectCSS } from "@phoenix/components/core/select/styles";
+} from "@tracer/components";
+import { ColorSwatch } from "@tracer/components/color/ColorSwatch";
+import { fieldBaseCSS } from "@tracer/components/core/field/styles";
+import { selectCSS } from "@tracer/components/core/select/styles";
 import {
   BaselineExperimentBadge,
   useExperimentColors,
-} from "@phoenix/components/experiment";
-import { SequenceNumberToken } from "@phoenix/components/experiment/SequenceNumberToken";
-import type { ExperimentComparePageQueriesMultiSelectorQuery as ExperimentComparePageQueriesMultiSelectorQueryType } from "@phoenix/pages/experiment/__generated__/ExperimentComparePageQueriesMultiSelectorQuery.graphql";
-import { ExperimentComparePageQueriesMultiSelectorQuery } from "@phoenix/pages/experiment/ExperimentComparePageQueries";
+} from "@tracer/components/experiment";
+import { SequenceNumberToken } from "@tracer/components/experiment/SequenceNumberToken";
+import type { ExperimentComparePageQueriesMultiSelectorQuery as ExperimentComparePageQueriesMultiSelectorQueryType } from "@tracer/pages/experiment/__generated__/ExperimentComparePageQueriesMultiSelectorQuery.graphql";
+import { ExperimentComparePageQueriesMultiSelectorQuery } from "@tracer/pages/experiment/ExperimentComparePageQueries";
 
 import type {
   ExperimentMultiSelector__data$data,

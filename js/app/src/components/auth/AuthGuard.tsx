@@ -7,7 +7,7 @@ import {
   useViewerCanManageSandboxes,
   useViewerCanModify,
   useViewerCanViewSandboxes,
-} from "@phoenix/contexts";
+} from "@tracer/contexts";
 
 type AuthGuardProps = {
   fallback?: ReactNode;

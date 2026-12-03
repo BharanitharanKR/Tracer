@@ -8,8 +8,8 @@ import {
   useState,
 } from "react";
 
-import type { AnnotationConfig } from "@phoenix/components/annotation";
-import type { ExperimentCompareDetailsQuery$data } from "@phoenix/components/experiment/__generated__/ExperimentCompareDetailsQuery.graphql";
+import type { AnnotationConfig } from "@tracer/components/annotation";
+import type { ExperimentCompareDetailsQuery$data } from "@tracer/components/experiment/__generated__/ExperimentCompareDetailsQuery.graphql";
 
 type Experiment = NonNullable<
   ExperimentCompareDetailsQuery$data["dataset"]["experiments"]

@@ -95,15 +95,15 @@ jobs:
           # Note: logs are public.
           show_full_output: 'true'
           prompt: |
-            /phoenix-skills-audit
+            /tracer-skills-audit
 
             Audit commits since "${{ env.AUDIT_WINDOW }}" on origin/main for changes to the
             Python clients, TypeScript clients, CLI, and REST/GraphQL APIs that should be
             reflected in the three external-facing skills:
 
-              - skills/phoenix-tracing/
-              - skills/phoenix-cli/
-              - skills/phoenix-evals/
+              - skills/tracer-tracing/
+              - skills/tracer-cli/
+              - skills/tracer-evals/
 
             Follow the skill's guidance strictly — fetch origin/main first, breadth-first
             triage, ground every edit in real code, and only patch files inside those three
@@ -129,12 +129,12 @@ jobs:
       - name: Check for changes
         id: changes
         run: |
-          if ! git diff --quiet -- skills src/phoenix/server/mcp/skills src/phoenix/server/agents/prompts/public_skills plugins .cursor-plugin; then
+          if ! git diff --quiet -- skills src/tracer/server/mcp/skills src/tracer/server/agents/prompts/public_skills plugins .cursor-plugin; then
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
-            git diff --stat -- skills src/phoenix/server/mcp/skills src/phoenix/server/agents/prompts/public_skills plugins .cursor-plugin
-          elif [[ -n "$(git ls-files --others --exclude-standard skills src/phoenix/server/mcp/skills src/phoenix/server/agents/prompts/public_skills plugins .cursor-plugin)" ]]; then
+            git diff --stat -- skills src/tracer/server/mcp/skills src/tracer/server/agents/prompts/public_skills plugins .cursor-plugin
+          elif [[ -n "$(git ls-files --others --exclude-standard skills src/tracer/server/mcp/skills src/tracer/server/agents/prompts/public_skills plugins .cursor-plugin)" ]]; then
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
-            git ls-files --others --exclude-standard skills src/phoenix/server/mcp/skills src/phoenix/server/agents/prompts/public_skills plugins .cursor-plugin
+            git ls-files --others --exclude-standard skills src/tracer/server/mcp/skills src/tracer/server/agents/prompts/public_skills plugins .cursor-plugin
           else
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
             echo "No skill changes — exiting cleanly."
@@ -155,7 +155,7 @@ jobs:
           # take precedence over gh's credential helper, so reset the remote to
           # a clean URL to push with the PAT configured above.
           git remote set-url origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
-          git add skills src/phoenix/server/mcp/skills src/phoenix/server/agents/prompts/public_skills plugins .cursor-plugin
+          git add skills src/tracer/server/mcp/skills src/tracer/server/agents/prompts/public_skills plugins .cursor-plugin
           git commit -m "docs(skills): weekly audit — $AUDIT_DATE"
           git push origin "$AUDIT_BRANCH"
 

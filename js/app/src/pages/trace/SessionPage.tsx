@@ -16,20 +16,20 @@ import {
   DialogHeader,
   DialogTitle,
   TitleWithID,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DRAWER_DEFAULT_MIN_SIZE,
   useDefaultDrawerSize,
-} from "@phoenix/components/core/overlay";
-import { useOwnedPreloadedQuery } from "@phoenix/hooks";
-import { useProjectRootPath } from "@phoenix/hooks/useProjectRootPath";
-import type { sessionLoaderQuery } from "@phoenix/pages/trace/__generated__/sessionLoaderQuery.graphql";
-import { SessionDetailsPaginator } from "@phoenix/pages/trace/SessionDetailsPaginator";
+} from "@tracer/components/core/overlay";
+import { useOwnedPreloadedQuery } from "@tracer/hooks";
+import { useProjectRootPath } from "@tracer/hooks/useProjectRootPath";
+import type { sessionLoaderQuery } from "@tracer/pages/trace/__generated__/sessionLoaderQuery.graphql";
+import { SessionDetailsPaginator } from "@tracer/pages/trace/SessionDetailsPaginator";
 import {
   sessionLoaderQueryNode,
   type SessionLoaderData,
-} from "@phoenix/pages/trace/sessionLoader";
-import { clearSelectionScopedParams } from "@phoenix/utils/urlUtils";
+} from "@tracer/pages/trace/sessionLoader";
+import { clearSelectionScopedParams } from "@tracer/utils/urlUtils";
 
 import { SessionDetails, SessionDetailsSkeleton } from "./SessionDetails";
 

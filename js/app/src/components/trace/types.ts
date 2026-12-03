@@ -1,4 +1,4 @@
-import type { AnnotationSummary } from "@phoenix/components/annotation/types";
+import type { AnnotationSummary } from "@tracer/components/annotation/types";
 
 /**
  * A generic interface for a span to be re-used as a constraint

@@ -6,8 +6,8 @@ import {
   Flex,
   IDBadge,
   Text,
-} from "@phoenix/components";
-import { JSONBlock } from "@phoenix/components/code";
+} from "@tracer/components";
+import { JSONBlock } from "@tracer/components/code";
 
 import { ExperimentCompareLaneEmpty } from "./ExperimentCompareLaneEmpty";
 import type { CompareLane } from "./experimentCompareLaneTypes";

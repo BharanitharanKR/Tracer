@@ -3,7 +3,7 @@
 
 from collections import Counter
 
-from harbor_verifiers.phoenix_api import project_spans, write_answer
+from harbor_verifiers.tracer_api import project_spans, write_answer
 
 failures = Counter(
     span["name"]

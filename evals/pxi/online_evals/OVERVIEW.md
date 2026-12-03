@@ -1,9 +1,9 @@
 # PXI Online Evals — How It Works
 
-A scheduled batch job that pulls recently ingested PXI spans from Phoenix,
+A scheduled batch job that pulls recently ingested PXI spans from Tracer,
 runs quality evaluators over them, and writes results back as **idempotent
 span annotations** on each evaluator's target span. It runs as a plain
-Phoenix API client — nothing executes in the server process or the ingestion
+Tracer API client — nothing executes in the server process or the ingestion
 path.
 
 ## Target discovery: roots and TOOL spans
@@ -74,7 +74,7 @@ pxi.turn (AGENT, root)        input.value = "can you save this trace to a datase
 ├── call_subagent (TOOL)
 │   └── PXISubagent.iter (AGENT)
 │       ├── model (LLM)
-│       ├── query_phoenix (TOOL)
+│       ├── query_tracer (TOOL)
 │       └── load_skill_reference (TOOL)
 └── ... (last LLM span carries the complete transcript)
 ```
@@ -175,7 +175,7 @@ The trace completed cleanly...
 ## Checkpointing: the annotation *is* the state
 
 There is no database or state file. Before evaluating, the runner asks
-Phoenix which **target spans** already carry the evaluator's annotation and
+Tracer which **target spans** already carry the evaluator's annotation and
 skips them:
 
 | Evaluator | Target | Checkpoint identifier |
@@ -236,7 +236,7 @@ rate 0.25  █████                 subset of the 0.50 selection
    to reconstruct the conversation. Nested subagent LLM histories are not part
    of the user-facing transcript.
 3. **UI context never arrives as a user message** in current traces (it
-   flows through agent instructions). The `<phoenix_ui_context>` check in
+   flows through agent instructions). The `<tracer_ui_context>` check in
    the classifier is a legacy-format guard kept for gold-label parity and
    deep backfills.
 4. Trace shape validated empirically: on 47 recent production traces, every
@@ -247,11 +247,11 @@ rate 0.25  █████                 subset of the 0.50 selection
 
 - **Schedule**: GitHub Actions, 00:17 / 12:17 UTC; manual dispatch writes
   annotations by default, and the "Evaluate without writing annotations" box
-  adds `--dry-run`; local CLI requires `--project` unless `PHOENIX_PROJECT` or
-  `PHOENIX_PROJECT_NAME` is set. Writes remain the default unless `--dry-run`
+  adds `--dry-run`; local CLI requires `--project` unless `TRACER_PROJECT` or
+  `TRACER_PROJECT_NAME` is set. Writes remain the default unless `--dry-run`
   is passed.
 - **Judge config** (shared by all LLM evaluators):
-  `PHOENIX_AGENTS_EVALS_PROVIDER` / `PHOENIX_AGENTS_EVALS_MODEL`
+  `TRACER_AGENTS_EVALS_PROVIDER` / `TRACER_AGENTS_EVALS_MODEL`
   (default `openai` / `gpt-5.5`, validated on the gold dev split).
 - Credentials are exposed only to the evaluation step; logs contain
   aggregate counts, never trace content.

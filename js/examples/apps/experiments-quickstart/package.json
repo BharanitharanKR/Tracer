@@ -2,7 +2,7 @@
   "name": "experiments-quickstart",
   "version": "1.0.0",
   "private": true,
-  "description": "Phoenix Datasets & Experiments Tutorial - TypeScript",
+  "description": "Tracer Datasets & Experiments Tutorial - TypeScript",
   "type": "module",
   "scripts": {
     "start": "tsx main.ts"
@@ -10,9 +10,9 @@
   "dependencies": {
     "@ai-sdk/openai": "^3.0.141",
     "@arizeai/openinference-semantic-conventions": "^2.17.0",
-    "@arizeai/phoenix-client": "workspace:*",
-    "@arizeai/phoenix-evals": "workspace:*",
-    "@arizeai/phoenix-otel": "workspace:*",
+    "tracer-client": "workspace:*",
+    "tracer-evals": "workspace:*",
+    "tracer-otel": "workspace:*",
     "@opentelemetry/api": "^1.10.0",
     "ai": "^6.0.330",
     "dotenv": "^17.4.2"

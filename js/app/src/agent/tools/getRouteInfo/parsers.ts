@@ -10,7 +10,7 @@ import type { GetRouteInfoInput } from "./types";
 export function normalizeInputPath(path: string): string {
   try {
     // The browser URL parser lets the tool accept absolute URLs while still
-    // comparing only the Phoenix-internal pathname against route patterns.
+    // comparing only the Tracer-internal pathname against route patterns.
     const url = new URL(path, window.location.href);
     return normalizePath(url.pathname);
   } catch {

@@ -8,15 +8,15 @@ import {
   Flex,
   Icon,
   Icons,
-} from "@phoenix/components";
-import { JSONEditor } from "@phoenix/components/code";
-import { LazyEditorWrapper } from "@phoenix/components/code/LazyEditorWrapper";
+} from "@tracer/components";
+import { JSONEditor } from "@tracer/components/code";
+import { LazyEditorWrapper } from "@tracer/components/code/LazyEditorWrapper";
 import {
   usePlaygroundContext,
   usePlaygroundStore,
-} from "@phoenix/contexts/PlaygroundContext";
-import { jsonSchemaZodSchema } from "@phoenix/schemas";
-import { isJSONString, safelyParseJSON } from "@phoenix/utils/jsonUtils";
+} from "@tracer/contexts/PlaygroundContext";
+import { jsonSchemaZodSchema } from "@tracer/schemas";
+import { isJSONString, safelyParseJSON } from "@tracer/utils/jsonUtils";
 
 import {
   displayToCanonicalResponseFormat,

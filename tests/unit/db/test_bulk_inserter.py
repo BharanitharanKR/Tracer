@@ -17,18 +17,18 @@ from sqlalchemy import NullPool, delete, func, select, text
 from sqlalchemy.exc import DBAPIError, StatementError
 from sqlalchemy.ext.asyncio import AsyncSession, AsyncSessionTransaction, create_async_engine
 
-from phoenix.db import bulk_inserter, models
-from phoenix.db.bulk_inserter import BulkInserter
-from phoenix.db.engines import aio_sqlite_engine, get_async_db_url
-from phoenix.db.insertion.helpers import get_sqlstate
-from phoenix.db.insertion.span import SpanInsertionEvent, insert_span
-from phoenix.server.app import _db
-from phoenix.server.cost_tracking.span_cost_calculator import SpanCostCalculator
-from phoenix.server.daemons.generative_model_store import GenerativeModelStore
-from phoenix.server.dml_event import DmlEvent, SpanInsertEvent
-from phoenix.server.types import DbSessionFactory
-from phoenix.trace.otel import decode_otlp_span
-from phoenix.trace.schemas import Span, SpanContext, SpanEvent, SpanKind, SpanStatusCode
+from tracer.db import bulk_inserter, models
+from tracer.db.bulk_inserter import BulkInserter
+from tracer.db.engines import aio_sqlite_engine, get_async_db_url
+from tracer.db.insertion.helpers import get_sqlstate
+from tracer.db.insertion.span import SpanInsertionEvent, insert_span
+from tracer.server.app import _db
+from tracer.server.cost_tracking.span_cost_calculator import SpanCostCalculator
+from tracer.server.daemons.generative_model_store import GenerativeModelStore
+from tracer.server.dml_event import DmlEvent, SpanInsertEvent
+from tracer.server.types import DbSessionFactory
+from tracer.trace.otel import decode_otlp_span
+from tracer.trace.schemas import Span, SpanContext, SpanEvent, SpanKind, SpanStatusCode
 from tests.unit._helpers import _peek_first_row, _selects_from
 
 _START = datetime(2026, 1, 1, tzinfo=timezone.utc)

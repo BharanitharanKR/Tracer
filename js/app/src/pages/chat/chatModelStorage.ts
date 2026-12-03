@@ -1,9 +1,9 @@
 import { z } from "zod";
 
-import type { ModelMenuValue } from "@phoenix/components/generative/ModelMenu";
-import { CHAT_MODEL_STORAGE_BASE_KEY } from "@phoenix/constants/storageConstants";
-import { modelProviderSchema } from "@phoenix/utils/generativeUtils";
-import { createScopedStorageItem } from "@phoenix/utils/storageUtils";
+import type { ModelMenuValue } from "@tracer/components/generative/ModelMenu";
+import { CHAT_MODEL_STORAGE_BASE_KEY } from "@tracer/constants/storageConstants";
+import { modelProviderSchema } from "@tracer/utils/generativeUtils";
+import { createScopedStorageItem } from "@tracer/utils/storageUtils";
 
 import type { ChatModelSelection } from "./chatModel";
 

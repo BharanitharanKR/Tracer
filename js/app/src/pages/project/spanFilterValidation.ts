@@ -1,6 +1,6 @@
 import { fetchQuery, graphql } from "relay-runtime";
 
-import environment from "@phoenix/RelayEnvironment";
+import environment from "@tracer/RelayEnvironment";
 
 import type { spanFilterValidationQuery } from "./__generated__/spanFilterValidationQuery.graphql";
 import { isKnownRootSpanCondition } from "./spanFilterRootScopeConstants";

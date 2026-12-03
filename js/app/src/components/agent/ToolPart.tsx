@@ -2,31 +2,31 @@ import { css } from "@emotion/react";
 import { getToolName } from "ai";
 import { useEffect, useRef, useState } from "react";
 
-import { getAgentToolUIBehavior } from "@phoenix/agent/extensions/toolRegistry";
+import { getAgentToolUIBehavior } from "@tracer/agent/extensions/toolRegistry";
 import {
   CREATE_ANNOTATION_CONFIG_TOOL_NAME,
   UPDATE_ANNOTATION_CONFIG_TOOL_NAME,
-} from "@phoenix/agent/tools/annotationConfig";
-import { BATCH_SPAN_ANNOTATE_TOOL_NAME } from "@phoenix/agent/tools/batchSpanAnnotate";
-import { EDIT_CODE_EVALUATOR_DRAFT_TOOL_NAME } from "@phoenix/agent/tools/codeEvaluatorDraft";
-import { CREATE_DATASET_TOOL_NAME } from "@phoenix/agent/tools/createDataset";
+} from "@tracer/agent/tools/annotationConfig";
+import { BATCH_SPAN_ANNOTATE_TOOL_NAME } from "@tracer/agent/tools/batchSpanAnnotate";
+import { EDIT_CODE_EVALUATOR_DRAFT_TOOL_NAME } from "@tracer/agent/tools/codeEvaluatorDraft";
+import { CREATE_DATASET_TOOL_NAME } from "@tracer/agent/tools/createDataset";
 import {
   DELETE_DATASET_TOOL_NAME,
   PATCH_DATASET_TOOL_NAME,
-} from "@phoenix/agent/tools/datasetEdit";
+} from "@tracer/agent/tools/datasetEdit";
 import {
   ADD_DATASET_EXAMPLES_TOOL_NAME,
   DELETE_DATASET_EXAMPLES_TOOL_NAME,
   LIST_DATASET_EXAMPLES_TOOL_NAME,
   PATCH_DATASET_EXAMPLES_TOOL_NAME,
-} from "@phoenix/agent/tools/datasetExamples";
+} from "@tracer/agent/tools/datasetExamples";
 import {
   CREATE_DATASET_LABEL_TOOL_NAME,
   DELETE_DATASET_LABELS_TOOL_NAME,
   LIST_DATASET_LABELS_TOOL_NAME,
   LIST_LABELS_TOOL_NAME,
   SET_DATASET_LABELS_TOOL_NAME,
-} from "@phoenix/agent/tools/datasetLabels";
+} from "@tracer/agent/tools/datasetLabels";
 import {
   CREATE_DATASET_SPLIT_TOOL_NAME,
   DELETE_DATASET_SPLITS_TOOL_NAME,
@@ -34,24 +34,24 @@ import {
   LIST_SPLITS_TOOL_NAME,
   PATCH_DATASET_SPLIT_TOOL_NAME,
   SET_DATASET_EXAMPLE_SPLITS_TOOL_NAME,
-} from "@phoenix/agent/tools/datasetSplits";
-import { LIST_DATASETS_TOOL_NAME } from "@phoenix/agent/tools/listDatasets";
-import { EDIT_LLM_EVALUATOR_DRAFT_TOOL_NAME } from "@phoenix/agent/tools/llmEvaluatorDraft";
-import { PATCH_EXPERIMENT_TOOL_NAME } from "@phoenix/agent/tools/patchExperiment";
+} from "@tracer/agent/tools/datasetSplits";
+import { LIST_DATASETS_TOOL_NAME } from "@tracer/agent/tools/listDatasets";
+import { EDIT_LLM_EVALUATOR_DRAFT_TOOL_NAME } from "@tracer/agent/tools/llmEvaluatorDraft";
+import { PATCH_EXPERIMENT_TOOL_NAME } from "@tracer/agent/tools/patchExperiment";
 import {
   parseSetSpansFilterInput,
   SET_SPANS_FILTER_TOOL_NAME,
-} from "@phoenix/agent/tools/spansFilter";
-import { ADD_SPANS_TO_DATASET_TOOL_NAME } from "@phoenix/agent/tools/spansToDataset";
-import { EXECUTE_BROWSER_ACTION_TOOL_NAME } from "@phoenix/agent/uiOperations/executeBrowserActionTool";
-import { SEARCH_BROWSER_ACTIONS_TOOL_NAME } from "@phoenix/agent/uiOperations/searchBrowserActionsTool";
-import { Icon, Icons, StatusIndicator } from "@phoenix/components";
-import type { StatusCategory, StatusIndicatorProps } from "@phoenix/components";
-import { revealOnHoverCSS } from "@phoenix/components/core/styles";
-import type { Variant } from "@phoenix/components/core/types";
-import { MarkdownBlock } from "@phoenix/components/markdown";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
-import { assertUnreachable } from "@phoenix/typeUtils";
+} from "@tracer/agent/tools/spansFilter";
+import { ADD_SPANS_TO_DATASET_TOOL_NAME } from "@tracer/agent/tools/spansToDataset";
+import { EXECUTE_BROWSER_ACTION_TOOL_NAME } from "@tracer/agent/uiOperations/executeBrowserActionTool";
+import { SEARCH_BROWSER_ACTIONS_TOOL_NAME } from "@tracer/agent/uiOperations/searchBrowserActionsTool";
+import { Icon, Icons, StatusIndicator } from "@tracer/components";
+import type { StatusCategory, StatusIndicatorProps } from "@tracer/components";
+import { revealOnHoverCSS } from "@tracer/components/core/styles";
+import type { Variant } from "@tracer/components/core/types";
+import { MarkdownBlock } from "@tracer/components/markdown";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 import {
   AddDatasetExamplesToolDetails,

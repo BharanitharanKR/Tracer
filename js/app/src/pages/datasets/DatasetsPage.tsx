@@ -1,22 +1,22 @@
 import { Suspense, useState } from "react";
 import { graphql, useLazyLoadQuery } from "react-relay";
 
-import { DebouncedSearch, Flex, View } from "@phoenix/components";
-import { CanModify } from "@phoenix/components/auth";
-import { DatasetLabelFilterButton } from "@phoenix/components/dataset/DatasetLabelFilterButton";
+import { DebouncedSearch, Flex, View } from "@tracer/components";
+import { CanModify } from "@tracer/components/auth";
+import { DatasetLabelFilterButton } from "@tracer/components/dataset/DatasetLabelFilterButton";
 import {
   ColumnSelector,
   orderColumns,
   TableSkeleton,
-} from "@phoenix/components/table";
+} from "@tracer/components/table";
 import {
   DatasetsTableProvider,
   useDatasetsTableContext,
-} from "@phoenix/contexts/DatasetsTableContext";
+} from "@tracer/contexts/DatasetsTableContext";
 import {
   useAgentDataChangeFetchKey,
   useLabelFilterSearchParams,
-} from "@phoenix/hooks";
+} from "@tracer/hooks";
 
 import type { DatasetsPageQuery } from "./__generated__/DatasetsPageQuery.graphql";
 import { CreateDatasetButton } from "./CreateDatasetButton";

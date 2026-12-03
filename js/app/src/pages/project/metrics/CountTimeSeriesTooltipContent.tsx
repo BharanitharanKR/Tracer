@@ -1,9 +1,9 @@
 import type { TooltipContentProps } from "recharts";
 
-import { Text } from "@phoenix/components";
-import { ChartTooltip, ChartTooltipItem } from "@phoenix/components/chart";
-import { useTimeFormatters } from "@phoenix/hooks/useTimeFormatters";
-import { intFormatter } from "@phoenix/utils/numberFormatUtils";
+import { Text } from "@tracer/components";
+import { ChartTooltip, ChartTooltipItem } from "@tracer/components/chart";
+import { useTimeFormatters } from "@tracer/hooks/useTimeFormatters";
+import { intFormatter } from "@tracer/utils/numberFormatUtils";
 
 /**
  * Shared tooltip for count time series charts: a full timestamp header

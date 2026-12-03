@@ -1,6 +1,6 @@
 import type { Meta, StoryFn } from "@storybook/react";
 
-import { ProgressCircle } from "@phoenix/components";
+import { ProgressCircle } from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

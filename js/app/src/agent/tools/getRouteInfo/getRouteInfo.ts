@@ -1,4 +1,4 @@
-import type { AgentContext } from "@phoenix/agent/context/agentContextTypes";
+import type { AgentContext } from "@tracer/agent/context/agentContextTypes";
 
 import { normalizeInputPath } from "./parsers";
 import { getRegisteredRouteInfoCatalog } from "./routeCatalogRegistry";
@@ -65,7 +65,7 @@ export function getRouteInfoFromCatalog({
 }
 
 /**
- * Builds the live catalog from Phoenix's React Router route tree and searches
+ * Builds the live catalog from Tracer's React Router route tree and searches
  * it for the current tool call.
  *
  * @param params - Tool execution inputs.

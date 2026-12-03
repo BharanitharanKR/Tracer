@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
 
-import { Alert, Icon, Icons } from "@phoenix/components";
+import { Alert, Icon, Icons } from "@tracer/components";
 
 const basename = window.Config.basename;
 

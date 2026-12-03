@@ -14,28 +14,28 @@ import {
   TooltipArrow,
   TooltipTrigger,
   TriggerWrap,
-} from "@phoenix/components";
-import { AnnotationLabel } from "@phoenix/components/annotation";
-import { EmptyState, EmptyStateGraphic } from "@phoenix/components/core/empty";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { createRowSelectionColumn } from "@phoenix/components/table";
+} from "@tracer/components";
+import { AnnotationLabel } from "@tracer/components/annotation";
+import { EmptyState, EmptyStateGraphic } from "@tracer/components/core/empty";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { createRowSelectionColumn } from "@tracer/components/table";
 import {
   CHECKBOX_COLUMN_ID,
   CHECKBOX_COLUMN_PINNING,
-} from "@phoenix/components/table/constants";
+} from "@tracer/components/table/constants";
 import {
   getCommonPinningStyles,
   tableCSS,
-} from "@phoenix/components/table/styles";
-import { TableEmptyWrap } from "@phoenix/components/table/TableEmptyWrap";
+} from "@tracer/components/table/styles";
+import { TableEmptyWrap } from "@tracer/components/table/TableEmptyWrap";
 import type {
   CellContext,
   ColumnDef,
-} from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import type { AnnotationConfigTableFragment$key } from "@phoenix/pages/settings/__generated__/AnnotationConfigTableFragment.graphql";
-import { AnnotationConfigSelectionToolbar } from "@phoenix/pages/settings/AnnotationConfigSelectionToolbar";
-import type { AnnotationConfig } from "@phoenix/pages/settings/types";
+} from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import type { AnnotationConfigTableFragment$key } from "@tracer/pages/settings/__generated__/AnnotationConfigTableFragment.graphql";
+import { AnnotationConfigSelectionToolbar } from "@tracer/pages/settings/AnnotationConfigSelectionToolbar";
+import type { AnnotationConfig } from "@tracer/pages/settings/types";
 
 type PersistedAnnotationConfig = AnnotationConfig & { id: string };
 

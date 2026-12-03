@@ -48,35 +48,35 @@ from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine, AsyncSession, c
 from starlette.types import ASGIApp
 from strawberry.extensions import SchemaExtension
 
-from phoenix.config import (
-    ENV_PHOENIX_SERVER_INSTRUMENTATION_OTLP_LOG_COLLECTOR_GRPC_ENDPOINT,
-    ENV_PHOENIX_SERVER_INSTRUMENTATION_OTLP_LOG_COLLECTOR_HTTP_ENDPOINT,
-    ENV_PHOENIX_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_GRPC_ENDPOINT,
-    ENV_PHOENIX_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_HTTP_ENDPOINT,
+from tracer.config import (
+    ENV_TRACER_SERVER_INSTRUMENTATION_OTLP_LOG_COLLECTOR_GRPC_ENDPOINT,
+    ENV_TRACER_SERVER_INSTRUMENTATION_OTLP_LOG_COLLECTOR_HTTP_ENDPOINT,
+    ENV_TRACER_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_GRPC_ENDPOINT,
+    ENV_TRACER_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_HTTP_ENDPOINT,
 )
-from phoenix.db import models
-from phoenix.db.bulk_inserter import BulkInserter
-from phoenix.db.engines import (
+from tracer.db import models
+from tracer.db.bulk_inserter import BulkInserter
+from tracer.db.engines import (
     _dumps as _json_serializer,
 )
-from phoenix.db.engines import (
+from tracer.db.engines import (
     aio_postgresql_engine,
     aio_sqlite_engine,
     configure_sqlite_transactions,
     set_sqlite_pragma,
 )
-from phoenix.db.facilitator import Facilitator
-from phoenix.db.insertion.helpers import DataManipulation
-from phoenix.server import app as server_app
-from phoenix.server.agents.capabilities import MintlifyDocsMCPServer
-from phoenix.server.api.schema import build_graphql_schema
-from phoenix.server.app import _db, create_app
-from phoenix.server.dml_event_handler import DmlEventHandler
-from phoenix.server.encryption import EncryptionService
-from phoenix.server.grpc_server import GrpcServer
-from phoenix.server.redaction import Redactor
-from phoenix.server.types import DbSessionFactory
-from phoenix.trace.schemas import Span
+from tracer.db.facilitator import Facilitator
+from tracer.db.insertion.helpers import DataManipulation
+from tracer.server import app as server_app
+from tracer.server.agents.capabilities import MintlifyDocsMCPServer
+from tracer.server.api.schema import build_graphql_schema
+from tracer.server.app import _db, create_app
+from tracer.server.dml_event_handler import DmlEventHandler
+from tracer.server.encryption import EncryptionService
+from tracer.server.grpc_server import GrpcServer
+from tracer.server.redaction import Redactor
+from tracer.server.types import DbSessionFactory
+from tracer.trace.schemas import Span
 from tests.unit.graphql import AsyncGraphQLClient
 from tests.unit.vcr import CustomVCR
 
@@ -161,7 +161,7 @@ def _stub_code_mode_startup_check(request: FixtureRequest, monkeypatch: pytest.M
     async def _skip(self: Any) -> bool:
         return True
 
-    monkeypatch.setattr("phoenix.server.monty_runtime.MontyRuntime.probe_runtime", _skip)
+    monkeypatch.setattr("tracer.server.monty_runtime.MontyRuntime.probe_runtime", _skip)
 
 
 @pytest.fixture(autouse=True)
@@ -173,7 +173,7 @@ def _stub_agent_mcp_server(request: FixtureRequest, monkeypatch: pytest.MonkeyPa
         return
 
     monkeypatch.setattr(
-        "phoenix.server.app.build_phoenix_mcp_server", lambda *_, **__: (None, None)
+        "tracer.server.app.build_tracer_mcp_server", lambda *_, **__: (None, None)
     )
 
 
@@ -182,12 +182,12 @@ def _mcp_mount_off(monkeypatch: pytest.MonkeyPatch) -> None:
     """Building the ``/mcp`` mount derives a FastMCP server from the app's
     OpenAPI document, about half a second per app. Off suite-wide; the MCP
     tests patch ``get_env_enable_mcp_server`` on, which wins over the env var."""
-    monkeypatch.setenv("PHOENIX_ENABLE_MCP_SERVER", "false")
+    monkeypatch.setenv("TRACER_ENABLE_MCP_SERVER", "false")
 
 
 @pytest.fixture(autouse=True)
 def _server_instrumentation_env_off(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Isolate unit tests from ambient ``PHOENIX_SERVER_INSTRUMENTATION_*`` env vars.
+    """Isolate unit tests from ambient ``TRACER_SERVER_INSTRUMENTATION_*`` env vars.
 
     Developers running the local Grafana/Tempo/Loki stack often have these set
     in their shell; leaving them set would attach real OTLP exporters and root
@@ -195,10 +195,10 @@ def _server_instrumentation_env_off(monkeypatch: pytest.MonkeyPatch) -> None:
     telemetry explicitly set them via ``monkeypatch.setenv`` after this runs.
     """
     for env_var in (
-        ENV_PHOENIX_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_HTTP_ENDPOINT,
-        ENV_PHOENIX_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_GRPC_ENDPOINT,
-        ENV_PHOENIX_SERVER_INSTRUMENTATION_OTLP_LOG_COLLECTOR_HTTP_ENDPOINT,
-        ENV_PHOENIX_SERVER_INSTRUMENTATION_OTLP_LOG_COLLECTOR_GRPC_ENDPOINT,
+        ENV_TRACER_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_HTTP_ENDPOINT,
+        ENV_TRACER_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_GRPC_ENDPOINT,
+        ENV_TRACER_SERVER_INSTRUMENTATION_OTLP_LOG_COLLECTOR_HTTP_ENDPOINT,
+        ENV_TRACER_SERVER_INSTRUMENTATION_OTLP_LOG_COLLECTOR_GRPC_ENDPOINT,
     ):
         monkeypatch.delenv(env_var, raising=False)
 
@@ -231,7 +231,7 @@ def _stub_docs_mcp_server(request: FixtureRequest, monkeypatch: pytest.MonkeyPat
     if request.node.get_closest_marker("real_docs_mcp_server"):
         return
 
-    monkeypatch.setattr("phoenix.server.app.MintlifyDocsMCPServer", OfflineDocsMCPServer)
+    monkeypatch.setattr("tracer.server.app.MintlifyDocsMCPServer", OfflineDocsMCPServer)
 
 
 @pytest.fixture(autouse=True)
@@ -244,7 +244,7 @@ def _stub_wasm_prefetch(monkeypatch: pytest.MonkeyPatch) -> None:
     async def _skip() -> None:
         return None
 
-    monkeypatch.setattr("phoenix.server.app.prefetch_wasm_binary_if_needed", _skip)
+    monkeypatch.setattr("tracer.server.app.prefetch_wasm_binary_if_needed", _skip)
 
 
 @pytest.fixture(autouse=True)
@@ -261,7 +261,7 @@ def _agent_session_sweeper_off(request: FixtureRequest, monkeypatch: pytest.Monk
         return None
 
     monkeypatch.setattr(
-        "phoenix.server.daemons.agent_session_sweeper.AgentSessionSweeper._run", _idle
+        "tracer.server.daemons.agent_session_sweeper.AgentSessionSweeper._run", _idle
     )
 
 
@@ -279,7 +279,7 @@ def _stub_model_cost_seeding(request: FixtureRequest, monkeypatch: pytest.Monkey
     async def _skip(db: DbSessionFactory) -> None:
         return None
 
-    monkeypatch.setattr("phoenix.db.facilitator._ensure_model_costs", _skip)
+    monkeypatch.setattr("tracer.db.facilitator._ensure_model_costs", _skip)
 
 
 @pytest.fixture(autouse=True)
@@ -295,7 +295,7 @@ def _model_cost_fetcher_off(request: FixtureRequest, monkeypatch: pytest.MonkeyP
         return None
 
     monkeypatch.setattr(
-        "phoenix.server.daemons.model_cost_manifest_fetcher.ModelCostManifestFetcher._run",
+        "tracer.server.daemons.model_cost_manifest_fetcher.ModelCostManifestFetcher._run",
         _idle,
     )
 
@@ -368,7 +368,7 @@ def _memoized_graphql_schema_build(
     if request.node.get_closest_marker("real_graphql_schema_build"):
         return
 
-    monkeypatch.setattr("phoenix.server.app.build_graphql_schema", _memoized_graphql_schema)
+    monkeypatch.setattr("tracer.server.app.build_graphql_schema", _memoized_graphql_schema)
 
 
 _BUILD_FASTAPI_TYPE_ADAPTER = fastapi_v2.ModelField.__post_init__
@@ -696,7 +696,7 @@ def _postgresql_template_db(postgresql_proc: Any) -> Iterator[str]:
     (~30-44ms) per test.
     """
 
-    template_name = f"phoenix_template_{os.getpid()}"
+    template_name = f"tracer_template_{os.getpid()}"
     janitor = DatabaseJanitor(
         user=postgresql_proc.user,
         host=postgresql_proc.host,
@@ -739,7 +739,7 @@ async def postgresql_engine(
     # A pristine database is created from scratch with the schema only,
     # instead of cloned from the seeded template.
     pristine = request.node.get_closest_marker("pristine_db") is not None
-    dbname = f"phoenix_test_{os.getpid()}_{token_hex(4)}"
+    dbname = f"tracer_test_{os.getpid()}_{token_hex(4)}"
     janitor = DatabaseJanitor(
         user=postgresql_proc.user,
         host=postgresql_proc.host,
@@ -801,7 +801,7 @@ def _seed_template_database(make_engine: Callable[[], AsyncEngine], dialect: str
         try:
             db = DbSessionFactory(db=_db(engine), dialect=dialect)
             with pytest.MonkeyPatch.context() as mp:
-                mp.setattr("phoenix.db.facilitator._ensure_model_costs", skip_model_costs)
+                mp.setattr("tracer.db.facilitator._ensure_model_costs", skip_model_costs)
                 await Facilitator(db=db)()
         finally:
             await engine.dispose()
@@ -850,7 +850,7 @@ def _named_memory_sqlite_engine(uri: str) -> AsyncEngine:
 def _sqlite_schema_db() -> Iterator[str]:
     """Create and seed the schema once per session in a named in-memory
     SQLite database."""
-    db_name = f"phoenix_test_{os.getpid()}"
+    db_name = f"tracer_test_{os.getpid()}"
     uri = f"file:{db_name}?mode=memory&cache=shared"
     # Keeper connection keeps the named in-memory DB alive for the session
     keeper = sqlean.connect(uri, uri=True)
@@ -888,7 +888,7 @@ async def sqlite_engine(
         await engine.dispose()
     elif request.node.get_closest_marker("pristine_db"):
         # A private, unseeded database: the schema only.
-        uri = f"file:phoenix_pristine_{os.getpid()}_{token_hex(4)}?mode=memory&cache=shared"
+        uri = f"file:tracer_pristine_{os.getpid()}_{token_hex(4)}?mode=memory&cache=shared"
         keeper = sqlean.connect(uri, uri=True)
         sync_engine = sqlalchemy.create_engine(
             "sqlite://", creator=lambda: sqlean.connect(uri, uri=True)
@@ -978,7 +978,7 @@ async def synced_builtin_evaluators(db: DbSessionFactory) -> None:
     Tests that directly create DatasetEvaluators referencing builtin evaluators
     should use this fixture to ensure the builtin evaluators exist in the database.
     """
-    from phoenix.server.api.builtin_evaluator_sync import sync_builtin_evaluators
+    from tracer.server.api.builtin_evaluator_sync import sync_builtin_evaluators
 
     await sync_builtin_evaluators(db)
 

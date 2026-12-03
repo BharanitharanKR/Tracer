@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import { graphql, useLazyLoadQuery } from "react-relay";
 
-import type { ComboBoxProps } from "@phoenix/components";
-import { ComboBox, ComboBoxItem } from "@phoenix/components";
+import type { ComboBoxProps } from "@tracer/components";
+import { ComboBox, ComboBoxItem } from "@tracer/components";
 
 import type { PromptComboBoxQuery } from "./__generated__/PromptComboBoxQuery.graphql";
 

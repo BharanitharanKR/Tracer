@@ -3,14 +3,14 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { FieldError, Input, Label } from "react-aria-components";
 import { fetchQuery, graphql, useRelayEnvironment } from "react-relay";
 
-import type { RegexFieldQuery } from "@phoenix/components/__generated__/RegexFieldQuery.graphql";
-import { Text } from "@phoenix/components/core/content";
-import type { TextFieldProps } from "@phoenix/components/core/field";
+import type { RegexFieldQuery } from "@tracer/components/__generated__/RegexFieldQuery.graphql";
+import { Text } from "@tracer/components/core/content";
+import type { TextFieldProps } from "@tracer/components/core/field";
 import {
   FieldDangerIcon,
   FieldSuccessIcon,
   TextField,
-} from "@phoenix/components/core/field";
+} from "@tracer/components/core/field";
 
 type RegexFieldProps = {
   value: string;

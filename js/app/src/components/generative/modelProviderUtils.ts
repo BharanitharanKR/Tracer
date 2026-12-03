@@ -1,7 +1,7 @@
-import { ProviderToCredentialsConfigMap } from "@phoenix/constants/generativeConstants";
-import type { CredentialsProps } from "@phoenix/store/credentialsStore";
-import { awsBedrockModelPrefixes } from "@phoenix/store/preferencesStore";
-import { isModelProvider } from "@phoenix/utils/generativeUtils";
+import { ProviderToCredentialsConfigMap } from "@tracer/constants/generativeConstants";
+import type { CredentialsProps } from "@tracer/store/credentialsStore";
+import { awsBedrockModelPrefixes } from "@tracer/store/preferencesStore";
+import { isModelProvider } from "@tracer/utils/generativeUtils";
 
 import type {
   GenerativeModelSDK,
@@ -41,7 +41,7 @@ export type ProviderCredentialStatus = {
 
 /**
  * Providers that can authenticate through an ambient default credential chain
- * with no credentials visible to Phoenix — an attached IAM role for AWS
+ * with no credentials visible to Tracer — an attached IAM role for AWS
  * Bedrock, or DefaultAzureCredential (Managed Identity / AD token) for Azure
  * OpenAI. The server cannot detect these, so absence of explicit credentials
  * does not mean the provider is unusable.
@@ -79,7 +79,7 @@ export function getDefaultCredentialChainSource({
 
 /**
  * The short name of the ambient credential a provider can use instead of
- * credentials configured in Phoenix, such as "an IAM role", or null if it has
+ * credentials configured in Tracer, such as "an IAM role", or null if it has
  * no default credential chain.
  */
 function getDefaultCredentialChainCredential({
@@ -95,7 +95,7 @@ function getDefaultCredentialChainCredential({
 
 /**
  * The status of a provider whose required credentials are not configured in
- * Phoenix. A provider with a default credential chain may still work, so the
+ * Tracer. A provider with a default credential chain may still work, so the
  * detail names the ambient credential it can use instead.
  */
 export function getMissingCredentialsStatus({

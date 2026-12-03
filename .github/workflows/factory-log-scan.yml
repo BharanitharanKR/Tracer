@@ -1,6 +1,6 @@
 name: Factory Log Scan
 
-# Daily: if Phoenix logged server errors in the last day, run the railway-triage agent, which
+# Daily: if Tracer logged server errors in the last day, run the railway-triage agent, which
 # files or updates issues for them. Labels them as the factory's GitHub App, since a label
 # applied by GITHUB_TOKEN would not start factory-dispatch.yml.
 on:

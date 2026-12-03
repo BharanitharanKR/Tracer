@@ -4,7 +4,7 @@ import type {
   PlaygroundError,
   PlaygroundRepetition,
   PlaygroundRepetitionStatus,
-} from "@phoenix/store/playground";
+} from "@tracer/store/playground";
 
 import type { readPlaygroundOutputInputSchema } from "./schemas";
 

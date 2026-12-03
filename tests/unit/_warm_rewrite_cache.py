@@ -42,7 +42,7 @@ def _configure(rootdir: str, pytest_args: list[str]) -> None:
     global _CONFIG, _STATE
     config = get_config()
     # Loading the client's pytest plugin imports the whole server; nothing here needs it.
-    config.parse(["--rootdir", rootdir, "-p", "no:phoenix", *pytest_args])
+    config.parse(["--rootdir", rootdir, "-p", "no:tracer", *pytest_args])
     _CONFIG = config
     _STATE = AssertionState(config, "rewrite")
 

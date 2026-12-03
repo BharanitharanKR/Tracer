@@ -14,7 +14,7 @@ import { expect, test } from "@playwright/test";
  */
 test.describe("Prometheus metrics", () => {
   // The exporter binds a hardcoded :9090 (start_http_server in
-  // src/phoenix/server/prometheus.py), independent of PHOENIX_PORT.
+  // src/tracer/server/prometheus.py), independent of TRACER_PORT.
   const metricsURL = "http://localhost:9090/metrics";
 
   test("exposes request metrics for included-router routes", async ({

@@ -11,22 +11,22 @@ import {
   StatusIndicator,
   Text,
   View,
-} from "@phoenix/components";
-import { EmptyState, EmptyStateGraphic } from "@phoenix/components/core/empty";
-import { ErrorBoundary } from "@phoenix/components/exception";
-import { GenerativeProviderIcon } from "@phoenix/components/generative/GenerativeProviderIcon";
-import { tableCSS } from "@phoenix/components/table/styles";
-import type { ColumnDef } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { TimestampCell } from "@phoenix/components/table/TimestampCell";
-import { UserPicture } from "@phoenix/components/user/UserPicture";
+} from "@tracer/components";
+import { EmptyState, EmptyStateGraphic } from "@tracer/components/core/empty";
+import { ErrorBoundary } from "@tracer/components/exception";
+import { GenerativeProviderIcon } from "@tracer/components/generative/GenerativeProviderIcon";
+import { tableCSS } from "@tracer/components/table/styles";
+import type { ColumnDef } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { TimestampCell } from "@tracer/components/table/TimestampCell";
+import { UserPicture } from "@tracer/components/user/UserPicture";
 import {
   type GenerativeModelSDK,
   SDK_TO_PROVIDER_MAP,
   STRING_TO_PROVIDER_MAP,
-} from "@phoenix/constants/generativeConstants";
-import { useFunctionality } from "@phoenix/contexts/FunctionalityContext";
-import { getProviderName } from "@phoenix/utils/generativeUtils";
+} from "@tracer/constants/generativeConstants";
+import { useFunctionality } from "@tracer/contexts/FunctionalityContext";
+import { getProviderName } from "@tracer/utils/generativeUtils";
 
 import type {
   CustomProvidersCard_data$data,

@@ -12,17 +12,17 @@ import {
   TooltipArrow,
   TooltipTrigger,
   VisuallyHidden,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   aiGlowBreathe,
   aiGlowFlashOpacity,
   aiGlowWipe,
   aiGlowWipeContinuousCSS,
   aiGlowWipeMaskCSS,
-} from "@phoenix/components/ai/glow";
-import { useTheme } from "@phoenix/contexts";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
-import { useModifierKey } from "@phoenix/hooks/useModifierKey";
+} from "@tracer/components/ai/glow";
+import { useTheme } from "@tracer/contexts";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
+import { useModifierKey } from "@tracer/hooks/useModifierKey";
 
 import { AgentFabPositioner } from "./AgentFabPositioner";
 import { FAB_RESTING_SIZE, FAB_STREAMING_SIZE } from "./agentFabPositioning";

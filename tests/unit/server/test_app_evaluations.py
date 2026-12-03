@@ -6,15 +6,15 @@ import pytest
 from asgi_lifespan import LifespanManager
 from sqlalchemy import select
 
-from phoenix.db import models
-from phoenix.db.insertion.types import Precursors
-from phoenix.server.app import create_app
-from phoenix.server.types import DbSessionFactory
-from phoenix.trace.fixtures import (
+from tracer.db import models
+from tracer.db.insertion.types import Precursors
+from tracer.server.app import create_app
+from tracer.server.types import DbSessionFactory
+from tracer.trace.fixtures import (
     evaluations_to_precursors,
 )
-from phoenix.trace.schemas import Span, SpanContext, SpanKind, SpanStatusCode
-from phoenix.trace.span_evaluations import (
+from tracer.trace.schemas import Span, SpanContext, SpanKind, SpanStatusCode
+from tracer.trace.span_evaluations import (
     DocumentEvaluations,
     SpanEvaluations,
     TraceEvaluations,
@@ -237,7 +237,7 @@ def test_evaluations_to_precursors_trace() -> None:
 def test_evaluations_to_precursors_raises_for_unknown_type() -> None:
     from unittest.mock import MagicMock
 
-    from phoenix.trace.span_evaluations import Evaluations
+    from tracer.trace.span_evaluations import Evaluations
 
     fake = MagicMock(spec=Evaluations)
     fake.eval_name = "x"
@@ -284,7 +284,7 @@ def _bad_df() -> pd.DataFrame:
 
 
 def test_annotation_precursors_span(monkeypatch: pytest.MonkeyPatch) -> None:
-    from phoenix.trace.fixtures import (
+    from tracer.trace.fixtures import (
         EvaluationFixture,
         TracesFixture,
         get_annotation_precursors_from_fixture,
@@ -299,9 +299,9 @@ def test_annotation_precursors_span(monkeypatch: pytest.MonkeyPatch) -> None:
             EvaluationFixture(evaluation_name="my-span-eval", file_name="span.parquet"),
         ),
     )
-    monkeypatch.setattr("phoenix.trace.fixtures.get_trace_fixture_by_name", lambda _: fixture)
+    monkeypatch.setattr("tracer.trace.fixtures.get_trace_fixture_by_name", lambda _: fixture)
     monkeypatch.setattr(
-        "phoenix.trace.fixtures._read_eval_fixture_dataframe", lambda _: _span_df(span_id)
+        "tracer.trace.fixtures._read_eval_fixture_dataframe", lambda _: _span_df(span_id)
     )
 
     results = list(get_annotation_precursors_from_fixture("test-span-fixture"))
@@ -322,7 +322,7 @@ def test_annotation_precursors_span(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_annotation_precursors_trace(monkeypatch: pytest.MonkeyPatch) -> None:
-    from phoenix.trace.fixtures import (
+    from tracer.trace.fixtures import (
         EvaluationFixture,
         TracesFixture,
         get_annotation_precursors_from_fixture,
@@ -337,9 +337,9 @@ def test_annotation_precursors_trace(monkeypatch: pytest.MonkeyPatch) -> None:
             EvaluationFixture(evaluation_name="my-trace-eval", file_name="trace.parquet"),
         ),
     )
-    monkeypatch.setattr("phoenix.trace.fixtures.get_trace_fixture_by_name", lambda _: fixture)
+    monkeypatch.setattr("tracer.trace.fixtures.get_trace_fixture_by_name", lambda _: fixture)
     monkeypatch.setattr(
-        "phoenix.trace.fixtures._read_eval_fixture_dataframe", lambda _: _trace_df(trace_id)
+        "tracer.trace.fixtures._read_eval_fixture_dataframe", lambda _: _trace_df(trace_id)
     )
 
     results = list(get_annotation_precursors_from_fixture("test-trace-fixture"))
@@ -358,7 +358,7 @@ def test_annotation_precursors_trace(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_annotation_precursors_document(monkeypatch: pytest.MonkeyPatch) -> None:
-    from phoenix.trace.fixtures import (
+    from tracer.trace.fixtures import (
         DocumentEvaluationFixture,
         TracesFixture,
         get_annotation_precursors_from_fixture,
@@ -374,9 +374,9 @@ def test_annotation_precursors_document(monkeypatch: pytest.MonkeyPatch) -> None
             DocumentEvaluationFixture(evaluation_name="my-doc-eval", file_name="doc.parquet"),
         ),
     )
-    monkeypatch.setattr("phoenix.trace.fixtures.get_trace_fixture_by_name", lambda _: fixture)
+    monkeypatch.setattr("tracer.trace.fixtures.get_trace_fixture_by_name", lambda _: fixture)
     monkeypatch.setattr(
-        "phoenix.trace.fixtures._read_eval_fixture_dataframe",
+        "tracer.trace.fixtures._read_eval_fixture_dataframe",
         lambda _: _document_df(span_id, document_position),
     )
 
@@ -400,7 +400,7 @@ def test_annotation_precursors_document(monkeypatch: pytest.MonkeyPatch) -> None
 def test_annotation_precursors_raises_for_unrecognized_index(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from phoenix.trace.fixtures import (
+    from tracer.trace.fixtures import (
         EvaluationFixture,
         TracesFixture,
         get_annotation_precursors_from_fixture,
@@ -414,8 +414,8 @@ def test_annotation_precursors_raises_for_unrecognized_index(
             EvaluationFixture(evaluation_name="bad-eval", file_name="bad.parquet"),
         ),
     )
-    monkeypatch.setattr("phoenix.trace.fixtures.get_trace_fixture_by_name", lambda _: fixture)
-    monkeypatch.setattr("phoenix.trace.fixtures._read_eval_fixture_dataframe", lambda _: _bad_df())
+    monkeypatch.setattr("tracer.trace.fixtures.get_trace_fixture_by_name", lambda _: fixture)
+    monkeypatch.setattr("tracer.trace.fixtures._read_eval_fixture_dataframe", lambda _: _bad_df())
 
     with pytest.raises(ValueError, match="Could not infer evaluation type"):
         list(get_annotation_precursors_from_fixture("test-bad-fixture"))

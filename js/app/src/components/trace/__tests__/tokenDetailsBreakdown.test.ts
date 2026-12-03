@@ -1,5 +1,5 @@
-import { CATEGORICAL_CHART_COLORS } from "@phoenix/components/chart/colors";
-import { buildTokenBreakdown } from "@phoenix/components/trace/TokenDetailsBreakdown";
+import { CATEGORICAL_CHART_COLORS } from "@tracer/components/chart/colors";
+import { buildTokenBreakdown } from "@tracer/components/trace/TokenDetailsBreakdown";
 
 /** Each category resolves to its own name, so colors can be read in assertions. */
 const colors = Object.fromEntries(

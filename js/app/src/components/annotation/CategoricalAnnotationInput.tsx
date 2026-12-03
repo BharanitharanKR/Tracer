@@ -10,12 +10,12 @@ import {
   SelectItem,
   SelectValue,
   Text,
-} from "@phoenix/components";
-import { AnnotationInputExplanation } from "@phoenix/components/annotation/AnnotationInputExplanation";
-import { AnnotationInputLabel } from "@phoenix/components/annotation/AnnotationInputLabel";
-import { SelectChevronUpDownIcon } from "@phoenix/components/core/icon";
-import type { SelectProps } from "@phoenix/components/core/select";
-import type { AnnotationConfigCategorical } from "@phoenix/pages/settings/types";
+} from "@tracer/components";
+import { AnnotationInputExplanation } from "@tracer/components/annotation/AnnotationInputExplanation";
+import { AnnotationInputLabel } from "@tracer/components/annotation/AnnotationInputLabel";
+import { SelectChevronUpDownIcon } from "@tracer/components/core/icon";
+import type { SelectProps } from "@tracer/components/core/select";
+import type { AnnotationConfigCategorical } from "@tracer/pages/settings/types";
 
 import type { AnnotationInputPropsBase } from "./types";
 

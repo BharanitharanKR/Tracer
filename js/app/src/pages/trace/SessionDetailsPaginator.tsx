@@ -11,11 +11,11 @@ import {
   Tooltip,
   TooltipArrow,
   TooltipTrigger,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   getNeighbors,
   useSessionPagination,
-} from "@phoenix/pages/trace/SessionPaginationContext";
+} from "@tracer/pages/trace/SessionPaginationContext";
 
 export const NEXT_SESSION_HOTKEY = "j";
 export const PREVIOUS_SESSION_HOTKEY = "k";

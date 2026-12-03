@@ -1,4 +1,4 @@
-import { isTemplateFormat } from "@phoenix/components/templateEditor/types";
+import { isTemplateFormat } from "@tracer/components/templateEditor/types";
 
 import type {
   EditLlmEvaluatorDraftOperation,

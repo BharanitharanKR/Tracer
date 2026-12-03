@@ -1,14 +1,14 @@
-import type { PromptChatMessagesCard__main$data } from "@phoenix/components/prompt/__generated__/PromptChatMessagesCard__main.graphql";
+import type { PromptChatMessagesCard__main$data } from "@tracer/components/prompt/__generated__/PromptChatMessagesCard__main.graphql";
 import {
   toContentPreview,
   toPreviewLine,
   toToolCallsPreview,
-} from "@phoenix/utils/contentPreviewUtils";
+} from "@tracer/utils/contentPreviewUtils";
 import {
   asTextPart,
   asToolCallPart,
   asToolResultPart,
-} from "@phoenix/utils/promptUtils";
+} from "@tracer/utils/promptUtils";
 
 export type ChatTemplateMessage = Extract<
   PromptChatMessagesCard__main$data["template"],

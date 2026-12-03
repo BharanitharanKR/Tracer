@@ -24,7 +24,7 @@ const KIND_BY_STATUS: Readonly<
  * Classifies an error as a failure to get a GraphQL response.
  *
  * Only tagged non-GraphQL HTTP responses are classified. A GraphQL error from
- * Phoenix may describe its own failed outbound connection and must remain an
+ * Tracer may describe its own failed outbound connection and must remain an
  * application error.
  *
  * @param error - The thrown value to classify

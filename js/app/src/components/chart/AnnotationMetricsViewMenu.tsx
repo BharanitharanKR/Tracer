@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import { useId } from "react";
 
-import { DialogTrigger, Label } from "@phoenix/components";
+import { DialogTrigger, Label } from "@tracer/components";
 import {
   Button,
   Icon,
@@ -10,8 +10,8 @@ import {
   SegmentedControl,
   SegmentedControlItem,
   View,
-} from "@phoenix/components/core";
-import { fieldBaseCSS } from "@phoenix/components/core/field/styles";
+} from "@tracer/components/core";
+import { fieldBaseCSS } from "@tracer/components/core/field/styles";
 
 import type { AnnotationMetricsView } from "./annotationMetricsUtils";
 

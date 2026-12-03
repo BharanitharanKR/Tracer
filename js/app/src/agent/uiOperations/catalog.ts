@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import type { AgentClientAction, AgentStore } from "@phoenix/store/agentStore";
+import type { AgentClientAction, AgentStore } from "@tracer/store/agentStore";
 
 import { annotationConfigOperations } from "./operations/annotationConfig";
 import { codeEvaluatorDraftOperations } from "./operations/codeEvaluatorDraft";

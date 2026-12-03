@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 from pandas.testing import assert_frame_equal
 
-from phoenix.utilities.json import decode_df_from_json_string, encode_df_as_json_string
+from tracer.utilities.json import decode_df_from_json_string, encode_df_as_json_string
 
 
 class TestDataFrameJSONRoundtrip:

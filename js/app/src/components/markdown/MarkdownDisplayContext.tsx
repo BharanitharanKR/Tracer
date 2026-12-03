@@ -1,7 +1,7 @@
 import type { PropsWithChildren } from "react";
 import { createContext, startTransition, useCallback, useContext } from "react";
 
-import { usePreferencesContext } from "@phoenix/contexts/PreferencesContext";
+import { usePreferencesContext } from "@tracer/contexts/PreferencesContext";
 
 import type { MarkdownDisplayMode } from "./types";
 

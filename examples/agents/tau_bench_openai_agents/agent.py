@@ -109,7 +109,7 @@ async def run_conversation(
 
     result = ConversationResult(task_id=task_id, task=task)
     # Use a stable OpenInference session id for all turns in this task conversation.
-    # Phoenix can group multiple traces into one "Session" via session.id.
+    # Tracer can group multiple traces into one "Session" via session.id.
     session_id = f"tau-bench-task-{task_id}-{uuid4().hex[:8]}"
     user_id = f"sim-user-task-{task_id}"
 

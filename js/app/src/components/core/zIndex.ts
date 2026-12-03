@@ -6,7 +6,7 @@
  * whether a surface is modal or non-modal.
  *
  * The overlay-owned rungs (floating, portaled-overlay, modal, backdrop) are
- * defined in `@phoenix/components/core/overlay` and re-exported here; this
+ * defined in `@tracer/components/core/overlay` and re-exported here; this
  * file adds the rungs only the application uses.
  */
 export {
@@ -14,7 +14,7 @@ export {
   APP_MODAL_BACKDROP_Z_INDEX,
   APP_MODAL_Z_INDEX,
   APP_PORTALED_OVERLAY_Z_INDEX,
-} from "@phoenix/components/core/overlay";
+} from "@tracer/components/core/overlay";
 
 export const APP_FLOATING_CONTROL_Z_INDEX =
   "var(--global-z-index-app-floating-control)";

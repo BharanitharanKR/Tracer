@@ -1,20 +1,20 @@
 // Evaluate a Prompt Change in Code: two tasks, one code evaluator. Needs no model key.
 
 // docs:start main
-import { createClient } from "@arizeai/phoenix-client";
-import { createDataset } from "@arizeai/phoenix-client/datasets";
+import { createClient } from "tracer-client";
+import { createDataset } from "tracer-client/datasets";
 import {
   asExperimentEvaluator,
   runExperiment,
-} from "@arizeai/phoenix-client/experiments";
-import type { Example } from "@arizeai/phoenix-client/types/datasets";
+} from "tracer-client/experiments";
+import type { Example } from "tracer-client/types/datasets";
 
 const client = createClient();
 
 const dataset = await createDataset({
   client,
   name: "support-quickstart",
-  description: "Support reply examples from the Phoenix quickstart.",
+  description: "Support reply examples from the Tracer quickstart.",
   examples: [
     {
       id: "invoice-change",

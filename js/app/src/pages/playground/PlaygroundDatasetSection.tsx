@@ -3,31 +3,31 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { graphql, readInlineData, useLazyLoadQuery } from "react-relay";
 import type { PanelImperativeHandle } from "react-resizable-panels";
 
-import type { AgentContext } from "@phoenix/agent/context/agentContextTypes";
-import { useAdvertiseAgentContext } from "@phoenix/agent/context/useAdvertiseAgentContext";
-import { createReadDatasetEvaluatorDefinitionClientAction } from "@phoenix/agent/tools/datasetEvaluatorDefinition";
-import { createOpenDatasetEvaluatorForEditClientAction } from "@phoenix/agent/tools/datasetEvaluatorForEdit";
-import { createSetDatasetEvaluatorSelectionClientAction } from "@phoenix/agent/tools/datasetEvaluatorSelection";
-import { registerUIOperations } from "@phoenix/agent/uiOperations/catalog";
+import type { AgentContext } from "@tracer/agent/context/agentContextTypes";
+import { useAdvertiseAgentContext } from "@tracer/agent/context/useAdvertiseAgentContext";
+import { createReadDatasetEvaluatorDefinitionClientAction } from "@tracer/agent/tools/datasetEvaluatorDefinition";
+import { createOpenDatasetEvaluatorForEditClientAction } from "@tracer/agent/tools/datasetEvaluatorForEdit";
+import { createSetDatasetEvaluatorSelectionClientAction } from "@tracer/agent/tools/datasetEvaluatorSelection";
+import { registerUIOperations } from "@tracer/agent/uiOperations/catalog";
 import {
   openDatasetEvaluatorForEditOperation,
   readDatasetEvaluatorDefinitionOperation,
   selectDatasetEvaluatorsOperation,
-} from "@phoenix/agent/uiOperations/operations/datasetEvaluators";
-import { Flex } from "@phoenix/components";
-import type { EvaluatorItem } from "@phoenix/components/evaluators/EvaluatorSelectMenuItem";
-import { TitledPanel } from "@phoenix/components/react-resizable-panels";
-import { useAgentStore } from "@phoenix/contexts/AgentContext";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
-import type { EvaluatorInputMappingInput } from "@phoenix/pages/playground/__generated__/PlaygroundDatasetExamplesTableSubscription.graphql";
+} from "@tracer/agent/uiOperations/operations/datasetEvaluators";
+import { Flex } from "@tracer/components";
+import type { EvaluatorItem } from "@tracer/components/evaluators/EvaluatorSelectMenuItem";
+import { TitledPanel } from "@tracer/components/react-resizable-panels";
+import { useAgentStore } from "@tracer/contexts/AgentContext";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
+import type { EvaluatorInputMappingInput } from "@tracer/pages/playground/__generated__/PlaygroundDatasetExamplesTableSubscription.graphql";
 import type {
   PlaygroundDatasetSection_evaluator$data,
   PlaygroundDatasetSection_evaluator$key,
-} from "@phoenix/pages/playground/__generated__/PlaygroundDatasetSection_evaluator.graphql";
-import type { PlaygroundDatasetSectionQuery } from "@phoenix/pages/playground/__generated__/PlaygroundDatasetSectionQuery.graphql";
-import type { EditingEvaluator } from "@phoenix/pages/playground/playgroundEvaluatorEditing";
-import type { Mutable } from "@phoenix/typeUtils";
-import { datasetEvaluatorsToAnnotationConfigs } from "@phoenix/utils/datasetEvaluatorUtils";
+} from "@tracer/pages/playground/__generated__/PlaygroundDatasetSection_evaluator.graphql";
+import type { PlaygroundDatasetSectionQuery } from "@tracer/pages/playground/__generated__/PlaygroundDatasetSectionQuery.graphql";
+import type { EditingEvaluator } from "@tracer/pages/playground/playgroundEvaluatorEditing";
+import type { Mutable } from "@tracer/typeUtils";
+import { datasetEvaluatorsToAnnotationConfigs } from "@tracer/utils/datasetEvaluatorUtils";
 
 import { PlaygroundDatasetExamplesTable } from "./PlaygroundDatasetExamplesTable";
 import { PlaygroundDatasetExamplesTableProvider } from "./PlaygroundDatasetExamplesTableContext";

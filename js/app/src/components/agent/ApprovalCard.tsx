@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 
-import { Flex } from "@phoenix/components";
-import { assertUnreachable } from "@phoenix/typeUtils";
+import { Flex } from "@tracer/components";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 import { LazyToolPartDiffView } from "./LazyToolPartPierreViews";
 import {

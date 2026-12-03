@@ -20,18 +20,18 @@ from joserfc.jwk import OctKey
 from pydantic import SecretStr
 from sqlalchemy import select, update
 
-from phoenix.auth import DEFAULT_ADMIN_EMAIL, TOKEN_RANDOM_CLAIM, Token, compute_token_hash
-from phoenix.config import app_auth_kwargs, get_env_auth_settings
-from phoenix.db import models
-from phoenix.db.engines import create_engine
-from phoenix.server.app import _db, create_app
-from phoenix.server.deployment_secret import (
+from tracer.auth import DEFAULT_ADMIN_EMAIL, TOKEN_RANDOM_CLAIM, Token, compute_token_hash
+from tracer.config import app_auth_kwargs, get_env_auth_settings
+from tracer.db import models
+from tracer.db.engines import create_engine
+from tracer.server.app import _db, create_app
+from tracer.server.deployment_secret import (
     TOKEN_SIGNING_KEY_PURPOSE,
     derive_deployment_key,
     load_deployment_seed,
 )
-from phoenix.server.jwt_store import JwtStore
-from phoenix.server.types import (
+from tracer.server.jwt_store import JwtStore
+from tracer.server.types import (
     AccessTokenAttributes,
     AccessTokenClaims,
     ApiKeyAttributes,
@@ -44,7 +44,7 @@ from phoenix.server.types import (
     TokenId,
     UserId,
 )
-from phoenix.settings import Settings
+from tracer.settings import Settings
 from tests.unit.conftest import (
     TestBulkInserter,
     patch_dml_event_handler,
@@ -395,19 +395,19 @@ class TestLegacyRowThroughStartup:
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
         secret = token_hex(16)
-        monkeypatch.setenv("PHOENIX_ENABLE_AUTH", "true")
-        monkeypatch.setenv("PHOENIX_HOST", "127.0.0.1")
-        monkeypatch.setenv("PHOENIX_DISABLE_RATE_LIMIT", "true")
-        monkeypatch.delenv("PHOENIX_DISABLE_BASIC_AUTH", raising=False)
-        monkeypatch.delenv("PHOENIX_ADMIN_SECRET", raising=False)
-        monkeypatch.delenv("PHOENIX_LDAP_HOST", raising=False)
+        monkeypatch.setenv("TRACER_ENABLE_AUTH", "true")
+        monkeypatch.setenv("TRACER_HOST", "127.0.0.1")
+        monkeypatch.setenv("TRACER_DISABLE_RATE_LIMIT", "true")
+        monkeypatch.delenv("TRACER_DISABLE_BASIC_AUTH", raising=False)
+        monkeypatch.delenv("TRACER_ADMIN_SECRET", raising=False)
+        monkeypatch.delenv("TRACER_LDAP_HOST", raising=False)
         if mode == "private_secret":
-            monkeypatch.setenv("PHOENIX_SECRET", secret)
+            monkeypatch.setenv("TRACER_SECRET", secret)
         else:
-            monkeypatch.delenv("PHOENIX_SECRET", raising=False)
+            monkeypatch.delenv("TRACER_SECRET", raising=False)
 
         engine = create_engine(
-            connection_str=f"sqlite:///{tmp_path / 'phoenix.db'}",
+            connection_str=f"sqlite:///{tmp_path / 'tracer.db'}",
             migrate=not Settings.disable_migrations,
             log_to_stdout=False,
             log_migrations=False,

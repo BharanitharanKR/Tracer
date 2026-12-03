@@ -1,6 +1,6 @@
 import { fetchQuery, graphql } from "relay-runtime";
 
-import environment from "@phoenix/RelayEnvironment";
+import environment from "@tracer/RelayEnvironment";
 
 import type { traceFilterValidationQuery } from "./__generated__/traceFilterValidationQuery.graphql";
 

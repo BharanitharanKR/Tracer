@@ -11,23 +11,23 @@ import {
   Flex,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   TemplateEditor,
   TemplateEditorWrap,
-} from "@phoenix/components/templateEditor";
-import { TemplateFormats } from "@phoenix/components/templateEditor/constants";
-import type { TemplateFormat } from "@phoenix/components/templateEditor/types";
-import { useChatMessageStyles } from "@phoenix/hooks/useChatMessageStyles";
+} from "@tracer/components/templateEditor";
+import { TemplateFormats } from "@tracer/components/templateEditor/constants";
+import type { TemplateFormat } from "@tracer/components/templateEditor/types";
+import { useChatMessageStyles } from "@tracer/hooks/useChatMessageStyles";
 import type {
   ToolCallPart,
   ToolResultPart,
-} from "@phoenix/schemas/promptSchemas";
-import { fromPromptToolCallPart } from "@phoenix/schemas/toolCallSchemas";
+} from "@tracer/schemas/promptSchemas";
+import { fromPromptToolCallPart } from "@tracer/schemas/toolCallSchemas";
 import {
   formatContentAsString,
   safelyStringifyJSON,
-} from "@phoenix/utils/jsonUtils";
+} from "@tracer/utils/jsonUtils";
 
 const PART_TYPE_TITLE = {
   text: "Text",

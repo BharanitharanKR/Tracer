@@ -8,12 +8,12 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import anyio
 import pytest
 
-from phoenix.db import models
-from phoenix.server.api.types.ChatCompletionSubscriptionPayload import (
+from tracer.db import models
+from tracer.server.api.types.ChatCompletionSubscriptionPayload import (
     ChatCompletionSubscriptionError,
     EvaluationChunk,
 )
-from phoenix.server.daemons.experiment_runner import (
+from tracer.server.daemons.experiment_runner import (
     CircuitBreaker,
     EvaluatorRunSpec,
     EvalWorkItem,
@@ -24,9 +24,9 @@ from phoenix.server.daemons.experiment_runner import (
     WorkItem,
     _NoOpLLMClient,
 )
-from phoenix.server.monty_runtime import MontyBusy
-from phoenix.server.rate_limiters import UnavailableTokensError
-from phoenix.server.types import DbSessionFactory
+from tracer.server.monty_runtime import MontyBusy
+from tracer.server.rate_limiters import UnavailableTokensError
+from tracer.server.types import DbSessionFactory
 
 # ---------------------------------------------------------------------------
 # Helpers / Factories

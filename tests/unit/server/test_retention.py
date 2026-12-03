@@ -12,22 +12,22 @@ from prometheus_client import REGISTRY
 from sqlalchemy import func
 from starlette.types import ASGIApp
 
-from phoenix.db import models
-from phoenix.db.constants import DEFAULT_PROJECT_TRACE_RETENTION_POLICY_ID
-from phoenix.db.types.trace_retention import (
+from tracer.db import models
+from tracer.db.constants import DEFAULT_PROJECT_TRACE_RETENTION_POLICY_ID
+from tracer.db.types.trace_retention import (
     MaxCountRule,
     MaxDaysOrCountRule,
     MaxDaysRule,
     TraceRetentionCronExpression,
     TraceRetentionRule,
 )
-from phoenix.server.api.dataloaders import CacheForDataLoaders
-from phoenix.server.api.dataloaders.record_counts import Key as RecordCountKey
-from phoenix.server.api.dataloaders.record_counts import RecordCountDataLoader
-from phoenix.server.dml_event import SpanDeleteEvent
-from phoenix.server.dml_event_handler import DmlEventHandler
-from phoenix.server.retention import TraceDataSweeper
-from phoenix.server.types import DbSessionFactory
+from tracer.server.api.dataloaders import CacheForDataLoaders
+from tracer.server.api.dataloaders.record_counts import Key as RecordCountKey
+from tracer.server.api.dataloaders.record_counts import RecordCountDataLoader
+from tracer.server.dml_event import SpanDeleteEvent
+from tracer.server.dml_event_handler import DmlEventHandler
+from tracer.server.retention import TraceDataSweeper
+from tracer.server.types import DbSessionFactory
 
 
 class _SweeperController:
@@ -574,7 +574,7 @@ class TestOrphanSessionSweep:
                 for _ in range(num_orphans)
             }
 
-        with patch("phoenix.server.retention._ORPHAN_SESSION_DELETE_BATCH_SIZE", 1):
+        with patch("tracer.server.retention._ORPHAN_SESSION_DELETE_BATCH_SIZE", 1):
             await self._sweeper(db)._delete_orphan_sessions()
 
         async with db() as session:
@@ -726,7 +726,7 @@ class TestRetentionPolicyBatchedDelete:
     def _count_executions(status: Literal["success", "error"]) -> float:
         return (
             REGISTRY.get_sample_value(
-                "phoenix_retention_policy_executions_total", {"status": status}
+                "tracer_retention_policy_executions_total", {"status": status}
             )
             or 0.0
         )
@@ -786,7 +786,7 @@ class TestRetentionPolicyBatchedDelete:
         sa.event.listen(sa.engine.Engine, "after_cursor_execute", after_trace_delete)
         try:
             with patch(
-                "phoenix.server.retention._TRACE_DELETE_BATCH_SIZE", batch_size, create=True
+                "tracer.server.retention._TRACE_DELETE_BATCH_SIZE", batch_size, create=True
             ):
                 await sweeper._apply(policy)
         finally:
@@ -868,7 +868,7 @@ class TestRetentionPolicyBatchedDelete:
         sa.event.listen(sa.engine.Engine, "before_cursor_execute", fail_second_trace_delete)
         try:
             with patch(
-                "phoenix.server.retention._TRACE_DELETE_BATCH_SIZE", batch_size, create=True
+                "tracer.server.retention._TRACE_DELETE_BATCH_SIZE", batch_size, create=True
             ):
                 await sweeper._apply(policy)
         finally:
@@ -914,7 +914,7 @@ class TestRetentionPolicyBatchedDelete:
         sa.event.listen(sa.engine.Engine, "after_cursor_execute", stop_sweeper_after_trace_delete)
         try:
             with patch(
-                "phoenix.server.retention._TRACE_DELETE_BATCH_SIZE", batch_size, create=True
+                "tracer.server.retention._TRACE_DELETE_BATCH_SIZE", batch_size, create=True
             ):
                 await sweeper._apply(policy)
         finally:

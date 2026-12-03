@@ -12,12 +12,12 @@ from fastapi import FastAPI
 from pydantic import SecretStr
 from starlette.types import ASGIApp
 
-from phoenix.auth import (
-    PHOENIX_ACCESS_TOKEN_COOKIE_NAME,
-    PHOENIX_REFRESH_TOKEN_COOKIE_NAME,
+from tracer.auth import (
+    TRACER_ACCESS_TOKEN_COOKIE_NAME,
+    TRACER_REFRESH_TOKEN_COOKIE_NAME,
 )
-from phoenix.server.app import create_app
-from phoenix.server.types import DbSessionFactory
+from tracer.server.app import create_app
+from tracer.server.types import DbSessionFactory
 from tests.unit.conftest import TestBulkInserter, patch_grpc_server
 
 
@@ -57,7 +57,7 @@ class TestProtectedResourceMetadata:
         assert "application/json" in resp.headers["content-type"]
         data = resp.json()
         assert data["resource"] == "http://test"
-        assert data["resource_name"] == "Arize Phoenix"
+        assert data["resource_name"] == "Tracer"
         assert data["authorization_servers"] == []
         assert data["bearer_methods_supported"] == ["header"]
         assert "scopes_supported" not in data
@@ -83,8 +83,8 @@ class TestGetAuthMd:
         assert "http://test/.well-known/oauth-protected-resource" in body
         assert "http://test/auth/login" in body
         assert "https://workos.com/auth-md/docs/apps" in body
-        assert PHOENIX_ACCESS_TOKEN_COOKIE_NAME in body
-        assert PHOENIX_REFRESH_TOKEN_COOKIE_NAME in body
+        assert TRACER_ACCESS_TOKEN_COOKIE_NAME in body
+        assert TRACER_REFRESH_TOKEN_COOKIE_NAME in body
 
 
 class TestWWWAuthenticateHeader:
@@ -94,7 +94,7 @@ class TestWWWAuthenticateHeader:
         resp = await client_with_auth.get("/v1/projects")
         assert resp.status_code == 401
         www_auth = resp.headers.get("WWW-Authenticate", "")
-        assert 'Bearer realm="Arize Phoenix"' in www_auth
+        assert 'Bearer realm="Tracer"' in www_auth
         assert 'resource_metadata="http://test/.well-known/oauth-protected-resource"' in www_auth
 
     async def test_non_401_response_has_no_www_authenticate(
@@ -108,21 +108,21 @@ class TestWWWAuthenticateHeader:
         "env,expected_origin",
         [
             pytest.param(
-                {"PHOENIX_ROOT_URL": "https://phoenix.example.com"},
+                {"TRACER_ROOT_URL": "https://phoenix.example.com"},
                 "https://phoenix.example.com",
                 id="root-url",
             ),
             pytest.param(
                 {
-                    "PHOENIX_ROOT_URL": "https://phoenix.example.com/phoenix",
-                    "PHOENIX_HOST_ROOT_PATH": "/phoenix",
+                    "TRACER_ROOT_URL": "https://phoenix.example.com/phoenix",
+                    "TRACER_HOST_ROOT_PATH": "/tracer",
                 },
                 "https://phoenix.example.com/phoenix",
                 id="root-url-with-root-path",
             ),
             pytest.param(
-                {"PHOENIX_HOST_ROOT_PATH": "/phoenix"},
-                "http://test/phoenix",
+                {"TRACER_HOST_ROOT_PATH": "/tracer"},
+                "http://test/tracer",
                 id="root-path-only",
             ),
         ],

@@ -9,7 +9,7 @@ import {
   type InteractiveLegendProps,
   defaultLegendProps,
   useInteractiveLegend,
-} from "@phoenix/components/chart";
+} from "@tracer/components/chart";
 
 const chartData = [
   {

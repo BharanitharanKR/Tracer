@@ -1,4 +1,4 @@
-import type { ColorValue } from "@phoenix/components/core/types";
+import type { ColorValue } from "@tracer/components/core/types";
 
 export const GLOBAL_COLORS: ColorValue[] = [
   "gray-50",

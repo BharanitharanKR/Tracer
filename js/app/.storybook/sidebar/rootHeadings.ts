@@ -2,8 +2,8 @@ import { typography } from "storybook/theming";
 
 import { whenBodyReady } from "./whenBodyReady";
 
-const ROOT_HEADING_STYLE_ELEMENT_ID = "phoenix-sidebar-root-heading-styles";
-const ROOT_HEADING_MARKER_ATTRIBUTE = "data-phoenix-root-heading";
+const ROOT_HEADING_STYLE_ELEMENT_ID = "tracer-sidebar-root-heading-styles";
+const ROOT_HEADING_MARKER_ATTRIBUTE = "data-tracer-root-heading";
 /** Storybook's root toggle: a ghost `Button` inside `.sidebar-subheading`. */
 const ROOT_TOGGLE_SELECTOR =
   '.sidebar-subheading [data-action="collapse-root"]';

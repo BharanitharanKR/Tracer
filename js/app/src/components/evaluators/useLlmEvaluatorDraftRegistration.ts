@@ -1,10 +1,10 @@
 import { type RefObject, useEffect, useRef } from "react";
 
-import { createEvaluatorHostSubmit } from "@phoenix/agent/tools/approval";
+import { createEvaluatorHostSubmit } from "@tracer/agent/tools/approval";
 import {
   fromOutputConfigDraft,
   toOutputConfigDrafts,
-} from "@phoenix/agent/tools/codeEvaluatorDraft";
+} from "@tracer/agent/tools/codeEvaluatorDraft";
 import {
   applyDraftOperations,
   createEditLlmEvaluatorDraftClientAction,
@@ -15,21 +15,21 @@ import {
   type LLMEvaluatorDraftSnapshot,
   type LlmEvaluatorDraftHost,
   reconcileJudgeOperations,
-} from "@phoenix/agent/tools/llmEvaluatorDraft";
-import { registerUIOperations } from "@phoenix/agent/uiOperations/catalog";
+} from "@tracer/agent/tools/llmEvaluatorDraft";
+import { registerUIOperations } from "@tracer/agent/uiOperations/catalog";
 import {
   editLlmEvaluatorDraftOperation,
   readLlmEvaluatorDraftOperation,
   submitLlmEvaluatorDraftOperation,
-} from "@phoenix/agent/uiOperations/operations/llmEvaluatorDraft";
-import { usePreferencesContext } from "@phoenix/contexts";
-import { useAgentStore } from "@phoenix/contexts/AgentContext";
-import { useEvaluatorStoreInstance } from "@phoenix/contexts/EvaluatorContext";
+} from "@tracer/agent/uiOperations/operations/llmEvaluatorDraft";
+import { usePreferencesContext } from "@tracer/contexts";
+import { useAgentStore } from "@tracer/contexts/AgentContext";
+import { useEvaluatorStoreInstance } from "@tracer/contexts/EvaluatorContext";
 import {
   usePlaygroundContext,
   usePlaygroundStore,
-} from "@phoenix/contexts/PlaygroundContext";
-import { getInstancePromptParamsFromStore } from "@phoenix/pages/playground/playgroundPromptUtils";
+} from "@tracer/contexts/PlaygroundContext";
+import { getInstancePromptParamsFromStore } from "@tracer/pages/playground/playgroundPromptUtils";
 
 /**
  * Wires the open LLM-evaluator dialog up to the agent: builds a draft host that

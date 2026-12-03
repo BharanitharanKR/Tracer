@@ -6,8 +6,8 @@ import pytest
 from sqlalchemy import func, select
 from strawberry.relay.types import GlobalID
 
-from phoenix.db import models
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 OLD = datetime(2020, 1, 1, tzinfo=timezone.utc)

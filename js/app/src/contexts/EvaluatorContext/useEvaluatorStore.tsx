@@ -1,8 +1,8 @@
 import { useContext } from "react";
 import { useZustand } from "use-zustand";
 
-import { EvaluatorContext } from "@phoenix/contexts/EvaluatorContext/EvaluatorContext";
-import type { EvaluatorStore } from "@phoenix/store/evaluatorStore";
+import { EvaluatorContext } from "@tracer/contexts/EvaluatorContext/EvaluatorContext";
+import type { EvaluatorStore } from "@tracer/store/evaluatorStore";
 
 /**
  * Hook to get the the nearest EvaluatorContext EvaluatorStoreInstance.

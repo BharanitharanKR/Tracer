@@ -8,8 +8,8 @@ import {
   type UITools,
 } from "ai";
 
-import type { components } from "@phoenix/api/__generated__/v1";
-import { isRecord } from "@phoenix/utils/typeUtils";
+import type { components } from "@tracer/api/__generated__/v1";
+import { isRecord } from "@tracer/utils/typeUtils";
 
 /** A user's answer to a tool call awaiting approval, as the API models it. */
 export type SubmittedToolApproval = components["schemas"]["ToolApproval"];
@@ -27,7 +27,7 @@ export type ResolvedToolOutputPart<TOOLS extends UITools = UITools> = Extract<
 
 /**
  * Whether the server stamped this tool call as delegated to the browser, via
- * its `phoenix.toolExecutionEnvironment` call provider metadata.
+ * its `tracer.toolExecutionEnvironment` call provider metadata.
  */
 function isClientExecutedToolPart(
   part: Pick<DynamicToolUIPart, "providerExecuted" | "callProviderMetadata">
@@ -36,12 +36,12 @@ function isClientExecutedToolPart(
     return false;
   }
   const callProviderMetadata: unknown = part.callProviderMetadata;
-  const phoenixMetadata: unknown = isRecord(callProviderMetadata)
-    ? callProviderMetadata.phoenix
+  const tracerMetadata: unknown = isRecord(callProviderMetadata)
+    ? callProviderMetadata.tracer
     : null;
   return (
-    isRecord(phoenixMetadata) &&
-    phoenixMetadata.toolExecutionEnvironment === "client"
+    isRecord(tracerMetadata) &&
+    tracerMetadata.toolExecutionEnvironment === "client"
   );
 }
 

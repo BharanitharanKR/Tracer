@@ -1,6 +1,6 @@
 import { fetchQuery, graphql } from "react-relay";
 
-import RelayEnvironment from "@phoenix/RelayEnvironment";
+import RelayEnvironment from "@tracer/RelayEnvironment";
 
 import type { refreshAnnotationConfigsQuery } from "./__generated__/refreshAnnotationConfigsQuery.graphql";
 

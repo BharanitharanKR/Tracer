@@ -2,9 +2,9 @@ import pytest
 from sqlalchemy import insert
 from strawberry.schema import Schema as StrawberrySchema
 
-from phoenix.db import models
-from phoenix.server.api.queries import Query
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.api.queries import Query
+from tracer.server.types import DbSessionFactory
 
 
 @pytest.fixture

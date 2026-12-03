@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 
-import type { AttributeMessage } from "@phoenix/openInference/tracing/types";
+import type { AttributeMessage } from "@tracer/openInference/tracing/types";
 
 import { LLMMessage } from "./LLMMessage";
 import { useLLMMessagesCollapse } from "./LLMMessagesCollapseContext";

@@ -6,7 +6,7 @@ import pytest
 from sqlalchemy import URL
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
-from phoenix.db.azure_auth import create_azure_engine
+from tracer.db.azure_auth import create_azure_engine
 
 
 def _make_url(
@@ -75,7 +75,7 @@ class TestEngineWiring:
 
         with (
             patch("azure.identity.aio.DefaultAzureCredential", return_value=mock_credential),
-            patch("phoenix.db.azure_auth.create_async_engine", mock_cae),
+            patch("tracer.db.azure_auth.create_async_engine", mock_cae),
         ):
             create_azure_engine(
                 _make_url(),
@@ -101,7 +101,7 @@ class TestEngineWiring:
 
         with (
             patch("azure.identity.aio.DefaultAzureCredential", return_value=mock_credential),
-            patch("phoenix.db.azure_auth.create_async_engine", mock_cae),
+            patch("tracer.db.azure_auth.create_async_engine", mock_cae),
             patch("asyncpg.connect", mock_connect),
         ):
             create_azure_engine(_make_url(), {"ssl": "require", "timeout": 30})
@@ -129,7 +129,7 @@ class TestTokenFetchingBehavior:
 
         with (
             patch("azure.identity.aio.DefaultAzureCredential", return_value=mock_credential),
-            patch("phoenix.db.azure_auth.create_async_engine", mock_cae),
+            patch("tracer.db.azure_auth.create_async_engine", mock_cae),
             patch("asyncpg.connect", mock_connect),
         ):
             create_azure_engine(_make_url(), {})
@@ -167,7 +167,7 @@ class TestCredentialLifecycle:
         real_engine = _make_real_engine()
         with (
             patch("azure.identity.aio.DefaultAzureCredential", return_value=mock_credential),
-            patch("phoenix.db.azure_auth.create_async_engine", return_value=real_engine),
+            patch("tracer.db.azure_auth.create_async_engine", return_value=real_engine),
         ):
             engine = create_azure_engine(_make_url(), {})
 
@@ -186,7 +186,7 @@ class TestCredentialLifecycle:
 
         with (
             patch("azure.identity.aio.DefaultAzureCredential", return_value=mock_credential),
-            patch("phoenix.db.azure_auth.create_async_engine", return_value=_make_real_engine()),
+            patch("tracer.db.azure_auth.create_async_engine", return_value=_make_real_engine()),
         ):
             engine = create_azure_engine(_make_url(), {})
             await engine.dispose()
@@ -210,7 +210,7 @@ class TestCredentialLifecycle:
 
         with (
             patch("azure.identity.aio.DefaultAzureCredential", return_value=mock_credential),
-            patch("phoenix.db.azure_auth.create_async_engine", return_value=real_engine),
+            patch("tracer.db.azure_auth.create_async_engine", return_value=real_engine),
             patch.object(AsyncEngine, "dispose", _boom),
         ):
             engine = create_azure_engine(_make_url(), {})
@@ -243,7 +243,7 @@ class TestCredentialLifecycle:
                 "azure.identity.aio.DefaultAzureCredential",
                 side_effect=fresh_credential,
             ),
-            patch("phoenix.db.azure_auth.create_async_engine", mock_cae),
+            patch("tracer.db.azure_auth.create_async_engine", mock_cae),
         ):
             engine_a = create_azure_engine(_make_url(), {})
             engine_b = create_azure_engine(_make_url(), {})
@@ -266,7 +266,7 @@ class TestScopeConfiguration:
         scope the creator asks the credential for. Env-var resolution itself is
         tested separately in tests/unit/test_config.py."""
         custom_scope = "https://ossrdbms-aad.database.usgovcloudapi.net/.default"
-        monkeypatch.setenv("PHOENIX_POSTGRES_AZURE_SCOPE", custom_scope)
+        monkeypatch.setenv("TRACER_POSTGRES_AZURE_SCOPE", custom_scope)
         mock_credential = AsyncMock()
         mock_credential.get_token = AsyncMock(return_value=_make_token_response())
         mock_connect = AsyncMock(return_value=MagicMock())
@@ -274,7 +274,7 @@ class TestScopeConfiguration:
 
         with (
             patch("azure.identity.aio.DefaultAzureCredential", return_value=mock_credential),
-            patch("phoenix.db.azure_auth.create_async_engine", mock_cae),
+            patch("tracer.db.azure_auth.create_async_engine", mock_cae),
             patch("asyncpg.connect", mock_connect),
         ):
             create_azure_engine(_make_url(), {})

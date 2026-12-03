@@ -5,7 +5,7 @@ from typing import Any
 from unittest import mock
 
 import pytest
-from phoenix.client.__generated__ import v1
+from tracer.client.__generated__ import v1
 
 from evals.pxi.online_evals.conversation import (
     Message,
@@ -49,7 +49,7 @@ def _span(
 
 
 def _flat_messages(prefix: str, messages: list[dict[str, Any]]) -> dict[str, Any]:
-    """Flatten messages the way the Phoenix REST API returns span attributes."""
+    """Flatten messages the way the Tracer REST API returns span attributes."""
     attributes: dict[str, Any] = {}
     for i, message in enumerate(messages):
         for field, value in message.items():
@@ -299,7 +299,7 @@ def test_judgeable_turn_requires_prior_human_turn() -> None:
 def test_non_human_latest_message_is_not_applicable() -> None:
     """Injected/non-human final user messages skip — no fallback to earlier turns."""
     non_human_messages = [
-        "<phoenix_ui_context>{'page': 'traces'}</phoenix_ui_context>",  # legacy UI context
+        "<tracer_ui_context>{'page': 'traces'}</tracer_ui_context>",  # legacy UI context
         '{"parts": [{"tool_return": "ok"}]}',  # agent-loop continuation
         '{"data": null, "errors": [{"message": "boom"}]}',  # tool error payload
     ]
@@ -314,7 +314,7 @@ def test_non_human_latest_message_is_not_applicable() -> None:
     [
         ("   ", False),  # empty
         (
-            "<phoenix_ui_context>{'page': 'traces'}</phoenix_ui_context>",
+            "<tracer_ui_context>{'page': 'traces'}</tracer_ui_context>",
             False,  # legacy frontend UI context block
         ),
         ('{"parts": [{"tool_return": "ok"}]}', False),  # agent-loop continuation

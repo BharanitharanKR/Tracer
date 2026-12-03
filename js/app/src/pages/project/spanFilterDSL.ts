@@ -1,7 +1,7 @@
 import type { Completion } from "@codemirror/autocomplete";
 
-import { createAIQueryDSL } from "@phoenix/components/filter/ai/createAIQueryDSL";
-import type { DSLFilterSnippet } from "@phoenix/components/filter/DSLFilterConditionField";
+import { createAIQueryDSL } from "@tracer/components/filter/ai/createAIQueryDSL";
+import type { DSLFilterSnippet } from "@tracer/components/filter/DSLFilterConditionField";
 
 import {
   ORPHAN_AWARE_ROOT_SPANS_CONDITION,
@@ -80,7 +80,7 @@ export const coreSpanFilterCompletions: Completion[] = [
     label: "parent_span",
     type: "variable",
     detail: "resolved parent existence",
-    info: "Whether this span's parent exists in Phoenix. `parent_span is None` matches spans with no parent ID and orphan spans whose parent is missing. Only comparisons with None are supported.",
+    info: "Whether this span's parent exists in Tracer. `parent_span is None` matches spans with no parent ID and orphan spans whose parent is missing. Only comparisons with None are supported.",
   },
   {
     label: "latency_ms",
@@ -299,7 +299,7 @@ const spanFilterAIExamples = [
   },
   { description: "root spans", expression: STRICT_ROOT_SPANS_CONDITION },
   {
-    description: "spans whose parent never made it into Phoenix",
+    description: "spans whose parent never made it into Tracer",
     expression: ORPHAN_AWARE_ROOT_SPANS_CONDITION,
   },
   {

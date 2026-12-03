@@ -6,7 +6,7 @@ import {
   isDocsToolName,
   parseDocsFileSystemQueryInput,
   parseDocsSearchInput,
-} from "@phoenix/agent/tools/docs";
+} from "@tracer/agent/tools/docs";
 
 import {
   ToolPartCodeBlock,

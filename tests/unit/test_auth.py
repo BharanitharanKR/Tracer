@@ -1,7 +1,7 @@
 import pytest
 from starlette.responses import Response
 
-from phoenix.auth import (
+from tracer.auth import (
     delete_access_token_cookie,
     delete_oauth2_code_verifier_cookie,
     delete_oauth2_login_context_cookie,
@@ -66,7 +66,7 @@ class TestEmailSanitization:
 
     def test_sanitize_email_lowercase(self) -> None:
         """Test that sanitize_email converts uppercase to lowercase."""
-        from phoenix.auth import sanitize_email
+        from tracer.auth import sanitize_email
 
         test_cases = [
             ("test@example.com", "test@example.com"),  # already lowercase
@@ -83,7 +83,7 @@ class TestEmailSanitization:
 
     def test_sanitize_email_trim_whitespace(self) -> None:
         """Test that sanitize_email trims whitespace."""
-        from phoenix.auth import sanitize_email
+        from tracer.auth import sanitize_email
 
         test_cases = [
             ("  test@example.com  ", "test@example.com"),
@@ -101,7 +101,7 @@ class TestEmailSanitization:
 
     def test_sanitize_email_combined(self) -> None:
         """Test that sanitize_email handles both case and whitespace."""
-        from phoenix.auth import sanitize_email
+        from tracer.auth import sanitize_email
 
         # Test comprehensive sanitization
         messy_email = "  \t TEST.USER@EXAMPLE.COM \n  "
@@ -115,7 +115,7 @@ class TestEmailSanitization:
 
     def test_sanitize_email_empty_and_edge_cases(self) -> None:
         """Test edge cases for sanitize_email."""
-        from phoenix.auth import sanitize_email
+        from tracer.auth import sanitize_email
 
         test_cases = [
             ("", ""),  # empty string
@@ -148,14 +148,14 @@ class TestPasswordPolicy:
         """Strong policy accepts a password meeting all requirements."""
         from unittest import mock
 
-        with mock.patch("phoenix.config.get_env_enable_strong_password_policy", return_value=True):
+        with mock.patch("tracer.config.get_env_enable_strong_password_policy", return_value=True):
             validate_password_format("StrongPass1!")
 
     def test_strong_policy_rejects_short_password(self) -> None:
         """Strong policy rejects passwords under 12 characters."""
         from unittest import mock
 
-        with mock.patch("phoenix.config.get_env_enable_strong_password_policy", return_value=True):
+        with mock.patch("tracer.config.get_env_enable_strong_password_policy", return_value=True):
             with pytest.raises(ValueError, match="at least 12 characters"):
                 validate_password_format("Short1!")
 
@@ -163,7 +163,7 @@ class TestPasswordPolicy:
         """Strong policy rejects passwords without uppercase letters."""
         from unittest import mock
 
-        with mock.patch("phoenix.config.get_env_enable_strong_password_policy", return_value=True):
+        with mock.patch("tracer.config.get_env_enable_strong_password_policy", return_value=True):
             with pytest.raises(ValueError, match="uppercase"):
                 validate_password_format("strongpass12!")
 
@@ -171,7 +171,7 @@ class TestPasswordPolicy:
         """Strong policy rejects passwords without lowercase letters."""
         from unittest import mock
 
-        with mock.patch("phoenix.config.get_env_enable_strong_password_policy", return_value=True):
+        with mock.patch("tracer.config.get_env_enable_strong_password_policy", return_value=True):
             with pytest.raises(ValueError, match="lowercase"):
                 validate_password_format("STRONGPASS12!")
 
@@ -179,7 +179,7 @@ class TestPasswordPolicy:
         """Strong policy rejects passwords without digits."""
         from unittest import mock
 
-        with mock.patch("phoenix.config.get_env_enable_strong_password_policy", return_value=True):
+        with mock.patch("tracer.config.get_env_enable_strong_password_policy", return_value=True):
             with pytest.raises(ValueError, match="digit"):
                 validate_password_format("StrongPasswd!")
 
@@ -187,13 +187,13 @@ class TestPasswordPolicy:
         """Strong policy rejects passwords without special characters."""
         from unittest import mock
 
-        with mock.patch("phoenix.config.get_env_enable_strong_password_policy", return_value=True):
+        with mock.patch("tracer.config.get_env_enable_strong_password_policy", return_value=True):
             with pytest.raises(ValueError, match="special character"):
                 validate_password_format("StrongPass123")
 
 
 def test_delete_cookies_use_configured_path(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("PHOENIX_COOKIES_PATH", "/phoenix")
+    monkeypatch.setenv("TRACER_COOKIES_PATH", "/tracer")
     response = Response()
     delete_access_token_cookie(response)
     delete_refresh_token_cookie(response)
@@ -203,4 +203,4 @@ def test_delete_cookies_use_configured_path(monkeypatch: pytest.MonkeyPatch) -> 
     delete_oauth2_code_verifier_cookie(response)
     headers = response.headers.getlist("set-cookie")
     assert len(headers) == 6
-    assert all("Path=/phoenix" in header for header in headers)
+    assert all("Path=/tracer" in header for header in headers)

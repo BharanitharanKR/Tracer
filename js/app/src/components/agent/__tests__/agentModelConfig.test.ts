@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { ModelMenuValue } from "@phoenix/components/generative/ModelMenu";
+import type { ModelMenuValue } from "@tracer/components/generative/ModelMenu";
 
 import {
   addRecentAgentModel,

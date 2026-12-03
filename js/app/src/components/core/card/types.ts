@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from "react";
 
-import type { ViewStyleProps } from "@phoenix/components/core/types";
+import type { ViewStyleProps } from "@tracer/components/core/types";
 
 export interface CardProps extends PropsWithChildren<ViewStyleProps> {
   /**

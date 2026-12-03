@@ -3,13 +3,13 @@ import { ConnectionHandler } from "relay-runtime";
 import { create } from "zustand";
 import { devtools, persist } from "zustand/middleware";
 
-import { DATASET_STORAGE_KEY_PREFIX } from "@phoenix/constants/storageConstants";
-import type { ExperimentMetricChartKey } from "@phoenix/pages/dataset/constants";
+import { DATASET_STORAGE_KEY_PREFIX } from "@tracer/constants/storageConstants";
+import type { ExperimentMetricChartKey } from "@tracer/pages/dataset/constants";
 import {
   DEFAULT_EXPERIMENT_METRIC_CHART_KEYS,
   sanitizeExperimentMetricChartKeys,
-} from "@phoenix/pages/dataset/constants";
-import RelayEnvironment from "@phoenix/RelayEnvironment";
+} from "@tracer/pages/dataset/constants";
+import RelayEnvironment from "@tracer/RelayEnvironment";
 
 import type { datasetStore_latestVersionQuery } from "./__generated__/datasetStore_latestVersionQuery.graphql";
 import type { datasetStore_summaryQuery } from "./__generated__/datasetStore_summaryQuery.graphql";

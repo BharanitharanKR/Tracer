@@ -1,11 +1,11 @@
 import { css } from "@emotion/react";
 
-import { Flex, LinkButton } from "@phoenix/components";
+import { Flex, LinkButton } from "@tracer/components";
 import {
   EmptyState,
   EmptyStateArea,
   EmptyStateGraphic,
-} from "@phoenix/components/core/empty";
+} from "@tracer/components/core/empty";
 
 const identifierCSS = css`
   font-family: var(--global-font-family-mono, monospace);

@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 from openai import OpenAI
-from phoenix.client import Client
+from tracer.client import Client
 
 PROJECT = "support-bot"
 ANNOTATION = "grounded"

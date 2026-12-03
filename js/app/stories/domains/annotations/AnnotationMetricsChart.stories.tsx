@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 
-import { Text } from "@phoenix/components";
+import { Text } from "@tracer/components";
 import {
   type AnnotationOptimizationConfig,
   getOptimizationValueFromConfig,
-} from "@phoenix/components/annotation";
+} from "@tracer/components/annotation";
 import {
   AnnotationMetricsChart,
   type AnnotationMetricsChartPoint,
@@ -18,7 +18,7 @@ import {
   compactYAxisProps,
   getDefaultAnnotationMetricsView,
   normalizeAnnotationMetrics,
-} from "@phoenix/components/chart";
+} from "@tracer/components/chart";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

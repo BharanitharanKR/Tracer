@@ -1,4 +1,4 @@
-from phoenix.server.agents.capabilities.tools.external import (
+from tracer.server.agents.capabilities.tools.external import (
     _EXTERNAL_TOOL_DEFINITIONS_BY_NAME,
     get_external_tool_definition,
 )

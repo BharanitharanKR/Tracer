@@ -3,10 +3,10 @@ import { formatRelative } from "date-fns/formatRelative";
 import { useFragment } from "react-relay";
 import { graphql } from "relay-runtime";
 
-import { Flex, Text, TimelineItem } from "@phoenix/components";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { UserPicture } from "@phoenix/components/user/UserPicture";
-import { useCurrentTime } from "@phoenix/hooks";
+import { Flex, Text, TimelineItem } from "@tracer/components";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { UserPicture } from "@tracer/components/user/UserPicture";
+import { useCurrentTime } from "@tracer/hooks";
 
 import type {
   PromptVersionSummaryFragment$data,

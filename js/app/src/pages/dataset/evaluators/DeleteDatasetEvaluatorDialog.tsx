@@ -12,17 +12,17 @@ import {
   ModalOverlay,
   Text,
   View,
-} from "@phoenix/components";
-import { Checkbox } from "@phoenix/components/core/checkbox";
+} from "@tracer/components";
+import { Checkbox } from "@tracer/components/core/checkbox";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
-import { useNotifySuccess } from "@phoenix/contexts";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components/core/dialog";
+import { useNotifySuccess } from "@tracer/contexts";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { DeleteDatasetEvaluatorDialogMutation } from "./__generated__/DeleteDatasetEvaluatorDialogMutation.graphql";
 

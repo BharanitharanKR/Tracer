@@ -1,4 +1,4 @@
-import { Flex } from "@phoenix/components";
+import { Flex } from "@tracer/components";
 
 import { RerankerInput } from "./RerankerInput";
 import { RerankerOutput } from "./RerankerOutput";

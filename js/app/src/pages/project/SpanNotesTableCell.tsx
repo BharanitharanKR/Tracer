@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import { graphql, useLazyLoadQuery } from "react-relay";
 
-import { Loading, Text } from "@phoenix/components";
-import { formatNumber } from "@phoenix/utils/numberFormatUtils";
+import { Loading, Text } from "@tracer/components";
+import { formatNumber } from "@tracer/utils/numberFormatUtils";
 
 import type { SpanNotesTableCellQuery } from "./__generated__/SpanNotesTableCellQuery.graphql";
 import {

@@ -13,19 +13,19 @@ import {
   Icons,
   MenuContainer,
   Separator,
-} from "@phoenix/components";
-import { CreateBuiltInDatasetEvaluatorSlideover } from "@phoenix/components/dataset/CreateBuiltInDatasetEvaluatorSlideover";
-import { CreateCodeDatasetEvaluatorSlideover } from "@phoenix/components/dataset/CreateCodeDatasetEvaluatorSlideover";
-import type { CreateLLMDatasetEvaluatorInitialState } from "@phoenix/components/dataset/CreateLLMDatasetEvaluatorSlideover";
-import { CreateLLMDatasetEvaluatorSlideover } from "@phoenix/components/dataset/CreateLLMDatasetEvaluatorSlideover";
-import { EditBuiltInDatasetEvaluatorSlideover } from "@phoenix/components/dataset/EditBuiltInDatasetEvaluatorSlideover";
-import { EditCodeDatasetEvaluatorSlideover } from "@phoenix/components/dataset/EditCodeDatasetEvaluatorSlideover";
-import { EditLLMDatasetEvaluatorSlideover } from "@phoenix/components/dataset/EditLLMDatasetEvaluatorSlideover";
-import { AddEvaluatorMenuContents } from "@phoenix/components/evaluators/AddEvaluatorMenu";
-import type { EvaluatorItem } from "@phoenix/components/evaluators/EvaluatorSelectMenuItem";
-import { EvaluatorSelectMenuItem } from "@phoenix/components/evaluators/EvaluatorSelectMenuItem";
-import type { EditingEvaluator } from "@phoenix/pages/playground/playgroundEvaluatorEditing";
-import { isStringArray } from "@phoenix/typeUtils";
+} from "@tracer/components";
+import { CreateBuiltInDatasetEvaluatorSlideover } from "@tracer/components/dataset/CreateBuiltInDatasetEvaluatorSlideover";
+import { CreateCodeDatasetEvaluatorSlideover } from "@tracer/components/dataset/CreateCodeDatasetEvaluatorSlideover";
+import type { CreateLLMDatasetEvaluatorInitialState } from "@tracer/components/dataset/CreateLLMDatasetEvaluatorSlideover";
+import { CreateLLMDatasetEvaluatorSlideover } from "@tracer/components/dataset/CreateLLMDatasetEvaluatorSlideover";
+import { EditBuiltInDatasetEvaluatorSlideover } from "@tracer/components/dataset/EditBuiltInDatasetEvaluatorSlideover";
+import { EditCodeDatasetEvaluatorSlideover } from "@tracer/components/dataset/EditCodeDatasetEvaluatorSlideover";
+import { EditLLMDatasetEvaluatorSlideover } from "@tracer/components/dataset/EditLLMDatasetEvaluatorSlideover";
+import { AddEvaluatorMenuContents } from "@tracer/components/evaluators/AddEvaluatorMenu";
+import type { EvaluatorItem } from "@tracer/components/evaluators/EvaluatorSelectMenuItem";
+import { EvaluatorSelectMenuItem } from "@tracer/components/evaluators/EvaluatorSelectMenuItem";
+import type { EditingEvaluator } from "@tracer/pages/playground/playgroundEvaluatorEditing";
+import { isStringArray } from "@tracer/typeUtils";
 
 import type { PlaygroundEvaluatorSelect_query$key } from "./__generated__/PlaygroundEvaluatorSelect_query.graphql";
 

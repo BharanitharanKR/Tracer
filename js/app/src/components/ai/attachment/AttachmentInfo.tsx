@@ -1,4 +1,4 @@
-import { classNames } from "@phoenix/utils/classNames";
+import { classNames } from "@tracer/utils/classNames";
 
 import { useAttachmentContext } from "./AttachmentContext";
 import { attachmentInfoCSS } from "./styles";

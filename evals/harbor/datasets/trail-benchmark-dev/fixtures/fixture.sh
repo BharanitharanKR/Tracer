@@ -1,5 +1,5 @@
 #!/bin/bash
-# Create $1/phoenix.db from one project of PatronusAI/TRAIL traces and annotations.
+# Create $1/tracer.db from one project of PatronusAI/TRAIL traces and annotations.
 #
 # TRAIL is gated on Hugging Face and cannot be redistributed outside the hub. Set
 # HF_TOKEN to a token for an account that has accepted the dataset terms. Without a
@@ -16,4 +16,4 @@ fi
 if [ ! -f "$OUT/rows.json" ]; then
   uv run --script "$HERE/download_trail.py" --output "$OUT/rows.json"
 fi
-(cd "$ROOT" && uv run python "$HERE/seed.py" --rows "$OUT/rows.json" --output "$OUT/phoenix.db" --project research-assistant)
+(cd "$ROOT" && uv run python "$HERE/seed.py" --rows "$OUT/rows.json" --output "$OUT/tracer.db" --project research-assistant)

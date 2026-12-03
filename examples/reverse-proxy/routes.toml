@@ -2,14 +2,14 @@
   [http.middlewares]
 
     [http.middlewares.api-stripprefix.stripPrefix]
-      prefixes = ["/phoenix_root_path"]
+      prefixes = ["/tracer_root_path"]
 
   [http.routers]
 
     [http.routers.app-http]
       entryPoints = ["http"]
       service = "app"
-      rule = "PathPrefix(`/phoenix_root_path`)"
+      rule = "PathPrefix(`/tracer_root_path`)"
       middlewares = ["api-stripprefix"]
 
   [http.services]

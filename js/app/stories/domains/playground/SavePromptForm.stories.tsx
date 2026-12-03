@@ -4,8 +4,8 @@ import { RelayEnvironmentProvider } from "react-relay";
 import { Environment, Network, RecordSource, Store } from "relay-runtime";
 import { fn } from "storybook/test";
 
-import { Loading } from "@phoenix/components";
-import { SavePromptForm } from "@phoenix/pages/playground/SavePromptForm";
+import { Loading } from "@tracer/components";
+import { SavePromptForm } from "@tracer/pages/playground/SavePromptForm";
 
 const prompts = [
   {

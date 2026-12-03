@@ -1,4 +1,4 @@
-import { runExperiment } from "@arizeai/phoenix-client/experiments";
+import { runExperiment } from "tracer-client/experiments";
 
 import { dataset } from "./configure-experiments";
 import { task } from "./configure-experiments";

@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from phoenix.server.mcp.skills import PXI_SKILLS_ROOT
+from tracer.server.mcp.skills import PXI_SKILLS_ROOT
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_PATH = REPO_ROOT / "js" / "app" / "schema.graphql"

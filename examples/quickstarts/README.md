@@ -1,6 +1,6 @@
 # Quickstart examples
 
-The runnable code behind the Get Started guides in the Phoenix docs:
+The runnable code behind the Get Started guides in the Tracer docs:
 
 | Guide | Python | TypeScript |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ here, then sync. `python3 scripts/sync_docs_snippets.py --help` explains the mar
 
 ## Run
 
-With Phoenix running at `http://localhost:6006` (`uvx arize-phoenix serve`) and
+With Tracer running at `http://localhost:6006` (`uvx tracer serve`) and
 `OPENAI_API_KEY` exported. The experiment examples need no model key.
 
 ```bash

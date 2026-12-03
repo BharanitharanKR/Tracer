@@ -5,12 +5,12 @@ import pytest
 import sqlalchemy
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.server.api.types import FilterVocabularyTerm as vocabulary_module
-from phoenix.server.api.types.FilterVocabularyTerm import trace_filter_vocabulary_terms
-from phoenix.server.types import DbSessionFactory
-from phoenix.trace.dsl import TraceFilter
-from phoenix.trace.dsl.trace_filter import TRACE_BINDINGS, TRACE_FILTER_DESCRIPTIONS
+from tracer.db import models
+from tracer.server.api.types import FilterVocabularyTerm as vocabulary_module
+from tracer.server.api.types.FilterVocabularyTerm import trace_filter_vocabulary_terms
+from tracer.server.types import DbSessionFactory
+from tracer.trace.dsl import TraceFilter
+from tracer.trace.dsl.trace_filter import TRACE_BINDINGS, TRACE_FILTER_DESCRIPTIONS
 from tests.unit._helpers import _add_project, _add_span, _add_trace
 from tests.unit.graphql import AsyncGraphQLClient
 

@@ -27,9 +27,9 @@ from skill_examples import (
     shipped_markdown_files,
 )
 
-from phoenix.trace.dsl import SpanFilter
-from phoenix.trace.dsl.session_filter import SessionFilter
-from phoenix.trace.dsl.trace_filter import TraceFilter
+from tracer.trace.dsl import SpanFilter
+from tracer.trace.dsl.session_filter import SessionFilter
+from tracer.trace.dsl.trace_filter import TraceFilter
 
 _COMPILERS: dict[str, Callable[[str], object]] = {
     "span": SpanFilter,

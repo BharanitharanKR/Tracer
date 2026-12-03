@@ -1,7 +1,7 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 import { userEvent, within } from "storybook/test";
 
-import type { SelectProps } from "@phoenix/components";
+import type { SelectProps } from "@tracer/components";
 import {
   Button,
   FieldError,
@@ -14,7 +14,7 @@ import {
   SelectItem,
   SelectValue,
   Text,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

@@ -11,8 +11,8 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
-from phoenix.client import Client
-from phoenix.evals import LLM, ClassificationEvaluator
+from tracer.client import Client
+from tracer.evals import LLM, ClassificationEvaluator
 
 PROJECT = "refund-decisions"
 ANNOTATION = "policy_compliant"

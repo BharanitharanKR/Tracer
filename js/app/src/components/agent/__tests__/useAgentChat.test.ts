@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { getRemovedUserMessageText } from "@phoenix/agent/chat/removedUserMessageText";
-import type { AgentUIMessage } from "@phoenix/agent/chat/types";
+import { getRemovedUserMessageText } from "@tracer/agent/chat/removedUserMessageText";
+import type { AgentUIMessage } from "@tracer/agent/chat/types";
 
 import { getCompactionBlockedReason } from "../useAgentChat";
 
@@ -11,7 +11,7 @@ describe("getRemovedUserMessageText", () => {
       id: "compaction-message",
       role: "user",
       metadata: {
-        phoenix: {
+        tracer: {
           type: "user",
           currentDateTime: "2026-01-01T00:00:00Z",
           timeZone: "UTC",

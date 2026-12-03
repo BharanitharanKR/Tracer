@@ -118,7 +118,7 @@ function createNestedOnlySemanticConventionPaths({
  * Postfix convention groups describe objects nested inside list-valued
  * attributes. The semantic-conventions package publishes them as standalone
  * dotted paths (`message.role`, `document.id`, `tool_call.id`, etc.), but
- * Phoenix stores them under list roots like `llm.input_messages[0]` and
+ * Tracer stores them under list roots like `llm.input_messages[0]` and
  * `retrieval.documents[0]`. Offering the standalone paths as top-level
  * `attributes[...]` filters creates valid-looking filters that match no spans.
  */
@@ -164,7 +164,7 @@ const hiddenTopLevelSemanticConventionPaths = new Set<string>([
 
 /**
  * Returns whether a semantic-convention path is stored as a top-level span
- * attribute in Phoenix.
+ * attribute in Tracer.
  */
 function isTopLevelSemanticConventionPath(
   semanticConventionPath: string
@@ -283,7 +283,7 @@ function createMessageAttributePaths({
 }
 
 /**
- * Nested OpenInference conventions that Phoenix can traverse when the filter
+ * Nested OpenInference conventions that Tracer can traverse when the filter
  * includes a concrete list index. Each completion uses `[0]` as an editable
  * placeholder index so users see the required shape of the DSL.
  */
@@ -374,7 +374,7 @@ function attributePathSegmentsToAccessor(
 }
 
 /**
- * Converts a dotted OpenInference path into the canonical Phoenix filter DSL
+ * Converts a dotted OpenInference path into the canonical Tracer filter DSL
  * accessor, e.g. `llm.provider` becomes `attributes['llm']['provider']`.
  */
 export function semanticConventionPathToAttributeAccessor(
@@ -480,7 +480,7 @@ export function createOpenInferenceAttributeCompletions({
 }
 
 /**
- * Enum-value completions for fields Phoenix can evaluate reliably. Note that
+ * Enum-value completions for fields Tracer can evaluate reliably. Note that
  * `openinference.span.kind` is intentionally omitted in favor of `span_kind`,
  * and nested-only conventions such as `audio.mime_type` are not offered as
  * value-completion roots.

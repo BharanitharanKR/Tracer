@@ -1,16 +1,16 @@
 /**
- * Registers Phoenix tracing for the Vercel AI SDK. Import this file before
+ * Registers Tracer tracing for the Vercel AI SDK. Import this file before
  * making any AI SDK calls; every call after that is traced.
  */
 
 import { OpenTelemetry } from "@ai-sdk/otel";
-import { register } from "@arizeai/phoenix-otel";
+import { register } from "tracer-otel";
 import { registerTelemetry } from "ai";
 
 export const projectName = "ai-sdk-agent";
 
-// Handles all the OpenTelemetry setup and exports spans to Phoenix.
-// Reads PHOENIX_COLLECTOR_ENDPOINT and PHOENIX_API_KEY from the environment.
+// Handles all the OpenTelemetry setup and exports spans to Tracer.
+// Reads TRACER_COLLECTOR_ENDPOINT and TRACER_API_KEY from the environment.
 export const provider = register({
   projectName,
 });

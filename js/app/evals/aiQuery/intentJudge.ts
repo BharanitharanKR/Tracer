@@ -1,8 +1,8 @@
-import { createClassificationEvaluator } from "@arizeai/phoenix-evals";
+import { createClassificationEvaluator } from "tracer-evals";
 import type { LanguageModel } from "ai";
 
-import { formatAIQueryFieldLines } from "@phoenix/components/filter/ai/buildAIQueryPrompt";
-import type { AIQueryDSL } from "@phoenix/components/filter/ai/types";
+import { formatAIQueryFieldLines } from "@tracer/components/filter/ai/buildAIQueryPrompt";
+import type { AIQueryDSL } from "@tracer/components/filter/ai/types";
 
 import { evalTracer } from "./telemetry";
 
@@ -36,7 +36,7 @@ export function createFilterIntentJudge({
   return createClassificationEvaluator<FilterIntentRecord>({
     name: "filter_intent",
     model,
-    // The shared tracer keeps the judge's call traced once: phoenix-evals
+    // The shared tracer keeps the judge's call traced once: tracer-evals
     // sees the global integration already carries it and appends nothing.
     telemetry: { tracer: evalTracer },
     choices: { captures_intent: 1, misses_intent: 0 },

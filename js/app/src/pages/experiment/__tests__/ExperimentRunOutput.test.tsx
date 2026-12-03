@@ -2,9 +2,9 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { installTestMatchMedia } from "@phoenix/__tests__/installTestMatchMedia";
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
-import { ThemeProvider } from "@phoenix/contexts";
+import { installTestMatchMedia } from "@tracer/__tests__/installTestMatchMedia";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
+import { ThemeProvider } from "@tracer/contexts";
 
 import { ExperimentRunOutput } from "../ExperimentCompareTable";
 

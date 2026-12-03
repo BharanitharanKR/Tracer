@@ -1,7 +1,7 @@
-import { BASE_URL } from "@phoenix/config";
-import type { EnvVar } from "@phoenix/pages/project/integrationDefinitions";
+import { BASE_URL } from "@tracer/config";
+import type { EnvVar } from "@tracer/pages/project/integrationDefinitions";
 
-import { HOSTED_PHOENIX_URL } from "../hosting";
+import { HOSTED_TRACER_URL } from "../hosting";
 
 export function getEnvironmentVariables({
   isAuthEnabled,
@@ -17,11 +17,11 @@ export function getEnvironmentVariables({
   const apiKeyValue = apiKey || "<your-api-key>";
   let vars: string;
   if (isHosted) {
-    vars = `PHOENIX_CLIENT_HEADERS='api_key=${apiKeyValue}'\nPHOENIX_COLLECTOR_ENDPOINT='${HOSTED_PHOENIX_URL}'`;
+    vars = `TRACER_CLIENT_HEADERS='api_key=${apiKeyValue}'\nTRACER_COLLECTOR_ENDPOINT='${HOSTED_TRACER_URL}'`;
   } else if (isAuthEnabled) {
-    vars = `PHOENIX_API_KEY='${apiKeyValue}'\nPHOENIX_COLLECTOR_ENDPOINT='${BASE_URL}'`;
+    vars = `TRACER_API_KEY='${apiKeyValue}'\nTRACER_COLLECTOR_ENDPOINT='${BASE_URL}'`;
   } else {
-    vars = `PHOENIX_COLLECTOR_ENDPOINT='${BASE_URL}'`;
+    vars = `TRACER_COLLECTOR_ENDPOINT='${BASE_URL}'`;
   }
   if (extraEnvVars?.length) {
     vars += "\n" + extraEnvVars.map((v) => `${v.name}='${v.value}'`).join("\n");

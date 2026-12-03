@@ -9,8 +9,8 @@ import pytest
 from _pytest.monkeypatch import MonkeyPatch
 from starlette.datastructures import URL
 
-import phoenix.config as phoenix_config
-from phoenix.config import (
+import tracer.config as tracer_config
+from tracer.config import (
     AssignableUserRoleName,
     OAuth2ClientConfig,
     ensure_working_dir_if_needed,
@@ -20,7 +20,7 @@ from phoenix.config import (
     get_env_csrf_trusted_origins,
     get_env_database_schema,
     get_env_model_cost_manifest_url,
-    get_env_phoenix_admin_secret,
+    get_env_tracer_admin_secret,
     get_env_playground_timeout_seconds,
     get_env_postgres_azure_scope,
     get_env_postgres_connection_str,
@@ -30,8 +30,8 @@ from phoenix.config import (
     get_env_tls_enabled_for_http,
     verify_server_environment_variables,
 )
-from phoenix.db.models import UserRoleName
-from phoenix.server.cost_tracking.manifest import DEFAULT_MANIFEST_URL
+from tracer.db.models import UserRoleName
+from tracer.server.cost_tracking.manifest import DEFAULT_MANIFEST_URL
 
 
 class TestPostgresConnectionString:
@@ -42,25 +42,25 @@ class TestPostgresConnectionString:
 
         def test_missing_required_vars(self, monkeypatch: pytest.MonkeyPatch) -> None:
             """Test that missing required environment variables return None."""
-            monkeypatch.delenv("PHOENIX_POSTGRES_USER", raising=False)
-            monkeypatch.delenv("PHOENIX_POSTGRES_PASSWORD", raising=False)
-            monkeypatch.delenv("PHOENIX_POSTGRES_HOST", raising=False)
-            monkeypatch.delenv("PHOENIX_POSTGRES_PORT", raising=False)
-            monkeypatch.delenv("PHOENIX_POSTGRES_DB", raising=False)
+            monkeypatch.delenv("TRACER_POSTGRES_USER", raising=False)
+            monkeypatch.delenv("TRACER_POSTGRES_PASSWORD", raising=False)
+            monkeypatch.delenv("TRACER_POSTGRES_HOST", raising=False)
+            monkeypatch.delenv("TRACER_POSTGRES_PORT", raising=False)
+            monkeypatch.delenv("TRACER_POSTGRES_DB", raising=False)
 
             assert get_env_postgres_connection_str() is None
 
             # Having only host is insufficient
-            monkeypatch.setenv("PHOENIX_POSTGRES_HOST", "localhost")
+            monkeypatch.setenv("TRACER_POSTGRES_HOST", "localhost")
             assert get_env_postgres_connection_str() is None
 
         def test_minimal_connection_string(self, monkeypatch: pytest.MonkeyPatch) -> None:
             """Test basic connection string with minimal required parameters."""
-            monkeypatch.setenv("PHOENIX_POSTGRES_USER", "user")
-            monkeypatch.setenv("PHOENIX_POSTGRES_PASSWORD", "pass")
-            monkeypatch.setenv("PHOENIX_POSTGRES_HOST", "localhost")
-            monkeypatch.delenv("PHOENIX_POSTGRES_PORT", raising=False)
-            monkeypatch.delenv("PHOENIX_POSTGRES_DB", raising=False)
+            monkeypatch.setenv("TRACER_POSTGRES_USER", "user")
+            monkeypatch.setenv("TRACER_POSTGRES_PASSWORD", "pass")
+            monkeypatch.setenv("TRACER_POSTGRES_HOST", "localhost")
+            monkeypatch.delenv("TRACER_POSTGRES_PORT", raising=False)
+            monkeypatch.delenv("TRACER_POSTGRES_DB", raising=False)
 
             expected = f"postgresql://{quote('user')}:{quote('pass')}@localhost"
             assert get_env_postgres_connection_str() == expected
@@ -69,11 +69,11 @@ class TestPostgresConnectionString:
             self, monkeypatch: pytest.MonkeyPatch
         ) -> None:
             """Test connection string with all parameters including separate host and port."""
-            monkeypatch.setenv("PHOENIX_POSTGRES_USER", "user")
-            monkeypatch.setenv("PHOENIX_POSTGRES_PASSWORD", "pass")
-            monkeypatch.setenv("PHOENIX_POSTGRES_HOST", "localhost")
-            monkeypatch.setenv("PHOENIX_POSTGRES_PORT", "9999")
-            monkeypatch.setenv("PHOENIX_POSTGRES_DB", "mydb")
+            monkeypatch.setenv("TRACER_POSTGRES_USER", "user")
+            monkeypatch.setenv("TRACER_POSTGRES_PASSWORD", "pass")
+            monkeypatch.setenv("TRACER_POSTGRES_HOST", "localhost")
+            monkeypatch.setenv("TRACER_POSTGRES_PORT", "9999")
+            monkeypatch.setenv("TRACER_POSTGRES_DB", "mydb")
 
             expected = f"postgresql://{quote('user')}:{quote('pass')}@localhost:9999/mydb"
             assert get_env_postgres_connection_str() == expected
@@ -85,11 +85,11 @@ class TestPostgresConnectionString:
             self, monkeypatch: pytest.MonkeyPatch
         ) -> None:
             """Test encoding of both username and password with challenging special characters."""
-            monkeypatch.setenv("PHOENIX_POSTGRES_USER", "user@domain.com")
-            monkeypatch.setenv("PHOENIX_POSTGRES_PASSWORD", "p@ss w0rd&123=abc%")
-            monkeypatch.setenv("PHOENIX_POSTGRES_HOST", "localhost")
-            monkeypatch.setenv("PHOENIX_POSTGRES_PORT", "5432")
-            monkeypatch.setenv("PHOENIX_POSTGRES_DB", "mydb")
+            monkeypatch.setenv("TRACER_POSTGRES_USER", "user@domain.com")
+            monkeypatch.setenv("TRACER_POSTGRES_PASSWORD", "p@ss w0rd&123=abc%")
+            monkeypatch.setenv("TRACER_POSTGRES_HOST", "localhost")
+            monkeypatch.setenv("TRACER_POSTGRES_PORT", "5432")
+            monkeypatch.setenv("TRACER_POSTGRES_DB", "mydb")
 
             expected = f"postgresql://{quote('user@domain.com')}:{quote('p@ss w0rd&123=abc%')}@localhost:5432/mydb"
             assert get_env_postgres_connection_str() == expected
@@ -99,42 +99,42 @@ class TestPostgresConnectionString:
 
         def test_cloud_sql_socket_path(self, monkeypatch: pytest.MonkeyPatch) -> None:
             """Test that Cloud SQL Unix socket paths with colons are not incorrectly parsed."""
-            monkeypatch.setenv("PHOENIX_POSTGRES_USER", "user")
-            monkeypatch.setenv("PHOENIX_POSTGRES_PASSWORD", "pass")
-            monkeypatch.setenv("PHOENIX_POSTGRES_HOST", "/cloudsql/project:region:instance-id")
-            monkeypatch.setenv("PHOENIX_POSTGRES_PORT", "5432")
-            monkeypatch.delenv("PHOENIX_POSTGRES_DB", raising=False)
+            monkeypatch.setenv("TRACER_POSTGRES_USER", "user")
+            monkeypatch.setenv("TRACER_POSTGRES_PASSWORD", "pass")
+            monkeypatch.setenv("TRACER_POSTGRES_HOST", "/cloudsql/project:region:instance-id")
+            monkeypatch.setenv("TRACER_POSTGRES_PORT", "5432")
+            monkeypatch.delenv("TRACER_POSTGRES_DB", raising=False)
 
             expected = f"postgresql://{quote('user')}:{quote('pass')}@/cloudsql/project:region:instance-id:5432"
             assert get_env_postgres_connection_str() == expected
 
         def test_ipv6_address(self, monkeypatch: pytest.MonkeyPatch) -> None:
             """Test that IPv6 addresses with multiple colons are not incorrectly parsed."""
-            monkeypatch.setenv("PHOENIX_POSTGRES_USER", "user")
-            monkeypatch.setenv("PHOENIX_POSTGRES_PASSWORD", "pass")
-            monkeypatch.setenv("PHOENIX_POSTGRES_HOST", "2001:db8::1")
-            monkeypatch.setenv("PHOENIX_POSTGRES_PORT", "5432")
-            monkeypatch.delenv("PHOENIX_POSTGRES_DB", raising=False)
+            monkeypatch.setenv("TRACER_POSTGRES_USER", "user")
+            monkeypatch.setenv("TRACER_POSTGRES_PASSWORD", "pass")
+            monkeypatch.setenv("TRACER_POSTGRES_HOST", "2001:db8::1")
+            monkeypatch.setenv("TRACER_POSTGRES_PORT", "5432")
+            monkeypatch.delenv("TRACER_POSTGRES_DB", raising=False)
 
             expected = f"postgresql://{quote('user')}:{quote('pass')}@2001:db8::1:5432"
             assert get_env_postgres_connection_str() == expected
 
 
 class TestGetEnvDatabaseSchema:
-    """Tests for PHOENIX_SQL_DATABASE_SCHEMA (empty string must behave like unset for PostgreSQL)."""
+    """Tests for TRACER_SQL_DATABASE_SCHEMA (empty string must behave like unset for PostgreSQL)."""
 
-    _PG_URL = "postgresql://user:pass@localhost:5432/phoenix"
+    _PG_URL = "postgresql://user:pass@localhost:5432/tracer"
 
     @staticmethod
     def _clear_db_env(monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.delenv("PHOENIX_SQL_DATABASE_URL", raising=False)
-        monkeypatch.delenv("PHOENIX_SQL_DATABASE_SCHEMA", raising=False)
+        monkeypatch.delenv("TRACER_SQL_DATABASE_URL", raising=False)
+        monkeypatch.delenv("TRACER_SQL_DATABASE_SCHEMA", raising=False)
         for key in (
-            "PHOENIX_POSTGRES_USER",
-            "PHOENIX_POSTGRES_PASSWORD",
-            "PHOENIX_POSTGRES_HOST",
-            "PHOENIX_POSTGRES_PORT",
-            "PHOENIX_POSTGRES_DB",
+            "TRACER_POSTGRES_USER",
+            "TRACER_POSTGRES_PASSWORD",
+            "TRACER_POSTGRES_HOST",
+            "TRACER_POSTGRES_PORT",
+            "TRACER_POSTGRES_DB",
         ):
             monkeypatch.delenv(key, raising=False)
 
@@ -142,29 +142,29 @@ class TestGetEnvDatabaseSchema:
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         self._clear_db_env(monkeypatch)
-        monkeypatch.setenv("PHOENIX_SQL_DATABASE_URL", "sqlite:////tmp/phoenix.db")
-        monkeypatch.setenv("PHOENIX_SQL_DATABASE_SCHEMA", "custom")
+        monkeypatch.setenv("TRACER_SQL_DATABASE_URL", "sqlite:////tmp/tracer.db")
+        monkeypatch.setenv("TRACER_SQL_DATABASE_SCHEMA", "custom")
         assert get_env_database_schema() is None
 
     def test_postgres_unset_schema_returns_none(self, monkeypatch: pytest.MonkeyPatch) -> None:
         self._clear_db_env(monkeypatch)
-        monkeypatch.setenv("PHOENIX_SQL_DATABASE_URL", self._PG_URL)
-        monkeypatch.delenv("PHOENIX_SQL_DATABASE_SCHEMA", raising=False)
+        monkeypatch.setenv("TRACER_SQL_DATABASE_URL", self._PG_URL)
+        monkeypatch.delenv("TRACER_SQL_DATABASE_SCHEMA", raising=False)
         assert get_env_database_schema() is None
 
     def test_postgres_empty_string_schema_returns_none(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         self._clear_db_env(monkeypatch)
-        monkeypatch.setenv("PHOENIX_SQL_DATABASE_URL", self._PG_URL)
-        monkeypatch.setenv("PHOENIX_SQL_DATABASE_SCHEMA", "")
+        monkeypatch.setenv("TRACER_SQL_DATABASE_URL", self._PG_URL)
+        monkeypatch.setenv("TRACER_SQL_DATABASE_SCHEMA", "")
         assert get_env_database_schema() is None
 
     def test_postgres_non_empty_schema_returned(self, monkeypatch: pytest.MonkeyPatch) -> None:
         self._clear_db_env(monkeypatch)
-        monkeypatch.setenv("PHOENIX_SQL_DATABASE_URL", self._PG_URL)
-        monkeypatch.setenv("PHOENIX_SQL_DATABASE_SCHEMA", "phoenix_app")
-        assert get_env_database_schema() == "phoenix_app"
+        monkeypatch.setenv("TRACER_SQL_DATABASE_URL", self._PG_URL)
+        monkeypatch.setenv("TRACER_SQL_DATABASE_SCHEMA", "tracer_app")
+        assert get_env_database_schema() == "tracer_app"
 
 
 class TestGetEnvStartupAdmins:
@@ -250,9 +250,9 @@ class TestGetEnvStartupAdmins:
         expected_result: dict[str, str],
     ) -> None:
         if env_value:
-            monkeypatch.setenv("PHOENIX_ADMINS", env_value)
+            monkeypatch.setenv("TRACER_ADMINS", env_value)
         else:
-            monkeypatch.delenv("PHOENIX_ADMINS", raising=False)
+            monkeypatch.delenv("TRACER_ADMINS", raising=False)
         result = get_env_admins()
         assert result == expected_result
 
@@ -316,7 +316,7 @@ class TestGetEnvStartupAdmins:
         env_value: str,
         expected_error_msg: str,
     ) -> None:
-        monkeypatch.setenv("PHOENIX_ADMINS", env_value)
+        monkeypatch.setenv("TRACER_ADMINS", env_value)
         with pytest.raises(ValueError) as e:
             get_env_admins()
         assert expected_error_msg in str(e.value)
@@ -328,65 +328,65 @@ class TestGetEnvRootUrl:
         [
             pytest.param(
                 {
-                    "PHOENIX_ROOT_URL": "https://example.com",
-                    "PHOENIX_HOST": "0.0.0.0",
-                    "PHOENIX_PORT": "6006",
-                    "PHOENIX_HOST_ROOT_PATH": "/phoenix",
+                    "TRACER_ROOT_URL": "https://example.com",
+                    "TRACER_HOST": "0.0.0.0",
+                    "TRACER_PORT": "6006",
+                    "TRACER_HOST_ROOT_PATH": "/tracer",
                 },
                 URL("https://example.com"),
                 id="explicit_root_url",
             ),
             pytest.param(
                 {
-                    "PHOENIX_HOST": "localhost",
-                    "PHOENIX_PORT": "8080",
-                    "PHOENIX_HOST_ROOT_PATH": "/phoenix",
+                    "TRACER_HOST": "localhost",
+                    "TRACER_PORT": "8080",
+                    "TRACER_HOST_ROOT_PATH": "/tracer",
                 },
-                URL("http://localhost:8080/phoenix"),
+                URL("http://localhost:8080/tracer"),
                 id="constructed_url_with_root_path",
             ),
             pytest.param(
                 {
-                    "PHOENIX_HOST": "0.0.0.0",
-                    "PHOENIX_PORT": "6006",
-                    "PHOENIX_HOST_ROOT_PATH": "",
+                    "TRACER_HOST": "0.0.0.0",
+                    "TRACER_PORT": "6006",
+                    "TRACER_HOST_ROOT_PATH": "",
                 },
                 URL("http://127.0.0.1:6006"),
                 id="constructed_url_with_0.0.0.0_host",
             ),
             pytest.param(
                 {
-                    "PHOENIX_HOST": "::",
-                    "PHOENIX_PORT": "6006",
-                    "PHOENIX_HOST_ROOT_PATH": "",
+                    "TRACER_HOST": "::",
+                    "TRACER_PORT": "6006",
+                    "TRACER_HOST_ROOT_PATH": "",
                 },
                 URL("http://[::1]:6006"),
                 id="constructed_url_with_ipv6_unspecified_host",
             ),
             pytest.param(
                 {
-                    "PHOENIX_HOST": "fd00::5",
-                    "PHOENIX_PORT": "6006",
-                    "PHOENIX_HOST_ROOT_PATH": "",
+                    "TRACER_HOST": "fd00::5",
+                    "TRACER_PORT": "6006",
+                    "TRACER_HOST_ROOT_PATH": "",
                 },
                 URL("http://[fd00::5]:6006"),
                 id="constructed_url_with_ipv6_host",
             ),
             pytest.param(
                 {
-                    "PHOENIX_HOST": "example.com",
-                    "PHOENIX_PORT": "443",
-                    "PHOENIX_HOST_ROOT_PATH": "/app",
+                    "TRACER_HOST": "example.com",
+                    "TRACER_PORT": "443",
+                    "TRACER_HOST_ROOT_PATH": "/app",
                 },
                 URL("http://example.com:443/app"),
                 id="constructed_url_with_domain",
             ),
             pytest.param(
                 {
-                    "PHOENIX_ROOT_URL": "https://example.com/",
-                    "PHOENIX_HOST": "localhost",
-                    "PHOENIX_PORT": "6006",
-                    "PHOENIX_HOST_ROOT_PATH": "/phoenix",
+                    "TRACER_ROOT_URL": "https://example.com/",
+                    "TRACER_HOST": "localhost",
+                    "TRACER_PORT": "6006",
+                    "TRACER_HOST_ROOT_PATH": "/tracer",
                 },
                 URL("https://example.com/"),
                 id="explicit_root_url_with_trailing_slash",
@@ -407,17 +407,17 @@ class TestGetEnvRootUrl:
         "env_vars, expected_error_msg",
         [
             pytest.param(
-                {"PHOENIX_ROOT_URL": "not_a_url"},
+                {"TRACER_ROOT_URL": "not_a_url"},
                 "must be a valid URL",
                 id="invalid_root_url",
             ),
             pytest.param(
-                {"PHOENIX_HOST_ROOT_PATH": "no_leading_slash"},
+                {"TRACER_HOST_ROOT_PATH": "no_leading_slash"},
                 "must start with '/'",
                 id="invalid_root_path_no_leading_slash",
             ),
             pytest.param(
-                {"PHOENIX_HOST_ROOT_PATH": "/trailing/slash/"},
+                {"TRACER_HOST_ROOT_PATH": "/trailing/slash/"},
                 "cannot end with '/'",
                 id="invalid_root_path_trailing_slash",
             ),
@@ -436,21 +436,21 @@ class TestGetEnvRootUrl:
         assert expected_error_msg in str(e.value)
 
 
-class TestGetEnvPhoenixAdminSecret:
+class TestGetEnvTracerAdminSecret:
     @pytest.mark.parametrize(
         "env_vars, expected_result",
         [
             pytest.param(
                 {
-                    "PHOENIX_ADMIN_SECRET": None,
+                    "TRACER_ADMIN_SECRET": None,
                 },
                 "",
                 id="not_set",
             ),
             pytest.param(
                 {
-                    "PHOENIX_ADMIN_SECRET": "4fd8ea0caef4f6f87ca5a74912d51baf",
-                    "PHOENIX_SECRET": "57d2e6c8fda06190411e9bd342747ee8",
+                    "TRACER_ADMIN_SECRET": "4fd8ea0caef4f6f87ca5a74912d51baf",
+                    "TRACER_SECRET": "57d2e6c8fda06190411e9bd342747ee8",
                 },
                 "4fd8ea0caef4f6f87ca5a74912d51baf",
                 id="valid_admin_secret",
@@ -468,50 +468,50 @@ class TestGetEnvPhoenixAdminSecret:
                 monkeypatch.delenv(key, raising=False)
             else:
                 monkeypatch.setenv(key, value)
-        assert get_env_phoenix_admin_secret().get_secret_value() == expected_result
+        assert get_env_tracer_admin_secret().get_secret_value() == expected_result
 
     @pytest.mark.parametrize(
         "env_vars",
         [
             pytest.param(
                 {
-                    "PHOENIX_ADMIN_SECRET": "validadminsecret12345678901234567890",
-                    "PHOENIX_SECRET": None,
+                    "TRACER_ADMIN_SECRET": "validadminsecret12345678901234567890",
+                    "TRACER_SECRET": None,
                 },
-                id="admin_secret_without_phoenix_secret",
+                id="admin_secret_without_tracer_secret",
             ),
             pytest.param(
                 {
-                    "PHOENIX_ADMIN_SECRET": "validadminsecret12345678901234567890",
-                    "PHOENIX_SECRET": "",
+                    "TRACER_ADMIN_SECRET": "validadminsecret12345678901234567890",
+                    "TRACER_SECRET": "",
                 },
-                id="admin_secret_with_empty_phoenix_secret",
+                id="admin_secret_with_empty_tracer_secret",
             ),
             pytest.param(
                 {
-                    "PHOENIX_ADMIN_SECRET": "validadminsecret12345678901234567890",
-                    "PHOENIX_SECRET": "validadminsecret12345678901234567890",
+                    "TRACER_ADMIN_SECRET": "validadminsecret12345678901234567890",
+                    "TRACER_SECRET": "validadminsecret12345678901234567890",
                 },
-                id="admin_secret_same_as_phoenix_secret",
+                id="admin_secret_same_as_tracer_secret",
             ),
             pytest.param(
                 {
-                    "PHOENIX_ADMIN_SECRET": "short",
-                    "PHOENIX_SECRET": "validsecret12345678901234567890",
+                    "TRACER_ADMIN_SECRET": "short",
+                    "TRACER_SECRET": "validsecret12345678901234567890",
                 },
                 id="admin_secret_too_short",
             ),
             pytest.param(
                 {
-                    "PHOENIX_ADMIN_SECRET": "12345678901234567890123456789012",
-                    "PHOENIX_SECRET": "validsecret12345678901234567890",
+                    "TRACER_ADMIN_SECRET": "12345678901234567890123456789012",
+                    "TRACER_SECRET": "validsecret12345678901234567890",
                 },
                 id="admin_secret_no_lowercase",
             ),
             pytest.param(
                 {
-                    "PHOENIX_ADMIN_SECRET": "abcdefghijklmnopqrstuvwxyzabcdef",
-                    "PHOENIX_SECRET": "validsecret12345678901234567890",
+                    "TRACER_ADMIN_SECRET": "abcdefghijklmnopqrstuvwxyzabcdef",
+                    "TRACER_SECRET": "validsecret12345678901234567890",
                 },
                 id="admin_secret_no_digit",
             ),
@@ -528,7 +528,7 @@ class TestGetEnvPhoenixAdminSecret:
             else:
                 monkeypatch.setenv(key, value)
         with pytest.raises(ValueError):
-            get_env_phoenix_admin_secret()
+            get_env_tracer_admin_secret()
 
 
 class TestGetEnvTlsEnabled:
@@ -544,13 +544,13 @@ class TestGetEnvTlsEnabled:
             ),
             # Global variable only tests - tests fallback behavior
             pytest.param(
-                {"PHOENIX_TLS_ENABLED": "true"},
+                {"TRACER_TLS_ENABLED": "true"},
                 True,
                 True,
                 id="global_only_enabled",
             ),
             pytest.param(
-                {"PHOENIX_TLS_ENABLED": "false"},
+                {"TRACER_TLS_ENABLED": "false"},
                 False,
                 False,
                 id="global_only_disabled",
@@ -558,8 +558,8 @@ class TestGetEnvTlsEnabled:
             # HTTP-specific variable tests - should override global
             pytest.param(
                 {
-                    "PHOENIX_TLS_ENABLED": "false",
-                    "PHOENIX_TLS_ENABLED_FOR_HTTP": "true",
+                    "TRACER_TLS_ENABLED": "false",
+                    "TRACER_TLS_ENABLED_FOR_HTTP": "true",
                 },
                 True,
                 False,
@@ -568,8 +568,8 @@ class TestGetEnvTlsEnabled:
             # gRPC-specific variable tests - should override global
             pytest.param(
                 {
-                    "PHOENIX_TLS_ENABLED": "true",
-                    "PHOENIX_TLS_ENABLED_FOR_GRPC": "false",
+                    "TRACER_TLS_ENABLED": "true",
+                    "TRACER_TLS_ENABLED_FOR_GRPC": "false",
                 },
                 True,
                 False,
@@ -585,9 +585,9 @@ class TestGetEnvTlsEnabled:
         expected_grpc: bool,
     ) -> None:
         # Clear all TLS-related environment variables first
-        monkeypatch.delenv("PHOENIX_TLS_ENABLED", raising=False)
-        monkeypatch.delenv("PHOENIX_TLS_ENABLED_FOR_HTTP", raising=False)
-        monkeypatch.delenv("PHOENIX_TLS_ENABLED_FOR_GRPC", raising=False)
+        monkeypatch.delenv("TRACER_TLS_ENABLED", raising=False)
+        monkeypatch.delenv("TRACER_TLS_ENABLED_FOR_HTTP", raising=False)
+        monkeypatch.delenv("TRACER_TLS_ENABLED_FOR_GRPC", raising=False)
 
         # Set the test environment variables
         for key, value in env_vars.items():
@@ -609,8 +609,8 @@ class TestGetEnvAuthSettings:
                 {
                     "enable_auth": False,
                     "disable_basic_auth": False,
-                    "phoenix_secret": "",
-                    "phoenix_admin_secret": "",
+                    "tracer_secret": "",
+                    "tracer_admin_secret": "",
                     "oauth2_clients": [],
                 },
                 "127.0.0.1",
@@ -618,26 +618,26 @@ class TestGetEnvAuthSettings:
             ),
             pytest.param(
                 {
-                    "PHOENIX_ENABLE_AUTH": "true",
-                    "PHOENIX_SECRET": "validsecret123456789012345678901234567890",
+                    "TRACER_ENABLE_AUTH": "true",
+                    "TRACER_SECRET": "validsecret123456789012345678901234567890",
                 },
                 {
                     "enable_auth": True,
                     "disable_basic_auth": False,
-                    "phoenix_secret": "validsecret123456789012345678901234567890",
-                    "phoenix_admin_secret": "",
+                    "tracer_secret": "validsecret123456789012345678901234567890",
+                    "tracer_admin_secret": "",
                     "oauth2_clients": [],
                 },
                 "127.0.0.1",
                 id="auth_enabled_with_secret",
             ),
             pytest.param(
-                {"PHOENIX_ENABLE_AUTH": "true"},
+                {"TRACER_ENABLE_AUTH": "true"},
                 {
                     "enable_auth": True,
                     "disable_basic_auth": False,
-                    "phoenix_secret": "",
-                    "phoenix_admin_secret": "",
+                    "tracer_secret": "",
+                    "tracer_admin_secret": "",
                     "oauth2_clients": [],
                 },
                 "127.0.0.1",
@@ -645,15 +645,15 @@ class TestGetEnvAuthSettings:
             ),
             pytest.param(
                 {
-                    "PHOENIX_ENABLE_AUTH": "true",
-                    "PHOENIX_SECRET": "validsecret123456789012345678901234567890",
-                    "PHOENIX_ADMIN_SECRET": "validadminsecret123456789012345678901234567890",
+                    "TRACER_ENABLE_AUTH": "true",
+                    "TRACER_SECRET": "validsecret123456789012345678901234567890",
+                    "TRACER_ADMIN_SECRET": "validadminsecret123456789012345678901234567890",
                 },
                 {
                     "enable_auth": True,
                     "disable_basic_auth": False,
-                    "phoenix_secret": "validsecret123456789012345678901234567890",
-                    "phoenix_admin_secret": "validadminsecret123456789012345678901234567890",
+                    "tracer_secret": "validsecret123456789012345678901234567890",
+                    "tracer_admin_secret": "validadminsecret123456789012345678901234567890",
                     "oauth2_clients": [],
                 },
                 "127.0.0.1",
@@ -661,18 +661,18 @@ class TestGetEnvAuthSettings:
             ),
             pytest.param(
                 {
-                    "PHOENIX_ENABLE_AUTH": "true",
-                    "PHOENIX_SECRET": "validsecret123456789012345678901234567890",
-                    "PHOENIX_DISABLE_BASIC_AUTH": "true",
-                    "PHOENIX_OAUTH2_GOOGLE_CLIENT_ID": "google_client_id",
-                    "PHOENIX_OAUTH2_GOOGLE_CLIENT_SECRET": "google_client_secret",
-                    "PHOENIX_OAUTH2_GOOGLE_OIDC_CONFIG_URL": "https://accounts.google.com/.well-known/openid-configuration",
+                    "TRACER_ENABLE_AUTH": "true",
+                    "TRACER_SECRET": "validsecret123456789012345678901234567890",
+                    "TRACER_DISABLE_BASIC_AUTH": "true",
+                    "TRACER_OAUTH2_GOOGLE_CLIENT_ID": "google_client_id",
+                    "TRACER_OAUTH2_GOOGLE_CLIENT_SECRET": "google_client_secret",
+                    "TRACER_OAUTH2_GOOGLE_OIDC_CONFIG_URL": "https://accounts.google.com/.well-known/openid-configuration",
                 },
                 {
                     "enable_auth": True,
                     "disable_basic_auth": True,
-                    "phoenix_secret": "validsecret123456789012345678901234567890",
-                    "phoenix_admin_secret": "",
+                    "tracer_secret": "validsecret123456789012345678901234567890",
+                    "tracer_admin_secret": "",
                     "oauth2_clients": [
                         {
                             "idp_name": "google",
@@ -690,21 +690,21 @@ class TestGetEnvAuthSettings:
             ),
             pytest.param(
                 {
-                    "PHOENIX_ENABLE_AUTH": "true",
-                    "PHOENIX_SECRET": "validsecret123456789012345678901234567890",
-                    "PHOENIX_DISABLE_BASIC_AUTH": "true",
-                    "PHOENIX_OAUTH2_GOOGLE_CLIENT_ID": "google_client_id",
-                    "PHOENIX_OAUTH2_GOOGLE_CLIENT_SECRET": "google_client_secret",
-                    "PHOENIX_OAUTH2_GOOGLE_OIDC_CONFIG_URL": "https://accounts.google.com/.well-known/openid-configuration",
-                    "PHOENIX_OAUTH2_AZURE_CLIENT_ID": "azure_client_id",
-                    "PHOENIX_OAUTH2_AZURE_CLIENT_SECRET": "azure_client_secret",
-                    "PHOENIX_OAUTH2_AZURE_OIDC_CONFIG_URL": "https://login.microsoftonline.com/.well-known/openid-configuration",
+                    "TRACER_ENABLE_AUTH": "true",
+                    "TRACER_SECRET": "validsecret123456789012345678901234567890",
+                    "TRACER_DISABLE_BASIC_AUTH": "true",
+                    "TRACER_OAUTH2_GOOGLE_CLIENT_ID": "google_client_id",
+                    "TRACER_OAUTH2_GOOGLE_CLIENT_SECRET": "google_client_secret",
+                    "TRACER_OAUTH2_GOOGLE_OIDC_CONFIG_URL": "https://accounts.google.com/.well-known/openid-configuration",
+                    "TRACER_OAUTH2_AZURE_CLIENT_ID": "azure_client_id",
+                    "TRACER_OAUTH2_AZURE_CLIENT_SECRET": "azure_client_secret",
+                    "TRACER_OAUTH2_AZURE_OIDC_CONFIG_URL": "https://login.microsoftonline.com/.well-known/openid-configuration",
                 },
                 {
                     "enable_auth": True,
                     "disable_basic_auth": True,
-                    "phoenix_secret": "validsecret123456789012345678901234567890",
-                    "phoenix_admin_secret": "",
+                    "tracer_secret": "validsecret123456789012345678901234567890",
+                    "tracer_admin_secret": "",
                     "oauth2_clients": [
                         {
                             "idp_name": "azure",
@@ -731,21 +731,21 @@ class TestGetEnvAuthSettings:
             ),
             pytest.param(
                 {
-                    "PHOENIX_ENABLE_AUTH": "true",
-                    "PHOENIX_SECRET": "validsecret123456789012345678901234567890",
-                    "PHOENIX_DISABLE_BASIC_AUTH": "true",
-                    "PHOENIX_OAUTH2_GOOGLE_CLIENT_ID": "google_client_id",
-                    "PHOENIX_OAUTH2_GOOGLE_CLIENT_SECRET": "google_client_secret",
-                    "PHOENIX_OAUTH2_GOOGLE_OIDC_CONFIG_URL": "https://accounts.google.com/.well-known/openid-configuration",
-                    "PHOENIX_OAUTH2_GOOGLE_DISPLAY_NAME": "Custom Google Name",
-                    "PHOENIX_OAUTH2_GOOGLE_ALLOW_SIGN_UP": "false",
-                    "PHOENIX_OAUTH2_GOOGLE_AUTO_LOGIN": "true",
+                    "TRACER_ENABLE_AUTH": "true",
+                    "TRACER_SECRET": "validsecret123456789012345678901234567890",
+                    "TRACER_DISABLE_BASIC_AUTH": "true",
+                    "TRACER_OAUTH2_GOOGLE_CLIENT_ID": "google_client_id",
+                    "TRACER_OAUTH2_GOOGLE_CLIENT_SECRET": "google_client_secret",
+                    "TRACER_OAUTH2_GOOGLE_OIDC_CONFIG_URL": "https://accounts.google.com/.well-known/openid-configuration",
+                    "TRACER_OAUTH2_GOOGLE_DISPLAY_NAME": "Custom Google Name",
+                    "TRACER_OAUTH2_GOOGLE_ALLOW_SIGN_UP": "false",
+                    "TRACER_OAUTH2_GOOGLE_AUTO_LOGIN": "true",
                 },
                 {
                     "enable_auth": True,
                     "disable_basic_auth": True,
-                    "phoenix_secret": "validsecret123456789012345678901234567890",
-                    "phoenix_admin_secret": "",
+                    "tracer_secret": "validsecret123456789012345678901234567890",
+                    "tracer_admin_secret": "",
                     "oauth2_clients": [
                         {
                             "idp_name": "google",
@@ -766,8 +766,8 @@ class TestGetEnvAuthSettings:
                 {
                     "enable_auth": True,
                     "disable_basic_auth": False,
-                    "phoenix_secret": "",
-                    "phoenix_admin_secret": "",
+                    "tracer_secret": "",
+                    "tracer_admin_secret": "",
                     "oauth2_clients": [],
                 },
                 "0.0.0.0",
@@ -783,32 +783,32 @@ class TestGetEnvAuthSettings:
         host: str,
     ) -> None:
         # Clear all auth-related environment variables first
-        monkeypatch.delenv("PHOENIX_ENABLE_AUTH", raising=False)
-        monkeypatch.delenv("PHOENIX_SECRET", raising=False)
-        monkeypatch.delenv("PHOENIX_ADMIN_SECRET", raising=False)
-        monkeypatch.delenv("PHOENIX_DISABLE_BASIC_AUTH", raising=False)
-        monkeypatch.delenv("PHOENIX_OAUTH2_AZURE_CLIENT_ID", raising=False)
-        monkeypatch.delenv("PHOENIX_OAUTH2_AZURE_CLIENT_SECRET", raising=False)
-        monkeypatch.delenv("PHOENIX_OAUTH2_AZURE_OIDC_CONFIG_URL", raising=False)
-        monkeypatch.delenv("PHOENIX_OAUTH2_GOOGLE_ALLOW_SIGN_UP", raising=False)
-        monkeypatch.delenv("PHOENIX_OAUTH2_GOOGLE_AUTO_LOGIN", raising=False)
-        monkeypatch.delenv("PHOENIX_OAUTH2_GOOGLE_CLIENT_ID", raising=False)
-        monkeypatch.delenv("PHOENIX_OAUTH2_GOOGLE_CLIENT_SECRET", raising=False)
-        monkeypatch.delenv("PHOENIX_OAUTH2_GOOGLE_DISPLAY_NAME", raising=False)
-        monkeypatch.delenv("PHOENIX_OAUTH2_GOOGLE_OIDC_CONFIG_URL", raising=False)
+        monkeypatch.delenv("TRACER_ENABLE_AUTH", raising=False)
+        monkeypatch.delenv("TRACER_SECRET", raising=False)
+        monkeypatch.delenv("TRACER_ADMIN_SECRET", raising=False)
+        monkeypatch.delenv("TRACER_DISABLE_BASIC_AUTH", raising=False)
+        monkeypatch.delenv("TRACER_OAUTH2_AZURE_CLIENT_ID", raising=False)
+        monkeypatch.delenv("TRACER_OAUTH2_AZURE_CLIENT_SECRET", raising=False)
+        monkeypatch.delenv("TRACER_OAUTH2_AZURE_OIDC_CONFIG_URL", raising=False)
+        monkeypatch.delenv("TRACER_OAUTH2_GOOGLE_ALLOW_SIGN_UP", raising=False)
+        monkeypatch.delenv("TRACER_OAUTH2_GOOGLE_AUTO_LOGIN", raising=False)
+        monkeypatch.delenv("TRACER_OAUTH2_GOOGLE_CLIENT_ID", raising=False)
+        monkeypatch.delenv("TRACER_OAUTH2_GOOGLE_CLIENT_SECRET", raising=False)
+        monkeypatch.delenv("TRACER_OAUTH2_GOOGLE_DISPLAY_NAME", raising=False)
+        monkeypatch.delenv("TRACER_OAUTH2_GOOGLE_OIDC_CONFIG_URL", raising=False)
 
         # Set the test environment variables
         for key, value in env_vars.items():
             monkeypatch.setenv(key, value)
-        monkeypatch.setenv("PHOENIX_HOST", host)
+        monkeypatch.setenv("TRACER_HOST", host)
 
         result = get_env_auth_settings()
         assert result.enable_auth == expected_result["enable_auth"]
         assert result.disable_basic_auth == expected_result["disable_basic_auth"]
-        assert result.phoenix_secret.get_secret_value() == expected_result["phoenix_secret"]
+        assert result.tracer_secret.get_secret_value() == expected_result["tracer_secret"]
         assert (
-            result.phoenix_admin_secret.get_secret_value()
-            == expected_result["phoenix_admin_secret"]
+            result.tracer_admin_secret.get_secret_value()
+            == expected_result["tracer_admin_secret"]
         )
 
         # Compare OAuth2 clients
@@ -833,11 +833,11 @@ class TestGetEnvAuthSettings:
         [
             pytest.param(
                 {
-                    "PHOENIX_ENABLE_AUTH": "true",
-                    "PHOENIX_SECRET": "validsecret123456789012345678901234567890",
-                    "PHOENIX_DISABLE_BASIC_AUTH": "true",
+                    "TRACER_ENABLE_AUTH": "true",
+                    "TRACER_SECRET": "validsecret123456789012345678901234567890",
+                    "TRACER_DISABLE_BASIC_AUTH": "true",
                 },
-                "PHOENIX_DISABLE_BASIC_AUTH is set, but no alternative authentication methods "
+                "TRACER_DISABLE_BASIC_AUTH is set, but no alternative authentication methods "
                 "are configured",
                 id="basic_auth_disabled_without_oauth2",
             ),
@@ -850,22 +850,22 @@ class TestGetEnvAuthSettings:
         expected_error_msg: str,
     ) -> None:
         # Clear all auth-related environment variables first
-        monkeypatch.delenv("PHOENIX_ENABLE_AUTH", raising=False)
-        monkeypatch.delenv("PHOENIX_SECRET", raising=False)
-        monkeypatch.delenv("PHOENIX_ADMIN_SECRET", raising=False)
-        monkeypatch.delenv("PHOENIX_DISABLE_BASIC_AUTH", raising=False)
-        monkeypatch.delenv("PHOENIX_OAUTH2_AZURE_CLIENT_ID", raising=False)
-        monkeypatch.delenv("PHOENIX_OAUTH2_AZURE_CLIENT_SECRET", raising=False)
-        monkeypatch.delenv("PHOENIX_OAUTH2_AZURE_OIDC_CONFIG_URL", raising=False)
-        monkeypatch.delenv("PHOENIX_OAUTH2_GOOGLE_ALLOW_SIGN_UP", raising=False)
-        monkeypatch.delenv("PHOENIX_OAUTH2_GOOGLE_AUTO_LOGIN", raising=False)
-        monkeypatch.delenv("PHOENIX_OAUTH2_GOOGLE_CLIENT_ID", raising=False)
-        monkeypatch.delenv("PHOENIX_OAUTH2_GOOGLE_CLIENT_SECRET", raising=False)
-        monkeypatch.delenv("PHOENIX_OAUTH2_GOOGLE_DISPLAY_NAME", raising=False)
-        monkeypatch.delenv("PHOENIX_OAUTH2_GOOGLE_OIDC_CONFIG_URL", raising=False)
-        monkeypatch.delenv("PHOENIX_LDAP_HOST", raising=False)
+        monkeypatch.delenv("TRACER_ENABLE_AUTH", raising=False)
+        monkeypatch.delenv("TRACER_SECRET", raising=False)
+        monkeypatch.delenv("TRACER_ADMIN_SECRET", raising=False)
+        monkeypatch.delenv("TRACER_DISABLE_BASIC_AUTH", raising=False)
+        monkeypatch.delenv("TRACER_OAUTH2_AZURE_CLIENT_ID", raising=False)
+        monkeypatch.delenv("TRACER_OAUTH2_AZURE_CLIENT_SECRET", raising=False)
+        monkeypatch.delenv("TRACER_OAUTH2_AZURE_OIDC_CONFIG_URL", raising=False)
+        monkeypatch.delenv("TRACER_OAUTH2_GOOGLE_ALLOW_SIGN_UP", raising=False)
+        monkeypatch.delenv("TRACER_OAUTH2_GOOGLE_AUTO_LOGIN", raising=False)
+        monkeypatch.delenv("TRACER_OAUTH2_GOOGLE_CLIENT_ID", raising=False)
+        monkeypatch.delenv("TRACER_OAUTH2_GOOGLE_CLIENT_SECRET", raising=False)
+        monkeypatch.delenv("TRACER_OAUTH2_GOOGLE_DISPLAY_NAME", raising=False)
+        monkeypatch.delenv("TRACER_OAUTH2_GOOGLE_OIDC_CONFIG_URL", raising=False)
+        monkeypatch.delenv("TRACER_LDAP_HOST", raising=False)
 
-        monkeypatch.delenv("PHOENIX_HOST", raising=False)
+        monkeypatch.delenv("TRACER_HOST", raising=False)
 
         # Set the test environment variables
         for key, value in env_vars.items():
@@ -897,7 +897,7 @@ class TestLoopbackBindRule:
         ],
     )
     def test_is_loopback_host(self, host: Optional[str], expected: bool) -> None:
-        assert phoenix_config.is_loopback_host(host) is expected
+        assert tracer_config.is_loopback_host(host) is expected
 
     @pytest.mark.parametrize(
         "host, expected",
@@ -911,7 +911,7 @@ class TestLoopbackBindRule:
         ],
     )
     def test_local_url_host(self, host: str, expected: str) -> None:
-        assert phoenix_config.local_url_host(host) == expected
+        assert tracer_config.local_url_host(host) == expected
 
     @pytest.mark.parametrize(
         "host, expected",
@@ -923,10 +923,10 @@ class TestLoopbackBindRule:
         ],
     )
     def test_url_host(self, host: str, expected: str) -> None:
-        assert phoenix_config.url_host(host) == expected
+        assert tracer_config.url_host(host) == expected
 
     def test_ipv4_mapped_loopback_is_loopback(self) -> None:
-        assert phoenix_config.is_loopback_host("::ffff:127.0.0.1") is True
+        assert tracer_config.is_loopback_host("::ffff:127.0.0.1") is True
 
     @pytest.mark.parametrize(
         "env_value, host, expected",
@@ -948,10 +948,10 @@ class TestLoopbackBindRule:
         expected: bool,
     ) -> None:
         if env_value is None:
-            monkeypatch.delenv(phoenix_config.ENV_PHOENIX_ENABLE_AUTH, raising=False)
+            monkeypatch.delenv(tracer_config.ENV_TRACER_ENABLE_AUTH, raising=False)
         else:
-            monkeypatch.setenv(phoenix_config.ENV_PHOENIX_ENABLE_AUTH, env_value)
-        assert phoenix_config.auth_enabled_for_host(host) is expected
+            monkeypatch.setenv(tracer_config.ENV_TRACER_ENABLE_AUTH, env_value)
+        assert tracer_config.auth_enabled_for_host(host) is expected
 
     @pytest.mark.parametrize(
         "raw, expected",
@@ -976,16 +976,16 @@ class TestLoopbackBindRule:
     def test_get_env_host_canonicalizes(
         self, monkeypatch: MonkeyPatch, raw: str, expected: str
     ) -> None:
-        monkeypatch.setenv(phoenix_config.ENV_PHOENIX_HOST, raw)
-        assert phoenix_config.get_env_host() == expected
+        monkeypatch.setenv(tracer_config.ENV_TRACER_HOST, raw)
+        assert tracer_config.get_env_host() == expected
 
     def test_abbreviated_loopback_is_loopback(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv(phoenix_config.ENV_PHOENIX_HOST, "127.1")
-        assert phoenix_config.is_loopback_host(phoenix_config.get_env_host())
+        monkeypatch.setenv(tracer_config.ENV_TRACER_HOST, "127.1")
+        assert tracer_config.is_loopback_host(tracer_config.get_env_host())
 
     def test_default_host_is_loopback(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.delenv(phoenix_config.ENV_PHOENIX_HOST, raising=False)
-        assert phoenix_config.is_loopback_host(phoenix_config.get_env_host())
+        monkeypatch.delenv(tracer_config.ENV_TRACER_HOST, raising=False)
+        assert tracer_config.is_loopback_host(tracer_config.get_env_host())
 
     @pytest.mark.parametrize(
         "env_value, host, expected",
@@ -1018,26 +1018,26 @@ class TestLoopbackBindRule:
         expected: bool,
     ) -> None:
         if env_value is None:
-            monkeypatch.delenv(phoenix_config.ENV_PHOENIX_ENABLE_AUTH, raising=False)
+            monkeypatch.delenv(tracer_config.ENV_TRACER_ENABLE_AUTH, raising=False)
         else:
-            monkeypatch.setenv(phoenix_config.ENV_PHOENIX_ENABLE_AUTH, env_value)
+            monkeypatch.setenv(tracer_config.ENV_TRACER_ENABLE_AUTH, env_value)
         if host is None:
-            monkeypatch.delenv(phoenix_config.ENV_PHOENIX_HOST, raising=False)
+            monkeypatch.delenv(tracer_config.ENV_TRACER_HOST, raising=False)
         else:
-            monkeypatch.setenv(phoenix_config.ENV_PHOENIX_HOST, host)
-        host = phoenix_config.get_env_host()
-        assert phoenix_config.auth_enabled_for_host(host) is expected
+            monkeypatch.setenv(tracer_config.ENV_TRACER_HOST, host)
+        host = tracer_config.get_env_host()
+        assert tracer_config.auth_enabled_for_host(host) is expected
 
 
 def test_ensure_working_dir_if_needed_skips_when_no_local_storage(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("PHOENIX_POSTGRES_USER", "user")
-    monkeypatch.setenv("PHOENIX_POSTGRES_PASSWORD", "password")
-    monkeypatch.setenv("PHOENIX_POSTGRES_HOST", "host")
-    monkeypatch.setenv("PHOENIX_POSTGRES_PORT", "5432")
-    monkeypatch.setenv("PHOENIX_POSTGRES_DB", "somedb")
-    monkeypatch.delenv("PHOENIX_WORKING_DIR", raising=False)
+    monkeypatch.setenv("TRACER_POSTGRES_USER", "user")
+    monkeypatch.setenv("TRACER_POSTGRES_PASSWORD", "password")
+    monkeypatch.setenv("TRACER_POSTGRES_HOST", "host")
+    monkeypatch.setenv("TRACER_POSTGRES_PORT", "5432")
+    monkeypatch.setenv("TRACER_POSTGRES_DB", "somedb")
+    monkeypatch.delenv("TRACER_WORKING_DIR", raising=False)
     mkdir_spy = MagicMock()
     monkeypatch.setattr(Path, "mkdir", mkdir_spy, raising=True)
 
@@ -1051,28 +1051,28 @@ def test_allow_external_resources_env_parsing(monkeypatch: pytest.MonkeyPatch) -
     import os
 
     # Test default (env var not set) - should be True
-    monkeypatch.delenv("PHOENIX_ALLOW_EXTERNAL_RESOURCES", raising=False)
-    assert os.getenv("PHOENIX_ALLOW_EXTERNAL_RESOURCES", "True").lower() == "true"
+    monkeypatch.delenv("TRACER_ALLOW_EXTERNAL_RESOURCES", raising=False)
+    assert os.getenv("TRACER_ALLOW_EXTERNAL_RESOURCES", "True").lower() == "true"
 
     # Test explicit True
-    monkeypatch.setenv("PHOENIX_ALLOW_EXTERNAL_RESOURCES", "True")
-    assert os.getenv("PHOENIX_ALLOW_EXTERNAL_RESOURCES", "True").lower() == "true"
+    monkeypatch.setenv("TRACER_ALLOW_EXTERNAL_RESOURCES", "True")
+    assert os.getenv("TRACER_ALLOW_EXTERNAL_RESOURCES", "True").lower() == "true"
 
     # Test explicit true (lowercase)
-    monkeypatch.setenv("PHOENIX_ALLOW_EXTERNAL_RESOURCES", "true")
-    assert os.getenv("PHOENIX_ALLOW_EXTERNAL_RESOURCES", "True").lower() == "true"
+    monkeypatch.setenv("TRACER_ALLOW_EXTERNAL_RESOURCES", "true")
+    assert os.getenv("TRACER_ALLOW_EXTERNAL_RESOURCES", "True").lower() == "true"
 
     # Test explicit False
-    monkeypatch.setenv("PHOENIX_ALLOW_EXTERNAL_RESOURCES", "False")
-    assert os.getenv("PHOENIX_ALLOW_EXTERNAL_RESOURCES", "True").lower() == "false"
+    monkeypatch.setenv("TRACER_ALLOW_EXTERNAL_RESOURCES", "False")
+    assert os.getenv("TRACER_ALLOW_EXTERNAL_RESOURCES", "True").lower() == "false"
 
     # Test explicit false (lowercase)
-    monkeypatch.setenv("PHOENIX_ALLOW_EXTERNAL_RESOURCES", "false")
-    assert os.getenv("PHOENIX_ALLOW_EXTERNAL_RESOURCES", "True").lower() == "false"
+    monkeypatch.setenv("TRACER_ALLOW_EXTERNAL_RESOURCES", "false")
+    assert os.getenv("TRACER_ALLOW_EXTERNAL_RESOURCES", "True").lower() == "false"
 
     # Test invalid value - should be false (not "true")
-    monkeypatch.setenv("PHOENIX_ALLOW_EXTERNAL_RESOURCES", "invalid")
-    assert os.getenv("PHOENIX_ALLOW_EXTERNAL_RESOURCES", "True").lower() != "true"
+    monkeypatch.setenv("TRACER_ALLOW_EXTERNAL_RESOURCES", "invalid")
+    assert os.getenv("TRACER_ALLOW_EXTERNAL_RESOURCES", "True").lower() != "true"
 
 
 class TestOAuth2ClientConfigFromEnv:
@@ -1080,10 +1080,10 @@ class TestOAuth2ClientConfigFromEnv:
 
     def test_basic_configuration(self, monkeypatch: MonkeyPatch) -> None:
         """Test basic OAuth2 configuration with defaults."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_GOOGLE_CLIENT_ID", "test_client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_GOOGLE_CLIENT_SECRET", "test_secret")
+        monkeypatch.setenv("TRACER_OAUTH2_GOOGLE_CLIENT_ID", "test_client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_GOOGLE_CLIENT_SECRET", "test_secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_GOOGLE_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_GOOGLE_OIDC_CONFIG_URL",
             "https://accounts.google.com/.well-known/openid-configuration",
         )
 
@@ -1099,11 +1099,11 @@ class TestOAuth2ClientConfigFromEnv:
 
     def test_pkce_without_client_secret(self, monkeypatch: MonkeyPatch) -> None:
         """Test PKCE public client (no client secret required with auth method 'none')."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_MOBILE_CLIENT_ID", "mobile_client")
-        monkeypatch.setenv("PHOENIX_OAUTH2_MOBILE_USE_PKCE", "true")
-        monkeypatch.setenv("PHOENIX_OAUTH2_MOBILE_TOKEN_ENDPOINT_AUTH_METHOD", "none")
+        monkeypatch.setenv("TRACER_OAUTH2_MOBILE_CLIENT_ID", "mobile_client")
+        monkeypatch.setenv("TRACER_OAUTH2_MOBILE_USE_PKCE", "true")
+        monkeypatch.setenv("TRACER_OAUTH2_MOBILE_TOKEN_ENDPOINT_AUTH_METHOD", "none")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_MOBILE_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_MOBILE_OIDC_CONFIG_URL",
             "https://auth.example.com/.well-known/openid-configuration",
         )
 
@@ -1115,11 +1115,11 @@ class TestOAuth2ClientConfigFromEnv:
 
     def test_pkce_with_client_secret(self, monkeypatch: MonkeyPatch) -> None:
         """Test PKCE hybrid client (client secret optional but allowed)."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_HYBRID_CLIENT_ID", "hybrid_client")
-        monkeypatch.setenv("PHOENIX_OAUTH2_HYBRID_CLIENT_SECRET", "hybrid_secret")
-        monkeypatch.setenv("PHOENIX_OAUTH2_HYBRID_USE_PKCE", "true")
+        monkeypatch.setenv("TRACER_OAUTH2_HYBRID_CLIENT_ID", "hybrid_client")
+        monkeypatch.setenv("TRACER_OAUTH2_HYBRID_CLIENT_SECRET", "hybrid_secret")
+        monkeypatch.setenv("TRACER_OAUTH2_HYBRID_USE_PKCE", "true")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_HYBRID_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_HYBRID_OIDC_CONFIG_URL",
             "https://auth.example.com/.well-known/openid-configuration",
         )
 
@@ -1147,23 +1147,23 @@ class TestOAuth2ClientConfigFromEnv:
     ) -> None:
         """Test that required fields reject empty/whitespace values."""
         # Set all required fields first
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
         # Override the field being tested
-        monkeypatch.setenv(f"PHOENIX_OAUTH2_TEST_{env_suffix}", value)
+        monkeypatch.setenv(f"TRACER_OAUTH2_TEST_{env_suffix}", value)
 
         with pytest.raises(ValueError, match=error_match):
             OAuth2ClientConfig.from_env("test")
 
     def test_missing_client_secret_without_pkce(self, monkeypatch: MonkeyPatch) -> None:
         """Test that CLIENT_SECRET is required for traditional (non-PKCE) flow."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
 
@@ -1172,19 +1172,19 @@ class TestOAuth2ClientConfigFromEnv:
 
     def test_invalid_url_format(self, monkeypatch: MonkeyPatch) -> None:
         """Test that malformed URLs are rejected."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL", "not-a-valid-url")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_OIDC_CONFIG_URL", "not-a-valid-url")
 
         with pytest.raises(ValueError, match="Invalid OIDC configuration URL"):
             OAuth2ClientConfig.from_env("test")
 
     def test_non_https_url_rejected(self, monkeypatch: MonkeyPatch) -> None:
         """Test that non-HTTPS URLs are rejected (except localhost)."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "http://example.com/.well-known/openid-configuration",
         )
 
@@ -1201,9 +1201,9 @@ class TestOAuth2ClientConfigFromEnv:
     )
     def test_localhost_http_allowed(self, monkeypatch: MonkeyPatch, localhost_url: str) -> None:
         """Test that HTTP is allowed for localhost (all variants)."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_LOCAL_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_LOCAL_CLIENT_SECRET", "secret")
-        monkeypatch.setenv("PHOENIX_OAUTH2_LOCAL_OIDC_CONFIG_URL", localhost_url)
+        monkeypatch.setenv("TRACER_OAUTH2_LOCAL_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_LOCAL_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_LOCAL_OIDC_CONFIG_URL", localhost_url)
 
         config = OAuth2ClientConfig.from_env("local")
         assert config.oidc_config_url == localhost_url
@@ -1214,10 +1214,10 @@ class TestOAuth2ClientConfigFromEnv:
         0.0.0.0 is a meta-address for binding to all interfaces (server-side),
         not a valid client-facing hostname. It should not bypass HTTPS requirements.
         """
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "http://0.0.0.0:8080/.well-known/openid-configuration",
         )
 
@@ -1226,39 +1226,39 @@ class TestOAuth2ClientConfigFromEnv:
 
     def test_invalid_token_auth_method(self, monkeypatch: MonkeyPatch) -> None:
         """Test that invalid TOKEN_ENDPOINT_AUTH_METHOD is rejected."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_TOKEN_ENDPOINT_AUTH_METHOD", "invalid_method")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_TOKEN_ENDPOINT_AUTH_METHOD", "invalid_method")
 
         with pytest.raises(ValueError, match="Invalid TOKEN_ENDPOINT_AUTH_METHOD"):
             OAuth2ClientConfig.from_env("test")
 
     def test_token_auth_method_case_insensitive(self, monkeypatch: MonkeyPatch) -> None:
         """Test that TOKEN_ENDPOINT_AUTH_METHOD is normalized to lowercase."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_TOKEN_ENDPOINT_AUTH_METHOD", "CLIENT_SECRET_POST")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_TOKEN_ENDPOINT_AUTH_METHOD", "CLIENT_SECRET_POST")
 
         config = OAuth2ClientConfig.from_env("test")
         assert config.token_endpoint_auth_method == "client_secret_post"
 
     def test_pkce_with_none_auth_method(self, monkeypatch: MonkeyPatch) -> None:
         """Test that PKCE with auth_method='none' is allowed."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_USE_PKCE", "true")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_USE_PKCE", "true")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_TOKEN_ENDPOINT_AUTH_METHOD", "none")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_TOKEN_ENDPOINT_AUTH_METHOD", "none")
 
         config = OAuth2ClientConfig.from_env("test")
         assert config.use_pkce is True
@@ -1266,13 +1266,13 @@ class TestOAuth2ClientConfigFromEnv:
 
     def test_scopes_deduplication(self, monkeypatch: MonkeyPatch) -> None:
         """Test that duplicate scopes are removed while preserving order."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_SCOPES", "openid groups offline_access openid")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_SCOPES", "openid groups offline_access openid")
 
         config = OAuth2ClientConfig.from_env("test")
         scopes = config.scopes.split()
@@ -1282,26 +1282,26 @@ class TestOAuth2ClientConfigFromEnv:
 
     def test_allowed_groups_requires_path(self, monkeypatch: MonkeyPatch) -> None:
         """Test that ALLOWED_GROUPS requires GROUPS_ATTRIBUTE_PATH."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ALLOWED_GROUPS", "admin,developers")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ALLOWED_GROUPS", "admin,developers")
 
         with pytest.raises(ValueError, match="GROUPS_ATTRIBUTE_PATH must be configured"):
             OAuth2ClientConfig.from_env("test")
 
     def test_groups_attribute_path_requires_allowed_groups(self, monkeypatch: MonkeyPatch) -> None:
         """Test that GROUPS_ATTRIBUTE_PATH requires ALLOWED_GROUPS (fail-closed security)."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_GROUPS_ATTRIBUTE_PATH", "groups")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_GROUPS_ATTRIBUTE_PATH", "groups")
         # No ALLOWED_GROUPS set - should fail
 
         with pytest.raises(
@@ -1313,14 +1313,14 @@ class TestOAuth2ClientConfigFromEnv:
         self, monkeypatch: MonkeyPatch
     ) -> None:
         """Test that GROUPS_ATTRIBUTE_PATH with empty ALLOWED_GROUPS fails (fail-closed)."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_GROUPS_ATTRIBUTE_PATH", "groups")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ALLOWED_GROUPS", "")  # Empty string
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_GROUPS_ATTRIBUTE_PATH", "groups")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ALLOWED_GROUPS", "")  # Empty string
 
         with pytest.raises(
             ValueError, match="GROUPS_ATTRIBUTE_PATH is set.*but ALLOWED_GROUPS is not"
@@ -1331,14 +1331,14 @@ class TestOAuth2ClientConfigFromEnv:
         self, monkeypatch: MonkeyPatch
     ) -> None:
         """Test that GROUPS_ATTRIBUTE_PATH with whitespace-only ALLOWED_GROUPS fails."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_GROUPS_ATTRIBUTE_PATH", "groups")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ALLOWED_GROUPS", "  ,  ,  ")  # Only whitespace
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_GROUPS_ATTRIBUTE_PATH", "groups")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ALLOWED_GROUPS", "  ,  ,  ")  # Only whitespace
 
         with pytest.raises(
             ValueError, match="GROUPS_ATTRIBUTE_PATH is set.*but ALLOWED_GROUPS is not"
@@ -1357,30 +1357,30 @@ class TestOAuth2ClientConfigFromEnv:
         self, monkeypatch: MonkeyPatch, allowed_groups_value: str
     ) -> None:
         """Test that duplicate allowed groups are removed while preserving order."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_GROUPS_ATTRIBUTE_PATH", "groups")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ALLOWED_GROUPS", allowed_groups_value)
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_GROUPS_ATTRIBUTE_PATH", "groups")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ALLOWED_GROUPS", allowed_groups_value)
 
         config = OAuth2ClientConfig.from_env("test")
         assert config.allowed_groups == ["admin", "users", "developers"]
 
     def test_whitespace_handling(self, monkeypatch: MonkeyPatch) -> None:
         """Test that leading/trailing whitespace is trimmed and extra spaces handled."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "  client_id  ")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "  secret  ")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "  client_id  ")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "  secret  ")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "  https://example.com/.well-known/openid-configuration  ",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_DISPLAY_NAME", "  My Provider  ")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_SCOPES", "  groups   offline_access  ")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_GROUPS_ATTRIBUTE_PATH", "  groups  ")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ALLOWED_GROUPS", "  admin , developers  ")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_DISPLAY_NAME", "  My Provider  ")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_SCOPES", "  groups   offline_access  ")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_GROUPS_ATTRIBUTE_PATH", "  groups  ")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ALLOWED_GROUPS", "  admin , developers  ")
 
         config = OAuth2ClientConfig.from_env("test")
         assert config.client_id == "client_id"
@@ -1392,10 +1392,10 @@ class TestOAuth2ClientConfigFromEnv:
 
     def test_display_name_defaults(self, monkeypatch: MonkeyPatch) -> None:
         """Test that display name defaults to capitalized IDP name."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_MYIDP_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_MYIDP_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_MYIDP_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_MYIDP_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_MYIDP_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_MYIDP_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
 
@@ -1404,10 +1404,10 @@ class TestOAuth2ClientConfigFromEnv:
 
     def test_idp_name_case_handling(self, monkeypatch: MonkeyPatch) -> None:
         """Test that IDP name is case insensitive (env vars are uppercased)."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_GOOGLE_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_GOOGLE_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_GOOGLE_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_GOOGLE_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_GOOGLE_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_GOOGLE_OIDC_CONFIG_URL",
             "https://accounts.google.com/.well-known/openid-configuration",
         )
 
@@ -1417,28 +1417,28 @@ class TestOAuth2ClientConfigFromEnv:
 
     def test_allowed_groups_comma_separated(self, monkeypatch: MonkeyPatch) -> None:
         """Test that ALLOWED_GROUPS can be parsed as comma-separated."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_GROUPS_ATTRIBUTE_PATH", "groups")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ALLOWED_GROUPS", "admin,developers,viewers")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_GROUPS_ATTRIBUTE_PATH", "groups")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ALLOWED_GROUPS", "admin,developers,viewers")
 
         config = OAuth2ClientConfig.from_env("test")
         assert config.allowed_groups == ["admin", "developers", "viewers"]
 
     def test_allowed_groups_space_delimited_not_supported(self, monkeypatch: MonkeyPatch) -> None:
         """Test that space-delimited groups are no longer supported (treated as single group)."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_GROUPS_ATTRIBUTE_PATH", "groups")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ALLOWED_GROUPS", "admin developers viewers")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_GROUPS_ATTRIBUTE_PATH", "groups")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ALLOWED_GROUPS", "admin developers viewers")
 
         config = OAuth2ClientConfig.from_env("test")
         # Space-delimited is NOT supported, so this is treated as one single group name
@@ -1448,11 +1448,11 @@ class TestOAuth2ClientConfigFromEnv:
         self, monkeypatch: MonkeyPatch
     ) -> None:
         """Test that PKCE with client_secret auth methods requires CLIENT_SECRET."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_USE_PKCE", "true")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_TOKEN_ENDPOINT_AUTH_METHOD", "client_secret_basic")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_USE_PKCE", "true")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_TOKEN_ENDPOINT_AUTH_METHOD", "client_secret_basic")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
         # CLIENT_SECRET not set - should fail
@@ -1462,11 +1462,11 @@ class TestOAuth2ClientConfigFromEnv:
 
     def test_pkce_with_client_secret_post_requires_secret(self, monkeypatch: MonkeyPatch) -> None:
         """Test that PKCE with client_secret_post auth method requires CLIENT_SECRET."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_USE_PKCE", "true")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_TOKEN_ENDPOINT_AUTH_METHOD", "client_secret_post")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_USE_PKCE", "true")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_TOKEN_ENDPOINT_AUTH_METHOD", "client_secret_post")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
         # CLIENT_SECRET not set - should fail
@@ -1478,11 +1478,11 @@ class TestOAuth2ClientConfigFromEnv:
         self, monkeypatch: MonkeyPatch
     ) -> None:
         """Test that PKCE with 'none' auth method works without CLIENT_SECRET (public client)."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_USE_PKCE", "true")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_TOKEN_ENDPOINT_AUTH_METHOD", "none")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_USE_PKCE", "true")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_TOKEN_ENDPOINT_AUTH_METHOD", "none")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
         # CLIENT_SECRET not set - should succeed with 'none' method
@@ -1494,14 +1494,14 @@ class TestOAuth2ClientConfigFromEnv:
 
     def test_role_mapping_single(self, monkeypatch: MonkeyPatch) -> None:
         """Test single role mapping configuration."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_ATTRIBUTE_PATH", "roles")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_MAPPING", "Owner:ADMIN")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_ATTRIBUTE_PATH", "roles")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_MAPPING", "Owner:ADMIN")
 
         config = OAuth2ClientConfig.from_env("test")
         assert config.role_attribute_path == "roles"
@@ -1510,10 +1510,10 @@ class TestOAuth2ClientConfigFromEnv:
 
     def test_role_resync_defaults_true(self, monkeypatch: MonkeyPatch) -> None:
         """role_resync defaults to True."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
 
@@ -1522,14 +1522,14 @@ class TestOAuth2ClientConfigFromEnv:
 
     def test_role_resync_disabled(self, monkeypatch: MonkeyPatch) -> None:
         """ROLE_RESYNC is parsed as a boolean."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_ATTRIBUTE_PATH", "role")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_RESYNC", "false")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_ATTRIBUTE_PATH", "role")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_RESYNC", "false")
 
         config = OAuth2ClientConfig.from_env("test")
         assert config.role_resync is False
@@ -1538,28 +1538,28 @@ class TestOAuth2ClientConfigFromEnv:
         self, monkeypatch: MonkeyPatch
     ) -> None:
         """ROLE_RESYNC=false without ROLE_ATTRIBUTE_PATH is a no-op and is rejected at startup."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_RESYNC", "false")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_RESYNC", "false")
 
         with pytest.raises(ValueError, match="ROLE_RESYNC is set to"):
             OAuth2ClientConfig.from_env("test")
 
     def test_role_mapping_multiple(self, monkeypatch: MonkeyPatch) -> None:
         """Test multiple role mappings configuration."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_ATTRIBUTE_PATH", "roles")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_ATTRIBUTE_PATH", "roles")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_ROLE_MAPPING", "Owner:ADMIN,Developer:MEMBER,Reader:VIEWER"
+            "TRACER_OAUTH2_TEST_ROLE_MAPPING", "Owner:ADMIN,Developer:MEMBER,Reader:VIEWER"
         )
 
         config = OAuth2ClientConfig.from_env("test")
@@ -1570,30 +1570,30 @@ class TestOAuth2ClientConfigFromEnv:
         }
 
     def test_role_mapping_case_insensitive(self, monkeypatch: MonkeyPatch) -> None:
-        """Test that Phoenix roles in mapping are case-insensitive."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        """Test that Tracer roles in mapping are case-insensitive."""
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_ATTRIBUTE_PATH", "role")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_MAPPING", "owner:admin,dev:member,view:viewer")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_ATTRIBUTE_PATH", "role")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_MAPPING", "owner:admin,dev:member,view:viewer")
 
         config = OAuth2ClientConfig.from_env("test")
         assert config.role_mapping == {"owner": "ADMIN", "dev": "MEMBER", "view": "VIEWER"}
 
     def test_role_mapping_whitespace_handling(self, monkeypatch: MonkeyPatch) -> None:
         """Test that whitespace around role mappings is handled correctly."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_ATTRIBUTE_PATH", "role")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_ATTRIBUTE_PATH", "role")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_ROLE_MAPPING", "  Owner : ADMIN , Developer : MEMBER  "
+            "TRACER_OAUTH2_TEST_ROLE_MAPPING", "  Owner : ADMIN , Developer : MEMBER  "
         )
 
         config = OAuth2ClientConfig.from_env("test")
@@ -1601,109 +1601,109 @@ class TestOAuth2ClientConfigFromEnv:
 
     def test_role_mapping_missing_colon_fails(self, monkeypatch: MonkeyPatch) -> None:
         """Test that role mapping without colon separator fails."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_MAPPING", "OwnerADMIN")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_MAPPING", "OwnerADMIN")
 
         with pytest.raises(ValueError, match="Invalid ROLE_MAPPING format.*Expected format"):
             OAuth2ClientConfig.from_env("test")
 
     def test_role_mapping_empty_idp_role_fails(self, monkeypatch: MonkeyPatch) -> None:
         """Test that empty IDP role in mapping fails."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_MAPPING", ":ADMIN")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_MAPPING", ":ADMIN")
 
         with pytest.raises(ValueError, match="IDP role cannot be empty"):
             OAuth2ClientConfig.from_env("test")
 
     def test_role_mapping_system_role_fails(self, monkeypatch: MonkeyPatch) -> None:
         """Test that SYSTEM role cannot be assigned via OAuth2 role mapping."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_MAPPING", "SuperAdmin:SYSTEM")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_MAPPING", "SuperAdmin:SYSTEM")
 
         with pytest.raises(
             ValueError, match="SYSTEM role cannot be assigned via OAuth2.*internal-only"
         ):
             OAuth2ClientConfig.from_env("test")
 
-    def test_role_mapping_invalid_phoenix_role_fails(self, monkeypatch: MonkeyPatch) -> None:
-        """Test that invalid Phoenix role in mapping fails."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+    def test_role_mapping_invalid_tracer_role_fails(self, monkeypatch: MonkeyPatch) -> None:
+        """Test that invalid Tracer role in mapping fails."""
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_MAPPING", "Owner:SUPERUSER")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_MAPPING", "Owner:SUPERUSER")
 
-        with pytest.raises(ValueError, match="not a valid Phoenix role.*Valid roles are"):
+        with pytest.raises(ValueError, match="not a valid Tracer role.*Valid roles are"):
             OAuth2ClientConfig.from_env("test")
 
     def test_role_mapping_empty_string_ignored(self, monkeypatch: MonkeyPatch) -> None:
         """Test that empty role mapping string results in empty dict."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_MAPPING", "")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_MAPPING", "")
 
         config = OAuth2ClientConfig.from_env("test")
         assert config.role_mapping == {}
 
     def test_role_mapping_trailing_commas_ignored(self, monkeypatch: MonkeyPatch) -> None:
         """Test that trailing commas and empty segments are ignored."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_ATTRIBUTE_PATH", "role")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_MAPPING", "Owner:ADMIN,,Developer:MEMBER,")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_ATTRIBUTE_PATH", "role")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_MAPPING", "Owner:ADMIN,,Developer:MEMBER,")
 
         config = OAuth2ClientConfig.from_env("test")
         assert config.role_mapping == {"Owner": "ADMIN", "Developer": "MEMBER"}
 
     def test_role_attribute_strict_mode(self, monkeypatch: MonkeyPatch) -> None:
         """Test that role_attribute_strict mode can be enabled."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_ATTRIBUTE_PATH", "roles")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_MAPPING", "Owner:ADMIN")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_ATTRIBUTE_STRICT", "true")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_ATTRIBUTE_PATH", "roles")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_MAPPING", "Owner:ADMIN")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_ATTRIBUTE_STRICT", "true")
 
         config = OAuth2ClientConfig.from_env("test")
         assert config.role_attribute_strict is True
 
     def test_role_attribute_path_without_mapping_allowed(self, monkeypatch: MonkeyPatch) -> None:
         """Test that role_attribute_path can be set without role_mapping (uses defaults)."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_ATTRIBUTE_PATH", "roles")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_ATTRIBUTE_PATH", "roles")
 
         config = OAuth2ClientConfig.from_env("test")
         assert config.role_attribute_path == "roles"
@@ -1711,13 +1711,13 @@ class TestOAuth2ClientConfigFromEnv:
 
     def test_role_mapping_without_attribute_path_fails(self, monkeypatch: MonkeyPatch) -> None:
         """Test that role_mapping requires role_attribute_path."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_MAPPING", "Owner:ADMIN")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_MAPPING", "Owner:ADMIN")
 
         with pytest.raises(
             ValueError, match="ROLE_MAPPING is set but ROLE_ATTRIBUTE_PATH is not configured"
@@ -1728,13 +1728,13 @@ class TestOAuth2ClientConfigFromEnv:
         self, monkeypatch: MonkeyPatch
     ) -> None:
         """Test that role_attribute_strict requires role_attribute_path."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_ROLE_ATTRIBUTE_STRICT", "true")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_ROLE_ATTRIBUTE_STRICT", "true")
 
         with pytest.raises(
             ValueError,
@@ -1744,10 +1744,10 @@ class TestOAuth2ClientConfigFromEnv:
 
     def test_role_mapping_defaults(self, monkeypatch: MonkeyPatch) -> None:
         """Test that role mapping fields default to empty/None when not configured."""
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_ID", "client_id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_TEST_CLIENT_SECRET", "secret")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_ID", "client_id")
+        monkeypatch.setenv("TRACER_OAUTH2_TEST_CLIENT_SECRET", "secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_TEST_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_TEST_OIDC_CONFIG_URL",
             "https://example.com/.well-known/openid-configuration",
         )
 
@@ -1761,7 +1761,7 @@ def test_oauth2_role_names_are_subset_of_user_role_names() -> None:
     """Test that OAuth2 valid roles are a proper subset of UserRoleName from models.py.
 
     This ensures that:
-    1. All OAuth2 roles are valid Phoenix user roles
+    1. All OAuth2 roles are valid Tracer user roles
     2. SYSTEM role is explicitly excluded from OAuth2 (security requirement)
     """
     # Get all valid roles from both type aliases
@@ -1789,266 +1789,266 @@ class TestLDAPConfigFromEnv:
         [
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": "not-valid-json",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": "not-valid-json",
                 },
                 "is not valid JSON",
                 id="invalid_json_mappings",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '{"admin": ["..."]}',
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '{"admin": ["..."]}',
                 },
                 "must be a JSON array",
                 id="mappings_not_array",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '["not-a-dict"]',
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '["not-a-dict"]',
                 },
                 "must be an object",
                 id="mapping_not_object",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"role": "ADMIN"}]',
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"role": "ADMIN"}]',
                 },
                 "missing required field 'group_dn'",
                 id="missing_group_dn",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "..."}]',
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "..."}]',
                 },
                 "missing required field 'role'",
                 id="missing_role",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "invalid_role"}]',
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "invalid_role"}]',
                 },
                 "role must be one of",
                 id="invalid_role_lowercase",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
-                    "PHOENIX_LDAP_TLS_MODE": "invalid",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_TLS_MODE": "invalid",
                 },
                 "must be 'none', 'starttls', or 'ldaps'",
                 id="invalid_tls_mode",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
-                    "PHOENIX_LDAP_GROUP_SEARCH_FILTER": "(&(objectClass=posixGroup)(memberUid=%s))",
-                    # Missing PHOENIX_LDAP_GROUP_SEARCH_BASE_DNS
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_GROUP_SEARCH_FILTER": "(&(objectClass=posixGroup)(memberUid=%s))",
+                    # Missing TRACER_LDAP_GROUP_SEARCH_BASE_DNS
                 },
                 "GROUP_SEARCH_FILTER is set but",
                 id="group_search_filter_without_base_dns",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
                 },
                 "must be set",
                 id="missing_user_search_base_dns",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
-                    "PHOENIX_LDAP_TLS_CLIENT_CERT_FILE": "/path/to/cert.pem",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_TLS_CLIENT_CERT_FILE": "/path/to/cert.pem",
                 },
-                "requires PHOENIX_LDAP_TLS_CLIENT_KEY_FILE",
+                "requires TRACER_LDAP_TLS_CLIENT_KEY_FILE",
                 id="client_cert_without_key",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
-                    "PHOENIX_LDAP_TLS_CLIENT_KEY_FILE": "/path/to/key.pem",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_TLS_CLIENT_KEY_FILE": "/path/to/key.pem",
                 },
-                "requires PHOENIX_LDAP_TLS_CLIENT_CERT_FILE",
+                "requires TRACER_LDAP_TLS_CLIENT_CERT_FILE",
                 id="client_key_without_cert",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
-                    "PHOENIX_LDAP_ATTR_UNIQUE_ID": "object GUID",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_ATTR_UNIQUE_ID": "object GUID",
                 },
                 "LDAP attribute names do not contain spaces",
                 id="attr_unique_id_with_spaces",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
-                    "PHOENIX_LDAP_ATTR_EMAIL": "e mail",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_ATTR_EMAIL": "e mail",
                 },
                 "LDAP attribute names do not contain spaces",
                 id="attr_email_with_spaces",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
-                    "PHOENIX_LDAP_ATTR_EMAIL": "",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_ATTR_EMAIL": "",
                     # No-email mode requires unique_id
                 },
-                "PHOENIX_LDAP_ATTR_UNIQUE_ID is required",
+                "TRACER_LDAP_ATTR_UNIQUE_ID is required",
                 id="attr_email_empty_requires_unique_id",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
-                    "PHOENIX_LDAP_ATTR_EMAIL": "",
-                    "PHOENIX_LDAP_ATTR_UNIQUE_ID": "entryUUID",
-                    "PHOENIX_LDAP_ALLOW_SIGN_UP": "false",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_ATTR_EMAIL": "",
+                    "TRACER_LDAP_ATTR_UNIQUE_ID": "entryUUID",
+                    "TRACER_LDAP_ALLOW_SIGN_UP": "false",
                     # No-email mode requires allow_sign_up=true
                 },
-                "PHOENIX_LDAP_ALLOW_SIGN_UP must be True",
+                "TRACER_LDAP_ALLOW_SIGN_UP must be True",
                 id="attr_email_empty_requires_allow_sign_up",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
-                    "PHOENIX_LDAP_ATTR_EMAIL": "null",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_ATTR_EMAIL": "null",
                     # No-email mode (via "null" sentinel) requires unique_id
                 },
-                "PHOENIX_LDAP_ATTR_UNIQUE_ID is required",
+                "TRACER_LDAP_ATTR_UNIQUE_ID is required",
                 id="attr_email_null_sentinel_requires_unique_id",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
-                    "PHOENIX_LDAP_ATTR_EMAIL": "null",
-                    "PHOENIX_LDAP_ATTR_UNIQUE_ID": "entryUUID",
-                    "PHOENIX_LDAP_ALLOW_SIGN_UP": "false",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_ATTR_EMAIL": "null",
+                    "TRACER_LDAP_ATTR_UNIQUE_ID": "entryUUID",
+                    "TRACER_LDAP_ALLOW_SIGN_UP": "false",
                     # No-email mode (via "null" sentinel) requires allow_sign_up=true
                 },
-                "PHOENIX_LDAP_ALLOW_SIGN_UP must be True",
+                "TRACER_LDAP_ALLOW_SIGN_UP must be True",
                 id="attr_email_null_sentinel_requires_allow_sign_up",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
-                    "PHOENIX_LDAP_ATTR_EMAIL": "null",
-                    "PHOENIX_LDAP_ATTR_UNIQUE_ID": "entryUUID",
-                    "PHOENIX_LDAP_ALLOW_SIGN_UP": "true",
-                    "PHOENIX_ADMINS": "Admin User=admin@example.com",
-                    # No-email mode (via "null" sentinel) rejects PHOENIX_ADMINS
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_ATTR_EMAIL": "null",
+                    "TRACER_LDAP_ATTR_UNIQUE_ID": "entryUUID",
+                    "TRACER_LDAP_ALLOW_SIGN_UP": "true",
+                    "TRACER_ADMINS": "Admin User=admin@example.com",
+                    # No-email mode (via "null" sentinel) rejects TRACER_ADMINS
                 },
-                "PHOENIX_ADMINS is not supported",
-                id="attr_email_null_sentinel_rejects_phoenix_admins",
+                "TRACER_ADMINS is not supported",
+                id="attr_email_null_sentinel_rejects_tracer_admins",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": "[]",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": "[]",
                 },
                 "must contain at least one mapping",
                 id="empty_group_role_mappings",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
-                    "PHOENIX_LDAP_USER_SEARCH_FILTER": "(&(objectClass=user)(sAMAccountName=admin))",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_USER_SEARCH_FILTER": "(&(objectClass=user)(sAMAccountName=admin))",
                 },
                 "must contain '%s' placeholder for username",
                 id="user_search_filter_missing_placeholder",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
-                    "PHOENIX_LDAP_GROUP_SEARCH_BASE_DNS": '["ou=groups,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_SEARCH_FILTER": "(&(objectClass=posixGroup)(memberUid=admin))",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_GROUP_SEARCH_BASE_DNS": '["ou=groups,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_SEARCH_FILTER": "(&(objectClass=posixGroup)(memberUid=admin))",
                 },
                 "must contain '%s' placeholder",
                 id="group_search_filter_missing_placeholder",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
-                    "PHOENIX_LDAP_BIND_PASSWORD": "secret",
-                    # Missing PHOENIX_LDAP_BIND_DN
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_BIND_PASSWORD": "secret",
+                    # Missing TRACER_LDAP_BIND_DN
                 },
-                "PHOENIX_LDAP_BIND_PASSWORD is set but PHOENIX_LDAP_BIND_DN is missing",
+                "TRACER_LDAP_BIND_PASSWORD is set but TRACER_LDAP_BIND_DN is missing",
                 id="bind_password_without_bind_dn",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
-                    "PHOENIX_LDAP_BIND_DN": "not a valid dn",
-                    "PHOENIX_LDAP_BIND_PASSWORD": "secret",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_BIND_DN": "not a valid dn",
+                    "TRACER_LDAP_BIND_PASSWORD": "secret",
                 },
                 "has invalid LDAP DN syntax",
                 id="bind_dn_invalid_syntax",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["not a valid dn"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["not a valid dn"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
                 },
                 "has invalid LDAP DN syntax",
                 id="user_search_base_dn_invalid_syntax",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
-                    "PHOENIX_LDAP_GROUP_SEARCH_BASE_DNS": '["not a valid dn"]',
-                    "PHOENIX_LDAP_GROUP_SEARCH_FILTER": "(&(objectClass=posixGroup)(memberUid=%s))",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_GROUP_SEARCH_BASE_DNS": '["not a valid dn"]',
+                    "TRACER_LDAP_GROUP_SEARCH_FILTER": "(&(objectClass=posixGroup)(memberUid=%s))",
                 },
                 "has invalid LDAP DN syntax",
                 id="group_search_base_dn_invalid_syntax",
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": (
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": (
                         '[{"group_dn": "not a valid dn", "role": "MEMBER"}]'
                     ),
                 },
@@ -2057,10 +2057,10 @@ class TestLDAPConfigFromEnv:
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
                     # Empty group_dn in role mapping is rejected (wildcard "*" should be used instead)
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "", "role": "MEMBER"}]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "", "role": "MEMBER"}]',
                 },
                 "must be a non-empty string",
                 id="group_role_mapping_dn_empty_string",
@@ -2075,14 +2075,14 @@ class TestLDAPConfigFromEnv:
     ) -> None:
         """Test that invalid LDAP configuration raises appropriate errors."""
         # Clear all LDAP environment variables
-        for key in [k for k in os.environ if k.startswith("PHOENIX_LDAP_")]:
+        for key in [k for k in os.environ if k.startswith("TRACER_LDAP_")]:
             monkeypatch.delenv(key, raising=False)
 
         # Set test environment variables
         for key, value in env_vars.items():
             monkeypatch.setenv(key, value)
 
-        from phoenix.config import LDAPConfig
+        from tracer.config import LDAPConfig
 
         with pytest.raises(ValueError) as exc_info:
             LDAPConfig.from_env()
@@ -2093,9 +2093,9 @@ class TestLDAPConfigFromEnv:
         [
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": (
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": (
                         '[{"group_dn": "cn=admins,ou=groups,dc=example,dc=com", "role": "ADMIN"}]'
                     ),
                 },
@@ -2121,17 +2121,17 @@ class TestLDAPConfigFromEnv:
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "dc1.example.com,dc2.example.com",
-                    "PHOENIX_LDAP_PORT": "636",
-                    "PHOENIX_LDAP_TLS_MODE": "ldaps",
-                    "PHOENIX_LDAP_TLS_VERIFY": "false",
-                    "PHOENIX_LDAP_BIND_DN": "cn=admin,dc=example,dc=com",
-                    "PHOENIX_LDAP_BIND_PASSWORD": "secret",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=users,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_USER_SEARCH_FILTER": "(&(objectClass=person)(uid=%s))",
-                    "PHOENIX_LDAP_ATTR_EMAIL": "email",
-                    "PHOENIX_LDAP_ATTR_DISPLAY_NAME": "cn",
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "VIEWER"}]',
+                    "TRACER_LDAP_HOST": "dc1.example.com,dc2.example.com",
+                    "TRACER_LDAP_PORT": "636",
+                    "TRACER_LDAP_TLS_MODE": "ldaps",
+                    "TRACER_LDAP_TLS_VERIFY": "false",
+                    "TRACER_LDAP_BIND_DN": "cn=admin,dc=example,dc=com",
+                    "TRACER_LDAP_BIND_PASSWORD": "secret",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=users,dc=example,dc=com"]',
+                    "TRACER_LDAP_USER_SEARCH_FILTER": "(&(objectClass=person)(uid=%s))",
+                    "TRACER_LDAP_ATTR_EMAIL": "email",
+                    "TRACER_LDAP_ATTR_DISPLAY_NAME": "cn",
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "VIEWER"}]',
                 },
                 {
                     "hosts": ("dc1.example.com", "dc2.example.com"),
@@ -2153,13 +2153,13 @@ class TestLDAPConfigFromEnv:
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_ATTR_MEMBER_OF": "",
-                    "PHOENIX_LDAP_GROUP_SEARCH_BASE_DNS": '["ou=groups,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_SEARCH_FILTER": "(&(objectClass=posixGroup)(memberUid=%s))",
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": (
-                        '[{"group_dn": "cn=phoenix-users,ou=groups,dc=example,dc=com", '
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_ATTR_MEMBER_OF": "",
+                    "TRACER_LDAP_GROUP_SEARCH_BASE_DNS": '["ou=groups,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_SEARCH_FILTER": "(&(objectClass=posixGroup)(memberUid=%s))",
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": (
+                        '[{"group_dn": "cn=tracer-users,ou=groups,dc=example,dc=com", '
                         '"role": "MEMBER"}]'
                     ),
                 },
@@ -2179,7 +2179,7 @@ class TestLDAPConfigFromEnv:
                     "group_search_filter": "(&(objectClass=posixGroup)(memberUid=%s))",
                     "group_role_mappings": (
                         {
-                            "group_dn": "cn=phoenix-users,ou=groups,dc=example,dc=com",
+                            "group_dn": "cn=tracer-users,ou=groups,dc=example,dc=com",
                             "role": "MEMBER",
                         },
                     ),
@@ -2188,10 +2188,10 @@ class TestLDAPConfigFromEnv:
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_TLS_MODE": "starttls",
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "VIEWER"}]',
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_TLS_MODE": "starttls",
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "VIEWER"}]',
                 },
                 {
                     "hosts": ("ldap.example.com",),
@@ -2202,10 +2202,10 @@ class TestLDAPConfigFromEnv:
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
                     # Group DN with mixed case and extra whitespace - should be canonicalized
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": (
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": (
                         '[{"group_dn": "  CN=Admins,OU=Groups,DC=Example,DC=COM  ", "role": "admin"}]'
                     ),
                 },
@@ -2219,10 +2219,10 @@ class TestLDAPConfigFromEnv:
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_TLS_MODE": "ldaps",
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "VIEWER"}]',
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_TLS_MODE": "ldaps",
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "VIEWER"}]',
                 },
                 {
                     "hosts": ("ldap.example.com",),
@@ -2233,12 +2233,12 @@ class TestLDAPConfigFromEnv:
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
-                    "PHOENIX_LDAP_ATTR_EMAIL": "",
-                    "PHOENIX_LDAP_ATTR_UNIQUE_ID": "entryUUID",
-                    "PHOENIX_LDAP_ALLOW_SIGN_UP": "true",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_ATTR_EMAIL": "",
+                    "TRACER_LDAP_ATTR_UNIQUE_ID": "entryUUID",
+                    "TRACER_LDAP_ALLOW_SIGN_UP": "true",
                 },
                 {
                     "hosts": ("ldap.example.com",),
@@ -2250,12 +2250,12 @@ class TestLDAPConfigFromEnv:
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
-                    "PHOENIX_LDAP_ATTR_EMAIL": "null",
-                    "PHOENIX_LDAP_ATTR_UNIQUE_ID": "entryUUID",
-                    "PHOENIX_LDAP_ALLOW_SIGN_UP": "true",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_ATTR_EMAIL": "null",
+                    "TRACER_LDAP_ATTR_UNIQUE_ID": "entryUUID",
+                    "TRACER_LDAP_ALLOW_SIGN_UP": "true",
                 },
                 {
                     "hosts": ("ldap.example.com",),
@@ -2267,12 +2267,12 @@ class TestLDAPConfigFromEnv:
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
-                    "PHOENIX_LDAP_ATTR_EMAIL": "NULL",  # Case-insensitive
-                    "PHOENIX_LDAP_ATTR_UNIQUE_ID": "entryUUID",
-                    "PHOENIX_LDAP_ALLOW_SIGN_UP": "true",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["ou=people,dc=example,dc=com"]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_ATTR_EMAIL": "NULL",  # Case-insensitive
+                    "TRACER_LDAP_ATTR_UNIQUE_ID": "entryUUID",
+                    "TRACER_LDAP_ALLOW_SIGN_UP": "true",
                 },
                 {
                     "hosts": ("ldap.example.com",),
@@ -2284,12 +2284,12 @@ class TestLDAPConfigFromEnv:
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
                     # Base DNs with extra whitespace - should be stripped
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["  ou=people,dc=example,dc=com  "]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
-                    "PHOENIX_LDAP_BIND_DN": "  cn=admin,dc=example,dc=com  ",
-                    "PHOENIX_LDAP_BIND_PASSWORD": "secret",
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["  ou=people,dc=example,dc=com  "]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_BIND_DN": "  cn=admin,dc=example,dc=com  ",
+                    "TRACER_LDAP_BIND_PASSWORD": "secret",
                 },
                 {
                     # Base DNs should be stripped (but not canonicalized - passed to LDAP as-is)
@@ -2300,10 +2300,10 @@ class TestLDAPConfigFromEnv:
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
                     # Empty DN is valid - represents root DSE (search entire directory)
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '[""]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '[""]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
                 },
                 {
                     "user_search_base_dns": ("",),  # Empty DN stored as-is
@@ -2312,10 +2312,10 @@ class TestLDAPConfigFromEnv:
             ),
             pytest.param(
                 {
-                    "PHOENIX_LDAP_HOST": "ldap.example.com",
+                    "TRACER_LDAP_HOST": "ldap.example.com",
                     # Whitespace-only becomes empty DN after strip
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS": '["   "]',
-                    "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS": '["   "]',
+                    "TRACER_LDAP_GROUP_ROLE_MAPPINGS": '[{"group_dn": "*", "role": "MEMBER"}]',
                 },
                 {
                     "user_search_base_dns": ("",),  # Whitespace stripped to empty
@@ -2332,14 +2332,14 @@ class TestLDAPConfigFromEnv:
     ) -> None:
         """Test that valid LDAP configuration is loaded correctly."""
         # Clear all LDAP environment variables
-        for key in [k for k in os.environ if k.startswith("PHOENIX_LDAP_")]:
+        for key in [k for k in os.environ if k.startswith("TRACER_LDAP_")]:
             monkeypatch.delenv(key, raising=False)
 
         # Set test environment variables
         for key, value in env_vars.items():
             monkeypatch.setenv(key, value)
 
-        from phoenix.config import LDAPConfig
+        from tracer.config import LDAPConfig
 
         config = LDAPConfig.from_env()
         assert config is not None
@@ -2351,10 +2351,10 @@ class TestLDAPConfigFromEnv:
             )
 
     def test_returns_none_when_host_not_set(self, monkeypatch: MonkeyPatch) -> None:
-        """Test that from_env returns None when PHOENIX_LDAP_HOST is not set."""
-        monkeypatch.delenv("PHOENIX_LDAP_HOST", raising=False)
+        """Test that from_env returns None when TRACER_LDAP_HOST is not set."""
+        monkeypatch.delenv("TRACER_LDAP_HOST", raising=False)
 
-        from phoenix.config import LDAPConfig
+        from tracer.config import LDAPConfig
 
         assert LDAPConfig.from_env() is None
 
@@ -2364,14 +2364,14 @@ class TestLDAPConfigFromEnv:
         ca_cert_file = tmp_path / "ca.pem"
         ca_cert_file.write_text("-----BEGIN CERTIFICATE-----\nfake cert\n-----END CERTIFICATE-----")
 
-        monkeypatch.setenv("PHOENIX_LDAP_HOST", "ldap.example.com")
-        monkeypatch.setenv("PHOENIX_LDAP_USER_SEARCH_BASE_DNS", '["ou=people,dc=example,dc=com"]')
+        monkeypatch.setenv("TRACER_LDAP_HOST", "ldap.example.com")
+        monkeypatch.setenv("TRACER_LDAP_USER_SEARCH_BASE_DNS", '["ou=people,dc=example,dc=com"]')
         monkeypatch.setenv(
-            "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS", '[{"group_dn": "*", "role": "MEMBER"}]'
+            "TRACER_LDAP_GROUP_ROLE_MAPPINGS", '[{"group_dn": "*", "role": "MEMBER"}]'
         )
-        monkeypatch.setenv("PHOENIX_LDAP_TLS_CA_CERT_FILE", str(ca_cert_file))
+        monkeypatch.setenv("TRACER_LDAP_TLS_CA_CERT_FILE", str(ca_cert_file))
 
-        from phoenix.config import LDAPConfig
+        from tracer.config import LDAPConfig
 
         config = LDAPConfig.from_env()
         assert config is not None
@@ -2389,15 +2389,15 @@ class TestLDAPConfigFromEnv:
             "-----BEGIN PRIVATE KEY-----\nfake key\n-----END PRIVATE KEY-----"
         )
 
-        monkeypatch.setenv("PHOENIX_LDAP_HOST", "ldap.example.com")
-        monkeypatch.setenv("PHOENIX_LDAP_USER_SEARCH_BASE_DNS", '["ou=people,dc=example,dc=com"]')
+        monkeypatch.setenv("TRACER_LDAP_HOST", "ldap.example.com")
+        monkeypatch.setenv("TRACER_LDAP_USER_SEARCH_BASE_DNS", '["ou=people,dc=example,dc=com"]')
         monkeypatch.setenv(
-            "PHOENIX_LDAP_GROUP_ROLE_MAPPINGS", '[{"group_dn": "*", "role": "MEMBER"}]'
+            "TRACER_LDAP_GROUP_ROLE_MAPPINGS", '[{"group_dn": "*", "role": "MEMBER"}]'
         )
-        monkeypatch.setenv("PHOENIX_LDAP_TLS_CLIENT_CERT_FILE", str(client_cert_file))
-        monkeypatch.setenv("PHOENIX_LDAP_TLS_CLIENT_KEY_FILE", str(client_key_file))
+        monkeypatch.setenv("TRACER_LDAP_TLS_CLIENT_CERT_FILE", str(client_cert_file))
+        monkeypatch.setenv("TRACER_LDAP_TLS_CLIENT_KEY_FILE", str(client_key_file))
 
-        from phoenix.config import LDAPConfig
+        from tracer.config import LDAPConfig
 
         config = LDAPConfig.from_env()
         assert config is not None
@@ -2407,64 +2407,64 @@ class TestLDAPConfigFromEnv:
 
 class TestGetEnvAllowedProviders:
     def test_unset_returns_none(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.delenv("PHOENIX_ALLOWED_PROVIDERS", raising=False)
-        from phoenix.config import get_env_allowed_providers
+        monkeypatch.delenv("TRACER_ALLOWED_PROVIDERS", raising=False)
+        from tracer.config import get_env_allowed_providers
 
         assert get_env_allowed_providers() is None
 
     def test_none_returns_empty_set(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_ALLOWED_PROVIDERS", "NONE")
-        from phoenix.config import get_env_allowed_providers
+        monkeypatch.setenv("TRACER_ALLOWED_PROVIDERS", "NONE")
+        from tracer.config import get_env_allowed_providers
 
         assert get_env_allowed_providers() == frozenset()
 
     def test_basic_parsing(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_ALLOWED_PROVIDERS", "OPENAI,ANTHROPIC")
-        from phoenix.config import get_env_allowed_providers
+        monkeypatch.setenv("TRACER_ALLOWED_PROVIDERS", "OPENAI,ANTHROPIC")
+        from tracer.config import get_env_allowed_providers
 
         assert get_env_allowed_providers() == frozenset({"OPENAI", "ANTHROPIC"})
 
     def test_case_insensitive(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_ALLOWED_PROVIDERS", "openai,Anthropic")
-        from phoenix.config import get_env_allowed_providers
+        monkeypatch.setenv("TRACER_ALLOWED_PROVIDERS", "openai,Anthropic")
+        from tracer.config import get_env_allowed_providers
 
         assert get_env_allowed_providers() == frozenset({"OPENAI", "ANTHROPIC"})
 
     def test_whitespace_handling(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_ALLOWED_PROVIDERS", " OPENAI , ANTHROPIC ")
-        from phoenix.config import get_env_allowed_providers
+        monkeypatch.setenv("TRACER_ALLOWED_PROVIDERS", " OPENAI , ANTHROPIC ")
+        from tracer.config import get_env_allowed_providers
 
         assert get_env_allowed_providers() == frozenset({"OPENAI", "ANTHROPIC"})
 
     def test_empty_entries_ignored(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_ALLOWED_PROVIDERS", "OPENAI,,ANTHROPIC,")
-        from phoenix.config import get_env_allowed_providers
+        monkeypatch.setenv("TRACER_ALLOWED_PROVIDERS", "OPENAI,,ANTHROPIC,")
+        from tracer.config import get_env_allowed_providers
 
         assert get_env_allowed_providers() == frozenset({"OPENAI", "ANTHROPIC"})
 
 
 class TestValidateEnvAllowedProviders:
     def test_unset_does_not_raise(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.delenv("PHOENIX_ALLOWED_PROVIDERS", raising=False)
-        from phoenix.config import validate_env_allowed_providers
+        monkeypatch.delenv("TRACER_ALLOWED_PROVIDERS", raising=False)
+        from tracer.config import validate_env_allowed_providers
 
         validate_env_allowed_providers()  # should not raise
 
     def test_none_does_not_raise(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_ALLOWED_PROVIDERS", "NONE")
-        from phoenix.config import validate_env_allowed_providers
+        monkeypatch.setenv("TRACER_ALLOWED_PROVIDERS", "NONE")
+        from tracer.config import validate_env_allowed_providers
 
         validate_env_allowed_providers()  # should not raise
 
     def test_valid_providers_do_not_raise(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_ALLOWED_PROVIDERS", "OPENAI,ANTHROPIC")
-        from phoenix.config import validate_env_allowed_providers
+        monkeypatch.setenv("TRACER_ALLOWED_PROVIDERS", "OPENAI,ANTHROPIC")
+        from tracer.config import validate_env_allowed_providers
 
         validate_env_allowed_providers()  # should not raise
 
     def test_invalid_provider_raises(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_ALLOWED_PROVIDERS", "OPENAI,INVALID_PROVIDER")
-        from phoenix.config import validate_env_allowed_providers
+        monkeypatch.setenv("TRACER_ALLOWED_PROVIDERS", "OPENAI,INVALID_PROVIDER")
+        from tracer.config import validate_env_allowed_providers
 
         with pytest.raises(ValueError, match="INVALID_PROVIDER"):
             validate_env_allowed_providers()
@@ -2472,18 +2472,18 @@ class TestValidateEnvAllowedProviders:
 
 class TestGetEnvAllowedOrigins:
     def test_unset_returns_none(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.delenv("PHOENIX_ALLOWED_ORIGINS", raising=False)
+        monkeypatch.delenv("TRACER_ALLOWED_ORIGINS", raising=False)
 
         assert get_env_allowed_origins() is None
 
     def test_basic_parsing(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_ALLOWED_ORIGINS", "http://localhost:3000,http://localhost:5173")
+        monkeypatch.setenv("TRACER_ALLOWED_ORIGINS", "http://localhost:3000,http://localhost:5173")
 
         assert get_env_allowed_origins() == ["http://localhost:3000", "http://localhost:5173"]
 
     def test_whitespace_around_commas_is_stripped(self, monkeypatch: MonkeyPatch) -> None:
         monkeypatch.setenv(
-            "PHOENIX_ALLOWED_ORIGINS", "http://localhost:3000, http://localhost:5173 ,https://a.io"
+            "TRACER_ALLOWED_ORIGINS", "http://localhost:3000, http://localhost:5173 ,https://a.io"
         )
 
         assert get_env_allowed_origins() == [
@@ -2505,14 +2505,14 @@ class TestGetEnvAllowedOrigins:
     def test_empty_entries_are_ignored(
         self, monkeypatch: MonkeyPatch, value: str, expected: list[str]
     ) -> None:
-        monkeypatch.setenv("PHOENIX_ALLOWED_ORIGINS", value)
+        monkeypatch.setenv("TRACER_ALLOWED_ORIGINS", value)
 
         assert get_env_allowed_origins() == expected
 
 
 class TestGetEnvCsrfTrustedOrigins:
     def test_unset_returns_empty_list(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.delenv("PHOENIX_CSRF_TRUSTED_ORIGINS", raising=False)
+        monkeypatch.delenv("TRACER_CSRF_TRUSTED_ORIGINS", raising=False)
 
         assert get_env_csrf_trusted_origins() == []
 
@@ -2559,12 +2559,12 @@ class TestGetEnvCsrfTrustedOrigins:
     def test_entries_are_trimmed(
         self, monkeypatch: MonkeyPatch, value: str, expected: list[str]
     ) -> None:
-        monkeypatch.setenv("PHOENIX_CSRF_TRUSTED_ORIGINS", value)
+        monkeypatch.setenv("TRACER_CSRF_TRUSTED_ORIGINS", value)
 
         assert get_env_csrf_trusted_origins() == expected
 
     def test_missing_hostname_raises(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_CSRF_TRUSTED_ORIGINS", "https://app.example.com,not-a-url")
+        monkeypatch.setenv("TRACER_CSRF_TRUSTED_ORIGINS", "https://app.example.com,not-a-url")
 
         with pytest.raises(ValueError, match="missing hostname"):
             get_env_csrf_trusted_origins()
@@ -2572,65 +2572,65 @@ class TestGetEnvCsrfTrustedOrigins:
 
 class TestGetEnvAllowedSandboxProviders:
     def test_unset_returns_all_known_kinds(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.delenv("PHOENIX_ALLOWED_SANDBOX_PROVIDERS", raising=False)
-        from phoenix.config import get_env_allowed_sandbox_providers
-        from phoenix.server.sandbox.types import SANDBOX_BACKEND_TYPES
+        monkeypatch.delenv("TRACER_ALLOWED_SANDBOX_PROVIDERS", raising=False)
+        from tracer.config import get_env_allowed_sandbox_providers
+        from tracer.server.sandbox.types import SANDBOX_BACKEND_TYPES
 
         assert get_env_allowed_sandbox_providers() == SANDBOX_BACKEND_TYPES
 
     def test_none_returns_empty_set(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_ALLOWED_SANDBOX_PROVIDERS", "NONE")
-        from phoenix.config import get_env_allowed_sandbox_providers
+        monkeypatch.setenv("TRACER_ALLOWED_SANDBOX_PROVIDERS", "NONE")
+        from tracer.config import get_env_allowed_sandbox_providers
 
         assert get_env_allowed_sandbox_providers() == frozenset()
 
     def test_basic_parsing(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_ALLOWED_SANDBOX_PROVIDERS", "WASM,DENO")
-        from phoenix.config import get_env_allowed_sandbox_providers
+        monkeypatch.setenv("TRACER_ALLOWED_SANDBOX_PROVIDERS", "WASM,DENO")
+        from tracer.config import get_env_allowed_sandbox_providers
 
         assert get_env_allowed_sandbox_providers() == frozenset({"WASM", "DENO"})
 
     def test_case_insensitive(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_ALLOWED_SANDBOX_PROVIDERS", "vercel,Wasm")
-        from phoenix.config import get_env_allowed_sandbox_providers
+        monkeypatch.setenv("TRACER_ALLOWED_SANDBOX_PROVIDERS", "vercel,Wasm")
+        from tracer.config import get_env_allowed_sandbox_providers
 
         assert get_env_allowed_sandbox_providers() == frozenset({"VERCEL", "WASM"})
 
     def test_whitespace_handling(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_ALLOWED_SANDBOX_PROVIDERS", " WASM , DENO ")
-        from phoenix.config import get_env_allowed_sandbox_providers
+        monkeypatch.setenv("TRACER_ALLOWED_SANDBOX_PROVIDERS", " WASM , DENO ")
+        from tracer.config import get_env_allowed_sandbox_providers
 
         assert get_env_allowed_sandbox_providers() == frozenset({"WASM", "DENO"})
 
     def test_empty_entries_ignored(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_ALLOWED_SANDBOX_PROVIDERS", "WASM,,DENO,")
-        from phoenix.config import get_env_allowed_sandbox_providers
+        monkeypatch.setenv("TRACER_ALLOWED_SANDBOX_PROVIDERS", "WASM,,DENO,")
+        from tracer.config import get_env_allowed_sandbox_providers
 
         assert get_env_allowed_sandbox_providers() == frozenset({"WASM", "DENO"})
 
 
 class TestValidateEnvAllowedSandboxProviders:
     def test_unset_does_not_raise(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.delenv("PHOENIX_ALLOWED_SANDBOX_PROVIDERS", raising=False)
-        from phoenix.config import validate_env_allowed_sandbox_providers
+        monkeypatch.delenv("TRACER_ALLOWED_SANDBOX_PROVIDERS", raising=False)
+        from tracer.config import validate_env_allowed_sandbox_providers
 
         validate_env_allowed_sandbox_providers()
 
     def test_none_does_not_raise(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_ALLOWED_SANDBOX_PROVIDERS", "NONE")
-        from phoenix.config import validate_env_allowed_sandbox_providers
+        monkeypatch.setenv("TRACER_ALLOWED_SANDBOX_PROVIDERS", "NONE")
+        from tracer.config import validate_env_allowed_sandbox_providers
 
         validate_env_allowed_sandbox_providers()
 
     def test_valid_kinds_do_not_raise(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_ALLOWED_SANDBOX_PROVIDERS", "WASM,VERCEL,DENO")
-        from phoenix.config import validate_env_allowed_sandbox_providers
+        monkeypatch.setenv("TRACER_ALLOWED_SANDBOX_PROVIDERS", "WASM,VERCEL,DENO")
+        from tracer.config import validate_env_allowed_sandbox_providers
 
         validate_env_allowed_sandbox_providers()
 
     def test_invalid_kind_raises(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_ALLOWED_SANDBOX_PROVIDERS", "WASM,VERCLE")
-        from phoenix.config import validate_env_allowed_sandbox_providers
+        monkeypatch.setenv("TRACER_ALLOWED_SANDBOX_PROVIDERS", "WASM,VERCLE")
+        from tracer.config import validate_env_allowed_sandbox_providers
 
         with pytest.raises(ValueError, match="VERCLE"):
             validate_env_allowed_sandbox_providers()
@@ -2638,8 +2638,8 @@ class TestValidateEnvAllowedSandboxProviders:
     def test_legacy_per_language_key_rejected(self, monkeypatch: MonkeyPatch) -> None:
         # Allowlist operates on provider kinds, not the old per-language keys —
         # listing VERCEL_PYTHON instead of VERCEL is wrong-shape input.
-        monkeypatch.setenv("PHOENIX_ALLOWED_SANDBOX_PROVIDERS", "VERCEL_PYTHON")
-        from phoenix.config import validate_env_allowed_sandbox_providers
+        monkeypatch.setenv("TRACER_ALLOWED_SANDBOX_PROVIDERS", "VERCEL_PYTHON")
+        from tracer.config import validate_env_allowed_sandbox_providers
 
         with pytest.raises(ValueError, match="VERCEL_PYTHON"):
             validate_env_allowed_sandbox_providers()
@@ -2647,8 +2647,8 @@ class TestValidateEnvAllowedSandboxProviders:
 
 class TestValidateEnvWasmBinaryPath:
     def test_unset_does_not_raise(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.delenv("PHOENIX_WASM_BINARY_PATH", raising=False)
-        from phoenix.config import validate_env_wasm_binary_path
+        monkeypatch.delenv("TRACER_WASM_BINARY_PATH", raising=False)
+        from tracer.config import validate_env_wasm_binary_path
 
         validate_env_wasm_binary_path()
 
@@ -2657,31 +2657,31 @@ class TestValidateEnvWasmBinaryPath:
     ) -> None:
         binary = tmp_path / "python-3.12.0.wasm"
         binary.write_bytes(b"fake wasm")
-        monkeypatch.setenv("PHOENIX_WASM_BINARY_PATH", str(binary))
-        from phoenix.config import validate_env_wasm_binary_path
+        monkeypatch.setenv("TRACER_WASM_BINARY_PATH", str(binary))
+        from tracer.config import validate_env_wasm_binary_path
 
         validate_env_wasm_binary_path()
 
     def test_set_to_missing_file_raises(self, tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
         missing = tmp_path / "does-not-exist.wasm"
-        monkeypatch.setenv("PHOENIX_WASM_BINARY_PATH", str(missing))
-        from phoenix.config import validate_env_wasm_binary_path
+        monkeypatch.setenv("TRACER_WASM_BINARY_PATH", str(missing))
+        from tracer.config import validate_env_wasm_binary_path
 
-        with pytest.raises(ValueError, match="PHOENIX_WASM_BINARY_PATH"):
+        with pytest.raises(ValueError, match="TRACER_WASM_BINARY_PATH"):
             validate_env_wasm_binary_path()
 
     def test_set_to_directory_raises(self, tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_WASM_BINARY_PATH", str(tmp_path))
-        from phoenix.config import validate_env_wasm_binary_path
+        monkeypatch.setenv("TRACER_WASM_BINARY_PATH", str(tmp_path))
+        from tracer.config import validate_env_wasm_binary_path
 
-        with pytest.raises(ValueError, match="PHOENIX_WASM_BINARY_PATH"):
+        with pytest.raises(ValueError, match="TRACER_WASM_BINARY_PATH"):
             validate_env_wasm_binary_path()
 
     def test_set_to_empty_file_raises(self, tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
         empty = tmp_path / "empty.wasm"
         empty.touch()
-        monkeypatch.setenv("PHOENIX_WASM_BINARY_PATH", str(empty))
-        from phoenix.config import validate_env_wasm_binary_path
+        monkeypatch.setenv("TRACER_WASM_BINARY_PATH", str(empty))
+        from tracer.config import validate_env_wasm_binary_path
 
         with pytest.raises(ValueError, match="empty"):
             validate_env_wasm_binary_path()
@@ -2692,22 +2692,22 @@ class TestPostgresConnectionStringManagedIdentity:
 
     def _clear_pg_env(self, monkeypatch: pytest.MonkeyPatch) -> None:
         for key in (
-            "PHOENIX_POSTGRES_USER",
-            "PHOENIX_POSTGRES_PASSWORD",
-            "PHOENIX_POSTGRES_HOST",
-            "PHOENIX_POSTGRES_PORT",
-            "PHOENIX_POSTGRES_DB",
-            "PHOENIX_POSTGRES_USE_AZURE_MANAGED_IDENTITY",
-            "PHOENIX_POSTGRES_USE_AWS_IAM_AUTH",
+            "TRACER_POSTGRES_USER",
+            "TRACER_POSTGRES_PASSWORD",
+            "TRACER_POSTGRES_HOST",
+            "TRACER_POSTGRES_PORT",
+            "TRACER_POSTGRES_DB",
+            "TRACER_POSTGRES_USE_AZURE_MANAGED_IDENTITY",
+            "TRACER_POSTGRES_USE_AWS_IAM_AUTH",
         ):
             monkeypatch.delenv(key, raising=False)
 
     def test_managed_identity_minimal(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """MI with host + user produces a password-free connection string."""
         self._clear_pg_env(monkeypatch)
-        monkeypatch.setenv("PHOENIX_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "true")
-        monkeypatch.setenv("PHOENIX_POSTGRES_HOST", "db.postgres.database.azure.com")
-        monkeypatch.setenv("PHOENIX_POSTGRES_USER", "mi-user")
+        monkeypatch.setenv("TRACER_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "true")
+        monkeypatch.setenv("TRACER_POSTGRES_HOST", "db.postgres.database.azure.com")
+        monkeypatch.setenv("TRACER_POSTGRES_USER", "mi-user")
 
         result = get_env_postgres_connection_str()
         assert result is not None
@@ -2719,11 +2719,11 @@ class TestPostgresConnectionStringManagedIdentity:
     def test_managed_identity_with_port_and_db(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """MI connection string includes port and database when set."""
         self._clear_pg_env(monkeypatch)
-        monkeypatch.setenv("PHOENIX_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "true")
-        monkeypatch.setenv("PHOENIX_POSTGRES_HOST", "db.postgres.database.azure.com")
-        monkeypatch.setenv("PHOENIX_POSTGRES_USER", "mi-user")
-        monkeypatch.setenv("PHOENIX_POSTGRES_PORT", "5432")
-        monkeypatch.setenv("PHOENIX_POSTGRES_DB", "mydb")
+        monkeypatch.setenv("TRACER_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "true")
+        monkeypatch.setenv("TRACER_POSTGRES_HOST", "db.postgres.database.azure.com")
+        monkeypatch.setenv("TRACER_POSTGRES_USER", "mi-user")
+        monkeypatch.setenv("TRACER_POSTGRES_PORT", "5432")
+        monkeypatch.setenv("TRACER_POSTGRES_DB", "mydb")
 
         result = get_env_postgres_connection_str()
         assert result is not None
@@ -2735,10 +2735,10 @@ class TestPostgresConnectionStringManagedIdentity:
     def test_managed_identity_password_set_raises(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """Setting a password alongside MI raises ValueError."""
         self._clear_pg_env(monkeypatch)
-        monkeypatch.setenv("PHOENIX_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "true")
-        monkeypatch.setenv("PHOENIX_POSTGRES_HOST", "db.postgres.database.azure.com")
-        monkeypatch.setenv("PHOENIX_POSTGRES_USER", "mi-user")
-        monkeypatch.setenv("PHOENIX_POSTGRES_PASSWORD", "should-not-be-here")
+        monkeypatch.setenv("TRACER_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "true")
+        monkeypatch.setenv("TRACER_POSTGRES_HOST", "db.postgres.database.azure.com")
+        monkeypatch.setenv("TRACER_POSTGRES_USER", "mi-user")
+        monkeypatch.setenv("TRACER_POSTGRES_PASSWORD", "should-not-be-here")
 
         with pytest.raises(ValueError, match="must not be set"):
             get_env_postgres_connection_str()
@@ -2748,10 +2748,10 @@ class TestPostgresConnectionStringManagedIdentity:
     ) -> None:
         """Enabling both MI and AWS IAM auth simultaneously raises ValueError."""
         self._clear_pg_env(monkeypatch)
-        monkeypatch.setenv("PHOENIX_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "true")
-        monkeypatch.setenv("PHOENIX_POSTGRES_USE_AWS_IAM_AUTH", "true")
-        monkeypatch.setenv("PHOENIX_POSTGRES_HOST", "db.example.com")
-        monkeypatch.setenv("PHOENIX_POSTGRES_USER", "mi-user")
+        monkeypatch.setenv("TRACER_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "true")
+        monkeypatch.setenv("TRACER_POSTGRES_USE_AWS_IAM_AUTH", "true")
+        monkeypatch.setenv("TRACER_POSTGRES_HOST", "db.example.com")
+        monkeypatch.setenv("TRACER_POSTGRES_USER", "mi-user")
 
         with pytest.raises(ValueError, match="Cannot enable both"):
             get_env_postgres_connection_str()
@@ -2759,16 +2759,16 @@ class TestPostgresConnectionStringManagedIdentity:
     def test_managed_identity_no_host_returns_none(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """MI enabled but no host results in None (connection string not yet configured)."""
         self._clear_pg_env(monkeypatch)
-        monkeypatch.setenv("PHOENIX_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "true")
-        monkeypatch.setenv("PHOENIX_POSTGRES_USER", "mi-user")
+        monkeypatch.setenv("TRACER_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "true")
+        monkeypatch.setenv("TRACER_POSTGRES_USER", "mi-user")
 
         assert get_env_postgres_connection_str() is None
 
     def test_managed_identity_no_user_returns_none(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """MI enabled but no user results in None (connection string not yet configured)."""
         self._clear_pg_env(monkeypatch)
-        monkeypatch.setenv("PHOENIX_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "true")
-        monkeypatch.setenv("PHOENIX_POSTGRES_HOST", "db.postgres.database.azure.com")
+        monkeypatch.setenv("TRACER_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "true")
+        monkeypatch.setenv("TRACER_POSTGRES_HOST", "db.postgres.database.azure.com")
 
         assert get_env_postgres_connection_str() is None
 
@@ -2777,10 +2777,10 @@ class TestPostgresConnectionStringManagedIdentity:
     ) -> None:
         """Explicitly setting MI to false falls back to normal password auth."""
         self._clear_pg_env(monkeypatch)
-        monkeypatch.setenv("PHOENIX_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "false")
-        monkeypatch.setenv("PHOENIX_POSTGRES_HOST", "db.example.com")
-        monkeypatch.setenv("PHOENIX_POSTGRES_USER", "myuser")
-        monkeypatch.setenv("PHOENIX_POSTGRES_PASSWORD", "mypassword")
+        monkeypatch.setenv("TRACER_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "false")
+        monkeypatch.setenv("TRACER_POSTGRES_HOST", "db.example.com")
+        monkeypatch.setenv("TRACER_POSTGRES_USER", "myuser")
+        monkeypatch.setenv("TRACER_POSTGRES_PASSWORD", "mypassword")
 
         result = get_env_postgres_connection_str()
         assert result is not None
@@ -2792,9 +2792,9 @@ class TestPostgresConnectionStringManagedIdentity:
     ) -> None:
         """Usernames containing '@' (common for Azure MI display names) are URL-encoded."""
         self._clear_pg_env(monkeypatch)
-        monkeypatch.setenv("PHOENIX_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "true")
-        monkeypatch.setenv("PHOENIX_POSTGRES_HOST", "db.postgres.database.azure.com")
-        monkeypatch.setenv("PHOENIX_POSTGRES_USER", "my-identity@tenant.onmicrosoft.com")
+        monkeypatch.setenv("TRACER_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "true")
+        monkeypatch.setenv("TRACER_POSTGRES_HOST", "db.postgres.database.azure.com")
+        monkeypatch.setenv("TRACER_POSTGRES_USER", "my-identity@tenant.onmicrosoft.com")
 
         result = get_env_postgres_connection_str()
         assert result is not None
@@ -2807,15 +2807,15 @@ class TestGetEnvPostgresUseManagedIdentity:
     """Tests for get_env_postgres_use_azure_managed_identity()."""
 
     def test_unset_returns_false(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.delenv("PHOENIX_POSTGRES_USE_AZURE_MANAGED_IDENTITY", raising=False)
+        monkeypatch.delenv("TRACER_POSTGRES_USE_AZURE_MANAGED_IDENTITY", raising=False)
         assert get_env_postgres_use_azure_managed_identity() is False
 
     def test_true_string_returns_true(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "true")
+        monkeypatch.setenv("TRACER_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "true")
         assert get_env_postgres_use_azure_managed_identity() is True
 
     def test_false_string_returns_false(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "false")
+        monkeypatch.setenv("TRACER_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "false")
         assert get_env_postgres_use_azure_managed_identity() is False
 
 
@@ -2823,18 +2823,18 @@ class TestGetEnvPostgresAzureScope:
     """Tests for get_env_postgres_azure_scope()."""
 
     def test_unset_returns_default_scope(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.delenv("PHOENIX_POSTGRES_AZURE_SCOPE", raising=False)
+        monkeypatch.delenv("TRACER_POSTGRES_AZURE_SCOPE", raising=False)
         assert (
             get_env_postgres_azure_scope() == "https://ossrdbms-aad.database.windows.net/.default"
         )
 
     def test_custom_scope_from_env(self, monkeypatch: pytest.MonkeyPatch) -> None:
         custom_scope = "https://ossrdbms-aad.database.usgovcloudapi.net/.default"
-        monkeypatch.setenv("PHOENIX_POSTGRES_AZURE_SCOPE", custom_scope)
+        monkeypatch.setenv("TRACER_POSTGRES_AZURE_SCOPE", custom_scope)
         assert get_env_postgres_azure_scope() == custom_scope
 
     def test_empty_scope_uses_default(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_POSTGRES_AZURE_SCOPE", "")
+        monkeypatch.setenv("TRACER_POSTGRES_AZURE_SCOPE", "")
         assert (
             get_env_postgres_azure_scope() == "https://ossrdbms-aad.database.windows.net/.default"
         )
@@ -2844,11 +2844,11 @@ class TestClientAssertionJWTFromEnv:
     """Tests for TOKEN_ENDPOINT_AUTH_METHOD=client_assertion_jwt in OAuth2ClientConfig.from_env."""
 
     _BASE_ENVS = {
-        "PHOENIX_OAUTH2_ENTRA_CLIENT_ID": "entra-client-id",
-        "PHOENIX_OAUTH2_ENTRA_OIDC_CONFIG_URL": (
+        "TRACER_OAUTH2_ENTRA_CLIENT_ID": "entra-client-id",
+        "TRACER_OAUTH2_ENTRA_OIDC_CONFIG_URL": (
             "https://login.microsoftonline.com/tenant-id/v2.0/.well-known/openid-configuration"
         ),
-        "PHOENIX_OAUTH2_ENTRA_TOKEN_ENDPOINT_AUTH_METHOD": "client_assertion_jwt",
+        "TRACER_OAUTH2_ENTRA_TOKEN_ENDPOINT_AUTH_METHOD": "client_assertion_jwt",
     }
 
     @staticmethod
@@ -2864,7 +2864,7 @@ class TestClientAssertionJWTFromEnv:
 
     def test_explicit_path(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_ENTRA_CLIENT_ASSERTION_FILE", self._abs("explicit", "token")
+            "TRACER_OAUTH2_ENTRA_CLIENT_ASSERTION_FILE", self._abs("explicit", "token")
         )
         config = OAuth2ClientConfig.from_env("entra")
         assert config.client_assertion_file == self._abs("explicit", "token")
@@ -2874,7 +2874,7 @@ class TestClientAssertionJWTFromEnv:
     def test_path_resolved_from_named_variable(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv("AZURE_FEDERATED_TOKEN_FILE", self._abs("webhook", "token"))
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_ENTRA_CLIENT_ASSERTION_FILE_ENV_VAR", "AZURE_FEDERATED_TOKEN_FILE"
+            "TRACER_OAUTH2_ENTRA_CLIENT_ASSERTION_FILE_ENV_VAR", "AZURE_FEDERATED_TOKEN_FILE"
         )
         config = OAuth2ClientConfig.from_env("entra")
         assert config.client_assertion_file == self._abs("webhook", "token")
@@ -2892,14 +2892,14 @@ class TestClientAssertionJWTFromEnv:
         # that never asked for it.
         monkeypatch.setenv("AZURE_FEDERATED_TOKEN_FILE", self._abs("webhook", "azure-token"))
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_ENTRA_CLIENT_ASSERTION_FILE_ENV_VAR", "AZURE_FEDERATED_TOKEN_FILE"
+            "TRACER_OAUTH2_ENTRA_CLIENT_ASSERTION_FILE_ENV_VAR", "AZURE_FEDERATED_TOKEN_FILE"
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_OKTA_CLIENT_ID", "okta-client")
+        monkeypatch.setenv("TRACER_OAUTH2_OKTA_CLIENT_ID", "okta-client")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_OKTA_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_OKTA_OIDC_CONFIG_URL",
             "https://acme.okta.com/.well-known/openid-configuration",
         )
-        monkeypatch.setenv("PHOENIX_OAUTH2_OKTA_TOKEN_ENDPOINT_AUTH_METHOD", "client_assertion_jwt")
+        monkeypatch.setenv("TRACER_OAUTH2_OKTA_TOKEN_ENDPOINT_AUTH_METHOD", "client_assertion_jwt")
 
         assert OAuth2ClientConfig.from_env("entra").client_assertion_file == self._abs(
             "webhook", "azure-token"
@@ -2910,17 +2910,17 @@ class TestClientAssertionJWTFromEnv:
     def test_both_settings_is_rejected(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv("AZURE_FEDERATED_TOKEN_FILE", self._abs("webhook", "token"))
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_ENTRA_CLIENT_ASSERTION_FILE", self._abs("explicit", "token")
+            "TRACER_OAUTH2_ENTRA_CLIENT_ASSERTION_FILE", self._abs("explicit", "token")
         )
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_ENTRA_CLIENT_ASSERTION_FILE_ENV_VAR", "AZURE_FEDERATED_TOKEN_FILE"
+            "TRACER_OAUTH2_ENTRA_CLIENT_ASSERTION_FILE_ENV_VAR", "AZURE_FEDERATED_TOKEN_FILE"
         )
         with pytest.raises(ValueError, match="mutually exclusive"):
             OAuth2ClientConfig.from_env("entra")
 
     def test_named_variable_unset_is_rejected(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_ENTRA_CLIENT_ASSERTION_FILE_ENV_VAR", "AZURE_FEDERATED_TOKEN_FILE"
+            "TRACER_OAUTH2_ENTRA_CLIENT_ASSERTION_FILE_ENV_VAR", "AZURE_FEDERATED_TOKEN_FILE"
         )
         with pytest.raises(ValueError, match="unset or empty"):
             OAuth2ClientConfig.from_env("entra")
@@ -2928,7 +2928,7 @@ class TestClientAssertionJWTFromEnv:
     def test_relative_direct_path_is_rejected(self, monkeypatch: pytest.MonkeyPatch) -> None:
         # Same rule whichever setting supplied it: a relative path resolves against a working
         # directory nothing about the deployment pins.
-        monkeypatch.setenv("PHOENIX_OAUTH2_ENTRA_CLIENT_ASSERTION_FILE", "secrets/token")
+        monkeypatch.setenv("TRACER_OAUTH2_ENTRA_CLIENT_ASSERTION_FILE", "secrets/token")
         with pytest.raises(ValueError, match="must be an absolute path"):
             OAuth2ClientConfig.from_env("entra")
 
@@ -2936,7 +2936,7 @@ class TestClientAssertionJWTFromEnv:
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         monkeypatch.setenv("SOME_VARIABLE", "not-a-path-secret")
-        monkeypatch.setenv("PHOENIX_OAUTH2_ENTRA_CLIENT_ASSERTION_FILE_ENV_VAR", "SOME_VARIABLE")
+        monkeypatch.setenv("TRACER_OAUTH2_ENTRA_CLIENT_ASSERTION_FILE_ENV_VAR", "SOME_VARIABLE")
         with pytest.raises(ValueError) as exc_info:
             OAuth2ClientConfig.from_env("entra")
 
@@ -2945,25 +2945,25 @@ class TestClientAssertionJWTFromEnv:
 
     def test_any_idp_name_is_accepted(self, monkeypatch: pytest.MonkeyPatch) -> None:
         # IDP names are operator-chosen, so the mechanism cannot be gated on one.
-        monkeypatch.setenv("PHOENIX_OAUTH2_COMPANY_SSO_CLIENT_ID", "some-id")
+        monkeypatch.setenv("TRACER_OAUTH2_COMPANY_SSO_CLIENT_ID", "some-id")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_COMPANY_SSO_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_COMPANY_SSO_OIDC_CONFIG_URL",
             "https://sso.example.com/.well-known/openid-configuration",
         )
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_COMPANY_SSO_TOKEN_ENDPOINT_AUTH_METHOD", "client_assertion_jwt"
+            "TRACER_OAUTH2_COMPANY_SSO_TOKEN_ENDPOINT_AUTH_METHOD", "client_assertion_jwt"
         )
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_COMPANY_SSO_CLIENT_ASSERTION_FILE", self._abs("spiffe", "jwt-svid")
+            "TRACER_OAUTH2_COMPANY_SSO_CLIENT_ASSERTION_FILE", self._abs("spiffe", "jwt-svid")
         )
         config = OAuth2ClientConfig.from_env("company_sso")
         assert config.client_assertion_file == self._abs("spiffe", "jwt-svid")
 
     def test_assertion_file_unset_for_other_methods(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_OAUTH2_GOOGLE_CLIENT_ID", "some-id")
-        monkeypatch.setenv("PHOENIX_OAUTH2_GOOGLE_CLIENT_SECRET", "some-secret")
+        monkeypatch.setenv("TRACER_OAUTH2_GOOGLE_CLIENT_ID", "some-id")
+        monkeypatch.setenv("TRACER_OAUTH2_GOOGLE_CLIENT_SECRET", "some-secret")
         monkeypatch.setenv(
-            "PHOENIX_OAUTH2_GOOGLE_OIDC_CONFIG_URL",
+            "TRACER_OAUTH2_GOOGLE_OIDC_CONFIG_URL",
             "https://accounts.google.com/.well-known/openid-configuration",
         )
         config = OAuth2ClientConfig.from_env("google")
@@ -2975,21 +2975,21 @@ class TestGetEnvPlaygroundTimeoutSeconds:
 
     def test_default_when_unset(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """Test that the timeout defaults to 90 seconds when the variable is not set."""
-        monkeypatch.delenv("PHOENIX_PLAYGROUND_TIMEOUT_SECONDS", raising=False)
+        monkeypatch.delenv("TRACER_PLAYGROUND_TIMEOUT_SECONDS", raising=False)
         assert get_env_playground_timeout_seconds() == 90
 
     def test_custom_value(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """Test that a custom timeout value is honored."""
-        monkeypatch.setenv("PHOENIX_PLAYGROUND_TIMEOUT_SECONDS", "300")
+        monkeypatch.setenv("TRACER_PLAYGROUND_TIMEOUT_SECONDS", "300")
         assert get_env_playground_timeout_seconds() == 300
 
     @pytest.mark.parametrize("value", ["0", "-5"])
     def test_non_positive_values_raise(self, monkeypatch: pytest.MonkeyPatch, value: str) -> None:
         """Test that zero and negative values are rejected."""
-        monkeypatch.setenv("PHOENIX_PLAYGROUND_TIMEOUT_SECONDS", value)
+        monkeypatch.setenv("TRACER_PLAYGROUND_TIMEOUT_SECONDS", value)
         with pytest.raises(
             ValueError,
-            match=r"PHOENIX_PLAYGROUND_TIMEOUT_SECONDS: -?\d+\. Value must be a positive integer",
+            match=r"TRACER_PLAYGROUND_TIMEOUT_SECONDS: -?\d+\. Value must be a positive integer",
         ):
             get_env_playground_timeout_seconds()
 
@@ -2997,10 +2997,10 @@ class TestGetEnvPlaygroundTimeoutSeconds:
     def test_non_integer_values_raise(self, monkeypatch: pytest.MonkeyPatch, value: str) -> None:
         """Test that non-numeric, empty (e.g. an unconditional Helm key) and fractional values
         are rejected."""
-        monkeypatch.setenv("PHOENIX_PLAYGROUND_TIMEOUT_SECONDS", value)
+        monkeypatch.setenv("TRACER_PLAYGROUND_TIMEOUT_SECONDS", value)
         with pytest.raises(
             ValueError,
-            match="PHOENIX_PLAYGROUND_TIMEOUT_SECONDS: .*Value must be an integer",
+            match="TRACER_PLAYGROUND_TIMEOUT_SECONDS: .*Value must be an integer",
         ):
             get_env_playground_timeout_seconds()
 
@@ -3009,14 +3009,14 @@ class TestGetEnvPlaygroundTimeoutSeconds:
         self, monkeypatch: pytest.MonkeyPatch, value: str
     ) -> None:
         """Test that an invalid value fails the startup check instead of the first run."""
-        monkeypatch.setenv("PHOENIX_PLAYGROUND_TIMEOUT_SECONDS", value)
-        with pytest.raises(ValueError, match="PHOENIX_PLAYGROUND_TIMEOUT_SECONDS"):
+        monkeypatch.setenv("TRACER_PLAYGROUND_TIMEOUT_SECONDS", value)
+        with pytest.raises(ValueError, match="TRACER_PLAYGROUND_TIMEOUT_SECONDS"):
             verify_server_environment_variables()
 
     def test_valid_value_passes_server_startup_verification(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv("PHOENIX_PLAYGROUND_TIMEOUT_SECONDS", "3")
+        monkeypatch.setenv("TRACER_PLAYGROUND_TIMEOUT_SECONDS", "3")
         verify_server_environment_variables()
 
 
@@ -3024,8 +3024,8 @@ class TestGetEnvModelCostManifestUrl:
     @pytest.fixture(autouse=True)
     def _clear_env(self, monkeypatch: MonkeyPatch) -> None:
         for env_var in (
-            "PHOENIX_DISABLE_MODEL_COST_AUTO_UPDATE",
-            "PHOENIX_ALLOW_EXTERNAL_RESOURCES",
+            "TRACER_DISABLE_MODEL_COST_AUTO_UPDATE",
+            "TRACER_ALLOW_EXTERNAL_RESOURCES",
         ):
             monkeypatch.delenv(env_var, raising=False)
 
@@ -3035,9 +3035,9 @@ class TestGetEnvModelCostManifestUrl:
     def test_default_is_not_fetched_without_external_resources(
         self, monkeypatch: MonkeyPatch
     ) -> None:
-        monkeypatch.setenv("PHOENIX_ALLOW_EXTERNAL_RESOURCES", "false")
+        monkeypatch.setenv("TRACER_ALLOW_EXTERNAL_RESOURCES", "false")
         assert get_env_model_cost_manifest_url() is None
 
     def test_disable_auto_update(self, monkeypatch: MonkeyPatch) -> None:
-        monkeypatch.setenv("PHOENIX_DISABLE_MODEL_COST_AUTO_UPDATE", "true")
+        monkeypatch.setenv("TRACER_DISABLE_MODEL_COST_AUTO_UPDATE", "true")
         assert get_env_model_cost_manifest_url() is None

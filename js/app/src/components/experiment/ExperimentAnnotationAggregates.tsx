@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
 
-import { Flex, ProgressBar, Text } from "@phoenix/components";
+import { Flex, ProgressBar, Text } from "@tracer/components";
 import {
   AnnotationColorSwatch,
   type AnnotationConfig,
@@ -8,13 +8,13 @@ import {
   getAnnotationScoreColorProps,
   getOptimizationBounds,
   getOptimizationValueFromConfig,
-} from "@phoenix/components/annotation";
-import { Skeleton } from "@phoenix/components/core/loading";
-import type { ExecutionState } from "@phoenix/components/core/types";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { useWordColor } from "@phoenix/hooks";
-import { calculateAnnotationScorePercentile } from "@phoenix/pages/experiment/utils";
-import { floatFormatter } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/components/annotation";
+import { Skeleton } from "@tracer/components/core/loading";
+import type { ExecutionState } from "@tracer/components/core/types";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { useWordColor } from "@tracer/hooks";
+import { calculateAnnotationScorePercentile } from "@tracer/pages/experiment/utils";
+import { floatFormatter } from "@tracer/utils/numberFormatUtils";
 
 import { indexSummariesByAnnotationName } from "./experimentDeltaUtils";
 import { ExperimentAnnotationMeanDelta } from "./ExperimentMetricDelta";

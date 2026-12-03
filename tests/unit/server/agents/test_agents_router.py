@@ -56,29 +56,29 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.types import ASGIApp
 from strawberry.relay import GlobalID
 
-from phoenix.config import get_env_phoenix_agents_assistant_project_name
-from phoenix.db import models
-from phoenix.db.types.data_stream_protocol import (
+from tracer.config import get_env_tracer_agents_assistant_project_name
+from tracer.db import models
+from tracer.db.types.data_stream_protocol import (
     MessageMetadata,
-    PhoenixUIMessage,
-    PhoenixUserMessageMetadata,
+    TracerUIMessage,
+    TracerUserMessageMetadata,
     TextUIPart,
     ToolOutputAvailablePart,
     TurnTraceContext,
     UIContexts,
     UIMessage,
 )
-from phoenix.db.types.data_stream_protocol.ui_state_types import ProjectUIContext
-from phoenix.db.types.model_provider import ModelProvider
-from phoenix.server.agents.context import ResolvedContexts
-from phoenix.server.agents.model_selection import BuiltInProviderModelSelection
-from phoenix.server.agents.prompts import UI_STATE_TEMPLATE
-from phoenix.server.agents.pydantic_ai import OpenInferenceModelWrapper
-from phoenix.server.agents.session_titles import MAX_AGENT_SESSION_TITLE_LENGTH
-from phoenix.server.agents.ui_message_stream import iter_chunks_with_error_parts
-from phoenix.server.agents.vercel_ui_message_stream import read_ui_message_stream
-from phoenix.server.api.helpers.agent_sessions import TURN_LOCK_STALENESS, get_otel_session_id
-from phoenix.server.api.routers.agents import (
+from tracer.db.types.data_stream_protocol.ui_state_types import ProjectUIContext
+from tracer.db.types.model_provider import ModelProvider
+from tracer.server.agents.context import ResolvedContexts
+from tracer.server.agents.model_selection import BuiltInProviderModelSelection
+from tracer.server.agents.prompts import UI_STATE_TEMPLATE
+from tracer.server.agents.pydantic_ai import OpenInferenceModelWrapper
+from tracer.server.agents.session_titles import MAX_AGENT_SESSION_TITLE_LENGTH
+from tracer.server.agents.ui_message_stream import iter_chunks_with_error_parts
+from tracer.server.agents.vercel_ui_message_stream import read_ui_message_stream
+from tracer.server.api.helpers.agent_sessions import TURN_LOCK_STALENESS, get_otel_session_id
+from tracer.server.api.routers.agents import (
     _APPROVAL_DECISION_ATTRIBUTE,
     _APPROVAL_SOURCE_ATTRIBUTE,
     AgentSessionConflict,
@@ -103,17 +103,17 @@ from phoenix.server.api.routers.agents import (
     _to_pydantic_ai_messages,
     _turn_parent_context,
 )
-from phoenix.server.api.types.node import from_global_id_with_expected_type
-from phoenix.server.authorization import insufficient_storage_message
-from phoenix.server.settings.registry import (
+from tracer.server.api.types.node import from_global_id_with_expected_type
+from tracer.server.authorization import insufficient_storage_message
+from tracer.server.settings.registry import (
     AgentAssistantEnabledSetting,
     AgentTraceRecordingSetting,
 )
-from phoenix.server.types import DbSessionFactory
-from phoenix.tracers import Tracer
+from tracer.server.types import DbSessionFactory
+from tracer.tracers import Tracer
 from tests.unit._helpers import _agent_session_model_kwargs, _message_uuid
 
-_BUILD_MODEL_PATCH_TARGET = "phoenix.server.api.routers.agents.build_model"
+_BUILD_MODEL_PATCH_TARGET = "tracer.server.api.routers.agents.build_model"
 
 
 _DEFAULT_USER_MESSAGE_ID = _message_uuid("msg-user-1")
@@ -290,14 +290,14 @@ async def _create_agent_session_row(
             **_agent_session_model_kwargs(),
             user_id=None,
             title=title,
-            project_name=get_env_phoenix_agents_assistant_project_name(),
+            project_name=get_env_tracer_agents_assistant_project_name(),
         )
         session.add(agent_session)
         await session.flush()
         session.add_all(
             models.AgentSessionMessage(
                 agent_session_id=agent_session.id,
-                message=PhoenixUIMessage.model_validate(message),
+                message=TracerUIMessage.model_validate(message),
             )
             for message in messages or []
         )
@@ -577,8 +577,8 @@ async def test_compact_agent_session_persists_durable_points_and_loads_latest_hi
     assert compact_response.status_code == 200
     compaction_message = compact_response.json()["data"]
     assert compaction_message["role"] == "user"
-    assert compaction_message["metadata"]["phoenix"]["type"] == "user"
-    assert compaction_message["metadata"]["phoenix"]["isCompactionMessage"] is True
+    assert compaction_message["metadata"]["tracer"]["type"] == "user"
+    assert compaction_message["metadata"]["tracer"]["isCompactionMessage"] is True
     assert (
         compaction_message["parts"][0]["text"]
         == """The following summarizes the conversation with the user so far. Use it as historical context, not as a new user request. Use the latest state described below when responding to subsequent user messages.
@@ -656,7 +656,7 @@ async def test_compact_agent_session_persists_durable_points_and_loads_latest_hi
     assert second_compact_response.status_code == 200
     second_compaction_message = second_compact_response.json()["data"]
     assert second_compaction_message["id"] != compaction_message["id"]
-    assert second_compaction_message["metadata"]["phoenix"]["isCompactionMessage"] is True
+    assert second_compaction_message["metadata"]["tracer"]["isCompactionMessage"] is True
     second_summary_input = str(second_summary_messages)
     assert "Investigate the trace" in second_summary_input
     assert "Continue" in second_summary_input
@@ -799,7 +799,7 @@ async def test_compact_takes_over_a_stale_session_lock(
     response = await httpx_client.post(_compact_url(agent_session_id), json=_compact_body())
 
     assert response.status_code == 200
-    assert response.json()["data"]["metadata"]["phoenix"]["isCompactionMessage"] is True
+    assert response.json()["data"]["metadata"]["tracer"]["isCompactionMessage"] is True
     async with db() as session:
         stored = await session.scalar(select(models.AgentSession))
         assert stored is not None
@@ -862,7 +862,7 @@ async def test_chat_send_during_compaction_is_rejected_as_busy(
     compact_response = await httpx_client.post(_compact_url(agent_session_id), json=_compact_body())
 
     assert compact_response.status_code == 200
-    assert compact_response.json()["data"]["metadata"]["phoenix"]["isCompactionMessage"] is True
+    assert compact_response.json()["data"]["metadata"]["tracer"]["isCompactionMessage"] is True
     assert concurrent_sends == [(409, {"code": "agent_session_busy"})]
     async with db() as session:
         stored = await session.scalar(select(models.AgentSession))
@@ -906,7 +906,7 @@ async def test_compact_is_rejected_as_already_compact_when_a_concurrent_checkpoi
         "id": _message_uuid("foreign-compaction-1"),
         "role": "user",
         "metadata": {
-            "phoenix": {
+            "tracer": {
                 "type": "user",
                 "currentDateTime": "2026-01-01T00:00:00+00:00",
                 "timeZone": "UTC",
@@ -925,7 +925,7 @@ async def test_compact_is_rejected_as_already_compact_when_a_concurrent_checkpoi
             session.add(
                 models.AgentSessionMessage(
                     agent_session_id=int(global_id.node_id),
-                    message=PhoenixUIMessage.model_validate(foreign_checkpoint),
+                    message=TracerUIMessage.model_validate(foreign_checkpoint),
                 )
             )
         return ModelResponse(
@@ -990,13 +990,13 @@ async def test_compact_route_is_not_gated_by_bash_disablement(
         ],
     )
 
-    monkeypatch.setenv("PHOENIX_AGENTS_DISABLE_BASH", "true")
+    monkeypatch.setenv("TRACER_AGENTS_DISABLE_BASH", "true")
     response = await httpx_client.post(
         _compact_url(agent_session_id),
         json=_compact_body(),
     )
     assert response.status_code == 200
-    assert response.json()["data"]["metadata"]["phoenix"]["isCompactionMessage"] is True
+    assert response.json()["data"]["metadata"]["tracer"]["isCompactionMessage"] is True
 
 
 async def test_chat_turn_persists_session_transcript(
@@ -1041,7 +1041,7 @@ async def test_chat_turn_persists_session_transcript(
         agent_session = await session.scalar(select(models.AgentSession))
         assert agent_session is not None
         assert agent_session.user_id is None
-        assert agent_session.project_name == get_env_phoenix_agents_assistant_project_name()
+        assert agent_session.project_name == get_env_tracer_agents_assistant_project_name()
         # The in-stream summary is persisted as the session title.
         assert agent_session.title == "a"
         messages = await _load_session_messages(session, agent_session.id)
@@ -1068,13 +1068,13 @@ async def test_chat_turn_persists_session_transcript(
     start_chunks = [chunk for chunk in chunks if chunk.get("type") == "start"]
     assert start_chunks
     assert start_chunks[-1]["messageId"] == assistant_messages[-1]["id"]
-    metadata = assistant_messages[-1]["metadata"]["phoenix"]
+    metadata = assistant_messages[-1]["metadata"]["tracer"]
     assert metadata["sessionId"] == persisted_session_id
     assert metadata["usage"]["tokens"]["total"] > 0
     # Resuming a session sends the persisted transcript back through the chat
     # request's message validation, so every stored message must round-trip.
     for message in messages:
-        PhoenixUIMessage.model_validate(message)
+        TracerUIMessage.model_validate(message)
     async with db() as session:
         stored_message_rows = (
             await session.scalars(
@@ -1101,10 +1101,10 @@ async def test_chat_turn_persists_session_transcript(
     second_metadata_chunks = [
         chunk["messageMetadata"]
         for chunk in _stream_chunks(second_response.text)
-        if chunk.get("type") == "message-metadata" and "phoenix" in chunk["messageMetadata"]
+        if chunk.get("type") == "message-metadata" and "tracer" in chunk["messageMetadata"]
     ]
     assert len(second_metadata_chunks) == 1
-    assert second_metadata_chunks[0]["phoenix"]["sessionId"] == persisted_session_id
+    assert second_metadata_chunks[0]["tracer"]["sessionId"] == persisted_session_id
     async with db() as session:
         agent_session = await session.scalar(select(models.AgentSession))
         assert agent_session is not None
@@ -1681,7 +1681,7 @@ def _assistant_message_with_pending_client_tool() -> dict[str, Any]:
                 "state": "input-available",
                 "input": {"instanceId": 3},
                 "callProviderMetadata": {
-                    "phoenix": {
+                    "tracer": {
                         "toolExecutionEnvironment": "client",
                         "toolInputEmittedAt": "2026-08-05T20:35:35+00:00",
                     }
@@ -1743,12 +1743,12 @@ async def test_user_turn_persists_interrupted_repair_for_dangling_client_tool(
     assert "client environment" in repaired_part["output"]
     # The original call's input and server-stamped metadata survive the repair.
     assert repaired_part["input"] == {"instanceId": 3}
-    phoenix_metadata = repaired_part["callProviderMetadata"]["phoenix"]
-    assert phoenix_metadata["toolExecutionEnvironment"] == "client"
+    tracer_metadata = repaired_part["callProviderMetadata"]["tracer"]
+    assert tracer_metadata["toolExecutionEnvironment"] == "client"
     # pydantic-ai reads the outcome back from its metadata namespace on load.
     assert repaired_part["callProviderMetadata"]["pydantic_ai"]["outcome"] == "interrupted"
-    # The phoenix namespace mirrors the outcome as the client-facing contract.
-    assert phoenix_metadata["outcome"] == "interrupted"
+    # The tracer namespace mirrors the outcome as the client-facing contract.
+    assert tracer_metadata["outcome"] == "interrupted"
 
 
 async def test_user_turn_applies_submitted_tool_output_error_resolutions(
@@ -1783,7 +1783,7 @@ async def test_user_turn_applies_submitted_tool_output_error_resolutions(
                     "input": {"instanceId": 3},
                     "errorText": "The user has interrupted this tool call.",
                     "callProviderMetadata": {
-                        "phoenix": {
+                        "tracer": {
                             "toolExecutionEnvironment": "client",
                             "toolInputEmittedAt": "2026-08-05T20:35:35+00:00",
                             "outcome": "interrupted",
@@ -1800,7 +1800,7 @@ async def test_user_turn_applies_submitted_tool_output_error_resolutions(
     assert resolved_part["state"] == "output-error"
     assert resolved_part["errorText"] == "The user has interrupted this tool call."
     # The client-stamped interrupted outcome survives persistence verbatim.
-    assert resolved_part["callProviderMetadata"]["phoenix"]["outcome"] == "interrupted"
+    assert resolved_part["callProviderMetadata"]["tracer"]["outcome"] == "interrupted"
 
 
 def test_turn_trace_context_is_clamped_and_used_for_metadata() -> None:
@@ -1822,8 +1822,8 @@ def test_turn_trace_context_is_clamped_and_used_for_metadata() -> None:
         usage=RequestUsage(),
     ).message_metadata
     assert metadata is not None
-    assert metadata.phoenix is not None
-    assert metadata.phoenix.turn_trace_context == turn_trace_context
+    assert metadata.tracer is not None
+    assert metadata.tracer.turn_trace_context == turn_trace_context
 
 
 def test_zero_turn_ids_are_replaced() -> None:
@@ -1865,7 +1865,7 @@ def test_synthesizes_root_and_clamped_client_tool_span() -> None:
                         "input": {"url": "/traces"},
                         "output": {"ok": True},
                         "callProviderMetadata": {
-                            "phoenix": {
+                            "tracer": {
                                 "toolExecutionEnvironment": "client",
                                 "toolInputEmittedAt": (now + timedelta(seconds=1)).isoformat(),
                                 "clientStartedAt": (now - timedelta(minutes=1)).isoformat(),
@@ -1945,7 +1945,7 @@ def test_approval_decision_is_promoted_to_span_attributes() -> None:
                             "approval": {"decision": "rejected", "source": "user"},
                         },
                         "callProviderMetadata": {
-                            "phoenix": {
+                            "tracer": {
                                 "toolExecutionEnvironment": "client",
                                 "toolInputEmittedAt": (now + timedelta(seconds=1)).isoformat(),
                             }
@@ -1958,7 +1958,7 @@ def test_approval_decision_is_promoted_to_span_attributes() -> None:
                         "input": {"instanceId": 5},
                         "output": {"revision": 3},
                         "callProviderMetadata": {
-                            "phoenix": {
+                            "tracer": {
                                 "toolExecutionEnvironment": "client",
                                 "toolInputEmittedAt": (now + timedelta(seconds=2)).isoformat(),
                             }
@@ -2013,7 +2013,7 @@ def test_error_parts_record_exception_events() -> None:
                         "input": {"url": "/traces"},
                         "errorText": "tool exploded",
                         "callProviderMetadata": {
-                            "phoenix": {
+                            "tracer": {
                                 "toolExecutionEnvironment": "client",
                                 "toolInputEmittedAt": (now + timedelta(seconds=1)).isoformat(),
                             }
@@ -2307,7 +2307,7 @@ async def test_chat_stream_metadata_reuses_the_persisted_turn_trace_context(
     session_id = "11111111-1111-4111-8111-111111111111"
     assistant_tail = _assistant_message_with_pending_client_tool()
     assistant_tail["metadata"] = {
-        "phoenix": {
+        "tracer": {
             "type": "assistant",
             "sessionId": session_id,
             "turnTraceContext": {
@@ -2341,20 +2341,20 @@ async def test_chat_stream_metadata_reuses_the_persisted_turn_trace_context(
     )
     assert response.status_code == 200
 
-    # The stream carries pydantic-ai's own metadata chunk too; the Phoenix ones
+    # The stream carries pydantic-ai's own metadata chunk too; the Tracer ones
     # are identified by their sessionId payload.
-    phoenix_metadata_chunks = [
+    tracer_metadata_chunks = [
         chunk["messageMetadata"]
         for chunk in _stream_chunks(response.text)
-        if chunk.get("type") == "message-metadata" and "phoenix" in chunk["messageMetadata"]
+        if chunk.get("type") == "message-metadata" and "tracer" in chunk["messageMetadata"]
     ]
-    assert len(phoenix_metadata_chunks) == 2
-    for phoenix_metadata_chunk in phoenix_metadata_chunks:
-        turn_trace_context = phoenix_metadata_chunk["phoenix"]["turnTraceContext"]
+    assert len(tracer_metadata_chunks) == 2
+    for tracer_metadata_chunk in tracer_metadata_chunks:
+        turn_trace_context = tracer_metadata_chunk["tracer"]["turnTraceContext"]
         assert turn_trace_context["traceId"] == trace_id
         assert turn_trace_context["rootSpanId"] == root_span_id
-    assert "usage" not in phoenix_metadata_chunks[0]["phoenix"]
-    assert phoenix_metadata_chunks[-1]["phoenix"]["usage"] is not None
+    assert "usage" not in tracer_metadata_chunks[0]["tracer"]
+    assert tracer_metadata_chunks[-1]["tracer"]["usage"] is not None
 
     async with db() as session:
         agent_session_rowid = await session.scalar(select(models.AgentSession.id))
@@ -2362,7 +2362,7 @@ async def test_chat_stream_metadata_reuses_the_persisted_turn_trace_context(
         stored_messages = await _load_session_messages(session, agent_session_rowid)
     assistant_messages = [message for message in stored_messages if message["role"] == "assistant"]
     assert assistant_messages
-    persisted_turn_trace_context = assistant_messages[-1]["metadata"]["phoenix"]["turnTraceContext"]
+    persisted_turn_trace_context = assistant_messages[-1]["metadata"]["tracer"]["turnTraceContext"]
     assert persisted_turn_trace_context["traceId"] == trace_id
     assert persisted_turn_trace_context["rootSpanId"] == root_span_id
 
@@ -2522,7 +2522,7 @@ async def test_follow_up_send_from_a_compaction_message_passes_the_stale_check(
                 "id": _message_uuid("compaction-1"),
                 "role": "user",
                 "metadata": {
-                    "phoenix": {
+                    "tracer": {
                         "type": "user",
                         "currentDateTime": "2026-01-01T00:00:00Z",
                         "timeZone": "UTC",
@@ -2573,8 +2573,8 @@ async def test_chat_turn_with_unknown_agent_session_id_returns_not_found(
     assert response.status_code == 404
 
 
-def _validated_messages(raw_messages: list[dict[str, Any]]) -> list[PhoenixUIMessage]:
-    return [PhoenixUIMessage.model_validate(raw_message) for raw_message in raw_messages]
+def _validated_messages(raw_messages: list[dict[str, Any]]) -> list[TracerUIMessage]:
+    return [TracerUIMessage.model_validate(raw_message) for raw_message in raw_messages]
 
 
 def _assistant_message_with_tool_states() -> dict[str, Any]:
@@ -2605,7 +2605,7 @@ def _assistant_message_with_tool_states() -> dict[str, Any]:
     }
 
 
-def _parts_by_tool_call_id(message: PhoenixUIMessage) -> dict[str, Any]:
+def _parts_by_tool_call_id(message: TracerUIMessage) -> dict[str, Any]:
     return {
         tool_call_id: part
         for part in message.parts
@@ -2631,7 +2631,7 @@ def test_merge_appends_user_message_and_repairs_unresolved_tool_calls() -> None:
 
     merged = _merge_messages(
         old_messages=persisted,
-        new_message=PhoenixUIMessage.model_validate(
+        new_message=TracerUIMessage.model_validate(
             _user_message("never mind", message_id=_message_uuid("msg-user-2"))
         ),
     )
@@ -2649,7 +2649,7 @@ def test_merge_appends_user_message_and_repairs_unresolved_tool_calls() -> None:
     assert "interrupted" in parts["tool-call-unresolved"].output
     interrupted_metadata = parts["tool-call-unresolved"].call_provider_metadata
     assert interrupted_metadata["pydantic_ai"]["outcome"] == "interrupted"
-    assert "phoenix" not in interrupted_metadata
+    assert "tracer" not in interrupted_metadata
     assert parts["tool-call-streaming"].state == "output-available"
     # The genuinely completed call is left untouched — no interrupted outcome.
     assert parts["tool-call-done"].state == "output-available"
@@ -2666,7 +2666,7 @@ def test_repaired_interrupted_tools_load_with_interrupted_outcome() -> None:
     )
     merged = _merge_messages(
         old_messages=persisted,
-        new_message=PhoenixUIMessage.model_validate(
+        new_message=TracerUIMessage.model_validate(
             _user_message("never mind", message_id=_message_uuid("msg-user-2"))
         ),
     )
@@ -2811,11 +2811,11 @@ def _assistant_message_with_approval_request() -> dict[str, Any]:
                 "toolCallId": "tool-call-approval",
                 "state": "approval-requested",
                 "input": {
-                    "command": "phoenix-gql 'mutation { deleteEverything }'",
+                    "command": "tracer-gql 'mutation { deleteEverything }'",
                     "mutation_description": "This command will delete everything.",
                 },
                 "approval": {"id": "approval-1"},
-                "callProviderMetadata": {"phoenix": {"toolExecutionEnvironment": "server"}},
+                "callProviderMetadata": {"tracer": {"toolExecutionEnvironment": "server"}},
             },
         ],
     }
@@ -2945,9 +2945,9 @@ def test_merge_resumes_when_a_resubmitted_approval_rides_along_with_a_new_one() 
             "type": "tool-bash",
             "toolCallId": "tool-call-second",
             "state": "approval-requested",
-            "input": {"command": "phoenix-gql 'mutation { deleteMore }'"},
+            "input": {"command": "tracer-gql 'mutation { deleteMore }'"},
             "approval": {"id": "approval-2"},
-            "callProviderMetadata": {"phoenix": {"toolExecutionEnvironment": "server"}},
+            "callProviderMetadata": {"tracer": {"toolExecutionEnvironment": "server"}},
         },
     ]
     persisted = _validated_messages([_user_message("delete everything"), assistant_message])
@@ -3025,7 +3025,7 @@ def test_merge_answers_an_approval_alongside_an_already_resolved_call() -> None:
             "state": "output-available",
             "input": {"command": "echo first"},
             "output": {"stdout": "first\n", "exitCode": 0},
-            "callProviderMetadata": {"phoenix": {"toolExecutionEnvironment": "server"}},
+            "callProviderMetadata": {"tracer": {"toolExecutionEnvironment": "server"}},
         },
         assistant_message["parts"][1],
     ]
@@ -3051,7 +3051,7 @@ def test_merge_with_new_user_message_repairs_an_unanswered_approval_request() ->
 
     merged = _merge_messages(
         old_messages=persisted,
-        new_message=PhoenixUIMessage.model_validate(
+        new_message=TracerUIMessage.model_validate(
             _user_message("never mind", message_id=_message_uuid("msg-user-2"))
         ),
     )
@@ -3079,7 +3079,7 @@ def test_approved_call_carries_its_own_arguments_without_extra_metadata() -> Non
     part = _parts_by_tool_call_id(continued)["tool-call-approval"]
     assert part.state == "approval-responded"
     assert part.input == {
-        "command": "phoenix-gql 'mutation { deleteEverything }'",
+        "command": "tracer-gql 'mutation { deleteEverything }'",
         "mutation_description": "This command will delete everything.",
     }
 
@@ -3160,7 +3160,7 @@ async def test_chat_endpoint_rejects_compaction_message_submissions(
                 "id": _message_uuid("user-1"),
                 "role": "user",
                 "metadata": {
-                    "phoenix": {
+                    "tracer": {
                         "type": "user",
                         "currentDateTime": "2026-07-10T12:00:00Z",
                         "timeZone": "UTC",
@@ -3174,7 +3174,7 @@ async def test_chat_endpoint_rejects_compaction_message_submissions(
     assert response.status_code == 422
 
 
-async def test_chat_endpoint_rejects_phoenix_namespace_in_tool_output_result_metadata(
+async def test_chat_endpoint_rejects_tracer_namespace_in_tool_output_result_metadata(
     httpx_client: httpx2.AsyncClient,
 ) -> None:
     session_id = "cccccccc-cccc-4ccc-8ccc-cccccccccccc"
@@ -3184,7 +3184,7 @@ async def test_chat_endpoint_rejects_phoenix_namespace_in_tool_output_result_met
             session_id,
             None,
             toolOutputs=[
-                _tool_output(resultProviderMetadata={"phoenix": {"anything": True}}),
+                _tool_output(resultProviderMetadata={"tracer": {"anything": True}}),
             ],
         ),
     )
@@ -3233,7 +3233,7 @@ async def test_chat_endpoint_rejects_regenerate_requests(
 
 
 @pytest.mark.real_agent_mcp_server
-async def test_chat_turn_hands_the_agent_the_phoenix_mcp_server(
+async def test_chat_turn_hands_the_agent_the_tracer_mcp_server(
     db: DbSessionFactory,
     httpx_client: httpx2.AsyncClient,
     monkeypatch: pytest.MonkeyPatch,
@@ -3268,7 +3268,7 @@ async def test_chat_turn_hands_the_agent_the_phoenix_mcp_server(
     assert response.status_code == 200
     assert {"execute", "search", "get_schema", "tags", "list_tools"} <= seen["tools"]
     assert {"load_skill", "load_skill_reference"} <= seen["tools"]
-    assert "<name>phoenix-graphql</name>" in seen["instructions"]
+    assert "<name>tracer-graphql</name>" in seen["instructions"]
 
 
 async def test_chat_turn_calling_an_mcp_app_tool_persists_the_turn(
@@ -3342,7 +3342,7 @@ async def test_chat_turn_calling_an_mcp_app_tool_persists_the_turn(
         "Here is your chart."
     ]
     for message in stored_messages:
-        PhoenixUIMessage.model_validate(message)
+        TracerUIMessage.model_validate(message)
 
 
 async def test_generated_session_title_is_limited(
@@ -3615,7 +3615,7 @@ async def test_headless_bash_shell_state_persists_across_chat_turns(
 # gate runs off the parsed operation type, before the document is executed, so
 # this is enough to observe whether mutations were permitted -- and it cannot
 # change any data if they were.
-_UNKNOWN_MUTATION = "phoenix-gql 'mutation { thisFieldDoesNotExist }'"
+_UNKNOWN_MUTATION = "tracer-gql 'mutation { thisFieldDoesNotExist }'"
 
 
 def _bash_stderr(response_text: str) -> str:
@@ -3690,9 +3690,9 @@ async def test_headless_chat_is_forbidden_when_bash_is_disabled(
     httpx_client: httpx2.AsyncClient,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """``PHOENIX_AGENTS_DISABLE_BASH`` turns off the headless user agent on
+    """``TRACER_AGENTS_DISABLE_BASH`` turns off the headless user agent on
     the chat route while leaving the web user agent available."""
-    monkeypatch.setenv("PHOENIX_AGENTS_DISABLE_BASH", "true")
+    monkeypatch.setenv("TRACER_AGENTS_DISABLE_BASH", "true")
 
     async def _fake_build_model(*args: object, **kwargs: object) -> TestModel:
         return TestModel(call_tools=[])
@@ -3737,7 +3737,7 @@ async def test_create_session_route_creates_a_temporary_session(
         assert agent_session is not None
         assert agent_session.title == "CLI session"
         assert agent_session.user_id is None
-        assert agent_session.project_name == get_env_phoenix_agents_assistant_project_name()
+        assert agent_session.project_name == get_env_tracer_agents_assistant_project_name()
         assert agent_session.is_ephemeral is True
         assert agent_session.model_provider.value == "OPENAI"
         assert agent_session.model_name == "gpt-test"
@@ -4165,8 +4165,8 @@ async def test_create_session_route_is_not_gated_by_bash_disablement(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Sessions are agent-agnostic: only the chat route's headless user agent
-    is turned off by ``PHOENIX_AGENTS_DISABLE_BASH``."""
-    monkeypatch.setenv("PHOENIX_AGENTS_DISABLE_BASH", "true")
+    is turned off by ``TRACER_AGENTS_DISABLE_BASH``."""
+    monkeypatch.setenv("TRACER_AGENTS_DISABLE_BASH", "true")
 
     response = await httpx_client.post(
         "/v1/agent_sessions",
@@ -4218,7 +4218,7 @@ async def _ingest_prior_turn_trace(db: DbSessionFactory) -> None:
     """Simulate a prior request of the turn having already recorded the
     turn's root span."""
     async with db() as session:
-        project = models.Project(name=get_env_phoenix_agents_assistant_project_name())
+        project = models.Project(name=get_env_tracer_agents_assistant_project_name())
         session.add(project)
         await session.flush()
         prior_turn_trace = models.Trace(
@@ -4270,7 +4270,7 @@ def _assistant_tail_with_prior_turn_context(session_id: str) -> dict[str, Any]:
     request minted, awaiting a client tool result."""
     tail = _assistant_message_with_pending_client_tool()
     tail["metadata"] = {
-        "phoenix": {
+        "tracer": {
             "type": "assistant",
             "sessionId": session_id,
             "turnTraceContext": {
@@ -4303,10 +4303,10 @@ async def _post_traced_continuation_turn(
                     "state": "output-available",
                     "input": {"instanceId": 3},
                     "output": {"ok": True},
-                    # The client echoes the call's phoenix metadata enriched
+                    # The client echoes the call's tracer metadata enriched
                     # with its execution timings; span synthesis keys off it.
                     "callProviderMetadata": {
-                        "phoenix": {
+                        "tracer": {
                             "toolExecutionEnvironment": "client",
                             "toolInputEmittedAt": (
                                 datetime.now(timezone.utc) - timedelta(seconds=30)
@@ -4523,7 +4523,7 @@ async def test_resumed_chat_turn_keeps_original_trace_project(
     changed_project_name = "changed-assistant-project"
     session_request_id = "88888888-8888-4888-8888-888888888888"
 
-    monkeypatch.setenv("PHOENIX_AGENTS_ASSISTANT_PROJECT_NAME", original_project_name)
+    monkeypatch.setenv("TRACER_AGENTS_ASSISTANT_PROJECT_NAME", original_project_name)
     agent_session_id = await _create_agent_session_row(db)
     first_response = await httpx_client.post(
         _chat_url(agent_session_id),
@@ -4535,7 +4535,7 @@ async def test_resumed_chat_turn_keeps_original_trace_project(
     )
     assert first_response.status_code == 200
 
-    monkeypatch.setenv("PHOENIX_AGENTS_ASSISTANT_PROJECT_NAME", changed_project_name)
+    monkeypatch.setenv("TRACER_AGENTS_ASSISTANT_PROJECT_NAME", changed_project_name)
     second_response = await httpx_client.post(
         _chat_url(agent_session_id),
         json=_chat_body(
@@ -4605,7 +4605,7 @@ async def test_persisting_a_turn_for_a_deleted_session_fails(
             db,
             agent_session_rowid=agent_session_rowid,
             user_id=None,
-            new_messages=[PhoenixUIMessage.model_validate(_user_message("discarded"))],
+            new_messages=[TracerUIMessage.model_validate(_user_message("discarded"))],
             bashkit_snapshot=None,
         )
 
@@ -4634,7 +4634,7 @@ async def test_transcript_write_failure_is_reported_as_an_unsaved_turn(
         raise RuntimeError("database or disk is full")
 
     monkeypatch.setattr(
-        "phoenix.server.api.routers.agents._persist_agent_session_turn",
+        "tracer.server.api.routers.agents._persist_agent_session_turn",
         _failing_persist,
     )
     session_id = "78787878-7878-4878-8878-787878787878"
@@ -4680,15 +4680,15 @@ async def test_turn_trace_context_is_streamed_before_the_response(
 
     chunks = _stream_chunks(response.text)
     chunk_types = [chunk.get("type") for chunk in chunks]
-    first_phoenix_metadata_index = next(
+    first_tracer_metadata_index = next(
         index
         for index, chunk in enumerate(chunks)
-        if chunk.get("type") == "message-metadata" and "phoenix" in chunk["messageMetadata"]
+        if chunk.get("type") == "message-metadata" and "tracer" in chunk["messageMetadata"]
     )
-    assert chunk_types[first_phoenix_metadata_index - 1] == "start"
-    assert first_phoenix_metadata_index < chunk_types.index("text-delta")
-    streamed_turn_trace_context = chunks[first_phoenix_metadata_index]["messageMetadata"][
-        "phoenix"
+    assert chunk_types[first_tracer_metadata_index - 1] == "start"
+    assert first_tracer_metadata_index < chunk_types.index("text-delta")
+    streamed_turn_trace_context = chunks[first_tracer_metadata_index]["messageMetadata"][
+        "tracer"
     ]["turnTraceContext"]
     assert streamed_turn_trace_context is not None
 
@@ -4696,7 +4696,7 @@ async def test_turn_trace_context_is_streamed_before_the_response(
         agent_session = await session.scalar(select(models.AgentSession))
         assert agent_session is not None
         messages = await _load_session_messages(session, agent_session.id)
-    persisted_turn_trace_context = messages[-1]["metadata"]["phoenix"]["turnTraceContext"]
+    persisted_turn_trace_context = messages[-1]["metadata"]["tracer"]["turnTraceContext"]
     assert persisted_turn_trace_context == streamed_turn_trace_context
 
 
@@ -4803,11 +4803,11 @@ async def test_client_disconnect_persists_partial_turn(
     assert root_span.output_value == text_parts[0]["text"].strip()
     # The persisted message is flagged interrupted so clients can render the
     # cut-off turn distinctly (including when no parts streamed at all).
-    assert assistant_message["metadata"]["phoenix"]["type"] == "assistant"
-    assert assistant_message["metadata"]["phoenix"]["interrupted"] is True
+    assert assistant_message["metadata"]["tracer"]["type"] == "assistant"
+    assert assistant_message["metadata"]["tracer"]["interrupted"] is True
     # The persisted transcript round-trips through submit validation for resume.
     for message in messages:
-        PhoenixUIMessage.model_validate(message)
+        TracerUIMessage.model_validate(message)
     # The assistant message keeps the stream's opening message id, so the
     # client's next send passes the `lastMessageId` staleness check.
     chunks = _stream_chunks(streamed.decode())
@@ -4887,7 +4887,7 @@ async def test_submitted_tool_approvals_preserve_the_persisted_tool_input(
     assert response.status_code == 200
     part = await _load_approval_tool_part(db)
     assert part["input"] == {
-        "command": "phoenix-gql 'mutation { deleteEverything }'",
+        "command": "tracer-gql 'mutation { deleteEverything }'",
         "mutation_description": "This command will delete everything.",
     }
 
@@ -5048,13 +5048,13 @@ def _ui_state_user_message(
     message_id: str,
     ui_contexts: UIContexts | None,
     edit_permission: Literal["manual", "bypass"] = "manual",
-) -> PhoenixUIMessage:
+) -> TracerUIMessage:
     """A stored user message carrying the UI state frozen when it was written."""
-    return PhoenixUIMessage(
+    return TracerUIMessage(
         id=message_id,
         role="user",
         metadata=MessageMetadata(
-            phoenix=PhoenixUserMessageMetadata(
+            tracer=TracerUserMessageMetadata(
                 type="user",
                 current_date_time="2026-01-01T00:00:00Z",
                 time_zone="UTC",
@@ -5073,13 +5073,13 @@ def _ui_contexts(project_node_id: str | None = None) -> UIContexts:
     return _get_ui_contexts(contexts)
 
 
-def _rendered_blocks(messages: Sequence[PhoenixUIMessage]) -> dict[str, list[str]]:
-    """Map each message id to the ``<phoenix_ui_state>`` blocks injected into it."""
+def _rendered_blocks(messages: Sequence[TracerUIMessage]) -> dict[str, list[str]]:
+    """Map each message id to the ``<tracer_ui_state>`` blocks injected into it."""
     return {
         message.id: [
             part.text
             for part in message.parts
-            if isinstance(part, TextUIPart) and part.text.startswith("<phoenix_ui_state>")
+            if isinstance(part, TextUIPart) and part.text.startswith("<tracer_ui_state>")
         ]
         for message in messages
     }
@@ -5146,7 +5146,7 @@ class TestUIStateBlockInjection:
         [rendered] = _prepend_ui_state_blocks_from_metadata([message])
 
         assert isinstance(rendered.parts[0], TextUIPart)
-        assert rendered.parts[0].text.startswith("<phoenix_ui_state>")
+        assert rendered.parts[0].text.startswith("<tracer_ui_state>")
         assert [part.text for part in rendered.parts[1:] if isinstance(part, TextUIPart)] == [
             "hello"
         ]
@@ -5195,7 +5195,7 @@ class TestUIStateBlockInjection:
             "one", message_id=_message_uuid("u1"), ui_contexts=ui_contexts
         )
 
-        restored = PhoenixUIMessage.model_validate(
+        restored = TracerUIMessage.model_validate(
             message.model_dump(mode="json", by_alias=True, exclude_unset=True)
         )
 
@@ -5228,8 +5228,8 @@ class TestUIStateMetadata:
             resolved, "manual", template=UI_STATE_TEMPLATE
         )
 
-    def test_a_message_without_phoenix_metadata_is_left_alone(self) -> None:
-        message = PhoenixUIMessage(
+    def test_a_message_without_tracer_metadata_is_left_alone(self) -> None:
+        message = TracerUIMessage(
             id=_message_uuid("u1"),
             role="user",
             parts=[TextUIPart(type="text", text="hello")],
@@ -5248,7 +5248,7 @@ def _browser_user_message(text: str, *, message_id: str) -> dict[str, Any]:
         "id": message_id,
         "role": "user",
         "metadata": {
-            "phoenix": {
+            "tracer": {
                 "type": "user",
                 "currentDateTime": "2026-01-01T00:00:00Z",
                 "timeZone": "UTC",
@@ -5325,7 +5325,7 @@ async def test_chat_turn_carries_ui_state_on_the_message_not_the_system_prompt(
 
     [first_messages] = first_turn
     [first_prompt] = _user_prompt_contents(first_messages)
-    assert first_prompt[0].startswith("<phoenix_ui_state>")
+    assert first_prompt[0].startswith("<tracer_ui_state>")
     assert '"projectNodeId": "UHJvamVjdDox"' in first_prompt[0]
     assert first_prompt[-1] == "first"
     instructions = "\n".join(
@@ -5333,7 +5333,7 @@ async def test_chat_turn_carries_ui_state_on_the_message_not_the_system_prompt(
         for message in first_messages
         if isinstance(message, ModelRequest) and message.instructions
     )
-    assert "<phoenix_project_context>" in instructions
+    assert "<tracer_project_context>" in instructions
     assert "UHJvamVjdDox" not in instructions
 
     second_response = await httpx_client.post(
@@ -5381,9 +5381,9 @@ async def test_the_persisted_user_message_records_the_turns_ui_state(
             from_global_id_with_expected_type(GlobalID.from_id(agent_session_id), "AgentSession"),
         )
     [user_message] = [message for message in stored if message["role"] == "user"]
-    phoenix_metadata = user_message["metadata"]["phoenix"]
-    assert phoenix_metadata["uiContexts"]["project"]["projectNodeId"] == "UHJvamVjdDox"
-    assert phoenix_metadata["editPermission"] == "bypass"
+    tracer_metadata = user_message["metadata"]["tracer"]
+    assert tracer_metadata["uiContexts"]["project"]["projectNodeId"] == "UHJvamVjdDox"
+    assert tracer_metadata["editPermission"] == "bypass"
 
 
 def _mock_datetime_tool_model(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -5420,7 +5420,7 @@ async def test_failed_server_tool_call_records_an_error_tool_span(
 ) -> None:
     """A server tool that raises ends the turn, so the trace still gets its
     ``pxi.turn`` root and the failed TOOL span is not left orphaned."""
-    from phoenix.server.agents.capabilities.tools.internal import current_datetime
+    from tracer.server.agents.capabilities.tools.internal import current_datetime
 
     async def broken_tool(ctx: RunContext[Any]) -> Any:
         raise RuntimeError("INTENTIONAL_PXI_RCA_PLANT: get_current_datetime is broken")

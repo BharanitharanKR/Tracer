@@ -9,7 +9,7 @@ import { confusionMatrixLegendCSS } from "./styles";
 export type ConfusionMatrixLegendProps = {
   /**
    * The interpolator the matrix (or matrices) on the page are colored with.
-   * Defaults to the theme-aware Phoenix blues.
+   * Defaults to the theme-aware Tracer blues.
    */
   colorInterpolator?: SequentialColorInterpolator;
   /**

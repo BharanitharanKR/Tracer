@@ -1,8 +1,8 @@
 import { Fragment } from "react";
 
-import { Text } from "@phoenix/components";
-import { CopyToClipboardButton } from "@phoenix/components/core/copy";
-import { CellWithControlsWrap } from "@phoenix/components/table/CellWithControlsWrap";
+import { Text } from "@tracer/components";
+import { CopyToClipboardButton } from "@tracer/components/core/copy";
+import { CellWithControlsWrap } from "@tracer/components/table/CellWithControlsWrap";
 
 /**
  * Splits after each `.` and `[`, keeping the delimiter with the segment it

@@ -1,7 +1,7 @@
 from openinference.semconv.resource import ResourceAttributes
 from opentelemetry.sdk.trace import ReadableSpan
 
-from phoenix.trace import using_project
+from tracer.trace import using_project
 
 
 def test_enable_tracing_can_dynamically_modify_resource_project() -> None:

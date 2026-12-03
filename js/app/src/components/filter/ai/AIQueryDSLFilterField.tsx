@@ -17,15 +17,15 @@ import {
   Text,
   Tooltip,
   TooltipTrigger,
-} from "@phoenix/components";
-import { PxiAnimatedGlyph } from "@phoenix/components/agent/PxiAnimatedGlyph";
-import { PxiGlyph } from "@phoenix/components/agent/PxiGlyph";
+} from "@tracer/components";
+import { PxiAnimatedGlyph } from "@tracer/components/agent/PxiAnimatedGlyph";
+import { PxiGlyph } from "@tracer/components/agent/PxiGlyph";
 import {
   AIOutline,
   type AIOutlineState,
-} from "@phoenix/components/ai/AIOutline";
-import { usePreferencesContext } from "@phoenix/contexts/PreferencesContext";
-import { useModifierKey } from "@phoenix/hooks/useModifierKey";
+} from "@tracer/components/ai/AIOutline";
+import { usePreferencesContext } from "@tracer/contexts/PreferencesContext";
+import { useModifierKey } from "@tracer/hooks/useModifierKey";
 
 import {
   DSLFilterConditionField,

@@ -5,10 +5,10 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@phoenix/components";
-import type { LabelParams } from "@phoenix/components/label";
-import { NewLabelForm } from "@phoenix/components/label";
-import { usePromptLabelMutations } from "@phoenix/components/prompt/usePromptLabelMutations";
+} from "@tracer/components";
+import type { LabelParams } from "@tracer/components/label";
+import { NewLabelForm } from "@tracer/components/label";
+import { usePromptLabelMutations } from "@tracer/components/prompt/usePromptLabelMutations";
 
 type NewPromptLabelDialogProps = {
   onCompleted: () => void;

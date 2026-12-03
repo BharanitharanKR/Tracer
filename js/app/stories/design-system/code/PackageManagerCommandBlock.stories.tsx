@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { View } from "@phoenix/components";
-import { PackageManagerCommandBlock } from "@phoenix/components/code";
+import { View } from "@tracer/components";
+import { PackageManagerCommandBlock } from "@tracer/components/code";
 
 const meta: Meta<typeof PackageManagerCommandBlock> = {
   title: "Design System/Code/Package Manager Command Block",
@@ -12,7 +12,7 @@ const meta: Meta<typeof PackageManagerCommandBlock> = {
   },
   args: {
     language: "TypeScript",
-    packages: ["@arizeai/phoenix-otel"],
+    packages: ["tracer-otel"],
   },
 };
 
@@ -23,11 +23,11 @@ type Story = StoryObj<typeof meta>;
 export const TypeScript: Story = {
   args: {
     language: "Python",
-    packages: ["@arizeai/phoenix-otel"],
+    packages: ["tracer-otel"],
   },
   render: (args) => {
     const language = args.language ?? "TypeScript";
-    const packages = args.packages ?? ["@arizeai/phoenix-otel"];
+    const packages = args.packages ?? ["tracer-otel"];
     return (
       <View width="900px" padding="size-200">
         <PackageManagerCommandBlock
@@ -43,11 +43,11 @@ export const TypeScript: Story = {
 export const Python: Story = {
   args: {
     language: "Python",
-    packages: ["arize-phoenix-otel"],
+    packages: ["tracer-otel"],
   },
   render: (args) => {
     const language = args.language ?? "Python";
-    const packages = args.packages ?? ["arize-phoenix-otel"];
+    const packages = args.packages ?? ["tracer-otel"];
     return (
       <View width="900px" padding="size-200">
         <PackageManagerCommandBlock
@@ -65,13 +65,13 @@ export const Thumbnail: Story = {
   tags: ["!dev", "!autodocs"],
   args: {
     language: "Python",
-    packages: ["arize-phoenix-otel"],
+    packages: ["tracer-otel"],
   },
   render: (args) => (
     <View width="100%">
       <PackageManagerCommandBlock
         language={args.language ?? "Python"}
-        packages={args.packages ?? ["arize-phoenix-otel"]}
+        packages={args.packages ?? ["tracer-otel"]}
       />
     </View>
   ),

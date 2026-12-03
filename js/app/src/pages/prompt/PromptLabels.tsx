@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 import { graphql, useFragment } from "react-relay";
 
-import { Text, Token } from "@phoenix/components";
-import type { PromptLabels$key } from "@phoenix/pages/prompt/__generated__/PromptLabels.graphql";
+import { Text, Token } from "@tracer/components";
+import type { PromptLabels$key } from "@tracer/pages/prompt/__generated__/PromptLabels.graphql";
 
 const ulCSS = css`
   display: flex;

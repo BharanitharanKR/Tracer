@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 
-import { Text } from "@phoenix/components";
-import type { AnnotationOptimizationConfig } from "@phoenix/components/annotation/optimizationUtils";
+import { Text } from "@tracer/components";
+import type { AnnotationOptimizationConfig } from "@tracer/components/annotation/optimizationUtils";
 
 import { RowPreviewCard } from "./RowPreviewCard";
 import { SpanKindIcon } from "./SpanKindIcon";

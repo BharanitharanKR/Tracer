@@ -1,4 +1,4 @@
-import { TimeRangeProvider } from "@phoenix/components/datetime";
+import { TimeRangeProvider } from "@tracer/components/datetime";
 
 import { DashboardsPage } from "./DashboardsPage";
 

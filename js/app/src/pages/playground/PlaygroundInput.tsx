@@ -1,7 +1,7 @@
-import { Flex, Text, View } from "@phoenix/components";
-import { TemplateFormats } from "@phoenix/components/templateEditor/constants";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
-import { assertUnreachable } from "@phoenix/typeUtils";
+import { Flex, Text, View } from "@tracer/components";
+import { TemplateFormats } from "@tracer/components/templateEditor/constants";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 import { useDerivedPlaygroundVariables } from "./useDerivedPlaygroundVariables";
 import { VariableEditor } from "./VariableEditor";

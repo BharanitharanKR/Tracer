@@ -8,7 +8,7 @@ import {
 } from "relay-runtime";
 import { describe, expect, it } from "vitest";
 
-import PromptVersionsListPaginationQuery from "@phoenix/pages/prompt/__generated__/PromptVersionsListPaginationQuery.graphql";
+import PromptVersionsListPaginationQuery from "@tracer/pages/prompt/__generated__/PromptVersionsListPaginationQuery.graphql";
 
 import { movePromptVersionTag } from "../movePromptVersionTag";
 

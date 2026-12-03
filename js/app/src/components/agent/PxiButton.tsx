@@ -9,9 +9,9 @@ import {
   aiGlowWipe,
   aiGlowWipeContinuousCSS,
   aiGlowWipeMaskCSS,
-} from "@phoenix/components/ai/glow";
-import { Button, type ButtonProps } from "@phoenix/components/core/button";
-import { classNames } from "@phoenix/utils/classNames";
+} from "@tracer/components/ai/glow";
+import { Button, type ButtonProps } from "@tracer/components/core/button";
+import { classNames } from "@tracer/utils/classNames";
 
 import {
   PxiAnimatedGlyph,

@@ -30,13 +30,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Literal
 
-from phoenix.evals.metrics import exact_match
+from tracer.evals.metrics import exact_match
 
 ANSWER_PATH = Path(os.environ.get("TASK_APP_DIR", "/app")) / "answer.txt"
 TRAJECTORY_PATH = Path(
-    os.environ.get("PHOENIX_EVAL_TRAJECTORY_PATH", "/logs/agent/trajectory.json")
+    os.environ.get("TRACER_EVAL_TRAJECTORY_PATH", "/logs/agent/trajectory.json")
 )
-REWARD_PATH = Path(os.environ.get("PHOENIX_EVAL_REWARD_PATH", "/logs/verifier/reward.json"))
+REWARD_PATH = Path(os.environ.get("TRACER_EVAL_REWARD_PATH", "/logs/verifier/reward.json"))
 
 _MARKUP = re.compile(r"[*`_]")
 

@@ -1,25 +1,25 @@
 import { useCallback, useState } from "react";
 import { graphql, useLazyLoadQuery } from "react-relay";
 
-import { useTimeRange } from "@phoenix/components/datetime";
-import { ErrorBoundary } from "@phoenix/components/exception";
-import type { ErrorBoundaryFallbackProps } from "@phoenix/components/exception/types";
-import { ProjectProvider } from "@phoenix/contexts/ProjectContext";
-import { StreamStateProvider } from "@phoenix/contexts/StreamStateContext";
-import { TracingProvider } from "@phoenix/contexts/TracingContext";
-import type { DatasetEvaluatorSpansQuery } from "@phoenix/pages/dataset/evaluators/__generated__/DatasetEvaluatorSpansQuery.graphql";
-import { PendingSpanFilter } from "@phoenix/pages/project/PendingSpanFilter";
-import { SpanFilterErrorFallback } from "@phoenix/pages/project/SpanFilterErrorFallback";
-import { STRICT_ROOT_SPANS_CONDITION } from "@phoenix/pages/project/spanFilterRootScopeConstants";
+import { useTimeRange } from "@tracer/components/datetime";
+import { ErrorBoundary } from "@tracer/components/exception";
+import type { ErrorBoundaryFallbackProps } from "@tracer/components/exception/types";
+import { ProjectProvider } from "@tracer/contexts/ProjectContext";
+import { StreamStateProvider } from "@tracer/contexts/StreamStateContext";
+import { TracingProvider } from "@tracer/contexts/TracingContext";
+import type { DatasetEvaluatorSpansQuery } from "@tracer/pages/dataset/evaluators/__generated__/DatasetEvaluatorSpansQuery.graphql";
+import { PendingSpanFilter } from "@tracer/pages/project/PendingSpanFilter";
+import { SpanFilterErrorFallback } from "@tracer/pages/project/SpanFilterErrorFallback";
+import { STRICT_ROOT_SPANS_CONDITION } from "@tracer/pages/project/spanFilterRootScopeConstants";
 import {
   SpanFiltersProvider,
   useInitialSpanFilterCondition,
-} from "@phoenix/pages/project/SpanFiltersContext";
+} from "@tracer/pages/project/SpanFiltersContext";
 import {
   type SettledSpanFilterSeed,
   spanFilterSeed,
-} from "@phoenix/pages/project/spanFilterSeed";
-import { SpansTable } from "@phoenix/pages/project/SpansTable";
+} from "@tracer/pages/project/spanFilterSeed";
+import { SpansTable } from "@tracer/pages/project/SpansTable";
 
 export function DatasetEvaluatorSpans({ projectId }: { projectId: string }) {
   // Reset the mount-time filter and time-range seed if this component is reused

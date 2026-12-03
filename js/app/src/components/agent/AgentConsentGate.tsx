@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 
-import { Button, Flex, Text } from "@phoenix/components";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
+import { Button, Flex, Text } from "@tracer/components";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
 
 import { AgentObservabilitySettings } from "./AgentObservabilitySettings";
 

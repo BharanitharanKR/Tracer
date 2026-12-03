@@ -27,8 +27,8 @@ from opentelemetry.sdk.trace import ReadableSpan
 from opentelemetry.sdk.trace.export import SpanExportResult
 from strawberry.relay import GlobalID
 
-from phoenix.server.api.exceptions import Unauthorized
-from phoenix.server.api.input_types.UserRoleInput import UserRoleInput
+from tracer.server.api.exceptions import Unauthorized
+from tracer.server.api.input_types.UserRoleInput import UserRoleInput
 
 from .._helpers import (
     _ADMIN,
@@ -2292,7 +2292,7 @@ class TestVercelChatStreamRouterAuth:
 class TestBruteForceLoginProtection:
     """Tests for brute force login protection.
 
-    The brute force rate limiter is enabled by default (PHOENIX_DISABLE_BRUTE_FORCE_LOGIN_PROTECTION
+    The brute force rate limiter is enabled by default (TRACER_DISABLE_BRUTE_FORCE_LOGIN_PROTECTION
     is not set). Default max_attempts is 5. Each test uses a unique email to avoid cross-test
     interference since the rate limiter is a shared singleton in the server process.
     """

@@ -2,20 +2,20 @@ import type { PropsWithChildren } from "react";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useForm } from "react-hook-form";
 
-import { Loading, Text } from "@phoenix/components";
-import { Flex } from "@phoenix/components/core/layout/Flex";
-import { useEvaluatorInputVariables } from "@phoenix/components/evaluators/EvaluatorInputVariablesContext/useEvaluatorInputVariables";
+import { Loading, Text } from "@tracer/components";
+import { Flex } from "@tracer/components/core/layout/Flex";
+import { useEvaluatorInputVariables } from "@tracer/components/evaluators/EvaluatorInputVariablesContext/useEvaluatorInputVariables";
 import {
   escapeFieldNameForReactHookForm,
   unescapeFieldNameFromReactHookForm,
-} from "@phoenix/components/evaluators/fieldNameUtils";
-import { SwitchableEvaluatorInput } from "@phoenix/components/evaluators/SwitchableEvaluatorInput";
+} from "@tracer/components/evaluators/fieldNameUtils";
+import { SwitchableEvaluatorInput } from "@tracer/components/evaluators/SwitchableEvaluatorInput";
 import {
   useEvaluatorStore,
   useEvaluatorStoreInstance,
-} from "@phoenix/contexts/EvaluatorContext";
-import type { EvaluatorMappingSource } from "@phoenix/types";
-import { flattenObject } from "@phoenix/utils/jsonUtils";
+} from "@tracer/contexts/EvaluatorContext";
+import type { EvaluatorMappingSource } from "@tracer/types";
+import { flattenObject } from "@tracer/utils/jsonUtils";
 
 /**
  * Escapes all keys in a mapping object for use with react-hook-form.

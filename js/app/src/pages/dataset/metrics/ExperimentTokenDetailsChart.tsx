@@ -13,19 +13,19 @@ import {
   defaultTooltipProps,
   useCategoryChartColors,
   useInteractiveLegend,
-} from "@phoenix/components/chart";
+} from "@tracer/components/chart";
 import {
   intFormatter,
   intShortFormatter,
   percentFormatter,
-} from "@phoenix/utils/numberFormatUtils";
-import type { TokenKind } from "@phoenix/utils/tokenDetailUtils";
+} from "@tracer/utils/numberFormatUtils";
+import type { TokenKind } from "@tracer/utils/tokenDetailUtils";
 import {
   compareTokenTypes,
   getTokenDetailColor,
   getTokenDetailLabel,
   getTokenDetailValuesWithRemainder,
-} from "@phoenix/utils/tokenDetailUtils";
+} from "@tracer/utils/tokenDetailUtils";
 
 import {
   ExperimentBaselineValueLine,

@@ -28,8 +28,8 @@ import {
   SelectValue,
   TextField,
   View,
-} from "@phoenix/components";
-import { useNotifySuccess, useProjectContext } from "@phoenix/contexts";
+} from "@tracer/components";
+import { useNotifySuccess, useProjectContext } from "@tracer/contexts";
 
 import type { ProjectFormParams } from "../projects/ProjectForm";
 import { GRADIENT_PRESETS, ProjectForm } from "../projects/ProjectForm";

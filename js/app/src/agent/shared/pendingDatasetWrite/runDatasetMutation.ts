@@ -1,7 +1,7 @@
 import { commitMutation, type GraphQLTaggedNode } from "react-relay";
 import type { MutationParameters, VariablesOf } from "relay-runtime";
 
-import RelayEnvironment from "@phoenix/RelayEnvironment";
+import RelayEnvironment from "@tracer/RelayEnvironment";
 
 import type { DatasetWriteApplyResult } from "./types";
 

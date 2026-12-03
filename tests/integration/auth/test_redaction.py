@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from secrets import token_hex
 
-from phoenix.server.redaction import Redactor
+from tracer.server.redaction import Redactor
 from tests.integration._helpers import _admin_auth, _AppInfo, _gql
 
 _REDACTED_PREFIX = "\ue000REDACTED\ue000"

@@ -13,9 +13,9 @@ from pandas.core.dtypes.common import is_numeric_dtype
 from pandas.testing import assert_frame_equal
 from pyarrow import parquet
 
-from phoenix.trace import DocumentEvaluations, Evaluations, SpanEvaluations
-from phoenix.trace.errors import InvalidParquetMetadataError
-from phoenix.trace.span_evaluations import (
+from tracer.trace import DocumentEvaluations, Evaluations, SpanEvaluations
+from tracer.trace.errors import InvalidParquetMetadataError
+from tracer.trace.span_evaluations import (
     EVAL_NAME_COLUMN_PREFIX,
     _parse_schema_metadata,
 )

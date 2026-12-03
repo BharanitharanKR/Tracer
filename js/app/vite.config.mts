@@ -13,7 +13,7 @@ import { reactDevtoolsMcpPlugin } from "./vite/reactDevtoolsMcpPlugin.mts";
 
 // We default to not exporting source maps since the JS bundle gets added to the python package.
 // We however want to enable source maps on the containers for debugging purposes.
-const enableSourceMap = process.env.PHOENIX_ENABLE_SOURCE_MAP === "True";
+const enableSourceMap = process.env.TRACER_ENABLE_SOURCE_MAP === "True";
 
 const appEntry = resolve(import.meta.dirname, "src/index.tsx");
 
@@ -32,10 +32,10 @@ export default defineConfig(({ mode }) => {
     reactDevtoolsMcpPlugin({ entry: appEntry }),
   ];
   if (mode === "ui-only") {
-    const backendUrl = process.env.PHOENIX_BACKEND_URL;
+    const backendUrl = process.env.TRACER_BACKEND_URL;
     if (!backendUrl) {
       throw new Error(
-        "PHOENIX_BACKEND_URL must be set to the URL of the Phoenix server to run the UI against, e.g. PHOENIX_BACKEND_URL=https://phoenix.example.com pnpm dev:ui-only"
+        "TRACER_BACKEND_URL must be set to the URL of the Tracer server to run the UI against, e.g. TRACER_BACKEND_URL=https://phoenix.example.com pnpm dev:ui-only"
       );
     }
     plugins.push(backendProxyPlugin({ backendUrl }));
@@ -45,8 +45,8 @@ export default defineConfig(({ mode }) => {
   return {
     // Use a relative base so lazy-loaded chunk deps (__vite__mapDeps) resolve
     // relative to the importing module's URL instead of being baked in as
-    // absolute "/assets/..." paths. This lets the bundle work when Phoenix is
-    // served under a path prefix (PHOENIX_HOST_ROOT_PATH, e.g. "/phoenix")
+    // absolute "/assets/..." paths. This lets the bundle work when Tracer is
+    // served under a path prefix (TRACER_HOST_ROOT_PATH, e.g. "/tracer")
     // behind a reverse proxy. The server's index.html template handles the
     // prefix for entry assets via `basename`; this handles everything loaded
     // from within the JS bundle. See https://github.com/Arize-ai/phoenix/issues/15178
@@ -56,7 +56,7 @@ export default defineConfig(({ mode }) => {
     publicDir: resolve(import.meta.dirname, "static"),
     server: {
       port: parseInt(process.env.VITE_PORT || "5173"),
-      // Fail fast instead of silently picking another port. The Phoenix
+      // Fail fast instead of silently picking another port. The Tracer
       // server is told the Vite port up front (--dev-vite-port), so an
       // auto-assigned port would cause a mismatch.
       strictPort: true,
@@ -79,7 +79,7 @@ export default defineConfig(({ mode }) => {
     },
     resolve: {
       alias: {
-        "@phoenix": resolve(import.meta.dirname, "src"),
+        "@tracer": resolve(import.meta.dirname, "src"),
         "@codemirror/state": resolve(
           import.meta.dirname,
           "./node_modules/@codemirror/state/dist/index.cjs"
@@ -102,7 +102,7 @@ export default defineConfig(({ mode }) => {
     },
     build: {
       manifest: true,
-      outDir: resolve(import.meta.dirname, "../../src/phoenix/server/static"),
+      outDir: resolve(import.meta.dirname, "../../src/tracer/server/static"),
       emptyOutDir: true,
       sourcemap: enableSourceMap,
       rolldownOptions: {

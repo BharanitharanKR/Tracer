@@ -1,7 +1,7 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 
-import { Flex, List, ListItem, Text, View } from "@phoenix/components";
-import type { ListProps } from "@phoenix/components/core/list/types";
+import { Flex, List, ListItem, Text, View } from "@tracer/components";
+import type { ListProps } from "@tracer/components/core/list/types";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

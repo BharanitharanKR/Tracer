@@ -12,12 +12,12 @@ import {
   View,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@phoenix/components/core/dialog";
+} from "@tracer/components/core/dialog";
 import {
   type DSLFilterSnippet,
   AIQueryDSLFilterField,
@@ -25,9 +25,9 @@ import {
   createAnnotationMemberCompletions,
   DSLFilterConditionField,
   type DSLFilterConditionFieldProps,
-} from "@phoenix/components/filter";
-import { PreferencesProvider } from "@phoenix/contexts";
-import { CredentialsProvider } from "@phoenix/contexts/CredentialsContext";
+} from "@tracer/components/filter";
+import { PreferencesProvider } from "@tracer/contexts";
+import { CredentialsProvider } from "@tracer/contexts/CredentialsContext";
 
 import { AIQueryRelayEnvironment } from "../../utils/aiQueryRelayEnvironment";
 

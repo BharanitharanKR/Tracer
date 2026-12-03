@@ -3,9 +3,9 @@ global:
   evaluation_interval: 15s
 
 scrape_configs:
-  - job_name: 'phoenix'
+  - job_name: 'tracer'
     static_configs:
-      - targets: ['phoenix:9090']
+      - targets: ['tracer:9090']
     metrics_path: '/metrics'
 
   - job_name: 'prometheus'

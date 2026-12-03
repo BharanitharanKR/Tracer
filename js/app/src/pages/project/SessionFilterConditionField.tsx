@@ -14,8 +14,8 @@ import {
   detectDSLFilterForClauseTarget,
   findDSLFilterComprehensionRange,
   useDSLFilterConditionHistory,
-} from "@phoenix/components/filter";
-import { useTracingContext } from "@phoenix/contexts/TracingContext";
+} from "@tracer/components/filter";
+import { useTracingContext } from "@tracer/contexts/TracingContext";
 
 import type { SessionFilterConditionFieldVocabularyQuery } from "./__generated__/SessionFilterConditionFieldVocabularyQuery.graphql";
 import {

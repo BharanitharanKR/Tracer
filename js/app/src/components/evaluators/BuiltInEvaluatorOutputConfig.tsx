@@ -1,5 +1,5 @@
-import { Flex, Heading, Text, View } from "@phoenix/components";
-import { useEvaluatorStore } from "@phoenix/contexts/EvaluatorContext";
+import { Flex, Heading, Text, View } from "@tracer/components";
+import { useEvaluatorStore } from "@tracer/contexts/EvaluatorContext";
 
 import { ReadOnlyCategoricalConfig } from "./ReadOnlyCategoricalConfig";
 import { ReadOnlyContinuousConfig } from "./ReadOnlyContinuousConfig";

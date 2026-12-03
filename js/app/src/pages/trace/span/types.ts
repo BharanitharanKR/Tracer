@@ -6,7 +6,7 @@ import type {
   AttributeReranker,
   AttributeRetrieval,
   AttributeTool,
-} from "@phoenix/openInference/tracing/types";
+} from "@tracer/openInference/tracing/types";
 
 import type { DocumentAnnotation } from "../DocumentAnnotationItem";
 

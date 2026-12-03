@@ -1,6 +1,6 @@
 import { commitMutation, fetchQuery, graphql } from "react-relay";
 
-import RelayEnvironment from "@phoenix/RelayEnvironment";
+import RelayEnvironment from "@tracer/RelayEnvironment";
 
 import type {
   applySpanAnnotationsCreateMutation,

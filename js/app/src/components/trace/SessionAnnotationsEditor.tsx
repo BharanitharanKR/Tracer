@@ -33,33 +33,33 @@ import {
   Text,
   useFilter,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import type {
   Annotation,
   AnnotationConfig,
-} from "@phoenix/components/annotation";
-import { AnnotationConfigDialog } from "@phoenix/components/annotation/AnnotationConfigDialog";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
-import { FocusHotkey } from "@phoenix/components/FocusHotkey";
-import type { SessionAnnotationsEditor_sessionAnnotations$key } from "@phoenix/components/trace/__generated__/SessionAnnotationsEditor_sessionAnnotations.graphql";
-import type { SessionAnnotationsEditorAddAnnotationConfigToProjectMutation } from "@phoenix/components/trace/__generated__/SessionAnnotationsEditorAddAnnotationConfigToProjectMutation.graphql";
+} from "@tracer/components/annotation";
+import { AnnotationConfigDialog } from "@tracer/components/annotation/AnnotationConfigDialog";
+import { CompactEmptyState } from "@tracer/components/core/empty";
+import { FocusHotkey } from "@tracer/components/FocusHotkey";
+import type { SessionAnnotationsEditor_sessionAnnotations$key } from "@tracer/components/trace/__generated__/SessionAnnotationsEditor_sessionAnnotations.graphql";
+import type { SessionAnnotationsEditorAddAnnotationConfigToProjectMutation } from "@tracer/components/trace/__generated__/SessionAnnotationsEditorAddAnnotationConfigToProjectMutation.graphql";
 import type {
   AnnotationConfigInput,
   SessionAnnotationsEditorCreateAnnotationConfigMutation,
-} from "@phoenix/components/trace/__generated__/SessionAnnotationsEditorCreateAnnotationConfigMutation.graphql";
-import type { SessionAnnotationsEditorCreateAnnotationMutation } from "@phoenix/components/trace/__generated__/SessionAnnotationsEditorCreateAnnotationMutation.graphql";
-import type { SessionAnnotationsEditorDeleteAnnotationMutation } from "@phoenix/components/trace/__generated__/SessionAnnotationsEditorDeleteAnnotationMutation.graphql";
-import type { SessionAnnotationsEditorEditAnnotationMutation } from "@phoenix/components/trace/__generated__/SessionAnnotationsEditorEditAnnotationMutation.graphql";
-import type { SessionAnnotationsEditorSessionAnnotationsListQuery } from "@phoenix/components/trace/__generated__/SessionAnnotationsEditorSessionAnnotationsListQuery.graphql";
-import { AnnotationConfigList } from "@phoenix/components/trace/AnnotationConfigList";
-import type { AnnotationFormMutationResult } from "@phoenix/components/trace/AnnotationFormProvider";
-import { AnnotationFormProvider } from "@phoenix/components/trace/AnnotationFormProvider";
-import { EDIT_ANNOTATION_HOTKEY } from "@phoenix/constants/annotationConstants";
-import { useViewer } from "@phoenix/contexts/ViewerContext";
-import type { AnnotationConfig as AnnotationConfigType } from "@phoenix/pages/settings/types";
-import { deduplicateAnnotationsByName } from "@phoenix/pages/trace/utils";
-import type { Mutable } from "@phoenix/typeUtils";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components/trace/__generated__/SessionAnnotationsEditorCreateAnnotationConfigMutation.graphql";
+import type { SessionAnnotationsEditorCreateAnnotationMutation } from "@tracer/components/trace/__generated__/SessionAnnotationsEditorCreateAnnotationMutation.graphql";
+import type { SessionAnnotationsEditorDeleteAnnotationMutation } from "@tracer/components/trace/__generated__/SessionAnnotationsEditorDeleteAnnotationMutation.graphql";
+import type { SessionAnnotationsEditorEditAnnotationMutation } from "@tracer/components/trace/__generated__/SessionAnnotationsEditorEditAnnotationMutation.graphql";
+import type { SessionAnnotationsEditorSessionAnnotationsListQuery } from "@tracer/components/trace/__generated__/SessionAnnotationsEditorSessionAnnotationsListQuery.graphql";
+import { AnnotationConfigList } from "@tracer/components/trace/AnnotationConfigList";
+import type { AnnotationFormMutationResult } from "@tracer/components/trace/AnnotationFormProvider";
+import { AnnotationFormProvider } from "@tracer/components/trace/AnnotationFormProvider";
+import { EDIT_ANNOTATION_HOTKEY } from "@tracer/constants/annotationConstants";
+import { useViewer } from "@tracer/contexts/ViewerContext";
+import type { AnnotationConfig as AnnotationConfigType } from "@tracer/pages/settings/types";
+import { deduplicateAnnotationsByName } from "@tracer/pages/trace/utils";
+import type { Mutable } from "@tracer/typeUtils";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { AnnotationFormData } from "./SpanAnnotationInput";
 import { SpanAnnotationInput } from "./SpanAnnotationInput";

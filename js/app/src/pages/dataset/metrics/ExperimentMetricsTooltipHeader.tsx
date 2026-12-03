@@ -1,6 +1,6 @@
-import { ColorSwatch, Flex, Text, Truncate } from "@phoenix/components";
-import { BaselineExperimentBadge } from "@phoenix/components/experiment";
-import { SequenceNumberToken } from "@phoenix/components/experiment/SequenceNumberToken";
+import { ColorSwatch, Flex, Text, Truncate } from "@tracer/components";
+import { BaselineExperimentBadge } from "@tracer/components/experiment";
+import { SequenceNumberToken } from "@tracer/components/experiment/SequenceNumberToken";
 
 import type { ExperimentReferenceLabel } from "./ExperimentBaselineReference";
 

@@ -23,19 +23,19 @@ import {
   Popover,
   Text,
   View,
-} from "@phoenix/components";
-import { OAuth2ClientIcon } from "@phoenix/components/auth";
+} from "@tracer/components";
+import { OAuth2ClientIcon } from "@tracer/components/auth";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
-import { EmptyState, EmptyStateGraphic } from "@phoenix/components/core/empty";
-import { useNotifySuccess } from "@phoenix/contexts";
-import { useTimeFormatters } from "@phoenix/hooks/useTimeFormatters";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components/core/dialog";
+import { EmptyState, EmptyStateGraphic } from "@tracer/components/core/empty";
+import { useNotifySuccess } from "@tracer/contexts";
+import { useTimeFormatters } from "@tracer/hooks/useTimeFormatters";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { AuthorizedApplicationsCardFragment$key } from "./__generated__/AuthorizedApplicationsCardFragment.graphql";
 import type { AuthorizedApplicationsCardQuery } from "./__generated__/AuthorizedApplicationsCardQuery.graphql";
@@ -193,7 +193,7 @@ function GrantActionMenu({
                   <View padding="size-200">
                     <Text>
                       <b>{clientName}</b> will immediately lose access to
-                      Phoenix and will need to be authorized again to reconnect.
+                      Tracer and will need to be authorized again to reconnect.
                     </Text>
                   </View>
                   <View
@@ -294,7 +294,7 @@ export function AuthorizedApplicationsCard({
           </Heading>
           <Text>
             Authorized applications are OAuth 2.0 grants that allow an
-            application to access Phoenix on a user&apos;s behalf. Revoking a
+            application to access Tracer on a user&apos;s behalf. Revoking a
             grant immediately ends that application&apos;s access.
           </Text>
         </ContextualHelp>
@@ -309,7 +309,7 @@ export function AuthorizedApplicationsCard({
             description={
               userName
                 ? `${userName} has not authorized any applications.`
-                : "Applications you approve, like the Phoenix CLI, will appear here."
+                : "Applications you approve, like the Tracer CLI, will appear here."
             }
           />
         </View>
@@ -380,7 +380,7 @@ export function AuthorizedApplicationsCard({
                         notifySuccess({
                           title: "Application access revoked",
                           message:
-                            "The application can no longer access Phoenix.",
+                            "The application can no longer access Tracer.",
                         });
                         startTransition(() => {
                           refetch(

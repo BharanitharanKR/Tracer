@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 from starlette.exceptions import HTTPException
 
-from phoenix.server.app import AppConfig, Static
+from tracer.server.app import AppConfig, Static
 
 
 def _static(directory: Path) -> Static:

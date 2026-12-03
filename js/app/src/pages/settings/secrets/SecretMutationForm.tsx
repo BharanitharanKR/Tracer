@@ -12,18 +12,18 @@ import {
   Text,
   TextField,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   SECRET_KEY_DESCRIPTION,
   SECRET_KEY_LEADING_AND_TRAILING_MESSAGE,
   SECRET_KEY_LEADING_AND_TRAILING_PATTERN,
   SECRET_KEY_PATTERN,
-} from "@phoenix/constants";
-import { TransformingInputController } from "@phoenix/hooks/useTransformingInput";
+} from "@tracer/constants";
+import { TransformingInputController } from "@tracer/hooks/useTransformingInput";
 import {
   transformEnvironmentVariableInput,
   trimEnvironmentVariableSeparators,
-} from "@phoenix/utils/environmentVariableUtils";
+} from "@tracer/utils/environmentVariableUtils";
 
 import type { SecretFormParams } from "./types";
 

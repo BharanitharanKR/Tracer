@@ -758,7 +758,7 @@ def main() -> None:
     for variant in VARIANTS:
         spec, expected, values = build_variant(variant)
         task = TASKS / variant.task
-        write_json(task / "fixture" / "phoenix_seed.json", spec)
+        write_json(task / "fixture" / "tracer_seed.json", spec)
         write_json(task / "tests" / "expected.json", expected)
         print(variant.task, expected["reference"])
         for name in HEADLINE:

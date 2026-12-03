@@ -104,8 +104,8 @@ def pull_pypi_metrics() -> None:
     # Pull download metrics for specified PyPI packages by month starting from 180 days ago
 
     PACKAGES = [
-        "arize-phoenix",
-        "arize-phoenix-evals",
+        "tracer",
+        "tracer-evals",
         "openinference-semantic-conventions",
         "openinference-instrumentation-openai",
         "openinference-instrumentation-mistralai",

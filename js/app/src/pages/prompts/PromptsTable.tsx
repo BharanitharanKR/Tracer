@@ -20,10 +20,10 @@ import {
   LinkButton,
   Text,
   Token,
-} from "@phoenix/components";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { GenerativeProviderIcon } from "@phoenix/components/generative/GenerativeProviderIcon";
-import { StopPropagation } from "@phoenix/components/StopPropagation";
+} from "@tracer/components";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { GenerativeProviderIcon } from "@tracer/components/generative/GenerativeProviderIcon";
+import { StopPropagation } from "@tracer/components/StopPropagation";
 import {
   ACTIONS_COLUMN_ID,
   CellWithControlsWrap,
@@ -31,23 +31,23 @@ import {
   ColumnOrderingProvider,
   TextCell,
   useColumnOrder,
-} from "@phoenix/components/table";
+} from "@tracer/components/table";
 import {
   getCommonPinningStyles,
   selectableTableCSS,
-} from "@phoenix/components/table/styles";
-import type { ColumnDef } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { TimestampCell } from "@phoenix/components/table/TimestampCell";
-import { UserDisplay } from "@phoenix/components/user/UserDisplay";
-import { useViewerCanModify } from "@phoenix/contexts";
-import { usePromptsTableContext } from "@phoenix/contexts/PromptsTableContext";
-import { useInterval } from "@phoenix/hooks/useInterval";
-import { TagVersionLabel } from "@phoenix/pages/prompt/PromptVersionTagsList";
-import { PromptsFilterBar } from "@phoenix/pages/prompts/PromptsFilterBar";
-import { usePromptsFilterContext } from "@phoenix/pages/prompts/PromptsFilterProvider";
-import { toggleArrayItem } from "@phoenix/utils/arrayUtils";
-import { makeSafeColumnId } from "@phoenix/utils/tableUtils";
+} from "@tracer/components/table/styles";
+import type { ColumnDef } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { TimestampCell } from "@tracer/components/table/TimestampCell";
+import { UserDisplay } from "@tracer/components/user/UserDisplay";
+import { useViewerCanModify } from "@tracer/contexts";
+import { usePromptsTableContext } from "@tracer/contexts/PromptsTableContext";
+import { useInterval } from "@tracer/hooks/useInterval";
+import { TagVersionLabel } from "@tracer/pages/prompt/PromptVersionTagsList";
+import { PromptsFilterBar } from "@tracer/pages/prompts/PromptsFilterBar";
+import { usePromptsFilterContext } from "@tracer/pages/prompts/PromptsFilterProvider";
+import { toggleArrayItem } from "@tracer/utils/arrayUtils";
+import { makeSafeColumnId } from "@tracer/utils/tableUtils";
 
 import type { PromptsTable_prompts$key } from "./__generated__/PromptsTable_prompts.graphql";
 import type { PromptsTablePromptsQuery } from "./__generated__/PromptsTablePromptsQuery.graphql";

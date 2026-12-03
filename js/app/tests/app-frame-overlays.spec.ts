@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { DRAWER_SIDE_NAV_GAP_PX } from "@phoenix/components/core/overlay/constants";
+import { DRAWER_SIDE_NAV_GAP_PX } from "@tracer/components/core/overlay/constants";
 
 async function openAssistant(page: Page) {
   await page.getByRole("button", { name: "Ask PXI" }).click();
@@ -17,7 +17,7 @@ async function openAssistant(page: Page) {
 }
 
 // Runs only in the `app-frame` project (see playwright.config.ts), which
-// provides the assistant-enabled Phoenix server these tests require.
+// provides the assistant-enabled Tracer server these tests require.
 test.describe("application frame overlays", () => {
   test("Tier 1 keeps the rail collaborative and restores focus", async ({
     page,

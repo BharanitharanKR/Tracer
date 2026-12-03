@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import type { AnnotationOptimizationConfig } from "@phoenix/components/annotation";
-import { ChartPanel } from "@phoenix/components/chart";
+import type { AnnotationOptimizationConfig } from "@tracer/components/annotation";
+import { ChartPanel } from "@tracer/components/chart";
 import {
   AnnotationScoreTimeSeriesChart,
   type AnnotationScoreTimeSeriesDatum,
-} from "@phoenix/pages/project/metrics/AnnotationScoreTimeSeriesChart";
-import { getProjectMetricChart } from "@phoenix/pages/project/metrics/chartCatalog";
+} from "@tracer/pages/project/metrics/AnnotationScoreTimeSeriesChart";
+import { getProjectMetricChart } from "@tracer/pages/project/metrics/chartCatalog";
 
 const HOUR_MS = 60 * 60 * 1000;
 const RANGE_START = Date.UTC(2026, 8, 1, 9);

@@ -1,8 +1,8 @@
 import { graphql, useLazyLoadQuery } from "react-relay";
 
-import { useProjectAnnotationConfigsByName } from "@phoenix/components/annotation/useProjectAnnotationConfigsByName";
-import { useTimeBinScale } from "@phoenix/hooks/useTimeBin";
-import { useUTCOffsetMinutes } from "@phoenix/hooks/useUTCOffsetMinutes";
+import { useProjectAnnotationConfigsByName } from "@tracer/components/annotation/useProjectAnnotationConfigsByName";
+import { useTimeBinScale } from "@tracer/hooks/useTimeBin";
+import { useUTCOffsetMinutes } from "@tracer/hooks/useUTCOffsetMinutes";
 
 import type { SpanAnnotationScoreTimeSeriesQuery } from "./__generated__/SpanAnnotationScoreTimeSeriesQuery.graphql";
 import { AnnotationScoreTimeSeriesChart } from "./AnnotationScoreTimeSeriesChart";

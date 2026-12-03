@@ -5,11 +5,11 @@ import { useParams } from "react-router";
 import {
   ConnectedTimeRangeControls,
   useTimeRange,
-} from "@phoenix/components/datetime";
-import { useStreamState } from "@phoenix/contexts/StreamStateContext";
-import { useInterval } from "@phoenix/hooks/useInterval";
-import { useProjectRootPath } from "@phoenix/hooks/useProjectRootPath";
-import { useSelectedTraceSlots } from "@phoenix/pages/project/useSelectedTraceSlots";
+} from "@tracer/components/datetime";
+import { useStreamState } from "@tracer/contexts/StreamStateContext";
+import { useInterval } from "@tracer/hooks/useInterval";
+import { useProjectRootPath } from "@tracer/hooks/useProjectRootPath";
+import { useSelectedTraceSlots } from "@tracer/pages/project/useSelectedTraceSlots";
 
 import type { ProjectTimeRangeControls_data$key } from "./__generated__/ProjectTimeRangeControls_data.graphql";
 

@@ -19,9 +19,9 @@ This installs (among others):
 - `langchain` – LangChain and agent
 - `@langchain/core` – Callbacks and tools
 - `zod` – Schema validation for tools
-- `@arizeai/phoenix-otel` – Phoenix tracing
+- `tracer-otel` – Tracer tracing
 - `@arizeai/openinference-instrumentation-langchain` – LangChain instrumentation
-- `@arizeai/phoenix-client`, `@arizeai/phoenix-evals` – Fetching spans and running evals
+- `tracer-client`, `tracer-evals` – Fetching spans and running evals
 - `@ai-sdk/openai` – OpenAI-compatible models (agent and evals)
 - `dotenv` – Load `.env`
 - `tsx` – TypeScript execution (dev)
@@ -35,11 +35,11 @@ Create a `.env` from `.env.example` and set at least:
 OPENAI_API_KEY=your-key-here
 TAVILY_API_KEY=your-tavily-key-here
 
-# Optional: Phoenix (defaults). Traces are exported to PHOENIX_COLLECTOR_ENDPOINT;
-# the eval scripts call the Phoenix API on PHOENIX_ENDPOINT.
-PHOENIX_COLLECTOR_ENDPOINT=http://localhost:6006
-PHOENIX_ENDPOINT=http://localhost:6006
-PHOENIX_PROJECT_NAME=langchain-travel-agent
+# Optional: Tracer (defaults). Traces are exported to TRACER_COLLECTOR_ENDPOINT;
+# the eval scripts call the Tracer API on TRACER_ENDPOINT.
+TRACER_COLLECTOR_ENDPOINT=http://localhost:6006
+TRACER_ENDPOINT=http://localhost:6006
+TRACER_PROJECT_NAME=langchain-travel-agent
 ```
 
 For `npm run custom_evals` you also need:
@@ -48,16 +48,16 @@ For `npm run custom_evals` you also need:
 FIREWORKS_API_KEY=your-fireworks-key-here
 ```
 
-## 4. Start Phoenix (if running locally)
+## 4. Start Tracer (if running locally)
 
 In a separate terminal:
 
 ```bash
-pip install arize-phoenix
-phoenix serve
+pip install tracer
+tracer serve
 ```
 
-Phoenix will be available at `http://localhost:6006`.
+Tracer will be available at `http://localhost:6006`.
 
 ## 5. Run the application
 
@@ -69,7 +69,7 @@ You should see:
 
 - Three trip-planning queries (Ireland, Japan, Portugal) with destination, duration, and interests
 - Agent responses using the three tools (essential_info, budget_basics, local_flavor)
-- Traces in Phoenix at `http://localhost:6006`
+- Traces in Tracer at `http://localhost:6006`
 
 ## 6. (Optional) Run evaluations
 
@@ -88,24 +88,24 @@ npm run custom_evals
 ```
 langchain-quickstart/
 ├── src/
-│   ├── index.ts              # Phoenix register + LangChain travel agent
+│   ├── index.ts              # Tracer register + LangChain travel agent
 │   ├── tools.ts              # essential_info, budget_basics, local_flavor (Tavily)
-│   ├── pre_built_evals.ts    # Pre-built correctness eval → Phoenix annotations
+│   ├── pre_built_evals.ts    # Pre-built correctness eval → Tracer annotations
 │   ├── custom_evals.ts       # Custom correctness eval (travel rubric, Fireworks)
-│   └── instrumentation.ts   # Optional standalone Phoenix setup (not used by index.ts)
+│   └── instrumentation.ts   # Optional standalone Tracer setup (not used by index.ts)
 ├── package.json              # Scripts: start, pre_built_evals, custom_evals
-├── .env.example              # OPENAI, TAVILY, PHOENIX, FIREWORKS
+├── .env.example              # OPENAI, TAVILY, TRACER, FIREWORKS
 ├── README.md                  # Full documentation
 └── SETUP.md                  # This file
 ```
 
-**Note:** `index.ts` sets up Phoenix and LangChain instrumentation at the top of the file (it does not import `instrumentation.ts`).
+**Note:** `index.ts` sets up Tracer and LangChain instrumentation at the top of the file (it does not import `instrumentation.ts`).
 
 ## What the code does
 
-1. **index.ts** – Registers Phoenix, instruments LangChain, and runs a travel planner agent that must call three tools per request and respond with Essentials, Budget, and Local flavor.
+1. **index.ts** – Registers Tracer, instruments LangChain, and runs a travel planner agent that must call three tools per request and respond with Essentials, Budget, and Local flavor.
 2. **tools.ts** – Defines three Tavily-backed tools: **essential_info** (weather, best time, attractions, etiquette), **budget_basics** (cost breakdown for destination + duration), **local_flavor** (experiences for destination + interests).
-3. **pre_built_evals.ts** – Loads LangGraph spans from Phoenix, runs the built-in correctness evaluator, and logs annotations to Phoenix.
+3. **pre_built_evals.ts** – Loads LangGraph spans from Tracer, runs the built-in correctness evaluator, and logs annotations to Tracer.
 4. **custom_evals.ts** – Same span loading, runs a custom correctness template for the travel agent using a Fireworks model, and logs annotations as `custom_correctness`.
 
 ## Next steps

@@ -7,25 +7,25 @@ import pytest
 from sqlalchemy import insert, select
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.db.types.annotation_configs import (
+from tracer.db import models
+from tracer.db.types.annotation_configs import (
     CategoricalAnnotationValue,
     CategoricalOutputConfig,
     OptimizationDirection,
 )
-from phoenix.db.types.evaluators import InputMapping
-from phoenix.db.types.identifier import Identifier
-from phoenix.db.types.model_provider import ModelProvider
-from phoenix.db.types.prompts import (
+from tracer.db.types.evaluators import InputMapping
+from tracer.db.types.identifier import Identifier
+from tracer.db.types.model_provider import ModelProvider
+from tracer.db.types.prompts import (
     PromptOpenAIInvocationParameters,
     PromptOpenAIInvocationParametersContent,
     PromptStringTemplate,
     PromptTemplateFormat,
     PromptTemplateType,
 )
-from phoenix.server.api.experiment_tags import BASELINE_EXPERIMENT_TAG_NAME
-from phoenix.server.api.types.Experiment import Experiment
-from phoenix.server.types import DbSessionFactory
+from tracer.server.api.experiment_tags import BASELINE_EXPERIMENT_TAG_NAME
+from tracer.server.api.types.Experiment import Experiment
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 

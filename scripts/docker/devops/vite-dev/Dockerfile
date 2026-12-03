@@ -3,7 +3,7 @@
 
 FROM node:24-slim
 
-WORKDIR /phoenix/js/app
+WORKDIR /tracer/js/app
 
 # Skip pnpm's auto deps-status check before every script run. The CMD
 # invokes `pnpm run` / `pnpm exec`, which would otherwise re-run
@@ -16,16 +16,16 @@ ENV PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN=false
 RUN npm i -g corepack && corepack enable
 
 # The app lives in the js/ pnpm workspace and depends on workspace packages
-# (@arizeai/phoenix-client, @arizeai/phoenix-evals), so install the whole
+# (tracer-client, tracer-evals), so install the whole
 # workspace. node_modules dirs are excluded by the repo-root .dockerignore.
-COPY ./js /phoenix/js
+COPY ./js /tracer/js
 
 # Install dependencies
-RUN cd /phoenix/js && pnpm install --frozen-lockfile
+RUN cd /tracer/js && pnpm install --frozen-lockfile
 
 # Create Docker-specific Vite config that extends the base config
 # Create it in a hidden directory that will be excluded by anonymous volume
-RUN mkdir -p /phoenix/js/app/.vite-config && cat > /phoenix/js/app/.vite-config/vite.config.mts << 'EOF'
+RUN mkdir -p /tracer/js/app/.vite-config && cat > /tracer/js/app/.vite-config/vite.config.mts << 'EOF'
 import { defineConfig } from "vite";
 import baseConfig from "../vite.config.mts";
 
@@ -55,4 +55,4 @@ EXPOSE 5173
 
 # Start Vite dev server using Docker-specific config
 # Config is driven by env vars (VITE_HMR_CLIENT_PORT) set in docker-compose
-CMD sh -c "pnpm run build:static && pnpm run build:relay && pnpm exec vite --config .vite-config/vite.config.mts --host 0.0.0.0 --base /phoenix/vite/"
+CMD sh -c "pnpm run build:static && pnpm run build:relay && pnpm exec vite --config .vite-config/vite.config.mts --host 0.0.0.0 --base /tracer/vite/"

@@ -14,9 +14,9 @@ import {
   ViewportModalOverlay,
   Switch,
   Text,
-} from "@phoenix/components";
-import { SandboxProviderIcon } from "@phoenix/components/sandbox/SandboxProviderIcon";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components";
+import { SandboxProviderIcon } from "@tracer/components/sandbox/SandboxProviderIcon";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { SandboxProvidersCardProviderEnabledSwitchMutation } from "./__generated__/SandboxProvidersCardProviderEnabledSwitchMutation.graphql";
 import { SandboxProviderCredentialsDialog } from "./SandboxProviderCredentialsDialog";

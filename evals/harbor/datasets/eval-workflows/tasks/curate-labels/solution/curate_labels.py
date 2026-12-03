@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from typing import Any
 
-from phoenix.client import Client
+from tracer.client import Client
 
 PROJECT = "support-bot-reviews"
 DATASET = "grounding-golden"

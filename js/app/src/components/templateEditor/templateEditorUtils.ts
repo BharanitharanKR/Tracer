@@ -1,4 +1,4 @@
-import { assertUnreachable } from "@phoenix/typeUtils";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 import { TemplateFormats } from "./constants";
 import { extractVariablesFromFString, formatFString } from "./language/fString";

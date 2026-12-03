@@ -2,9 +2,9 @@ from datetime import datetime, timezone
 
 import pytest
 
-from phoenix.db import models
-from phoenix.db.types.identifier import Identifier
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.db.types.identifier import Identifier
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 

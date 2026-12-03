@@ -11,13 +11,13 @@ import {
   TooltipArrow,
   TooltipTrigger,
   View,
-} from "@phoenix/components";
-import { useTimeRange } from "@phoenix/components/datetime";
-import { TitledPanel } from "@phoenix/components/react-resizable-panels";
-import { TokenCostsDetails } from "@phoenix/components/trace/TokenCostsDetails";
-import { useStreamState } from "@phoenix/contexts/StreamStateContext";
-import { useTracingContext } from "@phoenix/contexts/TracingContext";
-import { costFormatter, intFormatter } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/components";
+import { useTimeRange } from "@tracer/components/datetime";
+import { TitledPanel } from "@tracer/components/react-resizable-panels";
+import { TokenCostsDetails } from "@tracer/components/trace/TokenCostsDetails";
+import { useStreamState } from "@tracer/contexts/StreamStateContext";
+import { useTracingContext } from "@tracer/contexts/TracingContext";
+import { costFormatter, intFormatter } from "@tracer/utils/numberFormatUtils";
 
 import type { SpansTableAsideQuery } from "./__generated__/SpansTableAsideQuery.graphql";
 import { AnnotationSummary } from "./AnnotationSummary";

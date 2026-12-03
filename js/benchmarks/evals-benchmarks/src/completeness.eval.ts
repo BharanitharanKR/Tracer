@@ -4,8 +4,8 @@
  * was actually fulfilled. Refusals, missing-evidence reports, clarifying
  * questions, promises, and honest tool failures are `incomplete`.
  */
-import * as px from "@arizeai/phoenix-client/vitest";
-import { createCompletenessEvaluator } from "@arizeai/phoenix-evals";
+import * as px from "tracer-client/vitest";
+import { createCompletenessEvaluator } from "tracer-evals";
 
 import {
   createLabelAccumulator,

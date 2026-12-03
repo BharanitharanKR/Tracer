@@ -19,7 +19,7 @@ from pydantic_ai.providers.anthropic import AnthropicProvider
 from pydantic_ai.settings import ModelSettings
 from pydantic_ai.usage import RunUsage
 
-from phoenix.server.agents.capabilities import NativeToolRetryCapability
+from tracer.server.agents.capabilities import NativeToolRetryCapability
 from tests.unit.vcr import CustomVCR
 
 

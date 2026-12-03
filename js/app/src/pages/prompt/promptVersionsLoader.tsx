@@ -6,7 +6,7 @@ import type { LoaderFunctionArgs } from "react-router";
 import { redirect } from "react-router";
 import { fetchQuery, graphql } from "relay-runtime";
 
-import RelayEnvironment from "@phoenix/RelayEnvironment";
+import RelayEnvironment from "@tracer/RelayEnvironment";
 
 import type { promptVersionsLoaderQuery } from "./__generated__/promptVersionsLoaderQuery.graphql";
 

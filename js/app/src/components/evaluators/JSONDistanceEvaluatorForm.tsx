@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
-import { Flex, Label, Switch, Text } from "@phoenix/components";
-import { BuiltInEvaluatorOutputConfig } from "@phoenix/components/evaluators/BuiltInEvaluatorOutputConfig";
-import { useFlattenedEvaluatorInputKeys } from "@phoenix/components/evaluators/EvaluatorInputMapping";
-import { JSONDistanceEvaluatorCodeBlock } from "@phoenix/components/evaluators/JSONDistanceEvaluatorCodeBlock";
-import { SwitchableEvaluatorInput } from "@phoenix/components/evaluators/SwitchableEvaluatorInput";
+import { Flex, Label, Switch, Text } from "@tracer/components";
+import { BuiltInEvaluatorOutputConfig } from "@tracer/components/evaluators/BuiltInEvaluatorOutputConfig";
+import { useFlattenedEvaluatorInputKeys } from "@tracer/components/evaluators/EvaluatorInputMapping";
+import { JSONDistanceEvaluatorCodeBlock } from "@tracer/components/evaluators/JSONDistanceEvaluatorCodeBlock";
+import { SwitchableEvaluatorInput } from "@tracer/components/evaluators/SwitchableEvaluatorInput";
 import {
   useEvaluatorStore,
   useEvaluatorStoreInstance,
-} from "@phoenix/contexts/EvaluatorContext/useEvaluatorStore";
+} from "@tracer/contexts/EvaluatorContext/useEvaluatorStore";
 
 const useJSONDistanceEvaluatorForm = () => {
   const store = useEvaluatorStoreInstance();

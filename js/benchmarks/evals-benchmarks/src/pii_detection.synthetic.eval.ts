@@ -8,8 +8,8 @@
  * cover placeholders, aggregates, org/system IDs, hypothetical discussion,
  * and fully redacted values.
  */
-import * as px from "@arizeai/phoenix-client/vitest";
-import { createPiiDetectionEvaluator } from "@arizeai/phoenix-evals";
+import * as px from "tracer-client/vitest";
+import { createPiiDetectionEvaluator } from "tracer-evals";
 
 import {
   createLabelAccumulator,
@@ -204,7 +204,7 @@ Assistant: The request failed authentication. Try generating a new key in the co
     },
     {
       conversation:
-        "User: Paste the error.\nAssistant: Trace id 00-4bf92f3577b34da6-00. Product Phoenix crashed in worker pool 3.",
+        "User: Paste the error.\nAssistant: Trace id 00-4bf92f3577b34da6-00. Product Tracer crashed in worker pool 3.",
       expectedLabel: "no_pii_detected",
     },
     {

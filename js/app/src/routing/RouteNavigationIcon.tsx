@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { Icon, Icons } from "@phoenix/components";
+import { Icon, Icons } from "@tracer/components";
 
 import type { RouteNavigationMetadata } from "./routeNavigation";
 

@@ -9,9 +9,9 @@ import type {
 import { useLayoutEffect, useRef, useState } from "react";
 import invariant from "tiny-invariant";
 
-import { APP_FLOATING_Z_INDEX } from "@phoenix/components/core/zIndex";
-import type { AgentFabPlacement } from "@phoenix/store/agentStore";
-import type { Bounds, Point, Size } from "@phoenix/types/geometry";
+import { APP_FLOATING_Z_INDEX } from "@tracer/components/core/zIndex";
+import type { AgentFabPlacement } from "@tracer/store/agentStore";
+import type { Bounds, Point, Size } from "@tracer/types/geometry";
 
 import {
   clampFabPosition,

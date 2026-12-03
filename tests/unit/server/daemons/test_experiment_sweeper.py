@@ -6,10 +6,10 @@ from unittest.mock import patch
 import pytest
 import sqlalchemy as sa
 
-from phoenix.config import EPHEMERAL_EXPERIMENT_TIME_TO_LIVE_HOURS
-from phoenix.db import models
-from phoenix.server.daemons.experiment_sweeper import ExperimentSweeper
-from phoenix.server.types import DbSessionFactory
+from tracer.config import EPHEMERAL_EXPERIMENT_TIME_TO_LIVE_HOURS
+from tracer.db import models
+from tracer.server.daemons.experiment_sweeper import ExperimentSweeper
+from tracer.server.types import DbSessionFactory
 
 
 class Rendezvous(NamedTuple):
@@ -34,7 +34,7 @@ async def rendezvous() -> AsyncIterator[Rendezvous]:
         await rendezvous.release.wait()
         rendezvous.release.clear()
 
-    with patch("phoenix.server.daemons.experiment_sweeper.sleep", wait_for_event):
+    with patch("tracer.server.daemons.experiment_sweeper.sleep", wait_for_event):
         yield rendezvous
 
 

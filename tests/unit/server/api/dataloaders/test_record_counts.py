@@ -4,10 +4,10 @@ from typing import Literal
 import pandas as pd
 from sqlalchemy import func, select
 
-from phoenix.db import models
-from phoenix.server.api.dataloaders.record_counts import Key, RecordCountDataLoader
-from phoenix.server.api.input_types.TimeRange import TimeRange
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.api.dataloaders.record_counts import Key, RecordCountDataLoader
+from tracer.server.api.input_types.TimeRange import TimeRange
+from tracer.server.types import DbSessionFactory
 
 
 async def test_record_counts(

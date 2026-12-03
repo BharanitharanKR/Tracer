@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { BaselineExperimentBadge } from "@phoenix/components/experiment";
+import { BaselineExperimentBadge } from "@tracer/components/experiment";
 
 const meta: Meta<typeof BaselineExperimentBadge> = {
   title: "Domains/Experiments/Baseline Experiment Badge",

@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { graphql, useLazyLoadQuery } from "react-relay";
 
-import { TokenCostsDetails } from "@phoenix/components/trace/TokenCostsDetails";
+import { TokenCostsDetails } from "@tracer/components/trace/TokenCostsDetails";
 
 import type { ExperimentTokenCostsDetailsQuery } from "./__generated__/ExperimentTokenCostsDetailsQuery.graphql";
 

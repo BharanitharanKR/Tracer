@@ -1,12 +1,12 @@
 from datetime import datetime, timezone
 from secrets import token_hex
 
-from phoenix.db import models
-from phoenix.server.api.dataloaders.user_credential_counts import (
+from tracer.db import models
+from tracer.server.api.dataloaders.user_credential_counts import (
     UserCredentialCounts,
     UserCredentialCountsDataLoader,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 from tests.unit._helpers import _user_role_id
 
 

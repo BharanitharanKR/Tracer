@@ -23,23 +23,23 @@ import {
   Tooltip,
   TooltipTrigger,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
-import { FloatingToolbarContainer } from "@phoenix/components/core/toolbar/FloatingToolbarContainer";
-import { CreateDatasetForm } from "@phoenix/components/dataset/CreateDatasetForm";
-import { useNotifySuccess } from "@phoenix/contexts";
-import { useStreamState } from "@phoenix/contexts/StreamStateContext";
-import { useTracingContext } from "@phoenix/contexts/TracingContext";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components/core/dialog";
+import { FloatingToolbarContainer } from "@tracer/components/core/toolbar/FloatingToolbarContainer";
+import { CreateDatasetForm } from "@tracer/components/dataset/CreateDatasetForm";
+import { useNotifySuccess } from "@tracer/contexts";
+import { useStreamState } from "@tracer/contexts/StreamStateContext";
+import { useTracingContext } from "@tracer/contexts/TracingContext";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 import {
   getComparableTraceSlots,
   getCompareTracesPath,
-} from "@phoenix/utils/traceSelectionUtils";
+} from "@tracer/utils/traceSelectionUtils";
 
 import { DatasetSelectorPopoverContent } from "./DatasetSelectorPopoverContent";
 import { SpanSelectionDownloadButton } from "./SpanSelectionDownloadButton";

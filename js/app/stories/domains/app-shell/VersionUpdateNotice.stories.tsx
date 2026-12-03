@@ -3,8 +3,8 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { fn } from "storybook/test";
 
-import type { VersionUpdateNoticeItemProps } from "@phoenix/components/nav/VersionUpdateNotice";
-import { VersionUpdateNoticeItem } from "@phoenix/components/nav/VersionUpdateNotice";
+import type { VersionUpdateNoticeItemProps } from "@tracer/components/nav/VersionUpdateNotice";
+import { VersionUpdateNoticeItem } from "@tracer/components/nav/VersionUpdateNotice";
 
 /**
  * Mimics the expanded side nav surface the notice renders inside of
@@ -33,7 +33,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Dismissable card shown at the bottom of the expanded side nav when the running Phoenix server has fallen at least two minor versions (or a major version) behind the latest PyPI release. Links to the GitHub release for the new version.",
+          "Dismissable card shown at the bottom of the expanded side nav when the running Tracer server has fallen at least two minor versions (or a major version) behind the latest PyPI release. Links to the GitHub release for the new version.",
       },
     },
   },

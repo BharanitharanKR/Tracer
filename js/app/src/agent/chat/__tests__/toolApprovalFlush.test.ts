@@ -1,10 +1,10 @@
-import { flushToolApprovals } from "@phoenix/agent/chat/toolApprovalFlush";
-import type { AgentUIMessage } from "@phoenix/agent/chat/types";
+import { flushToolApprovals } from "@tracer/agent/chat/toolApprovalFlush";
+import type { AgentUIMessage } from "@tracer/agent/chat/types";
 
 const FLUSH_URL = "/v1/agent_sessions/session-1/tool_approvals";
 
 const SERVER_CALL_METADATA = {
-  phoenix: { toolExecutionEnvironment: "server" },
+  tracer: { toolExecutionEnvironment: "server" },
 };
 
 function approvalRequestedPart(toolCallId: string) {
@@ -12,7 +12,7 @@ function approvalRequestedPart(toolCallId: string) {
     type: "tool-bash",
     toolCallId,
     state: "approval-requested",
-    input: { command: "phoenix-gql 'mutation { deleteEverything }'" },
+    input: { command: "tracer-gql 'mutation { deleteEverything }'" },
     approval: { id: `approval-${toolCallId}` },
     callProviderMetadata: SERVER_CALL_METADATA,
   };
@@ -33,7 +33,7 @@ function interruptedToolPart(toolCallId: string) {
     state: "output-available",
     input: {},
     output: "The tool call was interrupted",
-    callProviderMetadata: { phoenix: { outcome: "interrupted" } },
+    callProviderMetadata: { tracer: { outcome: "interrupted" } },
   };
 }
 

@@ -2,7 +2,7 @@ import { css } from "@emotion/react";
 import { useRef } from "react";
 import { useDrag } from "react-aria";
 
-import { Icon, Icons } from "@phoenix/components";
+import { Icon, Icons } from "@tracer/components";
 
 const tagCSS = css`
   display: flex;

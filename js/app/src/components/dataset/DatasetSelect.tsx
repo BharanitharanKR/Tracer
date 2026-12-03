@@ -15,9 +15,9 @@ import {
   SelectValue,
   Text,
   Token,
-} from "@phoenix/components";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { useAgentDataChangeFetchKey } from "@phoenix/hooks";
+} from "@tracer/components";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { useAgentDataChangeFetchKey } from "@tracer/hooks";
 
 import type { DatasetSelect_dataset$key } from "./__generated__/DatasetSelect_dataset.graphql";
 import type { DatasetSelectQuery } from "./__generated__/DatasetSelectQuery.graphql";

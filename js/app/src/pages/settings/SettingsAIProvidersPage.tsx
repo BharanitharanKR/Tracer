@@ -1,15 +1,15 @@
 import { usePreloadedQuery } from "react-relay";
 import { useLoaderData } from "react-router";
 
-import { Flex } from "@phoenix/components";
-import { AIQuerySettingsCard } from "@phoenix/components/filter";
-import { AIProviderSettingsCard } from "@phoenix/pages/settings/AIProviderSettingsCard";
-import { CustomProvidersCard } from "@phoenix/pages/settings/CustomProvidersCard";
-import { GenerativeProvidersCard } from "@phoenix/pages/settings/GenerativeProvidersCard";
+import { Flex } from "@tracer/components";
+import { AIQuerySettingsCard } from "@tracer/components/filter";
+import { AIProviderSettingsCard } from "@tracer/pages/settings/AIProviderSettingsCard";
+import { CustomProvidersCard } from "@tracer/pages/settings/CustomProvidersCard";
+import { GenerativeProvidersCard } from "@tracer/pages/settings/GenerativeProvidersCard";
 import {
   settingsAIProvidersPageLoaderQuery,
   type SettingsAIProvidersLoaderData,
-} from "@phoenix/pages/settings/settingsAIProvidersPageLoader";
+} from "@tracer/pages/settings/settingsAIProvidersPageLoader";
 
 import type { settingsAIProvidersPageLoaderQuery as SettingsAIProvidersPageLoaderQuery } from "./__generated__/settingsAIProvidersPageLoaderQuery.graphql";
 

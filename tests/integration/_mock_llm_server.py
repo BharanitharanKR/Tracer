@@ -2,7 +2,7 @@
 
 This module provides a lightweight HTTP server implementing minimal OpenAI,
 Anthropic, and AWS Bedrock API endpoints (streaming and non-streaming) for
-Phoenix integration testing. The server runs in a separate thread and handles
+Tracer integration testing. The server runs in a separate thread and handles
 real HTTP connections.
 
 Design Principles:
@@ -507,7 +507,7 @@ class _MockLLMServer:
     """Mock LLM server for integration testing.
 
     Implements minimal OpenAI, Anthropic, Bedrock, and Google GenAI endpoints
-    (streaming and non-streaming) used by Phoenix integration tests.
+    (streaming and non-streaming) used by Tracer integration tests.
 
     Usage:
         with _MockLLMServer(port=8080) as server:

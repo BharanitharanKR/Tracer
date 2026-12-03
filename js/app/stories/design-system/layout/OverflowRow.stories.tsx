@@ -2,8 +2,8 @@ import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 import type { ReactNode } from "react";
 import { Fragment } from "react";
 
-import { OverflowRow, Token, View } from "@phoenix/components";
-import { StopPropagation } from "@phoenix/components/StopPropagation";
+import { OverflowRow, Token, View } from "@tracer/components";
+import { StopPropagation } from "@tracer/components/StopPropagation";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

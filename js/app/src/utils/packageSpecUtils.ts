@@ -2,7 +2,7 @@
  * Validators for the package specifiers users type into "one package per
  * line" textareas (e.g. the sandbox dependencies editor). Grammar mirrors
  * the server-side pydantic validators in
- * `src/phoenix/server/sandbox/types.py` — keep the two in sync.
+ * `src/tracer/server/sandbox/types.py` — keep the two in sync.
  *
  * npm and Python requirements are validated independently. No
  * cross-conversion: a Python-style spec is invalid as npm, and vice

@@ -3,7 +3,7 @@ import { z } from "zod";
 import {
   readPromptToolsInputSchema,
   writePromptToolsInputSchema,
-} from "@phoenix/agent/tools/playgroundPromptTools/schemas";
+} from "@tracer/agent/tools/playgroundPromptTools/schemas";
 
 import type { UIOperationDescriptor } from "../types";
 import { defineUIOperation } from "../types";

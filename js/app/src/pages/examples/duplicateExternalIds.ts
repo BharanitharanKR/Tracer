@@ -1,5 +1,5 @@
-import { getEditableTableCellValue } from "@phoenix/store/editableTableStore";
-import type { EditableTableState } from "@phoenix/types/table";
+import { getEditableTableCellValue } from "@tracer/store/editableTableStore";
+import type { EditableTableState } from "@tracer/types/table";
 
 import type { DatasetExampleTableRow } from "./datasetExampleTableTypes";
 

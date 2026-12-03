@@ -25,14 +25,14 @@ import {
   TabList,
   Tabs,
   View,
-} from "@phoenix/components";
-import { compactResizeHandleCSS } from "@phoenix/components/resize";
+} from "@tracer/components";
+import { compactResizeHandleCSS } from "@tracer/components/resize";
 import {
   EDIT_ANNOTATION_HOTKEY,
   NOTE_HOTKEY,
-} from "@phoenix/constants/annotationConstants";
-import { usePreferencesContext } from "@phoenix/contexts";
-import { useDimensions, useScopedHotkeys } from "@phoenix/hooks";
+} from "@tracer/constants/annotationConstants";
+import { usePreferencesContext } from "@tracer/contexts";
+import { useDimensions, useScopedHotkeys } from "@tracer/hooks";
 
 import { SpanHeader } from "../SpanHeader";
 import type {

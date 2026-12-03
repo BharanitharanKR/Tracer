@@ -1,9 +1,9 @@
 import pytest
 from sqlalchemy import select
 
-from phoenix.db import models
-from phoenix.server.api.exceptions import BadRequest
-from phoenix.server.session_filters import (
+from tracer.db import models
+from tracer.server.api.exceptions import BadRequest
+from tracer.server.session_filters import (
     SessionFilterConditionError,
     apply_session_filter_to_page,
     compile_session_filter,
@@ -51,7 +51,7 @@ def test_index_error_from_the_compiler_reads_as_an_invalid_condition(
     def raise_index_error(*args: object, **kwargs: object) -> None:
         raise IndexError("list index out of range")
 
-    monkeypatch.setattr("phoenix.trace.dsl.filter._validate_semantics", raise_index_error)
+    monkeypatch.setattr("tracer.trace.dsl.filter._validate_semantics", raise_index_error)
     with pytest.raises(SessionFilterConditionError) as exc_info:
         compile_session_filter("num_traces >= 2")
     assert isinstance(exc_info.value, BadRequest)

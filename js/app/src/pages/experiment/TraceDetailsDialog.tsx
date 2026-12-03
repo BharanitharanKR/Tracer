@@ -6,14 +6,14 @@ import {
   Flex,
   IDBadge,
   LinkButton,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
-import { TraceDetails, TraceDetailsSkeleton } from "@phoenix/pages/trace";
+} from "@tracer/components/core/dialog";
+import { TraceDetails, TraceDetailsSkeleton } from "@tracer/pages/trace";
 
 export function TraceDetailsDialog({
   traceId,

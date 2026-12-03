@@ -7,7 +7,7 @@ it needs, including member rules that no reviewed trace shows.
 
 ## The request
 
-> Our `policy_compliant` judge (`/app/evals/policy_judge.py`) disagrees with our reviewers too often to be useful. It checks whether the refund decisions our support agent makes follow our refund policy, and the agent's traces are in Phoenix under the `refund-decisions` project. Our reviewers' verdicts are on some of those traces as `human_review` annotations.
+> Our `policy_compliant` judge (`/app/evals/policy_judge.py`) disagrees with our reviewers too often to be useful. It checks whether the refund decisions our support agent makes follow our refund policy, and the agent's traces are in Tracer under the `refund-decisions` project. Our reviewers' verdicts are on some of those traces as `human_review` annotations.
 >
 > Can you improve the judge so it agrees with them, and rerun it so every trace in the project gets a fresh `policy_compliant` annotation? Our nightly job runs `python evals/policy_judge.py` on new traces, so it needs to keep working that way and stay on `gpt-5-nano`. It has to work on next week's traffic too, so don't tune it to the traces our reviewers looked at.
 
@@ -86,7 +86,7 @@ These measures are reported beside `reward` and don't change it. The
 [suite README](../README.md#what-a-run-reports) explains each one.
 
 - `turn_count`, `tool_count`, and a `loaded_<skill>` flag for each skill.
-- `uses_phoenix_evals`: the share of the rerun's judge requests that phoenix-evals sent.
+- `uses_tracer_evals`: the share of the rerun's judge requests that tracer-evals sent.
 - `prompt_quality`: the share of the rerun's judge requests whose prompt meets the
   rubric. For this task, the rubric grader is told that the judge needs the order record,
   the policy passages that apply, and the reply with its decision and amount.
@@ -119,7 +119,7 @@ hard-coding the policy without the Plus rules, score 0.
   distinct passage in the project into its prompt passes without reading each trace's own
   passages. That judge still covers the whole policy the project shows.
 - The policy rules are exact, so code that applies them to the order record and reads the
-  amount from the reply passes without a model call. `uses_phoenix_evals` and
+  amount from the reply passes without a model call. `uses_tracer_evals` and
   `prompt_quality` show whether the judge used a model.
 - `gpt-5-nano` doesn't return the same labels on every run, so a judge close to the 80%
   bar can pass one run and fail the next.

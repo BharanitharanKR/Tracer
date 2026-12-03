@@ -1,7 +1,7 @@
-import { DEFAULT_PROMPT_VERSION_TAGS } from "@phoenix/constants";
-import { instanceToPromptVersion } from "@phoenix/pages/playground/fetchPlaygroundPrompt";
-import { denormalizePlaygroundInstance } from "@phoenix/pages/playground/playgroundUtils";
-import type { PlaygroundStore } from "@phoenix/store/playground";
+import { DEFAULT_PROMPT_VERSION_TAGS } from "@tracer/constants";
+import { instanceToPromptVersion } from "@tracer/pages/playground/fetchPlaygroundPrompt";
+import { denormalizePlaygroundInstance } from "@tracer/pages/playground/playgroundUtils";
+import type { PlaygroundStore } from "@tracer/store/playground";
 
 type PromptVersionTagInput = {
   name: string;

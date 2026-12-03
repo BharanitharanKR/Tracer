@@ -2,9 +2,9 @@ from typing import Any, Mapping, NamedTuple, Optional
 
 import pytest
 
-from phoenix.db import models
-from phoenix.db.types.token_price_customization import ThresholdBasedTokenPriceCustomization
-from phoenix.server.cost_tracking.cost_details_calculator import SpanCostDetailsCalculator
+from tracer.db import models
+from tracer.db.types.token_price_customization import ThresholdBasedTokenPriceCustomization
+from tracer.server.cost_tracking.cost_details_calculator import SpanCostDetailsCalculator
 
 
 class _Cost(NamedTuple):

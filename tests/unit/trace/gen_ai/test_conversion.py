@@ -1,4 +1,4 @@
-"""Unit tests for phoenix.trace.gen_ai.conversion."""
+"""Unit tests for tracer.trace.gen_ai.conversion."""
 
 import json
 from typing import Any
@@ -19,8 +19,8 @@ from openinference.semconv.trace import (
 )
 from opentelemetry.semconv._incubating.attributes import gen_ai_attributes as gen_ai
 
-from phoenix.trace.attributes import AttributeValue
-from phoenix.trace.gen_ai.conversion import (
+from tracer.trace.attributes import AttributeValue
+from tracer.trace.gen_ai.conversion import (
     get_openinference_attributes,
     get_openinference_base_attributes,
     get_openinference_embedding_attributes,

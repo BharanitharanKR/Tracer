@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
 
-import { Skeleton } from "@phoenix/components/core/loading";
+import { Skeleton } from "@tracer/components/core/loading";
 
 /**
  * Matches ChartFrame styling for visual consistency

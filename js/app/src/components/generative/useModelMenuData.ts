@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { graphql, useLazyLoadQuery } from "react-relay";
 import type { FetchPolicy } from "relay-runtime";
 
-import { useCredentialsContext } from "@phoenix/contexts/CredentialsContext";
+import { useCredentialsContext } from "@tracer/contexts/CredentialsContext";
 
 import type {
   GenerativeModelSDK,

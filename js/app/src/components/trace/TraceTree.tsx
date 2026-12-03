@@ -11,14 +11,14 @@ import {
   Icons,
   Text,
   TooltipTrigger,
-} from "@phoenix/components";
-import type { AnnotationOptimizationConfig } from "@phoenix/components/annotation/optimizationUtils";
-import type { TimelineBarProps } from "@phoenix/components/timeline/TimelineBar";
-import { TimelineBar } from "@phoenix/components/timeline/TimelineBar";
-import { useSpanKindColor } from "@phoenix/components/trace/useSpanKindColor";
-import { usePreferencesContext } from "@phoenix/contexts/PreferencesContext";
-import { QueryRetentionProvider } from "@phoenix/contexts/QueryRetentionContext";
-import { classNames } from "@phoenix/utils/classNames";
+} from "@tracer/components";
+import type { AnnotationOptimizationConfig } from "@tracer/components/annotation/optimizationUtils";
+import type { TimelineBarProps } from "@tracer/components/timeline/TimelineBar";
+import { TimelineBar } from "@tracer/components/timeline/TimelineBar";
+import { useSpanKindColor } from "@tracer/components/trace/useSpanKindColor";
+import { usePreferencesContext } from "@tracer/contexts/PreferencesContext";
+import { QueryRetentionProvider } from "@tracer/contexts/QueryRetentionContext";
+import { classNames } from "@tracer/utils/classNames";
 
 import { SpanAnnotationBadges } from "./SpanAnnotationBadges";
 import { SpanKindIcon } from "./SpanKindIcon";

@@ -16,11 +16,11 @@ import pytest
 from fastmcp.exceptions import ToolError
 from pydantic_monty import MontyError, MontyRuntimeError, MontySyntaxError
 
-from phoenix.server.mcp_code_mode import (
+from tracer.server.mcp_code_mode import (
     DEFAULT_LIMITS,
     MontyPoolSandboxProvider,
 )
-from phoenix.server.monty_runtime import MontyRuntime, MontyShuttingDown
+from tracer.server.monty_runtime import MontyRuntime, MontyShuttingDown
 
 # Faults the native interpreter in-process; depth is a runtime value, invisible
 # to any check on the source.
@@ -84,11 +84,11 @@ async def test_debug_log_records_submitted_program(
 ) -> None:
     """Failures from a host callback need the guest source for diagnosis."""
     code = "return 40 + 2"
-    with caplog.at_level(logging.DEBUG, logger="phoenix.server.mcp_code_mode"):
+    with caplog.at_level(logging.DEBUG, logger="tracer.server.mcp_code_mode"):
         assert await provider.run(code) == 42
 
     assert any(
-        record.name == "phoenix.server.mcp_code_mode"
+        record.name == "tracer.server.mcp_code_mode"
         and record.message == f"MCP code-mode execute submitted (consumer=mcp, code={code!r})"
         for record in caplog.records
     )
@@ -116,7 +116,7 @@ async def test_debug_log_records_host_callback_arguments(
         assert params["secret"] == "do-not-log"
         return {"ok": "yes"}
 
-    with caplog.at_level(logging.DEBUG, logger="phoenix.server.mcp_code_mode"):
+    with caplog.at_level(logging.DEBUG, logger="tracer.server.mcp_code_mode"):
         assert (
             await provider.run(
                 "return await call_tool('describeSqlSchema', "
@@ -161,7 +161,7 @@ async def test_guest_exception_reaches_the_caller(
 ) -> None:
     """Guest errors reach the model with detail, not rewritten into ``ToolError``."""
     code = "raise ValueError('boom')"
-    with caplog.at_level(logging.DEBUG, logger="phoenix.server.mcp_code_mode"):
+    with caplog.at_level(logging.DEBUG, logger="tracer.server.mcp_code_mode"):
         with pytest.raises(MontyRuntimeError) as exc_info:
             await provider.run(code)
     assert "boom" in str(exc_info.value)
@@ -177,7 +177,7 @@ async def test_a_guest_failure_says_nothing_at_warning(
 ) -> None:
     """A guest error is a step in the loop, and its text is the guest's own."""
     code = "raise ValueError('telemetry-that-should-not-be-logged')"
-    with caplog.at_level(logging.DEBUG, logger="phoenix.server.mcp_code_mode"):
+    with caplog.at_level(logging.DEBUG, logger="tracer.server.mcp_code_mode"):
         with pytest.raises(MontyRuntimeError) as exc_info:
             await provider.run(code)
 
@@ -190,7 +190,7 @@ async def test_a_guest_error_is_bounded_even_at_debug(
 ) -> None:
     """Guest code can raise holding a query result, which no log record should be."""
     code = "raise ValueError('z' * 200_000)"
-    with caplog.at_level(logging.DEBUG, logger="phoenix.server.mcp_code_mode"):
+    with caplog.at_level(logging.DEBUG, logger="tracer.server.mcp_code_mode"):
         with pytest.raises(MontyRuntimeError):
             await provider.run(code)
 
@@ -212,7 +212,7 @@ async def test_a_host_callback_error_is_bounded_in_the_log(
         del tool_name, params
         raise RuntimeError("y" * 50_000)
 
-    with caplog.at_level(logging.WARNING, logger="phoenix.server.mcp_code_mode"):
+    with caplog.at_level(logging.WARNING, logger="tracer.server.mcp_code_mode"):
         with pytest.raises(MontyRuntimeError):
             await provider.run(
                 "await call_tool('anything', {})",
@@ -356,7 +356,7 @@ async def test_runtime_probe_is_bounded_when_the_install_hangs(
     stub.write_text("#!/bin/sh\nexec sleep 3600\n")
     stub.chmod(0o755)
     monkeypatch.setenv("MONTY_BIN", str(stub))
-    monkeypatch.setattr("phoenix.server.monty_runtime.STARTUP_CHECK_TIMEOUT", 1.0)
+    monkeypatch.setattr("tracer.server.monty_runtime.STARTUP_CHECK_TIMEOUT", 1.0)
     runtime = MontyRuntime()
     try:
         assert await asyncio.wait_for(runtime.probe_runtime(), timeout=10.0) is False
@@ -545,7 +545,7 @@ async def test_runtime_close_drains_running_blocks_and_rejects_new_work() -> Non
 async def test_runtime_close_forces_pool_close_after_grace_period(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setattr("phoenix.server.monty_runtime.SHUTDOWN_GRACE_TIMEOUT", 0.1)
+    monkeypatch.setattr("tracer.server.monty_runtime.SHUTDOWN_GRACE_TIMEOUT", 0.1)
     runtime = MontyRuntime()
     provider = MontyPoolSandboxProvider(runtime=runtime, limits={"max_feed_duration_secs": 3.0})
     running = asyncio.create_task(provider.run("while True:\n    pass"))

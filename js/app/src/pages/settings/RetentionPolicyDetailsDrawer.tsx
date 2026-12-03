@@ -12,25 +12,25 @@ import {
   Text,
   View,
   VisuallyHidden,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
+} from "@tracer/components/core/dialog";
 import {
   DRAWER_DEFAULT_MIN_SIZE,
   useDefaultDrawerSize,
-} from "@phoenix/components/core/overlay";
-import { DEFAULT_RETENTION_POLICY_NAME } from "@phoenix/constants";
-import { useViewerCanManageRetentionPolicy } from "@phoenix/contexts/ViewerContext";
-import type { RetentionPolicyDetailsDrawerQuery } from "@phoenix/pages/settings/__generated__/RetentionPolicyDetailsDrawerQuery.graphql";
+} from "@tracer/components/core/overlay";
+import { DEFAULT_RETENTION_POLICY_NAME } from "@tracer/constants";
+import { useViewerCanManageRetentionPolicy } from "@tracer/contexts/ViewerContext";
+import type { RetentionPolicyDetailsDrawerQuery } from "@tracer/pages/settings/__generated__/RetentionPolicyDetailsDrawerQuery.graphql";
 import {
   createPolicyRuleSummaryText,
   createPolicyScheduleSummaryText,
-} from "@phoenix/utils/retentionPolicyUtils";
+} from "@tracer/utils/retentionPolicyUtils";
 
 import { RetentionPolicyActionMenu } from "./RetentionPolicyActionMenu";
 import { RetentionPolicyProjects } from "./RetentionPolicyProjects";

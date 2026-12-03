@@ -2,7 +2,7 @@ import { removeDiacritics } from "./textTransformUtils";
 
 /**
  * Converts whitespace to dashes and removes characters that are not accepted
- * by Phoenix's URI-safe project-name fields. Accented letters are folded to
+ * by Tracer's URI-safe project-name fields. Accented letters are folded to
  * their base letter, and letter case is preserved. Leading separators are
  * dropped because a name must start with a letter or digit. Trailing
  * separators are kept so the user can keep typing; use

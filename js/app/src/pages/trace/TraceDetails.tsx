@@ -23,18 +23,18 @@ import {
   TooltipArrow,
   TooltipTrigger,
   View,
-} from "@phoenix/components";
-import { compactResizeHandleCSS } from "@phoenix/components/resize";
-import { LatencyText } from "@phoenix/components/trace/LatencyText";
-import { SpanStatusIndicator } from "@phoenix/components/trace/SpanStatusIndicator";
-import { TokenCostsDetails } from "@phoenix/components/trace/TokenCostsDetails";
-import { TraceTreeProvider } from "@phoenix/components/trace/TraceTree";
-import { TraceTreeSkeleton } from "@phoenix/components/trace/TraceTreeSkeleton";
-import { TraceTreeToolbar } from "@phoenix/components/trace/TraceTreeToolbar";
-import type { SpanStatusCodeType } from "@phoenix/components/trace/types";
-import { SELECTED_SPAN_NODE_ID_PARAM } from "@phoenix/constants/searchParams";
-import { costFormatter } from "@phoenix/utils/numberFormatUtils";
-import { clearSelectionScopedParams } from "@phoenix/utils/urlUtils";
+} from "@tracer/components";
+import { compactResizeHandleCSS } from "@tracer/components/resize";
+import { LatencyText } from "@tracer/components/trace/LatencyText";
+import { SpanStatusIndicator } from "@tracer/components/trace/SpanStatusIndicator";
+import { TokenCostsDetails } from "@tracer/components/trace/TokenCostsDetails";
+import { TraceTreeProvider } from "@tracer/components/trace/TraceTree";
+import { TraceTreeSkeleton } from "@tracer/components/trace/TraceTreeSkeleton";
+import { TraceTreeToolbar } from "@tracer/components/trace/TraceTreeToolbar";
+import type { SpanStatusCodeType } from "@tracer/components/trace/types";
+import { SELECTED_SPAN_NODE_ID_PARAM } from "@tracer/constants/searchParams";
+import { costFormatter } from "@tracer/utils/numberFormatUtils";
+import { clearSelectionScopedParams } from "@tracer/utils/urlUtils";
 
 import type {
   TraceDetailsQuery,

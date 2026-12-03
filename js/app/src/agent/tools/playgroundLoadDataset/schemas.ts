@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { normalizeAliases } from "@phoenix/agent/tools/playgroundPrompt";
+import { normalizeAliases } from "@tracer/agent/tools/playgroundPrompt";
 
 // Must agree with the server-owned PARAMETERS: datasetName required, splitName optional.
 export const loadDatasetInputSchema = z

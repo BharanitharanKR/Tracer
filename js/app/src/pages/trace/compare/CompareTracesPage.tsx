@@ -7,29 +7,29 @@ import {
 } from "react-router";
 import invariant from "tiny-invariant";
 
-import { Dialog, Drawer, Empty, Flex } from "@phoenix/components";
+import { Dialog, Drawer, Empty, Flex } from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
+} from "@tracer/components/core/dialog";
 import {
   DRAWER_DEFAULT_MAX_SIZE,
   DRAWER_DEFAULT_MIN_SIZE,
   useDefaultDrawerSize,
-} from "@phoenix/components/core/overlay";
-import { ShareLinkButton } from "@phoenix/components/ShareLinkButton";
-import { useProjectRootPath } from "@phoenix/hooks/useProjectRootPath";
+} from "@tracer/components/core/overlay";
+import { ShareLinkButton } from "@tracer/components/ShareLinkButton";
+import { useProjectRootPath } from "@tracer/hooks/useProjectRootPath";
 import {
   parseCompareTraceSlots,
   setCompareTraceSlotSelection,
-} from "@phoenix/utils/traceSelectionUtils";
+} from "@tracer/utils/traceSelectionUtils";
 import {
   clearSelectionScopedParams,
   getTraceDetailsPath,
-} from "@phoenix/utils/urlUtils";
+} from "@tracer/utils/urlUtils";
 
 import { CompareTraces } from "./CompareTraces";
 

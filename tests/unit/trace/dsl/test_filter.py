@@ -12,10 +12,10 @@ import pytest
 from sqlalchemy import insert, select
 from sqlalchemy.dialects import postgresql
 
-import phoenix.trace.dsl.filter
-from phoenix.db import models
-from phoenix.server.types import DbSessionFactory
-from phoenix.trace.dsl.filter import (
+import tracer.trace.dsl.filter
+from tracer.db import models
+from tracer.server.types import DbSessionFactory
+from tracer.trace.dsl.filter import (
     Projector,
     RootSpanScope,
     SpanFilter,
@@ -25,8 +25,8 @@ from phoenix.trace.dsl.filter import (
     is_root_span_predicate,
     root_span_scope,
 )
-from phoenix.trace.dsl.session_filter import SessionFilter
-from phoenix.trace.dsl.trace_filter import TraceFilter
+from tracer.trace.dsl.session_filter import SessionFilter
+from tracer.trace.dsl.trace_filter import TraceFilter
 
 
 @pytest.mark.parametrize(
@@ -232,7 +232,7 @@ async def test_filter_translated(
     abc_project: Any,
 ) -> None:
     with patch.object(
-        phoenix.trace.dsl.filter,
+        tracer.trace.dsl.filter,
         "uuid4",
         return_value=UUID(hex="00000000000000000000000000000000"),
     ):
@@ -378,7 +378,7 @@ def test_filter_rejects_invalid_datetime_literal() -> None:
 def test_filter_rejects_naive_datetime_literals(condition: str) -> None:
     """A literal without an offset has no single defensible meaning.
 
-    `UtcTimeStamp` applies Phoenix's local-time convention to a naive value, so
+    `UtcTimeStamp` applies Tracer's local-time convention to a naive value, so
     binding one would give the same saved filter a different boundary in
     deployments with different timezones -- and conditions travel in URLs.
     Reading it as UTC instead would be deterministic but would silently disagree
@@ -968,7 +968,7 @@ async def test_filter_annotation_name_uses_python_string_escaping(
 )
 def test_apply_eval_aliasing(filter_condition: str, expected: str) -> None:
     with patch.object(
-        phoenix.trace.dsl.filter,
+        tracer.trace.dsl.filter,
         "uuid4",
         return_value=UUID(hex="00000000000000000000000000000000"),
     ):
@@ -1150,7 +1150,7 @@ async def test_span_and_trace_annotations_join_distinct_relations(
 class TestProjectorValidationGap:
     """
     Pins the closure of two structural defects ``Projector`` used to have in
-    ``src/phoenix/trace/dsl/filter.py``:
+    ``src/tracer/trace/dsl/filter.py``:
 
     1. It ran no validation before translation, so AST shapes ``SpanFilter``
        rejects reached compilation (``10 ** 100000000`` compiled with an
@@ -1190,7 +1190,7 @@ class TestProjectorValidationGap:
             captured_globals.append(globals_dict)
             return real_eval(code, globals_dict, locals_dict)
 
-        monkeypatch.setattr("phoenix.trace.dsl.filter.eval", spy_eval, raising=False)
+        monkeypatch.setattr("tracer.trace.dsl.filter.eval", spy_eval, raising=False)
         span_filter(select(models.Span.id))
 
         assert captured_globals
@@ -1237,7 +1237,7 @@ class TestProjectorValidationGap:
         # Inject the spy into the module's namespace; Python looks up bare
         # ``eval`` in module globals before falling back to builtins, so this
         # intercepts the call inside ``Projector.__call__``.
-        monkeypatch.setattr("phoenix.trace.dsl.filter.eval", spy_eval, raising=False)
+        monkeypatch.setattr("tracer.trace.dsl.filter.eval", spy_eval, raising=False)
         projector()
 
         assert len(captured_globals) == 1
@@ -1252,7 +1252,7 @@ class TestProjectorValidationGap:
 class TestFilterDslDefects:
     """
     Regression pins for three defects reported in a security review of
-    ``phoenix/trace/dsl/filter.py`` (the review's conclusion was that the
+    ``tracer/trace/dsl/filter.py`` (the review's conclusion was that the
     sandbox around ``eval()`` is sound; these are ordinary bugs found along
     the way, none exploitable).
     """
@@ -1293,7 +1293,7 @@ class TestFilterDslDefects:
         def raise_index_error(*args: Any, **kwargs: Any) -> None:
             raise IndexError("list index out of range")
 
-        monkeypatch.setattr("phoenix.trace.dsl.filter._validate_semantics", raise_index_error)
+        monkeypatch.setattr("tracer.trace.dsl.filter._validate_semantics", raise_index_error)
         with pytest.raises(expected_error) as exc_info:
             filter_class("name == 'x'")
         assert str(exc_info.value) == "invalid filter condition"
@@ -1349,7 +1349,7 @@ class TestFilterDslDefects:
         # invoking it directly on a tree the allowlist never sees.
         root = ast.parse("[*a]", mode="eval")
         with pytest.raises(SyntaxError, match="invalid expression"):
-            phoenix.trace.dsl.filter._ProjectionTranslator().visit(root)
+            tracer.trace.dsl.filter._ProjectionTranslator().visit(root)
 
 
 _PARENT_PREDICATE_TS = datetime.fromisoformat("2021-01-01T00:00:00.000+00:00")

@@ -1,4 +1,4 @@
-import { findSlashTokens } from "@phoenix/agent/slashCommands/slashTokens";
+import { findSlashTokens } from "@tracer/agent/slashCommands/slashTokens";
 
 describe("findSlashTokens", () => {
   it("finds a token at the start of the string", () => {

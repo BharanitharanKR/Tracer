@@ -2,12 +2,12 @@ import { css } from "@emotion/react";
 import type { ChatStatus } from "ai";
 import { useRef, useState } from "react";
 
-import { selectActiveContexts } from "@phoenix/agent/context/selectors";
-import { parseRequestedSkills } from "@phoenix/agent/skills/requestedSkills";
+import { selectActiveContexts } from "@tracer/agent/context/selectors";
+import { parseRequestedSkills } from "@tracer/agent/skills/requestedSkills";
 import {
   parsePromptCommands,
   PROMPT_COMMANDS,
-} from "@phoenix/agent/slashCommands/promptCommands";
+} from "@tracer/agent/slashCommands/promptCommands";
 import {
   PromptInput,
   PromptInputActions,
@@ -15,10 +15,10 @@ import {
   PromptInputFooter,
   PromptInputSubmit,
   PromptInputTools,
-} from "@phoenix/components/ai/prompt-input";
-import type { ModelMenuValue } from "@phoenix/components/generative/ModelMenu";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
-import type { AgentState } from "@phoenix/store/agentStore";
+} from "@tracer/components/ai/prompt-input";
+import type { ModelMenuValue } from "@tracer/components/generative/ModelMenu";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
+import type { AgentState } from "@tracer/store/agentStore";
 
 import {
   type AgentChatSuggestionContext,

@@ -7,7 +7,7 @@ import { AgentChatHeader } from "../AgentChatPanelView";
 
 const viewerMocks = vi.hoisted(() => ({ canModify: true }));
 
-vi.mock("@phoenix/contexts/ViewerContext", () => ({
+vi.mock("@tracer/contexts/ViewerContext", () => ({
   useViewerCanModify: () => viewerMocks.canModify,
 }));
 

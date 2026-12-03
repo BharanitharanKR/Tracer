@@ -1,7 +1,7 @@
 import copy from "copy-to-clipboard";
 import { useState } from "react";
 
-import { Icon, Icons } from "@phoenix/components/core/icon";
+import { Icon, Icons } from "@tracer/components/core/icon";
 
 import { MessageAction } from "./MessageAction";
 

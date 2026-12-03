@@ -1,6 +1,6 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 
-import type { CredentialFieldProps } from "@phoenix/components";
+import type { CredentialFieldProps } from "@tracer/components";
 import {
   CredentialField,
   CredentialInput,
@@ -9,7 +9,7 @@ import {
   Label,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

@@ -1,4 +1,4 @@
-import { approvalOutcome } from "@phoenix/agent/shared/pendingApproval";
+import { approvalOutcome } from "@tracer/agent/shared/pendingApproval";
 
 import { EDIT_PROMPT_NAVIGATION_CANCEL_ERROR } from "./constants";
 import { computePromptEditSummary } from "./diffSummary";

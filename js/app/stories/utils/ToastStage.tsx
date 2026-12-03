@@ -5,12 +5,12 @@ import { UNSTABLE_ToastStateContext as ToastStateContext } from "react-aria-comp
 import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
 import { useToastQueue as useToastQueueState } from "react-stately";
 
-import { Toast } from "@phoenix/components";
-import { ToastRegion } from "@phoenix/components/core/toast/ToastRegion";
+import { Toast } from "@tracer/components";
+import { ToastRegion } from "@tracer/components/core/toast/ToastRegion";
 import type {
   NotificationHookParams,
   NotificationQueue,
-} from "@phoenix/contexts";
+} from "@tracer/contexts";
 import {
   createToastQueue,
   ToastQueueProvider,
@@ -18,7 +18,7 @@ import {
   useNotifyError,
   useNotifySuccess,
   useToastQueue,
-} from "@phoenix/contexts";
+} from "@tracer/contexts";
 
 /** The hook a call site raises a toast with, which sets its variant. */
 export type NotifyHook = "useNotify" | "useNotifySuccess" | "useNotifyError";

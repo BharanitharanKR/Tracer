@@ -1,5 +1,5 @@
-from phoenix.db.insertion.dataset import ExampleContent
-from phoenix.utilities.content_hashing import compute_example_content_hash
+from tracer.db.insertion.dataset import ExampleContent
+from tracer.utilities.content_hashing import compute_example_content_hash
 
 
 def test_content_hash_is_key_order_independent() -> None:

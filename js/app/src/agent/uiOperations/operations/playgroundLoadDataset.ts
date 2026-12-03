@@ -1,4 +1,4 @@
-import { loadDatasetInputSchema } from "@phoenix/agent/tools/playgroundLoadDataset/schemas";
+import { loadDatasetInputSchema } from "@tracer/agent/tools/playgroundLoadDataset/schemas";
 
 import type { UIOperationDescriptor } from "../types";
 import { defineUIOperation } from "../types";

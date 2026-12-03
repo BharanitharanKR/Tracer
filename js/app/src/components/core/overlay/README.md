@@ -1,6 +1,6 @@
 # Overlay
 
-Every surface that appears over the Phoenix UI — modals, drawers, popovers,
+Every surface that appears over the Tracer UI — modals, drawers, popovers,
 menus (via `Popover`), and the application frame that anchors them. The
 module is self-contained by design: it imports no application code, and the
 application imports it only through `index.ts`. Treat it like a vendored
@@ -91,7 +91,7 @@ condition; the summary:
 
 ## Token contract
 
-The host application must define these CSS custom properties (Phoenix:
+The host application must define these CSS custom properties (Tracer:
 `GlobalStyles.tsx`):
 
 - `--global-z-index-local-raised`, `--global-z-index-local-overlay`

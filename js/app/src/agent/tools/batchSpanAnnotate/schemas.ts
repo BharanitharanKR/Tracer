@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-import type { AddToolOutput } from "@phoenix/agent/extensions/registry/defineTool";
-import { ANNOTATOR_KINDS } from "@phoenix/constants";
-import { isGlobalIdOfType } from "@phoenix/utils/globalIdUtils";
+import type { AddToolOutput } from "@tracer/agent/extensions/registry/defineTool";
+import { ANNOTATOR_KINDS } from "@tracer/constants";
+import { isGlobalIdOfType } from "@tracer/utils/globalIdUtils";
 
 export type BatchSpanAnnotateToolOutputSender = AddToolOutput;
 

@@ -12,10 +12,10 @@ import {
   Label,
   Text,
   View,
-} from "@phoenix/components";
-import { useNotifySuccess } from "@phoenix/contexts";
-import { useCredentialsContext } from "@phoenix/contexts/CredentialsContext";
-import { isModelProvider } from "@phoenix/utils/generativeUtils";
+} from "@tracer/components";
+import { useNotifySuccess } from "@tracer/contexts";
+import { useCredentialsContext } from "@tracer/contexts/CredentialsContext";
+import { isModelProvider } from "@tracer/utils/generativeUtils";
 
 import type { ProviderServerCredentialsPanelProvider } from "./ProviderServerCredentialsPanel";
 

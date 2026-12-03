@@ -19,7 +19,7 @@ import {
   Text,
   TextField,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
@@ -27,16 +27,16 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
-import { EDITABLE_TABLE_CHANGE_KINDS } from "@phoenix/components/table";
-import { useNotifyError, useNotifySuccess } from "@phoenix/contexts";
-import { useDatasetContext } from "@phoenix/contexts/DatasetContext";
-import { getEditableTableChangeCounts } from "@phoenix/store/editableTableStore";
+} from "@tracer/components/core/dialog";
+import { EDITABLE_TABLE_CHANGE_KINDS } from "@tracer/components/table";
+import { useNotifyError, useNotifySuccess } from "@tracer/contexts";
+import { useDatasetContext } from "@tracer/contexts/DatasetContext";
+import { getEditableTableChangeCounts } from "@tracer/store/editableTableStore";
 import type {
   EditableTableDiff,
   EditableTableStore,
-} from "@phoenix/types/table";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/types/table";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type {
   DatasetExampleField,

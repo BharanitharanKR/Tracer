@@ -147,9 +147,9 @@ jobs:
           artifact-prefix: preview-${{ matrix.revision }}-
           variant: root
           tags: |
-            arizephoenix/phoenix:pr-${{ github.event.pull_request.number }}-${{ matrix.revision }}-${{ github.run_id }}
-            ${{ matrix.revision == 'head' && format('arizephoenix/phoenix:pr-{0}', github.event.pull_request.number) || '' }}
-            ${{ matrix.revision == 'head' && format('arizephoenix/phoenix:pr-{0}-{1}', github.event.pull_request.number, needs.build.outputs.short-sha) || '' }}
+            tracer/tracer:pr-${{ github.event.pull_request.number }}-${{ matrix.revision }}-${{ github.run_id }}
+            ${{ matrix.revision == 'head' && format('tracer/tracer:pr-{0}', github.event.pull_request.number) || '' }}
+            ${{ matrix.revision == 'head' && format('tracer/tracer:pr-{0}-{1}', github.event.pull_request.number, needs.build.outputs.short-sha) || '' }}
           expected-digests: 1
           dockerhub-username: ${{ secrets.DOCKERHUB_USERNAME }}
           dockerhub-password: ${{ secrets.DOCKERHUB_PASSWORD }}
@@ -218,8 +218,8 @@ jobs:
           RAILWAY_API_TOKEN: ${{ secrets.FACTORY_PREVIEW_RAILWAY_TOKEN }}
           RAILWAY_WORKSPACE_ID: ${{ vars.FACTORY_PREVIEW_RAILWAY_WORKSPACE_ID }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          PREVIEW_BASE_IMAGE: arizephoenix/phoenix:pr-${{ github.event.pull_request.number }}-base-${{ github.run_id }}
-          PREVIEW_HEAD_IMAGE: arizephoenix/phoenix:pr-${{ github.event.pull_request.number }}-head-${{ github.run_id }}
+          PREVIEW_BASE_IMAGE: tracer/tracer:pr-${{ github.event.pull_request.number }}-base-${{ github.run_id }}
+          PREVIEW_HEAD_IMAGE: tracer/tracer:pr-${{ github.event.pull_request.number }}-head-${{ github.run_id }}
           SEED_SUMMARY: ${{ needs.build.outputs.seed-summary }}
           PREVIEW_BASELINE: ${{ needs.build.outputs.baseline }}
           PREVIEW_DATABASE: ${{ needs.build.outputs.database }}

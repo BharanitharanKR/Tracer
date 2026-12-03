@@ -15,12 +15,12 @@ import {
   Text,
   Tooltip,
   TooltipTrigger,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   PxiButton,
   type PxiButtonVariant,
-} from "@phoenix/components/agent/PxiButton";
-import { PxiGlyph } from "@phoenix/components/agent/PxiGlyph";
+} from "@tracer/components/agent/PxiButton";
+import { PxiGlyph } from "@tracer/components/agent/PxiGlyph";
 
 /**
  * The "Solve with PXI" action: the `PxiButton` itself, then the places it is
@@ -36,7 +36,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "The Solve with PXI action. `PxiButton` is composed from Phoenix's core Button and supports default and quiet variants, attention flashes, and a continuous thinking state. The Menu Action and Action Cluster stories show how it sits among other actions.",
+          "The Solve with PXI action. `PxiButton` is composed from Tracer's core Button and supports default and quiet variants, attention flashes, and a continuous thinking state. The Menu Action and Action Cluster stories show how it sits among other actions.",
       },
     },
   },

@@ -16,10 +16,10 @@ import {
   Icons,
   Input,
   NumberField,
-} from "@phoenix/components";
-import type { ModelFormParams } from "@phoenix/pages/settings/ModelForm";
-import type { ModelTokenKind } from "@phoenix/pages/settings/ModelTokenTypeComboBox";
-import { ModelTokenTypeComboBox } from "@phoenix/pages/settings/ModelTokenTypeComboBox";
+} from "@tracer/components";
+import type { ModelFormParams } from "@tracer/pages/settings/ModelForm";
+import type { ModelTokenKind } from "@tracer/pages/settings/ModelTokenTypeComboBox";
+import { ModelTokenTypeComboBox } from "@tracer/pages/settings/ModelTokenTypeComboBox";
 
 const DUPLICATE_TOKEN_TYPE_ERROR = "Duplicate token type";
 

@@ -1,5 +1,5 @@
-import type { TableViewSetting } from "@phoenix/components/table";
-import { useExperimentCompareChartsStore } from "@phoenix/store/experimentCompareChartsStore";
+import type { TableViewSetting } from "@tracer/components/table";
+import { useExperimentCompareChartsStore } from "@tracer/store/experimentCompareChartsStore";
 
 /**
  * Whether the dataset's compare grid shows each compare experiment's deltas

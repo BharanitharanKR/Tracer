@@ -2,10 +2,10 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { RelayEnvironmentProvider } from "react-relay";
 import { Environment, Network, RecordSource, Store } from "relay-runtime";
 
-import { SpanInfo } from "@phoenix/pages/trace/span";
-import { SpanAsideProvider } from "@phoenix/pages/trace/SpanAsideContext";
-import { SpanInfoCardsProvider } from "@phoenix/pages/trace/SpanInfoCardsContext";
-import { SpanNoteBarProvider } from "@phoenix/pages/trace/SpanNoteBarContext";
+import { SpanInfo } from "@tracer/pages/trace/span";
+import { SpanAsideProvider } from "@tracer/pages/trace/SpanAsideContext";
+import { SpanInfoCardsProvider } from "@tracer/pages/trace/SpanInfoCardsContext";
+import { SpanNoteBarProvider } from "@tracer/pages/trace/SpanNoteBarContext";
 
 import {
   chainJsonIOSpan,
@@ -42,7 +42,7 @@ const mockRelayEnvironment = new Environment({
 /**
  * `SpanInfo` is the main body of the span details view. It parses the span's
  * attributes and renders the composition for the span's kind — each story is
- * a realistic span captured from Phoenix demo data (llama-index RAG,
+ * a realistic span captured from Tracer demo data (llama-index RAG,
  * LangGraph agents, Claude Code traces).
  *
  * Every card in the view carries a copy button as the last control in its

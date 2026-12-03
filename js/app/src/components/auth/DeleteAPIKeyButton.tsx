@@ -15,14 +15,14 @@ import {
   Popover,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
+} from "@tracer/components/core/dialog";
 
 function DeleteAPIKeyDialog({ handleDelete }: { handleDelete: () => void }) {
   return (

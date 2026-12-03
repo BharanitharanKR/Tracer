@@ -1,4 +1,4 @@
-import { patchExperimentInputSchema } from "@phoenix/agent/tools/patchExperiment/schemas";
+import { patchExperimentInputSchema } from "@tracer/agent/tools/patchExperiment/schemas";
 
 import type { UIOperationDescriptor } from "../types";
 import { defineUIOperation } from "../types";

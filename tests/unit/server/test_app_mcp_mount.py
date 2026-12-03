@@ -1,7 +1,7 @@
 """Tests for the in-process MCP server mounted at ``/mcp``.
 
 The MCP server is generated from the ``/v1`` REST API and mounted only when
-``PHOENIX_ENABLE_MCP_SERVER`` is enabled. Its session-manager lifespan must start
+``TRACER_ENABLE_MCP_SERVER`` is enabled. Its session-manager lifespan must start
 during app startup, and its tool surface must mirror the ``/v1`` routes.
 """
 
@@ -17,20 +17,20 @@ from asgi_lifespan import LifespanManager
 from fastapi import FastAPI
 from pydantic import SecretStr
 
-from phoenix.server.app import create_app
-from phoenix.server.bearer_auth import INTERNAL_PRINCIPAL_SCOPE_KEY, PhoenixUser
-from phoenix.server.mcp.skills import (
+from tracer.server.app import create_app
+from tracer.server.bearer_auth import INTERNAL_PRINCIPAL_SCOPE_KEY, TracerUser
+from tracer.server.mcp.skills import (
     MCP_SKILLS_ROOT,
     PXI_PUBLIC_SKILLS_ROOT,
     PXI_SKILLS_ROOT,
     load_skills,
 )
-from phoenix.server.mcp_server import (
+from tracer.server.mcp_server import (
     MCP_MOUNT_PATH,
     MountPathNormalizer,
-    create_phoenix_mcp_app,
+    create_tracer_mcp_app,
 )
-from phoenix.server.types import (
+from tracer.server.types import (
     AccessTokenAttributes,
     AccessTokenClaims,
     AccessTokenId,
@@ -38,7 +38,7 @@ from phoenix.server.types import (
     RefreshTokenId,
     UserId,
 )
-from phoenix.version import __version__ as phoenix_version
+from tracer.version import __version__ as tracer_version
 from tests.unit.conftest import (
     TestBulkInserter,
     patch_dml_event_handler,
@@ -67,28 +67,28 @@ def _unused_db() -> DbSessionFactory:
 async def test_base_mcp_app_does_not_require_a_monty_runtime(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setattr("phoenix.server.mcp_server.get_env_mcp_code_mode", lambda: False)
+    monkeypatch.setattr("tracer.server.mcp_server.get_env_mcp_code_mode", lambda: False)
 
-    mcp_app, sandbox = create_phoenix_mcp_app(FastAPI(), db=_unused_db())
+    mcp_app, sandbox = create_tracer_mcp_app(FastAPI(), db=_unused_db())
 
     assert sandbox is None
     async with LifespanManager(mcp_app):
         pass
 
 
-async def test_mcp_server_advertises_the_phoenix_version(
+async def test_mcp_server_advertises_the_tracer_version(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """The advertised server identity is the Phoenix build, not the FastMCP library.
+    """The advertised server identity is the Tracer build, not the FastMCP library.
 
     FastMCP defaults an unset version to its own, which tells a client nothing
     about the server it reached.
     """
-    monkeypatch.setattr("phoenix.server.mcp_server.get_env_mcp_code_mode", lambda: False)
+    monkeypatch.setattr("tracer.server.mcp_server.get_env_mcp_code_mode", lambda: False)
     from fastmcp import Client
     from fastmcp.client.transports import StreamableHttpTransport
 
-    mcp_app, _ = create_phoenix_mcp_app(FastAPI(), db=_unused_db())
+    mcp_app, _ = create_tracer_mcp_app(FastAPI(), db=_unused_db())
 
     def _factory(
         headers: dict[str, str] | None = None,
@@ -111,17 +111,17 @@ async def test_mcp_server_advertises_the_phoenix_version(
     )
     async with LifespanManager(mcp_app), Client(transport) as client:
         assert client.server_info is not None
-        assert client.server_info.version == phoenix_version
+        assert client.server_info.version == tracer_version
 
 
 async def test_the_mount_serves_the_mcp_skills_and_not_the_agents_own(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setattr("phoenix.server.mcp_server.get_env_mcp_code_mode", lambda: False)
+    monkeypatch.setattr("tracer.server.mcp_server.get_env_mcp_code_mode", lambda: False)
     from fastmcp import Client
     from fastmcp.client.transports import StreamableHttpTransport
 
-    mcp_app, _ = create_phoenix_mcp_app(FastAPI(), db=_unused_db())
+    mcp_app, _ = create_tracer_mcp_app(FastAPI(), db=_unused_db())
 
     def _factory(
         headers: dict[str, str] | None = None,
@@ -164,7 +164,7 @@ async def test_the_agents_own_server_adds_the_pxi_skills(
         )
 
     instructions = app.state.pxi_mcp_server.instructions
-    assert "<name>phoenix-graphql</name>" in instructions
+    assert "<name>tracer-graphql</name>" in instructions
     public = {skill.name for skill in load_skills((PXI_PUBLIC_SKILLS_ROOT,))}
     for name in public:
         assert f"<name>{name}</name>" in instructions
@@ -182,10 +182,10 @@ async def test_fixture_app_does_not_generate_the_openapi_document(app: FastAPI) 
 
 
 def test_code_mode_requires_a_monty_runtime(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("phoenix.server.mcp_server.get_env_mcp_code_mode", lambda: True)
+    monkeypatch.setattr("tracer.server.mcp_server.get_env_mcp_code_mode", lambda: True)
 
     with pytest.raises(ValueError, match="Monty runtime is required when MCP code mode is enabled"):
-        create_phoenix_mcp_app(FastAPI(), db=_unused_db())
+        create_tracer_mcp_app(FastAPI(), db=_unused_db())
 
 
 async def test_shared_monty_runtime_is_torn_down_after_the_mcp_server_drains(
@@ -198,8 +198,8 @@ async def test_shared_monty_runtime_is_torn_down_after_the_mcp_server_drains(
     the sandbox first would pull the workers out from under requests that are
     still running. Shutdown has to unwind MCP first, then the sandbox.
     """
-    monkeypatch.setattr("phoenix.server.app.get_env_enable_mcp_server", lambda: True)
-    monkeypatch.setattr("phoenix.server.mcp_server.get_env_mcp_code_mode", lambda: True)
+    monkeypatch.setattr("tracer.server.app.get_env_enable_mcp_server", lambda: True)
+    monkeypatch.setattr("tracer.server.mcp_server.get_env_mcp_code_mode", lambda: True)
     order: list[str] = []
 
     async with AsyncExitStack() as stack:
@@ -251,8 +251,8 @@ async def test_app_starts_up_when_monty_runtime_probe_raises(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """A failing probe for the optional Monty runtime must not abort startup."""
-    monkeypatch.setattr("phoenix.server.app.get_env_enable_mcp_server", lambda: True)
-    monkeypatch.setattr("phoenix.server.mcp_server.get_env_mcp_code_mode", lambda: True)
+    monkeypatch.setattr("tracer.server.app.get_env_enable_mcp_server", lambda: True)
+    monkeypatch.setattr("tracer.server.mcp_server.get_env_mcp_code_mode", lambda: True)
 
     async with AsyncExitStack() as stack:
         await stack.enter_async_context(patch_dml_event_handler())
@@ -277,10 +277,10 @@ async def test_monty_runtime_is_probed_for_evaluators_when_code_mode_is_disabled
     db: DbSessionFactory,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setattr("phoenix.server.app.get_env_enable_mcp_server", lambda: True)
-    monkeypatch.setattr("phoenix.server.mcp_server.get_env_mcp_code_mode", lambda: False)
+    monkeypatch.setattr("tracer.server.app.get_env_enable_mcp_server", lambda: True)
+    monkeypatch.setattr("tracer.server.mcp_server.get_env_mcp_code_mode", lambda: False)
     monkeypatch.setattr(
-        "phoenix.server.app.get_env_allowed_sandbox_providers",
+        "tracer.server.app.get_env_allowed_sandbox_providers",
         lambda: frozenset({"MONTY"}),
     )
 
@@ -312,7 +312,7 @@ async def test_mcp_server_not_mounted_by_default(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Without the env flag, no MCP app is built or mounted."""
-    monkeypatch.setattr("phoenix.server.app.get_env_enable_mcp_server", lambda: False)
+    monkeypatch.setattr("tracer.server.app.get_env_enable_mcp_server", lambda: False)
     async with AsyncExitStack() as stack:
         await stack.enter_async_context(patch_dml_event_handler())
         await stack.enter_async_context(patch_grpc_server())
@@ -347,7 +347,7 @@ class TestAgentMCPServerIsIndependentOfTheMount:
     async def test_built_even_when_the_mount_is_disabled(
         self, db: DbSessionFactory, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setattr("phoenix.server.app.get_env_enable_mcp_server", lambda: False)
+        monkeypatch.setattr("tracer.server.app.get_env_enable_mcp_server", lambda: False)
 
         app = await self._create_app(db)
 
@@ -358,8 +358,8 @@ class TestAgentMCPServerIsIndependentOfTheMount:
         self, db: DbSessionFactory, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         """The tools follow the assistant, not the mount."""
-        monkeypatch.setattr("phoenix.server.app.get_env_enable_mcp_server", lambda: True)
-        monkeypatch.setattr("phoenix.server.app.get_env_disable_agent_assistant", lambda: True)
+        monkeypatch.setattr("tracer.server.app.get_env_enable_mcp_server", lambda: True)
+        monkeypatch.setattr("tracer.server.app.get_env_disable_agent_assistant", lambda: True)
 
         app = await self._create_app(db)
 
@@ -369,12 +369,12 @@ class TestAgentMCPServerIsIndependentOfTheMount:
     async def test_code_mode_follows_its_own_setting(
         self, db: DbSessionFactory, monkeypatch: pytest.MonkeyPatch, agent_code_mode: bool
     ) -> None:
-        """PHOENIX_AGENTS_ENABLE_MCP_CODE_MODE decides; the mount's setting does not."""
+        """TRACER_AGENTS_ENABLE_MCP_CODE_MODE decides; the mount's setting does not."""
         monkeypatch.setenv(
-            "PHOENIX_AGENTS_ENABLE_MCP_CODE_MODE", "true" if agent_code_mode else "false"
+            "TRACER_AGENTS_ENABLE_MCP_CODE_MODE", "true" if agent_code_mode else "false"
         )
-        monkeypatch.setenv("PHOENIX_ENABLE_MCP_CODE_MODE", "false" if agent_code_mode else "true")
-        monkeypatch.setattr("phoenix.server.app.get_env_enable_mcp_server", lambda: False)
+        monkeypatch.setenv("TRACER_ENABLE_MCP_CODE_MODE", "false" if agent_code_mode else "true")
+        monkeypatch.setattr("tracer.server.app.get_env_enable_mcp_server", lambda: False)
 
         app = await self._create_app(db)
 
@@ -393,7 +393,7 @@ class TestAgentMCPServerIsIndependentOfTheMount:
 
         from fastmcp import Client
 
-        monkeypatch.setattr("phoenix.server.app.get_env_enable_mcp_server", lambda: False)
+        monkeypatch.setattr("tracer.server.app.get_env_enable_mcp_server", lambda: False)
 
         app = await self._create_app(db)
         assert app.state.pxi_mcp_server is not None
@@ -416,11 +416,11 @@ async def test_mcp_code_mode_replaces_tool_surface(
     db: DbSessionFactory,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """With PHOENIX_ENABLE_MCP_CODE_MODE on, clients see only the discovery meta-tools and
+    """With TRACER_ENABLE_MCP_CODE_MODE on, clients see only the discovery meta-tools and
     ``execute``; the generated /v1 tools are reachable through the sandbox's
     ``call_tool`` rather than tools/list."""
-    monkeypatch.setattr("phoenix.server.app.get_env_enable_mcp_server", lambda: True)
-    monkeypatch.setattr("phoenix.server.mcp_server.get_env_mcp_code_mode", lambda: True)
+    monkeypatch.setattr("tracer.server.app.get_env_enable_mcp_server", lambda: True)
+    monkeypatch.setattr("tracer.server.mcp_server.get_env_mcp_code_mode", lambda: True)
     async with AsyncExitStack() as stack:
         await stack.enter_async_context(patch_dml_event_handler())
         await stack.enter_async_context(patch_grpc_server())
@@ -486,7 +486,7 @@ async def test_mcp_code_mode_replaces_tool_surface(
 
             # Code that faults the sandbox interpreter must not take the server
             # with it. Running the sandbox in this process makes this request
-            # kill Phoenix outright, so the assertion that matters is that the
+            # kill Tracer outright, so the assertion that matters is that the
             # server is still answering afterwards.
             with pytest.raises(Exception):
                 await client.call_tool(
@@ -513,10 +513,10 @@ async def test_mcp_server_mounts_and_lifespan_starts(
 ) -> None:
     """With the flag on, the MCP app is mounted, its lifespan starts, and its
     tools are generated from the /v1 REST routes."""
-    monkeypatch.setattr("phoenix.server.app.get_env_enable_mcp_server", lambda: True)
+    monkeypatch.setattr("tracer.server.app.get_env_enable_mcp_server", lambda: True)
     # Code mode is the default and replaces the per-endpoint surface; pin it off
     # so the generated tools are the ones under test.
-    monkeypatch.setattr("phoenix.server.mcp_server.get_env_mcp_code_mode", lambda: False)
+    monkeypatch.setattr("tracer.server.mcp_server.get_env_mcp_code_mode", lambda: False)
     async with AsyncExitStack() as stack:
         await stack.enter_async_context(patch_dml_event_handler())
         await stack.enter_async_context(patch_grpc_server())
@@ -575,7 +575,7 @@ async def test_mcp_server_mounts_and_lifespan_starts(
 
 class TestMountPathNormalizer:
     """The bare mount path must be rewritten to the mount root, including when
-    the deployment runs under a root path (PHOENIX_HOST_ROOT_PATH): the scope
+    the deployment runs under a root path (TRACER_HOST_ROOT_PATH): the scope
     path is then ``/<root>/mcp``, and comparing against the literal ``/mcp``
     would let the request fall through to the SPA catch-all (405 for POST)."""
 
@@ -587,7 +587,7 @@ class TestMountPathNormalizer:
     async def _send(message: Message) -> None:
         return None
 
-    @pytest.mark.parametrize("root_path", ["", "/phoenix"], ids=["no-root-path", "root-path"])
+    @pytest.mark.parametrize("root_path", ["", "/tracer"], ids=["no-root-path", "root-path"])
     async def test_bare_mount_path_is_rewritten_to_the_mount_root(self, root_path: str) -> None:
         seen: dict[str, object] = {}
 
@@ -614,9 +614,9 @@ class TestMountPathNormalizer:
         "path,root_path",
         [
             ("/mcp/tools", ""),
-            ("/phoenix/mcp/tools", "/phoenix"),
+            ("/tracer/mcp/tools", "/tracer"),
             ("/mcpx", ""),
-            ("/mcp", "/phoenix"),  # bare /mcp is not the mount when a root path is set
+            ("/mcp", "/tracer"),  # bare /mcp is not the mount when a root path is set
         ],
     )
     async def test_other_paths_pass_through_unchanged(self, path: str, root_path: str) -> None:
@@ -650,7 +650,7 @@ class TestMcpCors:
         db: DbSessionFactory,
         monkeypatch: pytest.MonkeyPatch,
     ) -> AsyncIterator[ASGIApp]:
-        monkeypatch.setattr("phoenix.server.app.get_env_enable_mcp_server", lambda: True)
+        monkeypatch.setattr("tracer.server.app.get_env_enable_mcp_server", lambda: True)
         async with AsyncExitStack() as stack:
             await stack.enter_async_context(patch_dml_event_handler())
             await stack.enter_async_context(patch_grpc_server())
@@ -709,7 +709,7 @@ class TestInternalIdentityDispatch:
     """The MCP→/v1 hop authenticates by principal passing, not token replay."""
 
     @staticmethod
-    def _phoenix_user() -> PhoenixUser:
+    def _tracer_user() -> TracerUser:
         user_id = UserId(1)
         claims = AccessTokenClaims(
             subject=user_id,
@@ -719,7 +719,7 @@ class TestInternalIdentityDispatch:
                 refresh_token_id=RefreshTokenId(1),
             ),
         )
-        return PhoenixUser(user_id, claims)
+        return TracerUser(user_id, claims)
 
     @staticmethod
     async def _receive() -> dict[str, Any]:
@@ -735,10 +735,10 @@ class TestInternalIdentityDispatch:
     ) -> None:
         from starlette.requests import Request
 
-        from phoenix.server import mcp_server
-        from phoenix.server.mcp_server import _InternalIdentityDispatch
+        from tracer.server import mcp_server
+        from tracer.server.mcp_server import _InternalIdentityDispatch
 
-        principal = self._phoenix_user()
+        principal = self._tracer_user()
         mcp_request = Request({"type": "http", "headers": [], "user": principal})
         monkeypatch.setattr(mcp_server, "get_http_request", lambda: mcp_request)
 
@@ -758,8 +758,8 @@ class TestInternalIdentityDispatch:
         self,
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
-        from phoenix.server import mcp_server
-        from phoenix.server.mcp_server import _InternalIdentityDispatch
+        from tracer.server import mcp_server
+        from tracer.server.mcp_server import _InternalIdentityDispatch
 
         def raise_no_request() -> None:
             raise RuntimeError("No active HTTP request found.")

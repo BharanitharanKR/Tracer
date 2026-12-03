@@ -15,7 +15,7 @@ import {
   ModalOverlay,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
@@ -23,14 +23,14 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
-import type { LocalStorageStoreUsage } from "@phoenix/utils/localStorageUsageUtils";
+} from "@tracer/components/core/dialog";
+import type { LocalStorageStoreUsage } from "@tracer/utils/localStorageUsageUtils";
 import {
   clearAllLocalStorageStores,
   clearLocalStorageStore,
   readLocalStorageUsage,
-} from "@phoenix/utils/localStorageUsageUtils";
-import { storageSizeFormatter } from "@phoenix/utils/storageSizeFormatUtils";
+} from "@tracer/utils/localStorageUsageUtils";
+import { storageSizeFormatter } from "@tracer/utils/storageSizeFormatUtils";
 
 type Usage = { entryCount: number; sizeBytes: number };
 
@@ -88,7 +88,7 @@ function ClearStorageDialog({
                 <Flex direction="column" gap="size-100">
                   <Text>{message}</Text>
                   <Text color="text-500" size="S">
-                    Phoenix will reload to apply the defaults. This cannot be
+                    Tracer will reload to apply the defaults. This cannot be
                     undone.
                   </Text>
                 </Flex>
@@ -168,7 +168,7 @@ export function LocalStorageCard() {
       title="Local Storage"
       titleExtra={
         <ContextualHelp variant="info" triggerAriaLabel="About local storage">
-          Phoenix keeps your preferences and UI state in this browser&apos;s
+          Tracer keeps your preferences and UI state in this browser&apos;s
           local storage. Nothing here is sent to the server. Clearing a section
           resets it to its defaults on this device only.
         </ContextualHelp>
@@ -190,7 +190,7 @@ export function LocalStorageCard() {
           </Button>
           <ClearStorageDialog
             title="Clear all local storage"
-            message={`This removes ${describeUsage(totalUsage)} that Phoenix has stored in this browser, including preferences, layouts, playground state, and model provider credentials.`}
+            message={`This removes ${describeUsage(totalUsage)} that Tracer has stored in this browser, including preferences, layouts, playground state, and model provider credentials.`}
             confirmLabel="Clear all"
             onConfirm={() => clearAndReload(clearAllLocalStorageStores)}
           />

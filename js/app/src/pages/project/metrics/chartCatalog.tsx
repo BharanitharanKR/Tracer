@@ -5,18 +5,18 @@ import {
   ChartPanel,
   type ChartTypeIconType,
   DeferredChartPanel,
-} from "@phoenix/components/chart";
-import { useFrozenWhileHidden } from "@phoenix/hooks/useFrozenWhileHidden";
+} from "@tracer/components/chart";
+import { useFrozenWhileHidden } from "@tracer/hooks/useFrozenWhileHidden";
 import type {
   BuiltInProjectMetricChartKey,
   MetricChartTableView,
   ProjectMetricChartKey,
-} from "@phoenix/pages/project/constants";
+} from "@tracer/pages/project/constants";
 import {
   getProjectAnnotationMetricChartInfo,
   PROJECT_ANNOTATION_METRIC_CHART_DESCRIPTION,
   PROJECT_METRIC_CHART_KEYS,
-} from "@phoenix/pages/project/constants";
+} from "@tracer/pages/project/constants";
 
 import { LLMSpanCountTimeSeries } from "./LLMSpanCountTimeSeries";
 import { LLMSpanErrorsTimeSeries } from "./LLMSpanErrorsTimeSeries";

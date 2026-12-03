@@ -6,7 +6,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from operator import itemgetter
 
-from phoenix.client.__generated__ import v1
+from tracer.client.__generated__ import v1
 
 from evals.pxi.online_evals.models import SpanSelector
 

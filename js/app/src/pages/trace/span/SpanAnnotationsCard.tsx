@@ -17,13 +17,13 @@ import {
   ToggleButton,
   Tooltip,
   TooltipTrigger,
-} from "@phoenix/components";
-import { AnnotationSummaryGroupTokens } from "@phoenix/components/annotation/AnnotationSummaryGroup";
-import { useProjectAnnotationConfigsByName } from "@phoenix/components/annotation/useProjectAnnotationConfigsByName";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
-import { RowExpandToggleButton } from "@phoenix/components/table";
-import { EDIT_ANNOTATION_HOTKEY } from "@phoenix/constants/annotationConstants";
-import { usePreferencesContext } from "@phoenix/contexts";
+} from "@tracer/components";
+import { AnnotationSummaryGroupTokens } from "@tracer/components/annotation/AnnotationSummaryGroup";
+import { useProjectAnnotationConfigsByName } from "@tracer/components/annotation/useProjectAnnotationConfigsByName";
+import { CompactEmptyState } from "@tracer/components/core/empty";
+import { RowExpandToggleButton } from "@tracer/components/table";
+import { EDIT_ANNOTATION_HOTKEY } from "@tracer/constants/annotationConstants";
+import { usePreferencesContext } from "@tracer/contexts";
 
 import { SpanAnnotationsTable } from "../SpanAnnotationsTable";
 import { useOpenSpanAside } from "../SpanAsideContext";

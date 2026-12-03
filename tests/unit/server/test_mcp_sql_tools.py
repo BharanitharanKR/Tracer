@@ -2,18 +2,18 @@ import pytest
 from fastmcp import FastMCP
 from mcp_types import TextContent
 
-from phoenix.server.mcp.sql.allowlist import load_allowlist
-from phoenix.server.mcp.sql.errors import AnalyticsSqlError, ErrorCode
-from phoenix.server.mcp.sql.execute import MAX_SQL_BYTES, _success_envelope
-from phoenix.server.mcp.sql.output import ExecuteSqlErrorEnvelope
-from phoenix.server.mcp.sql.parse import AdmissionOutcome, try_parse_and_admit
-from phoenix.server.mcp.sql.rewrite import RewriteContext
-from phoenix.server.mcp.sql.tools import (
+from tracer.server.mcp.sql.allowlist import load_allowlist
+from tracer.server.mcp.sql.errors import AnalyticsSqlError, ErrorCode
+from tracer.server.mcp.sql.execute import MAX_SQL_BYTES, _success_envelope
+from tracer.server.mcp.sql.output import ExecuteSqlErrorEnvelope
+from tracer.server.mcp.sql.parse import AdmissionOutcome, try_parse_and_admit
+from tracer.server.mcp.sql.rewrite import RewriteContext
+from tracer.server.mcp.sql.tools import (
     _EXECUTE_SQL_OUTPUT_SCHEMA,
     _preamble,
     register_analytics_sql_tools,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 
 
 @pytest.fixture
@@ -140,7 +140,7 @@ async def test_envelope_matches_the_declared_schema(analytics_mcp: FastMCP) -> N
     under test is which keys `_success_envelope` can emit, and executing to
     obtain them would make the assertion depend on a database: the tool resolves
     its own SQLite path from the deployment config, so the call reads whatever
-    `~/.phoenix/phoenix.db` happens to be rather than any fixture.
+    `~/.tracer/tracer.db` happens to be rather than any fixture.
 
     `estimated_rows` is passed a value because it is the one key emitted
     conditionally, so an envelope built without it would not exercise it.

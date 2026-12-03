@@ -18,7 +18,7 @@ vi.mock("@uiw/react-codemirror", () => ({
   },
 }));
 
-vi.mock("@phoenix/contexts", () => ({
+vi.mock("@tracer/contexts", () => ({
   useTheme: () => ({ theme: "light" }),
 }));
 

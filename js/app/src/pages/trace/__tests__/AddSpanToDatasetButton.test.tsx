@@ -12,8 +12,8 @@ import {
 import { userEvent } from "storybook/test";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { installTestMatchMedia } from "@phoenix/__tests__/installTestMatchMedia";
-import { ThemeProvider } from "@phoenix/contexts";
+import { installTestMatchMedia } from "@tracer/__tests__/installTestMatchMedia";
+import { ThemeProvider } from "@tracer/contexts";
 
 import { AddSpanToDatasetButton } from "../AddSpanToDatasetButton";
 

@@ -1,7 +1,7 @@
 import CronExpressionParser from "cron-parser";
 import cronstrue from "cronstrue";
 
-import { assertUnreachable } from "@phoenix/typeUtils";
+import { assertUnreachable } from "@tracer/typeUtils";
 /**
  * Creates a summary text for a retention policy's deletion rule.
  * @param numberOfDays - The number of days after which traces will be deleted.

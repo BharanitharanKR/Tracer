@@ -1,20 +1,20 @@
 ---
 name: test-integration
-description: Run and extend Phoenix's executable integration documentation checks. Use when changing an integration doc, its runnable example, or the CI harness.
+description: Run and extend Tracer's executable integration documentation checks. Use when changing an integration doc, its runnable example, or the CI harness.
 metadata:
   internal: true
 ---
 
 # Integration documentation checks
 
-The harness runs published Phoenix integration examples against a local Phoenix
-server and verifies the result in Phoenix. The enabled set is deliberately
+The harness runs published Tracer integration examples against a local Tracer
+server and verifies the result in Tracer. The enabled set is deliberately
 incremental: `scripts/testing/integration_docs/integrations.json` lists the
 documents CI executes. `INTEGRATION_CHECKS.md` is only an onboarding inventory.
 
 ## Run checks locally
 
-Start Phoenix at `http://127.0.0.1:6006`, set the credentials required by the
+Start Tracer at `http://127.0.0.1:6006`, set the credentials required by the
 selected integration, then run:
 
 ```bash
@@ -24,13 +24,13 @@ make test-integration-docs
 Run a single configured document with:
 
 ```bash
-make test-integration-docs INTEGRATION_DOCS_ARGS="--doc docs/phoenix/integrations/llm-providers/openai/openai-tracing.mdx"
+make test-integration-docs INTEGRATION_DOCS_ARGS="--doc docs/tracer/integrations/llm-providers/openai/openai-tracing.mdx"
 ```
 
 The runner parses the selected page before checking credentials, installs its
 documented dependencies into a disposable environment, executes the example,
-and verifies spans using the Phoenix API. Reports are written under
-`ci-results/integration-docs/`. `PHOENIX_ENDPOINT` can override the local
+and verifies spans using the Tracer API. Reports are written under
+`ci-results/integration-docs/`. `TRACER_ENDPOINT` can override the local
 endpoint.
 
 For Ollama checks, also start Ollama and pull the configured model before
@@ -56,7 +56,7 @@ declared model. Ollama checks do not require a provider API key.
   shard reports are merged into one artifact, job summary, and PR comment.
   No-op runs post nothing; the comment is edited in place on later pushes and
   skipped on fork PRs.
-- Each invocation uses a unique Phoenix project, so shards do not contend for
+- Each invocation uses a unique Tracer project, so shards do not contend for
   shared project state.
 - Local services are declared per integration in `integrations.json` and
   prepared only in the shards assigned to those docs.
@@ -78,7 +78,7 @@ dependencies are installed, and its Python example is bytecode-compiled,
 JavaScript is syntax-checked, TypeScript is compiled with `tsc`, Go is compiled with `go vet`, or .NET is compiled with `dotnet build`, without contacting the model provider. Conditional
 documents run normally when their configured environment variables are set;
 otherwise the report records the configured skip reason.
-4. Run the document locally against Phoenix and inspect both the generated
+4. Run the document locally against Tracer and inspect both the generated
    report and the spans in its unique project before enabling it in CI.
 
 Keep credentials in environment variables. Do not put API keys in docs,

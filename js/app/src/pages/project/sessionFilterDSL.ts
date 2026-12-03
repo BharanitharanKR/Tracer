@@ -1,7 +1,7 @@
 import type { Completion } from "@codemirror/autocomplete";
 
-import { createAIQueryDSL } from "@phoenix/components/filter/ai/createAIQueryDSL";
-import type { DSLFilterSnippet } from "@phoenix/components/filter/DSLFilterConditionField";
+import { createAIQueryDSL } from "@tracer/components/filter/ai/createAIQueryDSL";
+import type { DSLFilterSnippet } from "@tracer/components/filter/DSLFilterConditionField";
 
 export type SessionFilterVocabularyTerm = {
   readonly name: string;

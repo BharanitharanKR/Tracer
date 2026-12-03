@@ -1,5 +1,5 @@
-import { runPromptCommands } from "@phoenix/agent/slashCommands/runPromptCommands";
-import type { PendingAgentMessage } from "@phoenix/store/agentStore";
+import { runPromptCommands } from "@tracer/agent/slashCommands/runPromptCommands";
+import type { PendingAgentMessage } from "@tracer/store/agentStore";
 
 function createContext() {
   return {

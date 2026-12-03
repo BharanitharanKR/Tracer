@@ -7,25 +7,25 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 from pydantic import SecretStr
 
-from phoenix.db.models import LanguageName
+from tracer.db.models import LanguageName
 
 _API_KEY = SecretStr("test-key")
 _ALT_KEY = SecretStr("key")
 
 
 def _daytona_creds(key: str = "test-key") -> "DaytonaCredentials":
-    from phoenix.server.sandbox.types import DaytonaCredentials
+    from tracer.server.sandbox.types import DaytonaCredentials
 
     return DaytonaCredentials(DAYTONA_API_KEY=key)
 
 
 def _daytona_config(language: LanguageName = "PYTHON") -> "DaytonaConfig":
-    from phoenix.server.sandbox.types import DaytonaConfig
+    from tracer.server.sandbox.types import DaytonaConfig
 
     return DaytonaConfig(language=language)
 
 
-from phoenix.server.sandbox.types import (  # noqa: E402
+from tracer.server.sandbox.types import (  # noqa: E402
     DaytonaConfig,
     DaytonaCredentials,
     DaytonaDeployment,
@@ -100,7 +100,7 @@ class TestCodeRunParamsKwarg:
             "daytona_sdk.common.process": process_mod,
         }
         with patch.dict(sys.modules, modules):
-            from phoenix.server.sandbox.daytona_backend import DaytonaSandboxBackend
+            from tracer.server.sandbox.daytona_backend import DaytonaSandboxBackend
 
             backend = DaytonaSandboxBackend(api_key=_API_KEY, user_env=user_env, language="PYTHON")
             await backend.execute("print('hi')", session_key="s1")
@@ -131,7 +131,7 @@ class TestCodeRunParamsKwarg:
             "daytona_sdk.common.process": process_mod,
         }
         with patch.dict(sys.modules, modules):
-            from phoenix.server.sandbox.daytona_backend import DaytonaSandboxBackend
+            from tracer.server.sandbox.daytona_backend import DaytonaSandboxBackend
 
             backend = DaytonaSandboxBackend(api_key=_API_KEY, user_env={}, language="PYTHON")
             await backend.execute("1+1", session_key="s1")
@@ -164,7 +164,7 @@ class TestPerExecuteTimeout:
             "daytona_sdk.common.process": process_mod,
         }
         with patch.dict(sys.modules, modules):
-            from phoenix.server.sandbox.daytona_backend import DaytonaSandboxBackend
+            from tracer.server.sandbox.daytona_backend import DaytonaSandboxBackend
 
             backend = DaytonaSandboxBackend(api_key=_API_KEY, user_env={}, language="PYTHON")
             await backend.execute("1+1", session_key="s1", timeout=7)
@@ -185,7 +185,7 @@ class TestPerExecuteTimeout:
             "daytona_sdk.common.process": process_mod,
         }
         with patch.dict(sys.modules, modules):
-            from phoenix.server.sandbox.daytona_backend import DaytonaSandboxBackend
+            from tracer.server.sandbox.daytona_backend import DaytonaSandboxBackend
 
             sandbox = MagicMock()
             sandbox.process.code_run = AsyncMock(return_value=MagicMock(result="ok", exit_code=0))
@@ -228,7 +228,7 @@ class TestNetworkBlockAll:
             "daytona_sdk.common.process": process_mod,
         }
         with patch.dict(sys.modules, modules):
-            from phoenix.server.sandbox.daytona_backend import DaytonaSandboxBackend
+            from tracer.server.sandbox.daytona_backend import DaytonaSandboxBackend
 
             backend = DaytonaSandboxBackend(
                 api_key=_ALT_KEY, network_block_all=True, language="PYTHON"
@@ -255,7 +255,7 @@ class TestNetworkBlockAll:
             "daytona_sdk.common.process": process_mod,
         }
         with patch.dict(sys.modules, modules):
-            from phoenix.server.sandbox.daytona_backend import DaytonaSandboxBackend
+            from tracer.server.sandbox.daytona_backend import DaytonaSandboxBackend
 
             backend = DaytonaSandboxBackend(
                 api_key=_ALT_KEY, network_block_all=False, language="PYTHON"
@@ -279,7 +279,7 @@ class TestNetworkBlockAll:
             "daytona_sdk.common.process": process_mod,
         }
         with patch.dict(sys.modules, modules):
-            from phoenix.server.sandbox.daytona_backend import DaytonaSandboxBackend
+            from tracer.server.sandbox.daytona_backend import DaytonaSandboxBackend
 
             backend = DaytonaSandboxBackend(
                 api_key=_ALT_KEY, network_block_all=True, language="PYTHON"
@@ -309,7 +309,7 @@ class TestEphemeralTeardown:
             "daytona_sdk.common.process": process_mod,
         }
         with patch.dict(sys.modules, modules):
-            from phoenix.server.sandbox.daytona_backend import DaytonaSandboxBackend
+            from tracer.server.sandbox.daytona_backend import DaytonaSandboxBackend
 
             backend = DaytonaSandboxBackend(api_key=_API_KEY, language="PYTHON")
             result = await backend.execute("raise RuntimeError()", session_key="ephemeral")
@@ -334,7 +334,7 @@ class TestEphemeralTeardown:
             "daytona_sdk.common.process": process_mod,
         }
         with patch.dict(sys.modules, modules):
-            from phoenix.server.sandbox.daytona_backend import DaytonaSandboxBackend
+            from tracer.server.sandbox.daytona_backend import DaytonaSandboxBackend
 
             backend = DaytonaSandboxBackend(api_key=_API_KEY, language="PYTHON")
             with pytest.raises((asyncio.TimeoutError, TimeoutError)):
@@ -349,7 +349,7 @@ class TestEphemeralTeardown:
 
 class TestBuildBackendCredentialValidation:
     def test_missing_api_key_raises_value_error(self) -> None:
-        from phoenix.server.sandbox.daytona_backend import DaytonaAdapter
+        from tracer.server.sandbox.daytona_backend import DaytonaAdapter
 
         adapter = DaytonaAdapter()
         with pytest.raises(ValueError, match="DAYTONA_API_KEY"):
@@ -360,7 +360,7 @@ class TestBuildBackendCredentialValidation:
             )
 
     def test_empty_api_key_raises_value_error(self) -> None:
-        from phoenix.server.sandbox.daytona_backend import DaytonaAdapter
+        from tracer.server.sandbox.daytona_backend import DaytonaAdapter
 
         adapter = DaytonaAdapter()
         with pytest.raises(ValueError, match="DAYTONA_API_KEY"):
@@ -387,7 +387,7 @@ class TestTypescriptRouting:
             "daytona_sdk.common.process": process_mod,
         }
         with patch.dict(sys.modules, modules):
-            from phoenix.server.sandbox.daytona_backend import DaytonaSandboxBackend
+            from tracer.server.sandbox.daytona_backend import DaytonaSandboxBackend
 
             backend = DaytonaSandboxBackend(api_key=_API_KEY, language="TYPESCRIPT")
             await backend.execute("console.log('hi')", session_key="s1")
@@ -415,7 +415,7 @@ class TestTypescriptRouting:
             "daytona_sdk.common.process": process_mod,
         }
         with patch.dict(sys.modules, modules):
-            from phoenix.server.sandbox.daytona_backend import DaytonaSandboxBackend
+            from tracer.server.sandbox.daytona_backend import DaytonaSandboxBackend
 
             backend = DaytonaSandboxBackend(
                 api_key=_API_KEY,
@@ -467,7 +467,7 @@ class TestTypescriptRouting:
 
 
 def test_to_execution_result_strips_ansi_on_success() -> None:
-    from phoenix.server.sandbox.daytona_backend import _to_execution_result
+    from tracer.server.sandbox.daytona_backend import _to_execution_result
 
     response = MagicMock(result="\x1b[32mok\x1b[0m\n", exit_code=0)
     result = _to_execution_result(response)
@@ -477,7 +477,7 @@ def test_to_execution_result_strips_ansi_on_success() -> None:
 
 
 def test_to_execution_result_strips_ansi_on_failure() -> None:
-    from phoenix.server.sandbox.daytona_backend import _to_execution_result
+    from tracer.server.sandbox.daytona_backend import _to_execution_result
 
     response = MagicMock(result="\x1b[31mTraceback ...\x1b[0m\nValueError: bad\n", exit_code=1)
     result = _to_execution_result(response)
@@ -495,7 +495,7 @@ async def test_execute_strips_ansi_in_raised_exception_path() -> None:
         "daytona_sdk.common.process": process_mod,
     }
     with patch.dict(sys.modules, modules):
-        from phoenix.server.sandbox.daytona_backend import DaytonaSandboxBackend
+        from tracer.server.sandbox.daytona_backend import DaytonaSandboxBackend
 
         backend = DaytonaSandboxBackend(api_key=_API_KEY, language="PYTHON")
         with patch.object(backend, "_get_client", side_effect=RuntimeError("\x1b[31mboom\x1b[0m")):
@@ -506,8 +506,8 @@ async def test_execute_strips_ansi_in_raised_exception_path() -> None:
 
 
 def test_build_backend_wires_packages_to_backend() -> None:
-    from phoenix.server.sandbox.daytona_backend import DaytonaAdapter
-    from phoenix.server.sandbox.types import (
+    from tracer.server.sandbox.daytona_backend import DaytonaAdapter
+    from tracer.server.sandbox.types import (
         DaytonaConfig,
         DaytonaCredentials,
         DaytonaDeployment,
@@ -534,7 +534,7 @@ class TestIsSessionGoneClassifier:
         pytest.importorskip("daytona_sdk")
         from daytona_sdk import DaytonaNotFoundError
 
-        from phoenix.server.sandbox.daytona_backend import DaytonaSandboxBackend
+        from tracer.server.sandbox.daytona_backend import DaytonaSandboxBackend
 
         backend = DaytonaSandboxBackend(api_key=_API_KEY, language="PYTHON")
         assert backend.is_session_gone(DaytonaNotFoundError("gone", status_code=404)) is True
@@ -543,13 +543,13 @@ class TestIsSessionGoneClassifier:
         pytest.importorskip("daytona_toolbox_api_client_async")
         from daytona_toolbox_api_client_async.exceptions import NotFoundException
 
-        from phoenix.server.sandbox.daytona_backend import DaytonaSandboxBackend
+        from tracer.server.sandbox.daytona_backend import DaytonaSandboxBackend
 
         backend = DaytonaSandboxBackend(api_key=_API_KEY, language="PYTHON")
         assert backend.is_session_gone(NotFoundException(status=404, reason="not found")) is True
 
     def test_does_not_classify_plain_runtime_error(self) -> None:
-        from phoenix.server.sandbox.daytona_backend import DaytonaSandboxBackend
+        from tracer.server.sandbox.daytona_backend import DaytonaSandboxBackend
 
         backend = DaytonaSandboxBackend(api_key=_API_KEY, language="PYTHON")
         assert backend.is_session_gone(RuntimeError("boom")) is False
@@ -566,7 +566,7 @@ class TestIsSessionGoneClassifier:
             DaytonaValidationError,
         )
 
-        from phoenix.server.sandbox.daytona_backend import DaytonaSandboxBackend
+        from tracer.server.sandbox.daytona_backend import DaytonaSandboxBackend
 
         backend = DaytonaSandboxBackend(api_key=_API_KEY, language="PYTHON")
         assert backend.is_session_gone(DaytonaValidationError("bad input")) is False
@@ -581,7 +581,7 @@ class TestIsSessionGoneClassifier:
         pytest.importorskip("daytona_sdk")
         from daytona_sdk import DaytonaNotFoundError
 
-        from phoenix.server.sandbox.daytona_backend import DaytonaSandboxBackend
+        from tracer.server.sandbox.daytona_backend import DaytonaSandboxBackend
 
         sandbox = MagicMock()
         sandbox.process.code_run = AsyncMock(
@@ -597,7 +597,7 @@ class TestIsSessionGoneClassifier:
         produces an ``ExecutionResult`` — the wrap path is preserved for
         everything the classifier rejects."""
         pytest.importorskip("daytona_sdk")
-        from phoenix.server.sandbox.daytona_backend import DaytonaSandboxBackend
+        from tracer.server.sandbox.daytona_backend import DaytonaSandboxBackend
 
         sandbox = MagicMock()
         sandbox.process.code_run = AsyncMock(side_effect=RuntimeError("boom"))

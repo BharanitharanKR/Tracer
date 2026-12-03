@@ -46,7 +46,7 @@ describe("BugReportErrorBoundaryFallback", () => {
     render(new ServerResponseError(UPSTREAM_RESET_503, 503));
 
     expect(container.querySelector("h1")?.textContent).toBe(
-      "Phoenix is unavailable"
+      "Tracer is unavailable"
     );
     expect(container.textContent).not.toContain("bugs happen");
     expect(linkHrefs()).toEqual([]);
@@ -85,12 +85,12 @@ describe("BugReportErrorBoundaryFallback", () => {
     ]);
   });
 
-  it("asks for a bug report when Phoenix reports a failure to reach something else", () => {
+  it("asks for a bug report when Tracer reports a failure to reach something else", () => {
     render(new Error("connect ECONNREFUSED 127.0.0.1:11434"));
 
     expect(container.querySelector("h1")?.textContent).toBe(
       "Something went wrong"
     );
-    expect(container.textContent).not.toContain("Phoenix is unavailable");
+    expect(container.textContent).not.toContain("Tracer is unavailable");
   });
 });

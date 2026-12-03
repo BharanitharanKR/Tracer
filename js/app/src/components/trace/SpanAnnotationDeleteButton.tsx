@@ -13,15 +13,15 @@ import {
   Tooltip,
   TooltipTrigger,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@phoenix/components/core/dialog";
-import type { NotificationHookParams } from "@phoenix/contexts/NotificationContext";
-import { useViewer } from "@phoenix/contexts/ViewerContext";
+} from "@tracer/components/core/dialog";
+import type { NotificationHookParams } from "@tracer/contexts/NotificationContext";
+import { useViewer } from "@tracer/contexts/ViewerContext";
 
 import type { SpanAnnotationDeleteButtonMutation } from "./__generated__/SpanAnnotationDeleteButtonMutation.graphql";
 

@@ -11,28 +11,28 @@ import pytest
 from asgi_lifespan import LifespanManager
 from sqlalchemy import select
 
-import phoenix.session.session as session_module
-from phoenix.auth import DEFAULT_ADMIN_EMAIL, DEFAULT_ADMIN_PASSWORD
-from phoenix.config import (
-    ENV_PHOENIX_DISABLE_BASIC_AUTH,
-    ENV_PHOENIX_ENABLE_AUTH,
-    ENV_PHOENIX_LDAP_HOST,
-    ENV_PHOENIX_SMTP_HOSTNAME,
-    ENV_PHOENIX_SMTP_MAIL_FROM,
-    ENV_PHOENIX_SMTP_PASSWORD,
-    ENV_PHOENIX_SMTP_PORT,
-    ENV_PHOENIX_SMTP_USERNAME,
-    ENV_PHOENIX_SMTP_VALIDATE_CERTS,
+import tracer.session.session as session_module
+from tracer.auth import DEFAULT_ADMIN_EMAIL, DEFAULT_ADMIN_PASSWORD
+from tracer.config import (
+    ENV_TRACER_DISABLE_BASIC_AUTH,
+    ENV_TRACER_ENABLE_AUTH,
+    ENV_TRACER_LDAP_HOST,
+    ENV_TRACER_SMTP_HOSTNAME,
+    ENV_TRACER_SMTP_MAIL_FROM,
+    ENV_TRACER_SMTP_PASSWORD,
+    ENV_TRACER_SMTP_PORT,
+    ENV_TRACER_SMTP_USERNAME,
+    ENV_TRACER_SMTP_VALIDATE_CERTS,
     get_env_access_token_expiry,
     get_env_auth_settings,
     get_env_password_reset_token_expiry,
-    get_env_phoenix_secret,
+    get_env_tracer_secret,
     get_env_refresh_token_expiry,
 )
-from phoenix.db import models
-from phoenix.server.email.sender import SimpleEmailSender, email_sender_from_env
-from phoenix.server.telemetry import ServerTelemetry
-from phoenix.session.session import ThreadSession, launch_app
+from tracer.db import models
+from tracer.server.email.sender import SimpleEmailSender, email_sender_from_env
+from tracer.server.telemetry import ServerTelemetry
+from tracer.session.session import ThreadSession, launch_app
 from tests.unit.conftest import (
     patch_dml_event_handler,
     patch_grpc_server,
@@ -49,8 +49,8 @@ def _fake_server_generator() -> Iterator[Mock]:
 
 
 def _clear_login_providers(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv(ENV_PHOENIX_LDAP_HOST, raising=False)
-    for key in [key for key in os.environ if key.startswith("PHOENIX_OAUTH2_")]:
+    monkeypatch.delenv(ENV_TRACER_LDAP_HOST, raising=False)
+    for key in [key for key in os.environ if key.startswith("TRACER_OAUTH2_")]:
         monkeypatch.delenv(key, raising=False)
 
 
@@ -65,19 +65,19 @@ def _clear_login_providers(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_thread_session_auth_follows_host(
     monkeypatch: pytest.MonkeyPatch, host: str, expected: bool, grpc_host: str
 ) -> None:
-    monkeypatch.delenv(ENV_PHOENIX_ENABLE_AUTH, raising=False)
-    monkeypatch.delenv(ENV_PHOENIX_DISABLE_BASIC_AUTH, raising=False)
+    monkeypatch.delenv(ENV_TRACER_ENABLE_AUTH, raising=False)
+    monkeypatch.delenv(ENV_TRACER_DISABLE_BASIC_AUTH, raising=False)
     _clear_login_providers(monkeypatch)
     engine = SimpleNamespace(dialect=SimpleNamespace(name="sqlite"), dispose=AsyncMock())
     session: ThreadSession | None = None
     try:
         with (
             patch.object(session_module, "_session", None),
-            patch("phoenix.session.session.create_engine", return_value=engine),
-            patch("phoenix.session.session.create_app") as mock_create_app,
+            patch("tracer.session.session.create_engine", return_value=engine),
+            patch("tracer.session.session.create_app") as mock_create_app,
         ):
             mock_create_app.return_value = Mock()
-            with patch("phoenix.session.session.ThreadServer") as mock_server:
+            with patch("tracer.session.session.ThreadServer") as mock_server:
                 mock_server.return_value.run_in_thread.return_value = _fake_server_generator()
                 session = ThreadSession(database_url="sqlite://", host=host)
     finally:
@@ -87,7 +87,7 @@ def test_thread_session_auth_follows_host(
     kwargs = mock_create_app.call_args.kwargs
     assert kwargs["authentication_enabled"] is expected
     assert kwargs["grpc_host"] == grpc_host
-    assert kwargs["secret"] == get_env_phoenix_secret()
+    assert kwargs["secret"] == get_env_tracer_secret()
     assert kwargs["access_token_expiry"] == get_env_access_token_expiry()
     assert kwargs["refresh_token_expiry"] == get_env_refresh_token_expiry()
     assert kwargs["password_reset_token_expiry"] == get_env_password_reset_token_expiry()
@@ -97,12 +97,12 @@ def test_thread_session_auth_follows_host(
 async def test_thread_session_login_with_auth(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    monkeypatch.setenv(ENV_PHOENIX_ENABLE_AUTH, "true")
-    monkeypatch.setenv("PHOENIX_DISABLE_RATE_LIMIT", "true")
-    monkeypatch.delenv("PHOENIX_DISABLE_BASIC_AUTH", raising=False)
-    monkeypatch.delenv("PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD", raising=False)
-    database = tmp_path / "phoenix.db"
-    with patch("phoenix.session.session.ThreadServer") as mock_server:
+    monkeypatch.setenv(ENV_TRACER_ENABLE_AUTH, "true")
+    monkeypatch.setenv("TRACER_DISABLE_RATE_LIMIT", "true")
+    monkeypatch.delenv("TRACER_DISABLE_BASIC_AUTH", raising=False)
+    monkeypatch.delenv("TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD", raising=False)
+    database = tmp_path / "tracer.db"
+    with patch("tracer.session.session.ThreadServer") as mock_server:
         mock_server.return_value.run_in_thread.return_value = _fake_server_generator()
         session = ThreadSession(
             database_url=f"sqlite:///{database}",
@@ -132,15 +132,15 @@ async def test_thread_session_login_with_auth(
 def test_explicit_non_loopback_host_without_a_login_method_matches_the_environment(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.delenv(ENV_PHOENIX_ENABLE_AUTH, raising=False)
-    monkeypatch.delenv("PHOENIX_SECRET", raising=False)
-    monkeypatch.delenv("PHOENIX_ADMIN_SECRET", raising=False)
-    monkeypatch.setenv(ENV_PHOENIX_DISABLE_BASIC_AUTH, "true")
+    monkeypatch.delenv(ENV_TRACER_ENABLE_AUTH, raising=False)
+    monkeypatch.delenv("TRACER_SECRET", raising=False)
+    monkeypatch.delenv("TRACER_ADMIN_SECRET", raising=False)
+    monkeypatch.setenv(ENV_TRACER_DISABLE_BASIC_AUTH, "true")
     _clear_login_providers(monkeypatch)
-    monkeypatch.setenv("PHOENIX_HOST", "0.0.0.0")
+    monkeypatch.setenv("TRACER_HOST", "0.0.0.0")
     with pytest.raises(ValueError) as environment_error:
         get_env_auth_settings()
-    monkeypatch.delenv("PHOENIX_HOST", raising=False)
+    monkeypatch.delenv("TRACER_HOST", raising=False)
     with pytest.raises(ValueError) as session_error:
         ThreadSession(database_url="sqlite://", host="0.0.0.0")
     try:
@@ -166,19 +166,19 @@ async def test_thread_session_password_reset_uses_configured_smtp(
     smtp_password = "thread-session-smtp-secret"
     smtp_mail_from = "phoenix-thread-session@example.com"
     user_email = "local-reset@thread-session.test"
-    monkeypatch.setenv(ENV_PHOENIX_ENABLE_AUTH, "true")
-    monkeypatch.setenv("PHOENIX_DISABLE_RATE_LIMIT", "true")
-    monkeypatch.delenv(ENV_PHOENIX_DISABLE_BASIC_AUTH, raising=False)
-    monkeypatch.setenv(ENV_PHOENIX_SMTP_HOSTNAME, smtp_hostname)
-    monkeypatch.setenv(ENV_PHOENIX_SMTP_PORT, str(smtp_port))
-    monkeypatch.setenv(ENV_PHOENIX_SMTP_USERNAME, smtp_username)
-    monkeypatch.setenv(ENV_PHOENIX_SMTP_PASSWORD, smtp_password)
-    monkeypatch.setenv(ENV_PHOENIX_SMTP_MAIL_FROM, smtp_mail_from)
-    monkeypatch.setenv(ENV_PHOENIX_SMTP_VALIDATE_CERTS, "false")
-    with patch("phoenix.session.session.ThreadServer") as mock_server:
+    monkeypatch.setenv(ENV_TRACER_ENABLE_AUTH, "true")
+    monkeypatch.setenv("TRACER_DISABLE_RATE_LIMIT", "true")
+    monkeypatch.delenv(ENV_TRACER_DISABLE_BASIC_AUTH, raising=False)
+    monkeypatch.setenv(ENV_TRACER_SMTP_HOSTNAME, smtp_hostname)
+    monkeypatch.setenv(ENV_TRACER_SMTP_PORT, str(smtp_port))
+    monkeypatch.setenv(ENV_TRACER_SMTP_USERNAME, smtp_username)
+    monkeypatch.setenv(ENV_TRACER_SMTP_PASSWORD, smtp_password)
+    monkeypatch.setenv(ENV_TRACER_SMTP_MAIL_FROM, smtp_mail_from)
+    monkeypatch.setenv(ENV_TRACER_SMTP_VALIDATE_CERTS, "false")
+    with patch("tracer.session.session.ThreadServer") as mock_server:
         mock_server.return_value.run_in_thread.return_value = _fake_server_generator()
         session = ThreadSession(
-            database_url=f"sqlite:///{tmp_path / 'phoenix.db'}",
+            database_url=f"sqlite:///{tmp_path / 'tracer.db'}",
             host="127.0.0.1",
         )
     try:
@@ -252,15 +252,15 @@ def test_launch_app_prints_auth_notice(
     expected: bool,
 ) -> None:
     if env_value is None:
-        monkeypatch.delenv(ENV_PHOENIX_ENABLE_AUTH, raising=False)
+        monkeypatch.delenv(ENV_TRACER_ENABLE_AUTH, raising=False)
     else:
-        monkeypatch.setenv(ENV_PHOENIX_ENABLE_AUTH, env_value)
-    monkeypatch.setenv("PHOENIX_HOST", host)
-    monkeypatch.delenv(ENV_PHOENIX_DISABLE_BASIC_AUTH, raising=False)
+        monkeypatch.setenv(ENV_TRACER_ENABLE_AUTH, env_value)
+    monkeypatch.setenv("TRACER_HOST", host)
+    monkeypatch.delenv(ENV_TRACER_DISABLE_BASIC_AUTH, raising=False)
     _clear_login_providers(monkeypatch)
     try:
         with (
-            patch("phoenix.session.session.ThreadServer") as mock_server,
+            patch("tracer.session.session.ThreadServer") as mock_server,
             patch.object(session_module, "_session", None),
         ):
             mock_server.return_value.run_in_thread.return_value = _fake_server_generator()
@@ -277,13 +277,13 @@ def test_launch_app_prints_auth_notice(
 def test_email_sender_from_env_validates_credentials(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv(ENV_PHOENIX_SMTP_HOSTNAME, "smtp.example.com")
-    monkeypatch.delenv(ENV_PHOENIX_SMTP_USERNAME, raising=False)
-    monkeypatch.setenv(ENV_PHOENIX_SMTP_PASSWORD, "secret")
+    monkeypatch.setenv(ENV_TRACER_SMTP_HOSTNAME, "smtp.example.com")
+    monkeypatch.delenv(ENV_TRACER_SMTP_USERNAME, raising=False)
+    monkeypatch.setenv(ENV_TRACER_SMTP_PASSWORD, "secret")
     with pytest.raises(ValueError, match="SMTP username is required"):
         email_sender_from_env()
 
-    monkeypatch.setenv(ENV_PHOENIX_SMTP_USERNAME, "user")
-    monkeypatch.delenv(ENV_PHOENIX_SMTP_PASSWORD, raising=False)
+    monkeypatch.setenv(ENV_TRACER_SMTP_USERNAME, "user")
+    monkeypatch.delenv(ENV_TRACER_SMTP_PASSWORD, raising=False)
     with pytest.raises(ValueError, match="SMTP password is required"):
         email_sender_from_env()

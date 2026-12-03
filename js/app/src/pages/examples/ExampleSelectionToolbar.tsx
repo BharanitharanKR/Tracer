@@ -16,20 +16,20 @@ import {
   Tooltip,
   TooltipTrigger,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
-import { FloatingToolbarContainer } from "@phoenix/components/core/toolbar/FloatingToolbarContainer";
-import { useNotifyError, useNotifySuccess } from "@phoenix/contexts";
-import { useDatasetContext } from "@phoenix/contexts/DatasetContext";
-import { AssignExamplesToSplitMenu } from "@phoenix/pages/examples/AssignExamplesToSplitMenu";
-import type { ExamplesCache } from "@phoenix/pages/examples/ExamplesFilterContext";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components/core/dialog";
+import { FloatingToolbarContainer } from "@tracer/components/core/toolbar/FloatingToolbarContainer";
+import { useNotifyError, useNotifySuccess } from "@tracer/contexts";
+import { useDatasetContext } from "@tracer/contexts/DatasetContext";
+import { AssignExamplesToSplitMenu } from "@tracer/pages/examples/AssignExamplesToSplitMenu";
+import type { ExamplesCache } from "@tracer/pages/examples/ExamplesFilterContext";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 interface SelectedExample {
   id: string;

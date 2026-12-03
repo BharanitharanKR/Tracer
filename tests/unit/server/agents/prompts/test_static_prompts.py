@@ -5,15 +5,15 @@ from pathlib import Path
 
 import pytest
 
-from phoenix.server.agents.prompts import (
+from tracer.server.agents.prompts import (
     SUMMARIZATION_INSTRUCTIONS_TEMPLATE,
     AgentPrompts,
 )
-from phoenix.server.agents.prompts.static_prompts import (
+from tracer.server.agents.prompts.static_prompts import (
     STATIC_PROMPTS_DIR,
     read_static_prompt,
 )
-from phoenix.server.agents.session_titles import MAX_AGENT_SESSION_TITLE_LENGTH
+from tracer.server.agents.session_titles import MAX_AGENT_SESSION_TITLE_LENGTH
 
 _TEMPLATE_SYNTAX = re.compile(r"\{\{|\{%|\{#")
 
@@ -63,17 +63,17 @@ def test_every_ui_context_is_documented() -> None:
     ui_contexts = AgentPrompts().ui_contexts
 
     for tag in (
-        "<phoenix_project_context>",
-        "<phoenix_trace_context>",
-        "<phoenix_session_context>",
-        "<phoenix_span_context>",
-        "<phoenix_prompt_context>",
-        "<phoenix_prompt_version_context>",
-        "<phoenix_dataset_context>",
-        "<phoenix_playground_context>",
-        "<phoenix_code_evaluator_context>",
-        "<phoenix_llm_evaluator_context>",
-        "<phoenix_gql_mutations_policy>",
+        "<tracer_project_context>",
+        "<tracer_trace_context>",
+        "<tracer_session_context>",
+        "<tracer_span_context>",
+        "<tracer_prompt_context>",
+        "<tracer_prompt_version_context>",
+        "<tracer_dataset_context>",
+        "<tracer_playground_context>",
+        "<tracer_code_evaluator_context>",
+        "<tracer_llm_evaluator_context>",
+        "<tracer_gql_mutations_policy>",
     ):
         assert tag in ui_contexts
 

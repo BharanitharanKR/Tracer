@@ -1,4 +1,4 @@
-import type { AgentClientActionResult } from "@phoenix/store/agentStore";
+import type { AgentClientActionResult } from "@tracer/store/agentStore";
 
 /**
  * Message protocol between the main-thread bridge and the `execute_browser_action`

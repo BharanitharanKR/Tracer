@@ -3,9 +3,9 @@ import type { StateCreator } from "zustand";
 import { create } from "zustand";
 import { devtools, persist } from "zustand/middleware";
 
-import { TRACING_TABLE_STORAGE_KEY_PREFIX } from "@phoenix/constants/storageConstants";
-import type { ProjectTab } from "@phoenix/pages/project/constants";
-import { TRACE_ANNOTATIONS_COLUMN_ID } from "@phoenix/pages/project/tableUtils";
+import { TRACING_TABLE_STORAGE_KEY_PREFIX } from "@tracer/constants/storageConstants";
+import type { ProjectTab } from "@tracer/pages/project/constants";
+import { TRACE_ANNOTATIONS_COLUMN_ID } from "@tracer/pages/project/tableUtils";
 
 type VisibilityState = Record<string, boolean>;
 export interface TracingProps {

@@ -12,11 +12,11 @@ from harbor.models.agent.context import AgentContext
 from harbor.models.task.config import MCPServerConfig
 from harbor.models.trial.paths import EnvironmentPaths
 
-PHOENIX_URL = "http://127.0.0.1:6006"
+TRACER_URL = "http://127.0.0.1:6006"
 _REPO_ROOT = Path(__file__).resolve().parents[3]
-_CLI_ARCHIVE = _REPO_ROOT / "dist" / "phoenix-cli" / "phoenix-cli.tar.gz"
-_CLI_INSTALL_SCRIPT = Path(__file__).with_name("install_phoenix_cli.sh")
-_CLI_UPLOAD_DIR = "/installed-agent/phoenix-cli"
+_CLI_ARCHIVE = _REPO_ROOT / "dist" / "tracer-cli" / "tracer-cli.tar.gz"
+_CLI_INSTALL_SCRIPT = Path(__file__).with_name("install_tracer_cli.sh")
+_CLI_UPLOAD_DIR = "/installed-agent/tracer-cli"
 
 
 class PreinstalledAgentMixin(BaseInstalledAgent):
@@ -35,7 +35,7 @@ class PreinstalledCodex(PreinstalledAgentMixin, Codex):
     PREINSTALLED_PACKAGE_DIR = "/usr/local/lib/node_modules/@openai"
 
 
-class PhoenixMcpMixin(BaseInstalledAgent):
+class TracerMcpMixin(BaseInstalledAgent):
     def __init__(
         self,
         logs_dir: Path,
@@ -43,11 +43,11 @@ class PhoenixMcpMixin(BaseInstalledAgent):
         mcp_servers: list[MCPServerConfig] | None = None,
         **kwargs: Any,
     ) -> None:
-        phoenix = MCPServerConfig(name="phoenix", transport="http", url=f"{PHOENIX_URL}/mcp")
-        super().__init__(logs_dir, *args, mcp_servers=[*(mcp_servers or []), phoenix], **kwargs)
+        tracer = MCPServerConfig(name="tracer", transport="http", url=f"{TRACER_URL}/mcp")
+        super().__init__(logs_dir, *args, mcp_servers=[*(mcp_servers or []), tracer], **kwargs)
 
 
-class PhoenixCliMixin(BaseInstalledAgent):
+class TracerCliMixin(BaseInstalledAgent):
     """Keep px outside the task image so only CLI agents can access it.
 
     Installation requires root access because the script links px into ``/usr/local/bin``.
@@ -88,16 +88,16 @@ class AgentLogsOwnershipMixin(BaseInstalledAgent):
         await super().run(instruction, environment, context)
 
 
-class ClaudeCodeMcpAgent(AgentLogsOwnershipMixin, PhoenixMcpMixin, PreinstalledClaudeCode):
+class ClaudeCodeMcpAgent(AgentLogsOwnershipMixin, TracerMcpMixin, PreinstalledClaudeCode):
     @staticmethod
     def name() -> str:
         return "claude-code-mcp"
 
 
-class ClaudeCodeCliAgent(AgentLogsOwnershipMixin, PhoenixCliMixin, PreinstalledClaudeCode):
+class ClaudeCodeCliAgent(AgentLogsOwnershipMixin, TracerCliMixin, PreinstalledClaudeCode):
     ENV_VARS = [
         *ClaudeCode.ENV_VARS,
-        EnvVar("phoenix_endpoint", env="PHOENIX_ENDPOINT", type="str", default=PHOENIX_URL),
+        EnvVar("tracer_endpoint", env="TRACER_ENDPOINT", type="str", default=TRACER_URL),
     ]
 
     @staticmethod
@@ -105,13 +105,13 @@ class ClaudeCodeCliAgent(AgentLogsOwnershipMixin, PhoenixCliMixin, PreinstalledC
         return "claude-code-cli"
 
 
-class CodexMcpAgent(PhoenixMcpMixin, PreinstalledCodex):
+class CodexMcpAgent(TracerMcpMixin, PreinstalledCodex):
     @staticmethod
     def name() -> str:
         return "codex-mcp"
 
 
-class CodexCliAgent(PhoenixCliMixin, PreinstalledCodex):
+class CodexCliAgent(TracerCliMixin, PreinstalledCodex):
     @staticmethod
     def name() -> str:
         return "codex-cli"
@@ -124,5 +124,5 @@ class CodexCliAgent(PhoenixCliMixin, PreinstalledCodex):
         **kwargs: Any,
     ) -> None:
         # Codex has no ENV_VARS descriptors, so pass the endpoint through every shell.
-        env = {"PHOENIX_ENDPOINT": PHOENIX_URL, **(extra_env or {})}
+        env = {"TRACER_ENDPOINT": TRACER_URL, **(extra_env or {})}
         super().__init__(logs_dir, *args, extra_env=env, **kwargs)

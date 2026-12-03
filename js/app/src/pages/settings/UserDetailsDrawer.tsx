@@ -12,23 +12,23 @@ import {
   Loading,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@phoenix/components/core/dialog";
+} from "@tracer/components/core/dialog";
 import {
   DRAWER_DEFAULT_MIN_SIZE,
   useDefaultDrawerSize,
-} from "@phoenix/components/core/overlay";
-import { UserPicture } from "@phoenix/components/user/UserPicture";
-import { normalizeUserRole } from "@phoenix/constants";
-import { useIsAuthenticatedAdmin } from "@phoenix/contexts";
-import { AuthorizedApplicationsCard } from "@phoenix/pages/profile/AuthorizedApplicationsCard";
-import type { UserDetailsDrawerQuery } from "@phoenix/pages/settings/__generated__/UserDetailsDrawerQuery.graphql";
-import { UserAPIKeysCard } from "@phoenix/pages/settings/UserAPIKeysCard";
+} from "@tracer/components/core/overlay";
+import { UserPicture } from "@tracer/components/user/UserPicture";
+import { normalizeUserRole } from "@tracer/constants";
+import { useIsAuthenticatedAdmin } from "@tracer/contexts";
+import { AuthorizedApplicationsCard } from "@tracer/pages/profile/AuthorizedApplicationsCard";
+import type { UserDetailsDrawerQuery } from "@tracer/pages/settings/__generated__/UserDetailsDrawerQuery.graphql";
+import { UserAPIKeysCard } from "@tracer/pages/settings/UserAPIKeysCard";
 
 const userDetailsBodyCSS = css`
   overflow-y: auto;

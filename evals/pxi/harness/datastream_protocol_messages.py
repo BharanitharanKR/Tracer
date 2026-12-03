@@ -1,20 +1,20 @@
-"""Convert PXI eval fixtures to Phoenix data stream protocol messages."""
+"""Convert PXI eval fixtures to Tracer data stream protocol messages."""
 
 from __future__ import annotations
 
 import json
 from typing import Any
 
-from phoenix.db.types.data_stream_protocol.phoenix_types import PhoenixUIMessage
-from phoenix.db.types.data_stream_protocol.request_types import TextUIPart
+from tracer.db.types.data_stream_protocol.tracer_types import TracerUIMessage
+from tracer.db.types.data_stream_protocol.request_types import TextUIPart
 
 
 def convert_fixture_data_to_datastream_protocol_messages(
     raw: Any,
-) -> list[PhoenixUIMessage]:
+) -> list[TracerUIMessage]:
     """Accept public UI messages or compile the existing compact YAML notation.
 
-    Tool results belong to assistant message parts in a stored Phoenix session.
+    Tool results belong to assistant message parts in a stored Tracer session.
     The shorthand's separate tool rows only pair outputs with their calls; they
     are not a second transcript format passed directly to the model provider.
     """
@@ -23,7 +23,7 @@ def convert_fixture_data_to_datastream_protocol_messages(
     if not all(isinstance(message, dict) for message in raw):
         raise ValueError("PXI eval input.messages entries must be objects")
     if any("parts" in message for message in raw):
-        messages = [PhoenixUIMessage.model_validate(message) for message in raw]
+        messages = [TracerUIMessage.model_validate(message) for message in raw]
     else:
         messages = _from_shorthand(raw)
     last = messages[-1]
@@ -54,7 +54,7 @@ def convert_fixture_data_to_datastream_protocol_messages(
     return messages
 
 
-def _from_shorthand(raw: list[dict[str, Any]]) -> list[PhoenixUIMessage]:
+def _from_shorthand(raw: list[dict[str, Any]]) -> list[TracerUIMessage]:
     messages: list[dict[str, Any]] = []
     pending: dict[str, dict[str, Any]] = {}
     seen: set[str] = set()
@@ -112,4 +112,4 @@ def _from_shorthand(raw: list[dict[str, Any]]) -> list[PhoenixUIMessage]:
         messages.append({"id": f"fixture-{index}", "role": role, "parts": parts})
     if pending:
         raise ValueError(f"Primed calls without matching tool returns: {sorted(pending)}")
-    return [PhoenixUIMessage.model_validate(message) for message in messages]
+    return [TracerUIMessage.model_validate(message) for message in messages]

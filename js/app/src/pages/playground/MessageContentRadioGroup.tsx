@@ -6,7 +6,7 @@ import {
   Tooltip,
   TooltipArrow,
   TooltipTrigger,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 export type AIMessageMode = "text" | "toolCalls";
 export type MessageMode = AIMessageMode;

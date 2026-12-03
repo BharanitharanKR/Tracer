@@ -5,8 +5,8 @@
  * unfaithful answer — and the suite is gated on how accurately the
  * faithfulness evaluator distinguishes them given the supporting knowledge.
  */
-import * as px from "@arizeai/phoenix-client/vitest";
-import { createFaithfulnessEvaluator } from "@arizeai/phoenix-evals";
+import * as px from "tracer-client/vitest";
+import { createFaithfulnessEvaluator } from "tracer-evals";
 
 import {
   createLabelAccumulator,

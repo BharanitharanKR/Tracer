@@ -1,17 +1,17 @@
-import { register } from "@arizeai/phoenix-otel";
+import { register } from "tracer-otel";
 
-// Phoenix base URL; register() appends the OTLP /v1/traces path.
-const ENDPOINT = process.env.PHOENIX_ENDPOINT ?? process.env.PHOENIX_HOST;
+// Tracer base URL; register() appends the OTLP /v1/traces path.
+const ENDPOINT = process.env.TRACER_ENDPOINT ?? process.env.TRACER_HOST;
 const PROJECT_NAME = "experiments-tutorial-ts";
 
 if (!ENDPOINT) {
   // eslint-disable-next-line no-console
-  console.warn("⚠️  PHOENIX_ENDPOINT not set, tracing will not be enabled");
+  console.warn("⚠️  TRACER_ENDPOINT not set, tracing will not be enabled");
 } else {
   register({
     url: ENDPOINT,
     projectName: PROJECT_NAME,
-    apiKey: process.env.PHOENIX_API_KEY,
+    apiKey: process.env.TRACER_API_KEY,
     batch: false,
   });
 }

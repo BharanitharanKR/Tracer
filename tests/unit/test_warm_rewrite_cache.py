@@ -32,7 +32,7 @@ def _cache_file(source: Path) -> Path:
 
 def _suite(tmp_path: Path) -> Path:
     (tmp_path / "pyproject.toml").write_text(
-        '[tool.pytest.ini_options]\naddopts = ["-p", "no:phoenix", "-p", "no:cacheprovider"]\n'
+        '[tool.pytest.ini_options]\naddopts = ["-p", "no:tracer", "-p", "no:cacheprovider"]\n'
     )
     (tmp_path / "conftest.py").write_text("ROOT = True\n")
     tests_dir = tmp_path / "suite"

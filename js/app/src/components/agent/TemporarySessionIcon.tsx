@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import { Pressable } from "react-aria";
 
-import { Icon, Icons, Tooltip, TooltipTrigger } from "@phoenix/components";
+import { Icon, Icons, Tooltip, TooltipTrigger } from "@tracer/components";
 
 const temporaryChatTooltipCSS = css`
   max-width: none;

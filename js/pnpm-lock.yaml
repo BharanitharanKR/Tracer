@@ -117,7 +117,7 @@ overrides:
 
 packageExtensionsChecksum: sha256-lEi/Adlq7iuofsBacGgLyqbcgF4MN6zyZciufGakZSo=
 
-pnpmfileChecksum: sha256-Im4xVjUxElZ7+f9ZRiE9v/jd+kvA9Hqf0LlVODWyjpA=
+pnpmfileChecksum: sha256-C400D+7jCErMl90hkHVCv23ttjtTCDHDYc1CwiSwlhU=
 
 importers:
 
@@ -388,12 +388,6 @@ importers:
       '@ai-sdk/otel':
         specifier: ^1.0.152
         version: 1.0.152(zod@4.6.7)
-      '@arizeai/phoenix-client':
-        specifier: workspace:*
-        version: link:../packages/phoenix-client
-      '@arizeai/phoenix-evals':
-        specifier: workspace:*
-        version: link:../packages/phoenix-evals
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1
@@ -520,6 +514,12 @@ importers:
       storybook:
         specifier: ^10.6.7
         version: 10.6.7(@types/react@19.3.0)(prettier@2.8.8)(react@19.3.0)
+      tracer-client:
+        specifier: workspace:*
+        version: link:../packages/tracer-client
+      tracer-evals:
+        specifier: workspace:*
+        version: link:../packages/tracer-evals
       ts-plugin-sort-import-suggestions:
         specifier: ^1.0.4
         version: 1.0.4
@@ -550,12 +550,12 @@ importers:
       '@ai-sdk/openai':
         specifier: ^3.0.141
         version: 3.0.141(zod@4.6.7)
-      '@arizeai/phoenix-client':
+      tracer-client:
         specifier: workspace:*
-        version: link:../../packages/phoenix-client
-      '@arizeai/phoenix-evals':
+        version: link:../../packages/tracer-client
+      tracer-evals:
         specifier: workspace:*
-        version: link:../../packages/phoenix-evals
+        version: link:../../packages/tracer-evals
     devDependencies:
       '@types/node':
         specifier: ^26.6.6
@@ -581,12 +581,12 @@ importers:
       '@ai-sdk/otel':
         specifier: ^1.0.152
         version: 1.0.152(zod@4.6.7)
-      '@arizeai/phoenix-otel':
-        specifier: workspace:*
-        version: link:../../../packages/phoenix-otel
       ai:
         specifier: ^7.0.152
         version: 7.0.152(zod@4.6.7)
+      tracer-otel:
+        specifier: workspace:*
+        version: link:../../../packages/tracer-otel
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -609,18 +609,18 @@ importers:
       '@arizeai/openinference-instrumentation-openai':
         specifier: ^4.4.6
         version: 4.4.6(supports-color@10.2.2)
-      '@arizeai/phoenix-client':
-        specifier: workspace:*
-        version: link:../../../packages/phoenix-client
-      '@arizeai/phoenix-evals':
-        specifier: workspace:*
-        version: link:../../../packages/phoenix-evals
       dotenv:
         specifier: ^17.4.2
         version: 17.4.2
       openai:
         specifier: ^6.49.0
         version: 6.49.0(ws@8.22.2)(zod@4.6.7)
+      tracer-client:
+        specifier: workspace:*
+        version: link:../../../packages/tracer-client
+      tracer-evals:
+        specifier: workspace:*
+        version: link:../../../packages/tracer-evals
     devDependencies:
       '@types/node':
         specifier: ^26.6.6
@@ -637,15 +637,15 @@ importers:
       '@arizeai/openinference-vercel':
         specifier: ^3.3.3
         version: 3.3.3(@ai-sdk/otel@1.0.152(zod@4.6.7))(@opentelemetry/api@1.10.0)(@opentelemetry/semantic-conventions@1.45.0)(ai@7.0.152(zod@4.6.7))
-      '@arizeai/phoenix-otel':
-        specifier: workspace:*
-        version: link:../../../packages/phoenix-otel
       ai:
         specifier: ^7.0.152
         version: 7.0.152(zod@4.6.7)
       eve:
         specifier: ^0.25.3
         version: 0.25.3(@opentelemetry/api@1.10.0)(ai@7.0.152(zod@4.6.7))(dotenv@17.4.2)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
+      tracer-otel:
+        specifier: workspace:*
+        version: link:../../../packages/tracer-otel
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -665,15 +665,6 @@ importers:
       '@arizeai/openinference-semantic-conventions':
         specifier: ^2.17.0
         version: 2.17.0
-      '@arizeai/phoenix-client':
-        specifier: workspace:*
-        version: link:../../../packages/phoenix-client
-      '@arizeai/phoenix-evals':
-        specifier: workspace:*
-        version: link:../../../packages/phoenix-evals
-      '@arizeai/phoenix-otel':
-        specifier: workspace:*
-        version: link:../../../packages/phoenix-otel
       '@opentelemetry/api':
         specifier: ^1.10.0
         version: 1.10.0
@@ -683,6 +674,15 @@ importers:
       dotenv:
         specifier: ^17.4.2
         version: 17.4.2
+      tracer-client:
+        specifier: workspace:*
+        version: link:../../../packages/tracer-client
+      tracer-evals:
+        specifier: workspace:*
+        version: link:../../../packages/tracer-evals
+      tracer-otel:
+        specifier: workspace:*
+        version: link:../../../packages/tracer-otel
     devDependencies:
       '@types/node':
         specifier: ^26.6.6
@@ -702,15 +702,6 @@ importers:
       '@arizeai/openinference-instrumentation-langchain':
         specifier: ^4.2.1
         version: 4.2.1(@langchain/core@1.2.2(@opentelemetry/api@1.9.1)(openai@6.49.0(ws@8.22.2)(zod@4.6.7))(ws@8.22.2))(supports-color@10.2.2)
-      '@arizeai/phoenix-client':
-        specifier: workspace:*
-        version: link:../../../packages/phoenix-client
-      '@arizeai/phoenix-evals':
-        specifier: workspace:*
-        version: link:../../../packages/phoenix-evals
-      '@arizeai/phoenix-otel':
-        specifier: workspace:*
-        version: link:../../../packages/phoenix-otel
       '@langchain/core':
         specifier: 1.2.2
         version: 1.2.2(@opentelemetry/api@1.9.1)(openai@6.49.0(ws@8.22.2)(zod@4.6.7))(ws@8.22.2)
@@ -723,6 +714,15 @@ importers:
       langchain:
         specifier: 1.5.3
         version: 1.5.3(@langchain/core@1.2.2(@opentelemetry/api@1.9.1)(openai@6.49.0(ws@8.22.2)(zod@4.6.7))(ws@8.22.2))(@opentelemetry/api@1.9.1)(openai@6.49.0(ws@8.22.2)(zod@4.6.7))(ws@8.22.2)
+      tracer-client:
+        specifier: workspace:*
+        version: link:../../../packages/tracer-client
+      tracer-evals:
+        specifier: workspace:*
+        version: link:../../../packages/tracer-evals
+      tracer-otel:
+        specifier: workspace:*
+        version: link:../../../packages/tracer-otel
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -742,12 +742,6 @@ importers:
       '@ai-sdk/openai':
         specifier: ^3.0.141
         version: 3.0.141(zod@4.6.7)
-      '@arizeai/phoenix-client':
-        specifier: workspace:*
-        version: link:../../../packages/phoenix-client
-      '@arizeai/phoenix-evals':
-        specifier: workspace:*
-        version: link:../../../packages/phoenix-evals
       '@mastra/arize':
         specifier: ^1.3.29
         version: 1.3.29(@mastra/core@1.82.0(@opentelemetry/api@1.10.0)(rxjs@7.8.2)(supports-color@10.2.2)(zod@4.6.7))(zod@4.6.7)
@@ -760,6 +754,12 @@ importers:
       dotenv:
         specifier: ^17.4.2
         version: 17.4.2
+      tracer-client:
+        specifier: workspace:*
+        version: link:../../../packages/tracer-client
+      tracer-evals:
+        specifier: workspace:*
+        version: link:../../../packages/tracer-evals
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -782,12 +782,6 @@ importers:
       '@ai-sdk/openai':
         specifier: ^3.0.141
         version: 3.0.141(zod@4.6.7)
-      '@arizeai/phoenix-client':
-        specifier: workspace:*
-        version: link:../../../packages/phoenix-client
-      '@arizeai/phoenix-evals':
-        specifier: workspace:*
-        version: link:../../../packages/phoenix-evals
       '@mastra/arize':
         specifier: ^1.3.29
         version: 1.3.29(@mastra/core@1.82.0(@opentelemetry/api@1.10.0)(rxjs@7.8.2)(supports-color@10.2.2)(zod@4.6.7))(zod@4.6.7)
@@ -815,6 +809,12 @@ importers:
       dotenv:
         specifier: ^17.4.2
         version: 17.4.2
+      tracer-client:
+        specifier: workspace:*
+        version: link:../../../packages/tracer-client
+      tracer-evals:
+        specifier: workspace:*
+        version: link:../../../packages/tracer-evals
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -832,7 +832,7 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
-  examples/apps/phoenix-experiment-runner:
+  examples/apps/tracer-experiment-runner:
     dependencies:
       '@arizeai/openinference-instrumentation-openai':
         specifier: ^4.4.6
@@ -840,15 +840,6 @@ importers:
       '@arizeai/openinference-semantic-conventions':
         specifier: ^2.17.0
         version: 2.17.0
-      '@arizeai/phoenix-client':
-        specifier: workspace:*
-        version: link:../../../packages/phoenix-client
-      '@arizeai/phoenix-evals':
-        specifier: workspace:*
-        version: link:../../../packages/phoenix-evals
-      '@arizeai/phoenix-otel':
-        specifier: workspace:*
-        version: link:../../../packages/phoenix-otel
       '@clack/prompts':
         specifier: ^1.9.0
         version: 1.9.0
@@ -861,6 +852,15 @@ importers:
       openai:
         specifier: ^6.49.0
         version: 6.49.0(ws@8.22.2)(zod@4.6.7)
+      tracer-client:
+        specifier: workspace:*
+        version: link:../../../packages/tracer-client
+      tracer-evals:
+        specifier: workspace:*
+        version: link:../../../packages/tracer-evals
+      tracer-otel:
+        specifier: workspace:*
+        version: link:../../../packages/tracer-otel
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -886,18 +886,18 @@ importers:
       '@arizeai/openinference-semantic-conventions':
         specifier: ^2.17.0
         version: 2.17.0
-      '@arizeai/phoenix-client':
-        specifier: workspace:*
-        version: link:../../../packages/phoenix-client
-      '@arizeai/phoenix-evals':
-        specifier: workspace:*
-        version: link:../../../packages/phoenix-evals
-      '@arizeai/phoenix-otel':
-        specifier: workspace:*
-        version: link:../../../packages/phoenix-otel
       ai:
         specifier: ^6.0.330
         version: 6.0.330(zod@4.6.7)
+      tracer-client:
+        specifier: workspace:*
+        version: link:../../../packages/tracer-client
+      tracer-evals:
+        specifier: workspace:*
+        version: link:../../../packages/tracer-evals
+      tracer-otel:
+        specifier: workspace:*
+        version: link:../../../packages/tracer-otel
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -912,17 +912,11 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
-  packages/phoenix-cli:
+  packages/tracer-cli:
     dependencies:
       '@arizeai/openinference-semantic-conventions':
         specifier: ^2.17.0
         version: 2.17.0
-      '@arizeai/phoenix-client':
-        specifier: workspace:*
-        version: link:../phoenix-client
-      '@arizeai/phoenix-config':
-        specifier: workspace:*
-        version: link:../phoenix-config
       '@clack/prompts':
         specifier: ^1.9.0
         version: 1.9.0
@@ -950,13 +944,16 @@ importers:
       react:
         specifier: 19.3.0
         version: 19.3.0
+      tracer-client:
+        specifier: workspace:*
+        version: link:../tracer-client
+      tracer-config:
+        specifier: workspace:*
+        version: link:../tracer-config
       zod:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@arizeai/phoenix-testing':
-        specifier: workspace:*
-        version: link:../phoenix-testing
       '@types/cross-spawn':
         specifier: ^6.0.6
         version: 6.0.6
@@ -972,6 +969,9 @@ importers:
       rimraf:
         specifier: ^6.1.4
         version: 6.1.4
+      tracer-testing:
+        specifier: workspace:*
+        version: link:../tracer-testing
       tsc-alias:
         specifier: ^1.9.0
         version: 1.9.0
@@ -982,17 +982,11 @@ importers:
         specifier: ^5.1.0
         version: 5.1.0(@opentelemetry/api@1.9.1)(@types/node@26.6.6)(@vitest/browser-playwright@5.1.0)(@vitest/coverage-v8@5.1.0)(@vitest/ui@5.1.0)(jsdom@29.1.1)(msw@2.15.0(@types/node@26.6.6)(typescript@7.0.2))(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
 
-  packages/phoenix-client:
+  packages/tracer-client:
     dependencies:
       '@arizeai/openinference-semantic-conventions':
         specifier: ^2.17.0
         version: 2.17.0
-      '@arizeai/phoenix-config':
-        specifier: workspace:*
-        version: link:../phoenix-config
-      '@arizeai/phoenix-otel':
-        specifier: workspace:*
-        version: link:../phoenix-otel
       async:
         specifier: ^3.2.6
         version: 3.2.6
@@ -1002,6 +996,12 @@ importers:
       tiny-invariant:
         specifier: ^1.3.3
         version: 1.3.3
+      tracer-config:
+        specifier: workspace:*
+        version: link:../tracer-config
+      tracer-otel:
+        specifier: workspace:*
+        version: link:../tracer-otel
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -1015,12 +1015,6 @@ importers:
       '@anthropic-ai/sdk':
         specifier: ^0.111.0
         version: 0.111.0(zod@4.6.7)
-      '@arizeai/phoenix-evals':
-        specifier: workspace:*
-        version: link:../phoenix-evals
-      '@arizeai/phoenix-testing':
-        specifier: workspace:*
-        version: link:../phoenix-testing
       '@opentelemetry/api':
         specifier: ^1.10.0
         version: 1.10.0
@@ -1048,6 +1042,12 @@ importers:
       openapi-typescript:
         specifier: ^7.13.0
         version: 7.13.0
+      tracer-evals:
+        specifier: workspace:*
+        version: link:../tracer-evals
+      tracer-testing:
+        specifier: workspace:*
+        version: link:../tracer-testing
       tsx:
         specifier: ^4.23.15
         version: 4.23.15
@@ -1055,7 +1055,7 @@ importers:
         specifier: ^5.1.0
         version: 5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(@vitest/browser-playwright@5.1.0)(@vitest/coverage-v8@5.1.0)(@vitest/ui@5.1.0)(jsdom@29.1.1)(msw@2.15.0(@types/node@26.6.6)(typescript@7.0.2))(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
 
-  packages/phoenix-config:
+  packages/tracer-config:
     devDependencies:
       '@types/node':
         specifier: ^26.6.6
@@ -1064,7 +1064,7 @@ importers:
         specifier: ^5.1.0
         version: 5.1.0(@opentelemetry/api@1.9.1)(@types/node@26.6.6)(@vitest/browser-playwright@5.1.0)(@vitest/coverage-v8@5.1.0)(@vitest/ui@5.1.0)(jsdom@29.1.1)(msw@2.15.0(@types/node@26.6.6)(typescript@7.0.2))(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
 
-  packages/phoenix-evals:
+  packages/tracer-evals:
     dependencies:
       '@ai-sdk/otel':
         specifier: 1.0.152
@@ -1125,7 +1125,7 @@ importers:
         specifier: ^5.1.0
         version: 5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(@vitest/browser-playwright@5.1.0)(@vitest/coverage-v8@5.1.0)(@vitest/ui@5.1.0)(jsdom@29.1.1)(msw@2.15.0(@types/node@26.6.6)(typescript@7.0.2))(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
 
-  packages/phoenix-otel:
+  packages/tracer-otel:
     dependencies:
       '@arizeai/openinference-core':
         specifier: ^2.8.3
@@ -1136,9 +1136,6 @@ importers:
       '@arizeai/openinference-vercel':
         specifier: ^3.3.3
         version: 3.3.3(@ai-sdk/otel@1.0.152(zod@4.6.7))(@opentelemetry/api@1.10.0)(@opentelemetry/semantic-conventions@1.45.0)(ai@7.0.152(zod@4.6.7))
-      '@arizeai/phoenix-config':
-        specifier: workspace:*
-        version: link:../phoenix-config
       '@opentelemetry/api':
         specifier: ^1.10.0
         version: 1.10.0
@@ -1160,6 +1157,9 @@ importers:
       '@opentelemetry/sdk-trace':
         specifier: ^3.1.1
         version: 3.1.1(@opentelemetry/api@1.10.0)
+      tracer-config:
+        specifier: workspace:*
+        version: link:../tracer-config
     devDependencies:
       '@types/node':
         specifier: ^26.6.6
@@ -1171,11 +1171,8 @@ importers:
         specifier: ^5.1.0
         version: 5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(@vitest/browser-playwright@5.1.0)(@vitest/coverage-v8@5.1.0)(@vitest/ui@5.1.0)(jsdom@29.1.1)(msw@2.15.0(@types/node@26.6.6)(typescript@7.0.2))(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
 
-  packages/phoenix-testing:
+  packages/tracer-testing:
     dependencies:
-      '@arizeai/phoenix-config':
-        specifier: workspace:*
-        version: link:../phoenix-config
       '@mswjs/source':
         specifier: ^0.5.0
         version: 0.5.0(msw@2.15.0(@types/node@26.6.6)(typescript@7.0.2))
@@ -1185,6 +1182,9 @@ importers:
       openapi-msw:
         specifier: ^2.1.1
         version: 2.1.1(msw@2.15.0(@types/node@26.6.6)(typescript@7.0.2))
+      tracer-config:
+        specifier: workspace:*
+        version: link:../tracer-config
     devDependencies:
       '@types/node':
         specifier: ^26.6.6

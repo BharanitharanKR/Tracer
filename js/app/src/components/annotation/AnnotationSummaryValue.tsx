@@ -1,9 +1,9 @@
 import { css } from "@emotion/react";
 
-import type { TextProps } from "@phoenix/components";
-import { Text } from "@phoenix/components";
-import { inlineDividerCSS } from "@phoenix/components/core/styles";
-import { formatFloat } from "@phoenix/utils/numberFormatUtils";
+import type { TextProps } from "@tracer/components";
+import { Text } from "@tracer/components";
+import { inlineDividerCSS } from "@tracer/components/core/styles";
+import { formatFloat } from "@tracer/utils/numberFormatUtils";
 
 import { AnnotationLabelConsensusText } from "./AnnotationLabelConsensusText";
 import { AnnotationScoreText } from "./AnnotationScoreText";

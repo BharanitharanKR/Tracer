@@ -7,9 +7,9 @@ import type {
 import CodeMirror, { EditorView, keymap } from "@uiw/react-codemirror";
 import React, { useEffect, useMemo, useState } from "react";
 
-import { pierreDark, pierreLight } from "@phoenix/components/code";
-import { useTheme } from "@phoenix/contexts";
-import { assertUnreachable } from "@phoenix/typeUtils";
+import { pierreDark, pierreLight } from "@tracer/components/code";
+import { useTheme } from "@tracer/contexts";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 import { createTemplateAutocomplete } from "./autocomplete";
 import { TemplateFormats } from "./constants";

@@ -1,12 +1,12 @@
 import type { z } from "zod";
 
-import type { ApprovalSource } from "@phoenix/agent/tools/approval";
-import type { UIOperationResultEmitter } from "@phoenix/agent/uiOperations/types";
+import type { ApprovalSource } from "@tracer/agent/tools/approval";
+import type { UIOperationResultEmitter } from "@tracer/agent/uiOperations/types";
 import type {
   CanonicalToolChoice,
   PlaygroundStore,
   Tool,
-} from "@phoenix/store/playground";
+} from "@tracer/store/playground";
 
 import type {
   readPromptToolsInputSchema,

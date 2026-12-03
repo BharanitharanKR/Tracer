@@ -1,0 +1,24 @@
+{
+  "folders": [
+    {
+      "path": "/tracer/env/tracer",
+      "name": "Tracer Source Code",
+    },
+    {
+      "path": "/tracer/env",
+      "name": "Python Environment",
+    },
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "/usr/local/bin/python",
+    "python.analysis.extraPaths": ["/tracer/env/tracer"],
+    "python.analysis.autoSearchPaths": true,
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "ms-python.vscode-pylance",
+      "ms-python.debugpy",
+    ],
+  },
+}

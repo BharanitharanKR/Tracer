@@ -24,7 +24,7 @@ import os
 import sys
 from json import loads
 
-from phoenix.vendor.json_canonicalization_scheme import canonicalize
+from tracer.vendor.json_canonicalization_scheme import canonicalize
 
 # Our test program
 if len(sys.argv) not in (1, 2):

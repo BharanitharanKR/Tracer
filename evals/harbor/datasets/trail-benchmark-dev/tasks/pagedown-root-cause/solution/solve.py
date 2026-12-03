@@ -3,7 +3,7 @@
 
 import re
 
-from harbor_verifiers.phoenix_api import project_spans, write_answer
+from harbor_verifiers.tracer_api import project_spans, write_answer
 
 messages = [
     span.get("status_message", "")

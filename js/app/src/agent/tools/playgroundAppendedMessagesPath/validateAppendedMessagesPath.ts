@@ -1,4 +1,4 @@
-import { getValueAtPath } from "@phoenix/utils/objectUtils";
+import { getValueAtPath } from "@tracer/utils/objectUtils";
 
 /**
  * A value the experiment runner can convert into a chat message: an object

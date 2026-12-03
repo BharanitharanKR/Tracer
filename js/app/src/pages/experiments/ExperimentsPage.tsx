@@ -12,14 +12,14 @@ import {
   Heading,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   ChartPanelStripSkeleton,
   METRIC_CHARTS_CONTENT_PANEL_ID,
   MetricChartsPanel,
   useMetricChartsLayout,
-} from "@phoenix/components/chart";
-import { TableSkeleton } from "@phoenix/components/table";
+} from "@tracer/components/chart";
+import { TableSkeleton } from "@tracer/components/table";
 
 import type { ExperimentsPageQuery } from "./__generated__/ExperimentsPageQuery.graphql";
 import { ExperimentsEmpty } from "./ExperimentsEmpty";

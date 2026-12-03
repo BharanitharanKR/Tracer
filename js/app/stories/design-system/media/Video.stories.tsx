@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { Video } from "@phoenix/components/core/media";
+import { Video } from "@tracer/components/core/media";
 
 /**
  * The Video component is a wrapper around the HTML5 video element that provides a simple,

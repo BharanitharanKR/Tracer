@@ -6,7 +6,7 @@ from typing import Any
 import pytest
 import sqlean
 
-from phoenix.server.mcp.sql.execute import _Denial, _sqlite_authorizer
+from tracer.server.mcp.sql.execute import _Denial, _sqlite_authorizer
 
 
 def test_sqlite_authorizer_denies_table_and_function(tmp_path: Path) -> None:
@@ -107,7 +107,7 @@ def test_denial_distinguishes_a_bypass_from_a_layering_defect(
 ) -> None:
     """The two causes of a denial need different reactions, so they need different logs.
 
-    A denied name that belongs to Phoenix's schema means admission let through a
+    A denied name that belongs to Tracer's schema means admission let through a
     table it should have refused, which is the case this gate exists for. A
     denied name belonging to no table means the statement or its rewrites created
     a relation the gate did not know about, which refuses a query the caller was
@@ -188,7 +188,7 @@ def test_table_level_reads_are_judged_before_the_transient_accept(sql: str, allo
 def test_catalog_aliases_are_denied_on_table_level_reads() -> None:
     """A table-level read presents with no database name, matching a CTE.
 
-    sqlite_schema and sqlite_stat1 are neither sqlite_master nor Phoenix tables,
+    sqlite_schema and sqlite_stat1 are neither sqlite_master nor Tracer tables,
     so a check written around those two lets them reach the transient accept.
     """
     authorizer = _sqlite_authorizer(frozenset({"spans"}), frozenset({"count"}))

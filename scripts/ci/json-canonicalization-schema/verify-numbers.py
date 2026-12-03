@@ -22,7 +22,7 @@
 import binascii
 import struct
 
-from phoenix.vendor.json_canonicalization_scheme import convert2Es6Format
+from tracer.vendor.json_canonicalization_scheme import convert2Es6Format
 
 INVALID_NUMBER = "null"
 

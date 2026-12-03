@@ -10,15 +10,15 @@ import {
   Tooltip,
   TooltipTrigger,
   View,
-} from "@phoenix/components";
-import type { ChartTypeIconType } from "@phoenix/components/chart";
-import { CHART_TYPE_LABELS, ChartTypeIcon } from "@phoenix/components/chart";
-import { SearchIcon } from "@phoenix/components/core/field";
-import { GenerativeProviderIcon } from "@phoenix/components/generative/GenerativeProviderIcon";
-import { INTEGRATION_ICONS } from "@phoenix/components/project/IntegrationIcons";
-import { SandboxProviderIcon } from "@phoenix/components/sandbox/SandboxProviderIcon";
-import { ModelProviders } from "@phoenix/constants/generativeConstants";
-import type { SandboxBackendType } from "@phoenix/types/evaluators";
+} from "@tracer/components";
+import type { ChartTypeIconType } from "@tracer/components/chart";
+import { CHART_TYPE_LABELS, ChartTypeIcon } from "@tracer/components/chart";
+import { SearchIcon } from "@tracer/components/core/field";
+import { GenerativeProviderIcon } from "@tracer/components/generative/GenerativeProviderIcon";
+import { INTEGRATION_ICONS } from "@tracer/components/project/IntegrationIcons";
+import { SandboxProviderIcon } from "@tracer/components/sandbox/SandboxProviderIcon";
+import { ModelProviders } from "@tracer/constants/generativeConstants";
+import type { SandboxBackendType } from "@tracer/types/evaluators";
 
 import { OptionGrid } from "../utils/OptionGrid";
 

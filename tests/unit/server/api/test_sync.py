@@ -3,16 +3,16 @@ from typing import Any, Mapping, cast
 import pytest
 from sqlalchemy import select
 
-from phoenix.db import models
-from phoenix.db.models import SandboxBackendType
-from phoenix.db.types.identifier import Identifier
-from phoenix.server.sandbox import SANDBOX_ADAPTER_METADATA, SANDBOX_ADAPTERS
-from phoenix.server.sandbox.sync import (
+from tracer.db import models
+from tracer.db.models import SandboxBackendType
+from tracer.db.types.identifier import Identifier
+from tracer.server.sandbox import SANDBOX_ADAPTER_METADATA, SANDBOX_ADAPTERS
+from tracer.server.sandbox.sync import (
     sync_languages,
     sync_sandbox_default_configs,
     sync_sandbox_providers,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 
 # These tests exercise seeding from an empty database, so they opt out of the
 # seeded template every other test's database comes from.
@@ -176,7 +176,7 @@ class TestSyncSandboxDefaultConfigs:
         # Regression: the seeded config must validate through the same adapter the
         # read path uses, so it parses back to the matching config model instead of
         # failing the backend_type discriminator and silently degrading.
-        from phoenix.server.sandbox.types import SANDBOX_CONFIG_ADAPTER
+        from tracer.server.sandbox.types import SANDBOX_CONFIG_ADAPTER
 
         async with db() as session:
             await sync_sandbox_default_configs(session, SANDBOX_ADAPTER_METADATA)
@@ -273,7 +273,7 @@ class TestSyncSandboxDefaultConfigs:
 class TestAdapterMetadataConsistency:
     def test_e2b_adapter_languages_matches_metadata(self) -> None:
         try:
-            from phoenix.server.sandbox.e2b_backend import E2BAdapter
+            from tracer.server.sandbox.e2b_backend import E2BAdapter
 
             inst = E2BAdapter()
         except ImportError:
@@ -288,7 +288,7 @@ class TestAdapterMetadataConsistency:
 
     def test_wasm_adapter_languages_matches_metadata(self) -> None:
         try:
-            from phoenix.server.sandbox.wasm_backend import WASMAdapter
+            from tracer.server.sandbox.wasm_backend import WASMAdapter
 
             inst = WASMAdapter()
         except ImportError:

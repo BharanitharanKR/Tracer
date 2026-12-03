@@ -19,12 +19,12 @@ import {
   Text,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
-import { useNotifySuccess } from "@phoenix/contexts";
+} from "@tracer/components";
+import { useNotifySuccess } from "@tracer/contexts";
 import {
   DatasetFromFileForm,
   type DatasetUploadSummary,
-} from "@phoenix/pages/datasets/DatasetFromFileForm";
+} from "@tracer/pages/datasets/DatasetFromFileForm";
 
 import { AddExampleFromScratchForm } from "./AddExampleFromScratchForm";
 

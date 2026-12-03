@@ -1,11 +1,11 @@
 import { css } from "@emotion/react";
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { CopyableTextCell } from "@phoenix/components/table/CopyableTextCell";
+import { CopyableTextCell } from "@tracer/components/table/CopyableTextCell";
 import {
   expandableRowsTableCSS,
   tableCSS,
-} from "@phoenix/components/table/styles";
+} from "@tracer/components/table/styles";
 
 const meta: Meta<typeof CopyableTextCell> = {
   title: "Design System/Tables/Copyable Text Cell",

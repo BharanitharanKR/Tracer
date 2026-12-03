@@ -7,7 +7,7 @@ import { defineUIOperation } from "../types";
  * Input schema for `spansFilter.set`. Ported from the hand-rolled
  * `parseSetSpansFilterInput` in `app/src/agent/tools/spansFilter/parsers.ts`
  * and the server JSON schema in
- * `src/phoenix/server/agents/capabilities/tools/external/set_spans_filter.py`.
+ * `src/tracer/server/agents/capabilities/tools/external/set_spans_filter.py`.
  * Strict to match the server schema's `additionalProperties: false`.
  */
 const setSpansFilterInputSchema = z.strictObject({
@@ -33,7 +33,7 @@ export const setSpansFilterOperation = defineUIOperation({
   name: "spansFilter.set",
   description:
     "Set the spans table filter. The filter is applied declaratively as a " +
-    "complete state: the freeform `condition` (Phoenix span filter DSL) " +
+    "complete state: the freeform `condition` (Tracer span filter DSL) " +
     "describes the entire view, and the table is updated to exactly that " +
     "state. There is no notion of leaving part of the filter unchanged — " +
     "always send the whole condition. Pass an empty string to clear it." +

@@ -24,24 +24,24 @@ import {
   SearchField,
   Text,
   useFilter,
-} from "@phoenix/components";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
-import { SearchIcon } from "@phoenix/components/core/field";
-import { GenerativeProviderIcon } from "@phoenix/components/generative/GenerativeProviderIcon";
+} from "@tracer/components";
+import { CompactEmptyState } from "@tracer/components/core/empty";
+import { SearchIcon } from "@tracer/components/core/field";
+import { GenerativeProviderIcon } from "@tracer/components/generative/GenerativeProviderIcon";
 import {
   applyBedrockModelPrefix,
   getProviderKeyForGenerativeModelSDK,
-} from "@phoenix/components/generative/modelProviderUtils";
+} from "@tracer/components/generative/modelProviderUtils";
 import {
   type CustomProviderInfo,
   type GenerativeProviderKey,
   type ModelCredentialSource,
   type ModelProviderInfo,
   useModelMenuData,
-} from "@phoenix/components/generative/useModelMenuData";
-import { usePreferencesContext } from "@phoenix/contexts";
-import { assertUnreachable } from "@phoenix/typeUtils";
-import { isModelProvider } from "@phoenix/utils/generativeUtils";
+} from "@tracer/components/generative/useModelMenuData";
+import { usePreferencesContext } from "@tracer/contexts";
+import { assertUnreachable } from "@tracer/typeUtils";
+import { isModelProvider } from "@tracer/utils/generativeUtils";
 
 const menuWidthCSS = css`
   min-width: 350px;

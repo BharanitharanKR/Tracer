@@ -34,9 +34,9 @@ import {
   TextArea,
   TextField,
   View,
-} from "@phoenix/components";
-import { CodeEditorFieldWrapper } from "@phoenix/components/code";
-import { JSONEditor } from "@phoenix/components/code/JSONEditor";
+} from "@tracer/components";
+import { CodeEditorFieldWrapper } from "@tracer/components/code";
+import { JSONEditor } from "@tracer/components/code/JSONEditor";
 import {
   AWS_AUTH_METHOD_OPTIONS,
   type AWSAuthMethod,
@@ -47,8 +47,8 @@ import {
   type GenerativeModelSDK,
   SDK_DEFAULT_PROVIDER,
   SDK_OPTIONS,
-} from "@phoenix/constants/generativeConstants";
-import { httpHeadersJSONSchema } from "@phoenix/schemas/httpHeadersSchema";
+} from "@tracer/constants/generativeConstants";
+import { httpHeadersJSONSchema } from "@tracer/schemas/httpHeadersSchema";
 
 import type { CustomProviderFormTestCredentialsMutation } from "./__generated__/CustomProviderFormTestCredentialsMutation.graphql";
 import { providerFormSchema } from "./customProviderFormSchema";

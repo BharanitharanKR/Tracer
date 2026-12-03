@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import uuid4
 
-from phoenix.trace.schemas import (
+from tracer.trace.schemas import (
     Span,
     SpanContext,
     SpanException,
@@ -46,7 +46,7 @@ def test_span_with_exception() -> None:
 
 
 def test_span_kind_covers_every_openinference_span_kind() -> None:
-    # Phoenix keeps its own SpanKind enum, so a kind added upstream (e.g. DECISION)
+    # Tracer keeps its own SpanKind enum, so a kind added upstream (e.g. DECISION)
     # silently degrades to UNKNOWN unless it is mirrored here.
     from openinference.semconv.trace import OpenInferenceSpanKindValues
 

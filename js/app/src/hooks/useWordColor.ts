@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
-import { useTheme } from "@phoenix/contexts";
-import { getWordColor } from "@phoenix/utils/colorUtils";
+import { useTheme } from "@tracer/contexts";
+import { getWordColor } from "@tracer/utils/colorUtils";
 
 export const useWordColor = (word: string) => {
   const { theme } = useTheme();

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { useCategoryChartColors } from "@phoenix/components/chart";
+import type { useCategoryChartColors } from "@tracer/components/chart";
 
 import type { ModelTokenDetailChartDatum } from "../tokenDetails";
 import {

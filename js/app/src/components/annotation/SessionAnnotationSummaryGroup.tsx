@@ -1,19 +1,19 @@
 import React from "react";
 import { graphql, useFragment } from "react-relay";
 
-import type { SessionAnnotationSummaryGroup$key } from "@phoenix/components/annotation/__generated__/SessionAnnotationSummaryGroup.graphql";
-import { AnnotationSummaryGroupStacksRow } from "@phoenix/components/annotation/AnnotationSummaryGroup";
+import type { SessionAnnotationSummaryGroup$key } from "@tracer/components/annotation/__generated__/SessionAnnotationSummaryGroup.graphql";
+import { AnnotationSummaryGroupStacksRow } from "@tracer/components/annotation/AnnotationSummaryGroup";
 import {
   AnnotationSummaryTokens,
   AnnotationSummaryValueToken,
-} from "@phoenix/components/annotation/AnnotationSummaryTokens";
-import { getSessionAnnotationTooltipFilters } from "@phoenix/pages/project/annotationFilterUtils";
+} from "@tracer/components/annotation/AnnotationSummaryTokens";
+import { getSessionAnnotationTooltipFilters } from "@tracer/pages/project/annotationFilterUtils";
 import {
   Summary,
   SummaryValue,
-} from "@phoenix/pages/project/AnnotationSummary";
-import { AnnotationTooltipFilterActions } from "@phoenix/pages/project/AnnotationTooltipFilterActions";
-import { useSessionFilters } from "@phoenix/pages/project/SessionFiltersContext";
+} from "@tracer/pages/project/AnnotationSummary";
+import { AnnotationTooltipFilterActions } from "@tracer/pages/project/AnnotationTooltipFilterActions";
+import { useSessionFilters } from "@tracer/pages/project/SessionFiltersContext";
 
 import { groupAnnotationsByName, hasAnnotationValue } from "./annotationUtils";
 import type { AnnotationOptimizationConfig } from "./optimizationUtils";

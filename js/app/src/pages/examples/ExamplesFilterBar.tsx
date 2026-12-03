@@ -10,13 +10,13 @@ import {
   Icon,
   Icons,
   View,
-} from "@phoenix/components";
-import { useNotifyError } from "@phoenix/contexts";
-import { useDatasetContext } from "@phoenix/contexts/DatasetContext";
-import { AddDatasetExampleButton } from "@phoenix/pages/dataset/AddDatasetExampleButton";
-import { useExamplesFilterContext } from "@phoenix/pages/examples/ExamplesFilterContext";
-import { ExamplesSplitsMenu } from "@phoenix/pages/examples/ExamplesSplitsMenu";
-import type { EditableTableStore } from "@phoenix/types/table";
+} from "@tracer/components";
+import { useNotifyError } from "@tracer/contexts";
+import { useDatasetContext } from "@tracer/contexts/DatasetContext";
+import { AddDatasetExampleButton } from "@tracer/pages/dataset/AddDatasetExampleButton";
+import { useExamplesFilterContext } from "@tracer/pages/examples/ExamplesFilterContext";
+import { ExamplesSplitsMenu } from "@tracer/pages/examples/ExamplesSplitsMenu";
+import type { EditableTableStore } from "@tracer/types/table";
 
 import type { DatasetExampleTableRow } from "./datasetExampleTableTypes";
 

@@ -3,10 +3,10 @@ import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 import type { ReactNode } from "react";
 import { useState } from "react";
 
-import { Text } from "@phoenix/components";
-import { JSONBlock } from "@phoenix/components/code";
-import type { ExpandableContentProps } from "@phoenix/components/core/content/ExpandableContent";
-import { ExpandableContent } from "@phoenix/components/core/content/ExpandableContent";
+import { Text } from "@tracer/components";
+import { JSONBlock } from "@tracer/components/code";
+import type { ExpandableContentProps } from "@tracer/components/core/content/ExpandableContent";
+import { ExpandableContent } from "@tracer/components/core/content/ExpandableContent";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

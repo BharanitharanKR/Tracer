@@ -6,28 +6,28 @@ import sqlean
 import sqlglot
 from sqlglot import exp
 
-# Importing the engine module applies Phoenix's extension configuration. Calling
+# Importing the engine module applies Tracer's extension configuration. Calling
 # sqlean.extensions.enable() here would *replace* that set rather than add to it,
 # silently disabling extensions other tests depend on for the rest of the session.
-import phoenix.db.engines  # noqa: F401  (imported for its extension setup)
-from phoenix.db.helpers import SupportedSQLDialectName
-from phoenix.server.mcp.sql.allowlist import load_allowlist
-from phoenix.server.mcp.sql.catalog import (
+import tracer.db.engines  # noqa: F401  (imported for its extension setup)
+from tracer.db.helpers import SupportedSQLDialectName
+from tracer.server.mcp.sql.allowlist import load_allowlist
+from tracer.server.mcp.sql.catalog import (
     ReflectedIndex,
     _classify,
     _sqlite_shape,
     indexed_json_accessors,
 )
-from phoenix.server.mcp.sql.catalog import _body as _index_body
-from phoenix.server.mcp.sql.errors import AnalyticsSqlError, ErrorCode
-from phoenix.server.mcp.sql.parse import (
+from tracer.server.mcp.sql.catalog import _body as _index_body
+from tracer.server.mcp.sql.errors import AnalyticsSqlError, ErrorCode
+from tracer.server.mcp.sql.parse import (
     AdmissionOutcome,
     admit,
     parse_sql,
     render,
     try_parse_and_admit,
 )
-from phoenix.server.mcp.sql.rewrite import (
+from tracer.server.mcp.sql.rewrite import (
     RewriteContext,
     _decode_node_id,
     _substitute_graphql_node_id,
@@ -326,7 +326,7 @@ def test_json_reads_converge_on_the_indexable_spelling(caller_spelling: str) -> 
 
 
 # The spellings a deployment might actually have indexed. SQLAlchemy compiles
-# Phoenix's own indexes into the quoted json_extract form; a person adding one by
+# Tracer's own indexes into the quoted json_extract form; a person adding one by
 # hand writes whichever of these reads naturally to them. Converging on any one
 # of them by assumption serves that deployment and strips the index from the
 # others, so the assertion covers all three plus the case where nothing at all
@@ -1004,7 +1004,7 @@ def test_json_path_with_an_embedded_quote_is_left_alone() -> None:
     `$."he said "."hi"` reads as two keys, and SQLite returns NULL rather than
     erroring, so the caller concludes the key is absent.
     """
-    from phoenix.server.mcp.sql.rewrite import _quoted_json_path
+    from tracer.server.mcp.sql.rewrite import _quoted_json_path
 
     path = parse_sql("SELECT json_extract(attributes, '$.a') FROM spans", dialect="sqlite")
     # Both classes: which one `json_extract` parses to is a parser detail, and
@@ -1377,9 +1377,9 @@ def test_values_in_a_cte_is_not_refused_as_a_star_over_values() -> None:
 def _rewrite_context(
     sql: str, *, dialect: SupportedSQLDialectName = "postgresql"
 ) -> tuple[RewriteContext, str]:
-    from phoenix.server.mcp.sql.allowlist import load_allowlist
-    from phoenix.server.mcp.sql.parse import admit, parse_sql, render
-    from phoenix.server.mcp.sql.rewrite import RewriteContext, rewrite
+    from tracer.server.mcp.sql.allowlist import load_allowlist
+    from tracer.server.mcp.sql.parse import admit, parse_sql, render
+    from tracer.server.mcp.sql.rewrite import RewriteContext, rewrite
 
     allowlist = load_allowlist("sqlite")
     root = admit(parse_sql(sql, dialect=dialect), allowlist=allowlist, dialect=dialect)

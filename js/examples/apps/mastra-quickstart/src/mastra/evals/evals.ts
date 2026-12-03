@@ -1,13 +1,13 @@
 import { openai } from "@ai-sdk/openai";
-import { getSpans, logSpanAnnotations } from "@arizeai/phoenix-client/spans";
-import { createClassificationEvaluator } from "@arizeai/phoenix-evals";
+import { getSpans, logSpanAnnotations } from "tracer-client/spans";
+import { createClassificationEvaluator } from "tracer-evals";
 
 import "dotenv/config";
 
 const EVAL_NAME = "completeness";
 const AGENT_SPAN_NAME = "invoke_agent Financial Analysis Orchestrator";
 const PROJECT_NAME =
-  process.env.PHOENIX_PROJECT_NAME ?? "mastra-tracing-quickstart";
+  process.env.TRACER_PROJECT_NAME ?? "mastra-tracing-quickstart";
 
 export const financialCompletenessTemplate = `
 You are evaluating whether a financial research report correctly completes ALL parts of the user's task.
@@ -104,7 +104,7 @@ async function main() {
 
   await logSpanAnnotations({ spanAnnotations, sync: true });
   console.log(
-    `Logged ${spanAnnotations.length} ${EVAL_NAME} evaluations to Phoenix`
+    `Logged ${spanAnnotations.length} ${EVAL_NAME} evaluations to Tracer`
   );
 }
 

@@ -1,6 +1,6 @@
 import type { Meta, StoryFn } from "@storybook/react";
 
-import { Loading } from "@phoenix/components";
+import { Loading } from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

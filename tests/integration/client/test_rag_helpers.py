@@ -8,10 +8,10 @@ from typing import Any, Optional, cast
 import pandas as pd
 import pytest
 from openinference.semconv.trace import DocumentAttributes, SpanAttributes
-from phoenix.client import AsyncClient
-from phoenix.client import Client as SyncClient
-from phoenix.client.__generated__ import v1
-from phoenix.client.helpers.spans.rag import (
+from tracer.client import AsyncClient
+from tracer.client import Client as SyncClient
+from tracer.client.__generated__ import v1
+from tracer.client.helpers.spans.rag import (
     async_get_input_output_context,
     async_get_retrieved_documents,
     get_input_output_context,

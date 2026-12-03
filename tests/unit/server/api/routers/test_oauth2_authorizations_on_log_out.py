@@ -14,12 +14,12 @@ from asgi_lifespan import LifespanManager
 from sqlalchemy import select
 from strawberry.relay import GlobalID
 
-from phoenix.auth import DEFAULT_ADMIN_EMAIL, DEFAULT_ADMIN_PASSWORD
-from phoenix.config import ENV_PHOENIX_ENABLE_AUTH
-from phoenix.db import models
-from phoenix.db.facilitator import PHOENIX_CLI_OAUTH2_CLIENT_ID, PHOENIX_CLI_OAUTH2_REDIRECT_URIS
-from phoenix.server.types import DbSessionFactory
-from phoenix.session.session import ThreadSession
+from tracer.auth import DEFAULT_ADMIN_EMAIL, DEFAULT_ADMIN_PASSWORD
+from tracer.config import ENV_TRACER_ENABLE_AUTH
+from tracer.db import models
+from tracer.db.facilitator import TRACER_CLI_OAUTH2_CLIENT_ID, TRACER_CLI_OAUTH2_REDIRECT_URIS
+from tracer.server.types import DbSessionFactory
+from tracer.session.session import ThreadSession
 from tests.unit.conftest import (
     patch_dml_event_handler,
     patch_grpc_server,
@@ -35,16 +35,16 @@ _REVOKED_AT = datetime(2026, 1, 1, tzinfo=timezone.utc)
 async def _auth_client(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> AsyncIterator[tuple[httpx2.AsyncClient, DbSessionFactory]]:
-    monkeypatch.setenv(ENV_PHOENIX_ENABLE_AUTH, "true")
-    monkeypatch.setenv("PHOENIX_DISABLE_RATE_LIMIT", "true")
-    monkeypatch.delenv("PHOENIX_DISABLE_BASIC_AUTH", raising=False)
-    monkeypatch.delenv("PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD", raising=False)
+    monkeypatch.setenv(ENV_TRACER_ENABLE_AUTH, "true")
+    monkeypatch.setenv("TRACER_DISABLE_RATE_LIMIT", "true")
+    monkeypatch.delenv("TRACER_DISABLE_BASIC_AUTH", raising=False)
+    monkeypatch.delenv("TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD", raising=False)
     thread = Mock()
     thread.is_alive.return_value = True
-    with patch("phoenix.session.session.ThreadServer") as mock_server:
+    with patch("tracer.session.session.ThreadServer") as mock_server:
         mock_server.return_value.run_in_thread.return_value = iter([thread])
         session = ThreadSession(
-            database_url=f"sqlite:///{tmp_path / 'phoenix.db'}",
+            database_url=f"sqlite:///{tmp_path / 'tracer.db'}",
             host="127.0.0.1",
         )
     async with contextlib.AsyncExitStack() as stack:
@@ -105,7 +105,7 @@ async def _add_oauth2_authorizations(db: DbSessionFactory, email: str) -> int:
         user_id = await session.scalar(select(models.User.id).where(models.User.email == email))
         client_id = await session.scalar(
             select(models.OAuth2Client.id).where(
-                models.OAuth2Client.client_id == PHOENIX_CLI_OAUTH2_CLIENT_ID
+                models.OAuth2Client.client_id == TRACER_CLI_OAUTH2_CLIENT_ID
             )
         )
         assert user_id is not None and client_id is not None
@@ -118,7 +118,7 @@ async def _add_oauth2_authorizations(db: DbSessionFactory, email: str) -> int:
                 code_hash=token_hex(16),
                 user_id=user_id,
                 oauth2_client_id=client_id,
-                redirect_uri=PHOENIX_CLI_OAUTH2_REDIRECT_URIS[0],
+                redirect_uri=TRACER_CLI_OAUTH2_REDIRECT_URIS[0],
                 code_challenge=token_hex(16),
                 code_challenge_method="S256",
                 expires_at=datetime.now(timezone.utc) + timedelta(minutes=5),

@@ -19,10 +19,10 @@ import {
   SearchField,
   type Selection,
   useFilter,
-} from "@phoenix/components";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
-import { SearchIcon } from "@phoenix/components/core/field";
-import { useAgentDataChangeFetchKey } from "@phoenix/hooks";
+} from "@tracer/components";
+import { CompactEmptyState } from "@tracer/components/core/empty";
+import { SearchIcon } from "@tracer/components/core/field";
+import { useAgentDataChangeFetchKey } from "@tracer/hooks";
 
 import type { DatasetLabelFilterButtonQuery } from "./__generated__/DatasetLabelFilterButtonQuery.graphql";
 

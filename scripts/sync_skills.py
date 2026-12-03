@@ -1,24 +1,24 @@
 """Build every shipped copy of the public skills from ``skills/``, or check them.
 
-``skills/`` holds every skill Phoenix ships to users. Each one says where it goes
+``skills/`` holds every skill Tracer ships to users. Each one says where it goes
 with ``metadata.targets``, a space-separated string:
 
 - ``agents``: installed as files by ``npx skills add``, ``px setup`` and the
   Claude Code, Cursor and Codex plugins.
-- ``mcp``: served by the Phoenix MCP server.
+- ``mcp``: served by the Tracer MCP server.
 - ``pxi``: loaded by PXI, on top of PXI's own skills.
 
 Run with no arguments to write every copy (``make skills``):
 
-- ``src/phoenix/server/mcp/skills/<name>/``: a copy of each ``mcp`` skill.
-- ``src/phoenix/server/agents/prompts/public_skills/<name>/``: a copy of each
+- ``src/tracer/server/mcp/skills/<name>/``: a copy of each ``mcp`` skill.
+- ``src/tracer/server/agents/prompts/public_skills/<name>/``: a copy of each
   ``pxi`` skill.
-- ``src/phoenix/server/agents/prompts/skills/phoenix-graphql/references/filter-expressions.md``:
-  a copy of ``skills/phoenix-cli/references/filter-expressions.md``, so PXI's
-  own ``phoenix-graphql`` skill teaches the same filter syntax.
-- ``plugins/claude/arize-phoenix/skills/<name>``: a symlink for each ``agents``
+- ``src/tracer/server/agents/prompts/skills/tracer-graphql/references/filter-expressions.md``:
+  a copy of ``skills/tracer-cli/references/filter-expressions.md``, so PXI's
+  own ``tracer-graphql`` skill teaches the same filter syntax.
+- ``plugins/claude/tracer/skills/<name>``: a symlink for each ``agents``
   skill. Claude Code follows the symlinks when it installs the plugin.
-- ``plugins/codex/arize-phoenix/skills/<name>/``: a copy of each ``agents``
+- ``plugins/codex/tracer/skills/<name>/``: a copy of each ``agents``
   skill. Codex drops symlinks that point outside the plugin when it installs it.
 - ``.cursor-plugin/plugin.json``: lists the same skills as the plugins.
 - ``.agents/skills/<name>``: a symlink for every public skill, so contributors
@@ -34,18 +34,18 @@ Both modes also lint the public skills, and fail on:
 - a ``description`` longer than 1,024 characters, the Agent Skills limit;
 - descriptions for one target that add up to more than 4,096 bytes. Agents load
   every description into context, and Codex caps the whole skill list at 2% of
-  the context window, so Phoenix's share stays small;
+  the context window, so Tracer's share stays small;
 - a relative Markdown link, or a ``references/...`` path in code font, that
   points at a file the skill doesn't have.
 
 A ``SKILL.md`` body longer than 500 lines is only a warning, because
-``phoenix-cli`` is over the limit today. Add
+``tracer-cli`` is over the limit today. Add
 ``--npx`` to also run ``npx skills add . --list`` and fail unless it lists
 exactly the public skills.
 
 Never edit a copy: edit the skill in ``skills/`` and run ``make skills``.
 Vendored third-party skills are listed in ``skills-lock.json`` and are left
-alone; PXI-only skills live in ``src/phoenix/server/agents/prompts/skills/``
+alone; PXI-only skills live in ``src/tracer/server/agents/prompts/skills/``
 and need no labels.
 """
 
@@ -68,16 +68,16 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_ROOT = REPO_ROOT / "skills"
 CONTRIBUTOR_ROOT = REPO_ROOT / ".agents" / "skills"
 VENDORED_LOCKFILE = REPO_ROOT / "skills-lock.json"
-MCP_ROOT = REPO_ROOT / "src" / "phoenix" / "server" / "mcp" / "skills"
-PXI_PUBLIC_ROOT = REPO_ROOT / "src" / "phoenix" / "server" / "agents" / "prompts" / "public_skills"
-PXI_ROOT = REPO_ROOT / "src" / "phoenix" / "server" / "agents" / "prompts" / "skills"
-CLAUDE_PLUGIN_ROOT = REPO_ROOT / "plugins" / "claude" / "arize-phoenix" / "skills"
-CODEX_PLUGIN_ROOT = REPO_ROOT / "plugins" / "codex" / "arize-phoenix" / "skills"
+MCP_ROOT = REPO_ROOT / "src" / "tracer" / "server" / "mcp" / "skills"
+PXI_PUBLIC_ROOT = REPO_ROOT / "src" / "tracer" / "server" / "agents" / "prompts" / "public_skills"
+PXI_ROOT = REPO_ROOT / "src" / "tracer" / "server" / "agents" / "prompts" / "skills"
+CLAUDE_PLUGIN_ROOT = REPO_ROOT / "plugins" / "claude" / "tracer" / "skills"
+CODEX_PLUGIN_ROOT = REPO_ROOT / "plugins" / "codex" / "tracer" / "skills"
 CURSOR_MANIFEST = REPO_ROOT / ".cursor-plugin" / "plugin.json"
 FILE_COPIES = (
     (
-        PUBLIC_ROOT / "phoenix-cli" / "references" / "filter-expressions.md",
-        PXI_ROOT / "phoenix-graphql" / "references" / "filter-expressions.md",
+        PUBLIC_ROOT / "tracer-cli" / "references" / "filter-expressions.md",
+        PXI_ROOT / "tracer-graphql" / "references" / "filter-expressions.md",
     ),
 )
 

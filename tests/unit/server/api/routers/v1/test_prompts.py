@@ -20,10 +20,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from strawberry.relay import GlobalID
 from typing_extensions import assert_never
 
-from phoenix.db import models
-from phoenix.db.types.identifier import Identifier
-from phoenix.db.types.model_provider import ModelProvider
-from phoenix.db.types.prompts import (
+from tracer.db import models
+from tracer.db.types.identifier import Identifier
+from tracer.db.types.model_provider import ModelProvider
+from tracer.db.types.prompts import (
     PromptChatTemplate,
     PromptDeepSeekInvocationParameters,
     PromptDeepSeekInvocationParametersContent,
@@ -42,12 +42,12 @@ from phoenix.db.types.prompts import (
     ToolCallFunction,
     ToolResultContentPart,
 )
-from phoenix.server.api.mutations.prompt_version_tag_mutations import upsert_prompt_version_tag
-from phoenix.server.api.routers.v1.prompts import PromptVersionData
-from phoenix.server.api.types.node import from_global_id_with_expected_type
-from phoenix.server.api.types.Prompt import Prompt
-from phoenix.server.api.types.PromptVersion import PromptVersion
-from phoenix.server.types import DbSessionFactory
+from tracer.server.api.mutations.prompt_version_tag_mutations import upsert_prompt_version_tag
+from tracer.server.api.routers.v1.prompts import PromptVersionData
+from tracer.server.api.types.node import from_global_id_with_expected_type
+from tracer.server.api.types.Prompt import Prompt
+from tracer.server.api.types.PromptVersion import PromptVersion
+from tracer.server.types import DbSessionFactory
 
 fake = Faker()
 
@@ -179,7 +179,7 @@ class TestPrompts:
             return tag
 
         monkeypatch.setattr(
-            "phoenix.server.api.routers.v1.prompts.upsert_prompt_version_tag", fail_second_tag
+            "tracer.server.api.routers.v1.prompts.upsert_prompt_version_tag", fail_second_tag
         )
         response = await httpx_client.post(
             "v1/prompts",
@@ -455,7 +455,7 @@ class TestPrompts:
         db: DbSessionFactory,
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
-        from phoenix.server.api.helpers.prompts.delete_helpers import (
+        from tracer.server.api.helpers.prompts.delete_helpers import (
             get_prompt_referencing_llm_evaluator_names,
         )
 
@@ -481,7 +481,7 @@ class TestPrompts:
             )
 
         monkeypatch.setattr(
-            "phoenix.server.api.routers.v1.prompts.get_prompt_referencing_llm_evaluator_names",
+            "tracer.server.api.routers.v1.prompts.get_prompt_referencing_llm_evaluator_names",
             _simulate_race,
         )
         response = await httpx_client.delete(f"v1/prompts/{quote_plus(prompt.name.root)}")

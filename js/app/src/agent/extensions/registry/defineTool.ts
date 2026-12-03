@@ -3,9 +3,9 @@ import type { Chat } from "@ai-sdk/react";
 import type {
   AgentUIMessage,
   AgentUIMessagePart,
-} from "@phoenix/agent/chat/types";
-import type { components } from "@phoenix/api/__generated__/v1";
-import type { AgentStore } from "@phoenix/store/agentStore";
+} from "@tracer/agent/chat/types";
+import type { components } from "@tracer/api/__generated__/v1";
+import type { AgentStore } from "@tracer/store/agentStore";
 
 import type { AgentCapabilities, AgentCapabilityKey } from "../capabilities";
 
@@ -20,8 +20,8 @@ export type AddToolOutput = (
 ) => void | PromiseLike<void>;
 export type AppendMessagePart = (part: AgentUIMessagePart) => void;
 
-type PhoenixToolCallProviderMetadata =
-  components["schemas"]["PhoenixToolCallProviderMetadata"];
+type TracerToolCallProviderMetadata =
+  components["schemas"]["TracerToolCallProviderMetadata"];
 
 /**
  * Minimal tool-call shape produced by the AI SDK runtime.
@@ -31,7 +31,7 @@ export type AgentToolCall = {
   toolName: string;
   input: unknown;
   providerMetadata?: {
-    phoenix?: PhoenixToolCallProviderMetadata;
+    tracer?: TracerToolCallProviderMetadata;
   };
 };
 

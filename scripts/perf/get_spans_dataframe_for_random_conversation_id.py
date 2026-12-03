@@ -1,7 +1,7 @@
 import time
 
-from phoenix.client import Client
-from phoenix.client.types.spans import SpanQuery
+from tracer.client import Client
+from tracer.client.types.spans import SpanQuery
 from sqlalchemy import create_engine, text
 
 stmt = text("""\
@@ -10,7 +10,7 @@ FROM spans TABLESAMPLE SYSTEM (10)
 WHERE attributes -> 'metadata' ->> 'conversation_id' IS NOT NULL
 LIMIT 1;""")
 
-engine = create_engine("postgresql+psycopg://postgres:phoenix@localhost:5432/postgres")
+engine = create_engine("postgresql+psycopg://postgres:tracer@localhost:5432/postgres")
 with engine.connect() as conn:
     conversation_id = conn.execute(stmt).scalar()
 

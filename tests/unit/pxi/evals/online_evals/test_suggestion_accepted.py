@@ -5,7 +5,7 @@ import json
 from typing import Any
 
 import pytest
-from phoenix.client.__generated__ import v1
+from tracer.client.__generated__ import v1
 
 from evals.pxi.online_evals.evaluators.suggestion_accepted import (
     APPROVAL_DECISION_ATTRIBUTE,
@@ -144,7 +144,7 @@ def test_output_payload_never_drives_classification() -> None:
     assert (
         _evaluate(
             _tool_span(
-                tool_name="query_phoenix",
+                tool_name="query_tracer",
                 output={"status": "rejected", "acceptedBy": "user"},
             )
         )

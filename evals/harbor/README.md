@@ -1,21 +1,21 @@
-# Harbor evaluations for Phoenix
+# Harbor evaluations for Tracer
 
-These benchmarks compare the ways an agent can interact with Phoenix. They run with
+These benchmarks compare the ways an agent can interact with Tracer. They run with
 [Harbor](https://github.com/laude-institute/harbor), which builds the environment, runs
-each agent, and verifies the results. The `arize-phoenix` Harbor plugin records each run
-in the configured Phoenix instance as datasets, experiments, scores, and traces. You can
-compare the conditions in the Phoenix UI.
+each agent, and verifies the results. The `tracer` Harbor plugin records each run
+in the configured Tracer instance as datasets, experiments, scores, and traces. You can
+compare the conditions in the Tracer UI.
 
-| Job file | Question it answers | Tasks | Phoenix dataset |
+| Job file | Question it answers | Tasks | Tracer dataset |
 | --- | --- | --- | --- |
 | `jobs/regression.yaml` | Can PXI, or Claude Code with the MCP server or px, do a multi-step error analysis and hill-climb a prompt? CI runs this. | `datasets/regression/tasks/*` | `regression` |
-| `jobs/trail-benchmark-dev.yaml` | Which Phoenix interface (MCP server, px CLI, or PXI) answers the same project questions most accurately, and at what cost? | `datasets/trail-benchmark-dev/tasks/*` | `trail-benchmark-dev` |
-| `jobs/eval-workflows.yaml` | Can a coding agent do a Phoenix user's evaluation work, such as building, fixing, and trusting evals, and what do the Phoenix skills change? See [its README](datasets/eval-workflows/README.md). | `datasets/eval-workflows/tasks/*` | `eval-workflows` |
+| `jobs/trail-benchmark-dev.yaml` | Which Tracer interface (MCP server, px CLI, or PXI) answers the same project questions most accurately, and at what cost? | `datasets/trail-benchmark-dev/tasks/*` | `trail-benchmark-dev` |
+| `jobs/eval-workflows.yaml` | Can a coding agent do a Tracer user's evaluation work, such as building, fixing, and trusting evals, and what do the Tracer skills change? See [its README](datasets/eval-workflows/README.md). | `datasets/eval-workflows/tasks/*` | `eval-workflows` |
 
 | Path | Contents |
 | --- | --- |
 | `agents/` | PXI, the Claude Code or Codex configurations for the MCP server and px, and `snapshot_skills.sh`, which extracts the skills at a commit for a condition to load |
-| `environments/` | The shared Dockerfile, runtime assets, and generic JSON-to-Phoenix seeder |
+| `environments/` | The shared Dockerfile, runtime assets, and generic JSON-to-Tracer seeder |
 | `jobs/` | One configuration file for each benchmark |
 | `datasets/` | Each dataset has a README, shared `fixtures/`, and a `tasks/` directory containing only Harbor tasks. |
 | `verifiers/` | The `harbor_verifiers` package: the reply grader, LLM judge, and reference-solution query helpers, installed in the image as a wheel |
@@ -23,7 +23,7 @@ compare the conditions in the Phoenix UI.
 
 ## Prerequisites
 
-- Install Python 3.12 or newer and run `uv pip install "arize-phoenix-client[harbor]"`.
+- Install Python 3.12 or newer and run `uv pip install "tracer-client[harbor]"`.
 - Install Docker for local runs, or set `DAYTONA_API_KEY` to use Daytona. Local Docker
   must support Harbor's allowlist network policy. Recent Docker Desktop versions support
   this policy. Harbor stops the run if the Docker installation does not support it.
@@ -41,7 +41,7 @@ compare the conditions in the Phoenix UI.
 ### 1. Stage the tasks
 
 From the repository root, stage the tasks before you run a benchmark. Staging builds the
-Phoenix wheel, creates the fixture databases and task build contexts, builds the px
+Tracer wheel, creates the fixture databases and task build contexts, builds the px
 archive for the CLI agents, and builds the client wheel that provides the Harbor plugin:
 
 ```bash
@@ -66,7 +66,7 @@ target from `linux/amd64`. Restage after changing the server, `verifiers/`,
 `environments/`, or a fixture because the image contains copies of these files.
 `RESEED=1` regenerates only selected fixtures in new cache generations. Previous
 fixture databases and task environments remain on disk. JSON fixture cache keys include
-the seed, seeder, Phoenix and client Python sources, and dependency lock file.
+the seed, seeder, Tracer and client Python sources, and dependency lock file.
 `make harbor-run` rejects missing inputs and incomplete staging. It also rejects changes
 to staged inputs, including task files, the Dockerfile, runtime assets, and verifier code.
 A failed restage cannot fall back to an old environment.
@@ -98,7 +98,7 @@ Dataset setup lives beside the tasks:
 | TRAIL | `datasets/trail-benchmark-dev/fixtures/` downloads gated rows and builds a database. |
 | Eval-workflows | Each task's `fixture/build.py` creates its seed JSON. `datasets/eval-workflows/fixtures/` holds shared trace builders. |
 
-The shared `environments/fixtures/seed_phoenix.py` converts seed JSON into Phoenix state.
+The shared `environments/fixtures/seed_tracer.py` converts seed JSON into Tracer state.
 Staging fails if any selected input is missing or unavailable. Run that task's builder
 first if its seed JSON is missing.
 
@@ -135,14 +135,14 @@ make harbor-run HARBOR_JOB=evals/harbor/.cache/subset.yaml HARBOR_ARGS='-e docke
 
 ### Results
 
-The plugin reads `PHOENIX_COLLECTOR_ENDPOINT` and `PHOENIX_API_KEY` from the environment.
-A local Phoenix instance on the default port needs neither variable. If the plugin cannot
-reach Phoenix, the job fails before any trial starts.
+The plugin reads `TRACER_COLLECTOR_ENDPOINT` and `TRACER_API_KEY` from the environment.
+A local Tracer instance on the default port needs neither variable. If the plugin cannot
+reach Tracer, the job fails before any trial starts.
 
 The plugin records one experiment per condition on the dataset in the table above. The
 dataset takes the name of the dataset directory above `tasks/`, so every copy of a job file, subset
 or full, records to the same dataset. Set `HARBOR_DATASET=<name>` to select another dataset. Set
-`HARBOR_PLUGIN=` to run without recording results in Phoenix.
+`HARBOR_PLUGIN=` to run without recording results in Tracer.
 
 Each run includes `reward` and the other verifier measurements. The TRAIL verifier
 adds `tool_count` and `turn_count`, which do not affect the reward. The plugin
@@ -153,19 +153,19 @@ Harbor's results viewer.
 ## Benchmark conditions
 
 Every agent in a job uses the same image and verifiers. The reward scores therefore
-compare the Phoenix interfaces under the same test conditions.
+compare the Tracer interfaces under the same test conditions.
 
-| Agent | Runs | Reaches Phoenix through |
+| Agent | Runs | Reaches Tracer through |
 | --- | --- | --- |
-| `phoenix-chat-agent` | PXI inside the Phoenix server | The agent session chat route |
+| `tracer-chat-agent` | PXI inside the Tracer server | The agent session chat route |
 | `claude-code-mcp` | Claude Code | The remote MCP server at `/mcp` |
-| `claude-code-cli` | Claude Code | `px`, built from this checkout, plus the public `phoenix-cli` skill |
+| `claude-code-cli` | Claude Code | `px`, built from this checkout, plus the public `tracer-cli` skill |
 | `codex-mcp` | Codex | The remote MCP server |
 | `codex-cli` | Codex | The same px install and skill |
 | `oracle` | No agent | Each task's `solution/solve.sh`, run with `-a oracle` |
 
-The agent phase runs as an unprivileged user that cannot open `/data/phoenix.db`. Agents
-must access the data through Phoenix. PXI runs inside the server and uses the server's
+The agent phase runs as an unprivileged user that cannot open `/data/tracer.db`. Agents
+must access the data through Tracer. PXI runs inside the server and uses the server's
 database access. This difference is part of the PXI condition.
 
 ## The TRAIL benchmark
@@ -191,7 +191,7 @@ derived.
 To score which skills the agent loads, add either of these optional keys:
 
 ```json
-{"skills_expected": ["phoenix-error-analysis"], "skills_unexpected": ["phoenix-evals"]}
+{"skills_expected": ["tracer-error-analysis"], "skills_unexpected": ["tracer-evals"]}
 {"skills_unexpected": "any_other"}
 ```
 
@@ -202,16 +202,16 @@ To score which skills the agent loads, add either of these optional keys:
 
 Set `skills_unexpected` to `"any_other"` for a task that needs no workflow skill. This value
 treats every skill as unexpected except the ones in `skills_expected` and the interface skills in
-`harbor_verifiers.skills.INTERFACE_SKILLS`, such as `phoenix-cli`. Every TRAIL task uses
+`harbor_verifiers.skills.INTERFACE_SKILLS`, such as `tracer-cli`. Every TRAIL task uses
 it, so a new skill is checked without a change to the tasks. If you add a skill that
-describes how to read and write Phoenix data, add its name to `INTERFACE_SKILLS`.
+describes how to read and write Tracer data, add its name to `INTERFACE_SKILLS`.
 
 Neither score affects the reward. A skill counts as loaded if the agent called Claude
 Code's `Skill` tool, called `load_skill`, or read the skill's `SKILL.md` file. The names
 of all loaded skills are in `details.json` under `loaded_skills`.
 
-The judge uses a `phoenix.evals` classifier with `gpt-5.6-luna`. Set
-`PHOENIX_EVAL_JUDGE_MODEL` and `PHOENIX_EVAL_JUDGE_PROVIDER` to use another model. Add
+The judge uses a `tracer.evals` classifier with `gpt-5.6-luna`. Set
+`TRACER_EVAL_JUDGE_MODEL` and `TRACER_EVAL_JUDGE_PROVIDER` to use another model. Add
 the provider host to the task's `[verifier]` table.
 
 ### Add a task
@@ -230,14 +230,14 @@ Copy an existing task and change `instruction.md`, the `[task]` table, the solut
 and `expected.json`. A unit test checks that the shared files stay identical and that
 `expected.json` is well formed.
 
-Write a solution that calculates the reference value from the running Phoenix instance.
-Use `harbor_verifiers.phoenix_api` to read spans and annotations through the Phoenix
+Write a solution that calculates the reference value from the running Tracer instance.
+Use `harbor_verifiers.tracer_api` to read spans and annotations through the Tracer
 client and per-span costs through GraphQL. Stage the task, run the oracle, and copy its
 answer into `expected.json`. Use `source` to describe how the solution calculated the
 answer.
 
-For a task that changes Phoenix state instead of answering a question, write a custom
-`test.sh`. Query Phoenix at `http://127.0.0.1:6006` or read `/data/phoenix.db`. The
+For a task that changes Tracer state instead of answering a question, write a custom
+`test.sh`. Query Tracer at `http://127.0.0.1:6006` or read `/data/tracer.db`. The
 verifier runs as root. Calculate the reward, and call
 `harbor_verifiers.verify.write_reward(reward, **extra)` to include the trajectory
 measurements.
@@ -273,8 +273,8 @@ attempts on Daytona. In CI, `.github/workflows/harbor-evals.yml` checks the rewa
 To replace its fixture, upload the new database and restage:
 
 ```bash
-gcloud storage cp --cache-control=no-store phoenix.db \
-  gs://arize-phoenix-assets/evals/harbor/error-analysis/phoenix.db
+gcloud storage cp --cache-control=no-store tracer.db \
+  gs://arize-phoenix-assets/evals/harbor/error-analysis/tracer.db
 RESEED=1 make harbor-stage HARBOR_CLI=0
 ```
 
@@ -287,15 +287,15 @@ last one. The verifiers probe the evaluator with fenced, padded, altered, and em
 require the last experiment to score 28/28, and check the comparison against the database:
 the two experiments named, the examples that moved, the compare link, and a metadata note
 that preserves what was there. Its fixture lives at
-`gs://arize-phoenix-assets/evals/harbor/prompt-hill-climb/phoenix.db`.
+`gs://arize-phoenix-assets/evals/harbor/prompt-hill-climb/tracer.db`.
 
 ## Choose the client plugin version
 
-The `arize-phoenix` Harbor plugin ships in `arize-phoenix-client`. By default, `make
-harbor-stage` builds that package from this checkout into `dist/phoenix-client`, and `make
+The `tracer` Harbor plugin ships in `tracer-client`. By default, `make
+harbor-stage` builds that package from this checkout into `dist/tracer-client`, and `make
 harbor-run` loads the plugin from that wheel. A job therefore records with the plugin in
 the tree, including changes that are not released yet. Restage after changing
-`packages/phoenix-client`.
+`packages/tracer-client`.
 
 To record with a released plugin, set `HARBOR_CLIENT_VERSION` on both targets:
 
@@ -318,18 +318,18 @@ make harbor-run HARBOR_ARGS="--plugin-kwarg 'experiment_name_template={job.name}
 | --- | --- |
 | `{job.name}` | Harbor job name, or the job ID if no name is set |
 | `{job.id}` | Unique Harbor job ID |
-| `{dataset.name}` | Phoenix dataset name |
+| `{dataset.name}` | Tracer dataset name |
 | `{agent.name}` | Harbor agent name |
 | `{agent.model}` | Configured model name, or `default` |
 | `{agent.short_digest}` | First 12 characters of the agent configuration digest |
 
 You can use standard format specifications with the string fields.
-`phoenix.client.harbor.EXPERIMENT_NAME_TEMPLATE_FIELDS` lists the fields in Python. A job
+`tracer.client.harbor.EXPERIMENT_NAME_TEMPLATE_FIELDS` lists the fields in Python. A job
 with one agent can use a literal `experiment_name=...` instead.
 
 The plugin identifies an experiment by job ID, dataset version, and agent configuration
 digest, not by name. Two jobs can share a name without being merged. To distinguish the
-jobs in Phoenix, include `{job.name}` or `{job.id}` in the experiment name.
+jobs in Tracer, include `{job.name}` or `{job.id}` in the experiment name.
 
 ## Configure network allowlists
 
@@ -341,7 +341,7 @@ dataset version.
 | --- | --- | --- | --- |
 | Task | `[environment]` in `task.toml` | the whole trial | nothing |
 | Verifier | `[verifier]` in `task.toml` | verification only | the judge's provider |
-| Job | `environment.extra_allowed_hosts` in the job file | every agent in the job | the Phoenix docs hosts |
+| Job | `environment.extra_allowed_hosts` in the job file | every agent in the job | the Tracer docs hosts |
 | Agent | `extra_allowed_hosts` on an agent entry | that agent's run | the agent's LLM provider |
 
 For a sealed run, remove the allowed hosts from the job and agent configurations. Agent

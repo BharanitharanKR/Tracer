@@ -8,9 +8,9 @@ from typing import Any
 import httpx2
 import pytest
 
-import phoenix.server.api.routers.client_errors as client_errors_module
-from phoenix.server.api.routers.client_errors import route_path, strip_origins
-from phoenix.server.rate_limiters import TokenBucket
+import tracer.server.api.routers.client_errors as client_errors_module
+from tracer.server.api.routers.client_errors import route_path, strip_origins
+from tracer.server.rate_limiters import TokenBucket
 
 REPORT: dict[str, Any] = {
     "message": "Cannot read properties of undefined (reading 'id')",
@@ -25,7 +25,7 @@ REPORT: dict[str, Any] = {
 
 
 def _error_records(caplog: pytest.LogCaptureFixture) -> list[logging.LogRecord]:
-    return [record for record in caplog.records if record.name == "phoenix.client_errors"]
+    return [record for record in caplog.records if record.name == "tracer.client_errors"]
 
 
 class TestReportClientError:
@@ -34,7 +34,7 @@ class TestReportClientError:
         httpx_client: httpx2.AsyncClient,
         caplog: pytest.LogCaptureFixture,
     ) -> None:
-        with caplog.at_level(logging.ERROR, logger="phoenix.client_errors"):
+        with caplog.at_level(logging.ERROR, logger="tracer.client_errors"):
             response = await httpx_client.post("client_errors", json=REPORT)
         assert response.status_code == 204, response.text
 
@@ -54,7 +54,7 @@ class TestReportClientError:
         caplog: pytest.LogCaptureFixture,
     ) -> None:
         url = "https://phoenix.example.com/projects/UHJvamVjdDox/spans?filter=name+%3D%3D+%27secret%27#top"
-        with caplog.at_level(logging.ERROR, logger="phoenix.client_errors"):
+        with caplog.at_level(logging.ERROR, logger="tracer.client_errors"):
             response = await httpx_client.post("client_errors", json={**REPORT, "url": url})
         assert response.status_code == 204, response.text
 
@@ -79,7 +79,7 @@ class TestReportClientError:
                 "    at https://phoenix.example.com/assets/vendor-9f.js:1:2"
             ),
         }
-        with caplog.at_level(logging.ERROR, logger="phoenix.client_errors"):
+        with caplog.at_level(logging.ERROR, logger="tracer.client_errors"):
             response = await httpx_client.post("client_errors", json=report)
         assert response.status_code == 204, response.text
 
@@ -116,7 +116,7 @@ class TestReportClientError:
         caplog: pytest.LogCaptureFixture,
         body: dict[str, Any],
     ) -> None:
-        with caplog.at_level(logging.ERROR, logger="phoenix.client_errors"):
+        with caplog.at_level(logging.ERROR, logger="tracer.client_errors"):
             response = await httpx_client.post("client_errors", json=body)
         assert response.status_code == 422, response.text
         assert not _error_records(caplog)

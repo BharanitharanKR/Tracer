@@ -2,11 +2,11 @@ import { css } from "@emotion/react";
 import type { HTMLAttributes, Ref, RefObject } from "react";
 import { useLayoutEffect, useRef, useState } from "react";
 
-import type { EdgeFadeEdge } from "@phoenix/components/core/layout";
-import { edgeFadeCSS } from "@phoenix/components/core/layout";
-import { Skeleton } from "@phoenix/components/core/loading";
-import { breakpoints } from "@phoenix/constants/breakpoints";
-import { classNames } from "@phoenix/utils/classNames";
+import type { EdgeFadeEdge } from "@tracer/components/core/layout";
+import { edgeFadeCSS } from "@tracer/components/core/layout";
+import { Skeleton } from "@tracer/components/core/loading";
+import { breakpoints } from "@tracer/constants/breakpoints";
+import { classNames } from "@tracer/utils/classNames";
 
 const ROW_CELL_POSITIONS = [
   "outer",

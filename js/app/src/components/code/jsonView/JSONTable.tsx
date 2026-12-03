@@ -2,12 +2,12 @@ import type { SortingState } from "@tanstack/react-table";
 import { flexRender, useTable } from "@tanstack/react-table";
 import { useState } from "react";
 
-import { TableColumnHeader } from "@phoenix/components/table/TableColumnHeader";
-import { TableEmpty } from "@phoenix/components/table/TableEmpty";
-import type { ColumnDef } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import type { FlatJSONEntry } from "@phoenix/utils/jsonUtils";
-import { formatFlatJSONValue } from "@phoenix/utils/jsonUtils";
+import { TableColumnHeader } from "@tracer/components/table/TableColumnHeader";
+import { TableEmpty } from "@tracer/components/table/TableEmpty";
+import type { ColumnDef } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import type { FlatJSONEntry } from "@tracer/utils/jsonUtils";
+import { formatFlatJSONValue } from "@tracer/utils/jsonUtils";
 
 import { JSONTableKeyCell, JSONTableValueCell } from "./JSONTableCell";
 import { jsonTableCSS } from "./styles";

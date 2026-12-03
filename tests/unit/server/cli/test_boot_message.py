@@ -3,20 +3,20 @@ from dataclasses import replace
 
 import pytest
 
-from phoenix.server.cli.boot_message import AssistantConfig, BootMessage
+from tracer.server.cli.boot_message import AssistantConfig, BootMessage
 
 
 def _boot_message() -> BootMessage:
     return BootMessage(
         version="1.2.3",
-        ui_url="http://localhost:6006/phoenix",
-        rest_api_url="http://localhost:6006/phoenix/v1",
-        graphql_url="http://localhost:6006/phoenix/graphql",
-        mcp_url="http://localhost:6006/phoenix/mcp",
+        ui_url="http://localhost:6006/tracer",
+        rest_api_url="http://localhost:6006/tracer/v1",
+        graphql_url="http://localhost:6006/tracer/graphql",
+        mcp_url="http://localhost:6006/tracer/mcp",
         read_only=False,
         otlp_grpc_url="http://localhost:4317",
-        otlp_http_url="http://localhost:6006/phoenix/v1/traces",
-        database="sqlite:///phoenix.db",
+        otlp_http_url="http://localhost:6006/tracer/v1/traces",
+        database="sqlite:///tracer.db",
         database_schema=None,
         read_replica=None,
         storage_capacity_gibibytes=None,
@@ -42,10 +42,10 @@ def _boot_message() -> BootMessage:
 def test_render_displays_configured_urls() -> None:
     rendered = _boot_message().render(unicode_ok=True)
 
-    assert "http://localhost:6006/phoenix/v1" in rendered
-    assert "http://localhost:6006/phoenix/graphql" in rendered
-    assert "http://localhost:6006/phoenix/mcp" in rendered
-    assert "http://localhost:6006/phoenix/v1/traces" in rendered
+    assert "http://localhost:6006/tracer/v1" in rendered
+    assert "http://localhost:6006/tracer/graphql" in rendered
+    assert "http://localhost:6006/tracer/mcp" in rendered
+    assert "http://localhost:6006/tracer/v1/traces" in rendered
 
 
 def test_render_omits_assistant_section_before_system_settings_are_known() -> None:
@@ -161,13 +161,13 @@ def test_render_without_unicode_omits_logo_and_is_ascii() -> None:
 
     rendered.encode("ascii")
     assert "██████" not in rendered
-    assert "Arize Phoenix v1.2.3 - AI Observability & Evaluation" in rendered
+    assert "Tracer v1.2.3 - AI Observability & Evaluation" in rendered
 
 
 def test_render_sanitizes_for_windows_even_when_unicode_is_forced(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setattr("phoenix.utilities.sys.platform", "win32")
+    monkeypatch.setattr("tracer.utilities.sys.platform", "win32")
 
     rendered = _boot_message().render(unicode_ok=True)
 

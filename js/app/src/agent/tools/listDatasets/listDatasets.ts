@@ -1,6 +1,6 @@
 import { fetchQuery, graphql } from "react-relay";
 
-import RelayEnvironment from "@phoenix/RelayEnvironment";
+import RelayEnvironment from "@tracer/RelayEnvironment";
 
 import type { listDatasetsToolQuery } from "./__generated__/listDatasetsToolQuery.graphql";
 import {

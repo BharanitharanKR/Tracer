@@ -6,7 +6,7 @@ import {
   updateLLMEvaluatorPayload,
 } from "../utils";
 
-vi.mock("@phoenix/pages/playground/playgroundPromptUtils", () => ({
+vi.mock("@tracer/pages/playground/playgroundPromptUtils", () => ({
   getInstancePromptParamsFromStore: () => ({
     promptInput: { invocationParameters: null },
     promptVersionId: null,

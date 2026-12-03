@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { SegmentChart, SegmentChartSkeleton } from "@phoenix/components/chart";
+import { SegmentChart, SegmentChartSkeleton } from "@tracer/components/chart";
 
 /**
  * One whole, drawn as a bar split into its parts. It answers "how does this

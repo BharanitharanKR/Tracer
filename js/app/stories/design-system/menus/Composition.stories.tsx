@@ -26,8 +26,8 @@ import {
   MenuSectionTitle,
   SearchField,
   Separator,
-} from "@phoenix/components";
-import { SearchIcon } from "@phoenix/components/core/field";
+} from "@tracer/components";
+import { SearchIcon } from "@tracer/components/core/field";
 
 import { DATASET_LABELS, LABELS } from "../../constants/menuFixtures";
 import {

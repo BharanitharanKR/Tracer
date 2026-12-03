@@ -1,10 +1,10 @@
-import type { components } from "@phoenix/api/__generated__/v1";
-import { assertUnreachable } from "@phoenix/typeUtils";
+import type { components } from "@tracer/api/__generated__/v1";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 /**
  * Agent context types advertised to the PXI chat agent.
  *
- * A "context" is a typed, ephemeral hint about the user's current Phoenix UI
+ * A "context" is a typed, ephemeral hint about the user's current Tracer UI
  * state (which project/trace/span they are viewing, what span filter is
  * active). Contexts are sent with each chat turn so the agent can ground its
  * responses in what the user is actually looking at, and so the backend can
@@ -17,7 +17,7 @@ import { assertUnreachable } from "@phoenix/typeUtils";
  * which format is carried so the backend (and the LLM, via the system
  * prompt) can resolve them unambiguously:
  *
- * - `*NodeId`  — A Phoenix GraphQL relay [Global Object
+ * - `*NodeId`  — A Tracer GraphQL relay [Global Object
  *   Identification](https://relay.dev/graphql/objectidentification.htm) node
  *   ID, base64-encoded. Example: `UHJvamVjdDoxMw==` (decodes to `Project:13`).
  *   These are the IDs surfaced in the URL search params (e.g.

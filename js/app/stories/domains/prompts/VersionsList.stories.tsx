@@ -1,9 +1,9 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 
-import { Timeline } from "@phoenix/components";
-import { PromptLatestVersionsList } from "@phoenix/pages/prompt/PromptLatestVersionsList";
-import { PromptVersionsList } from "@phoenix/pages/prompt/PromptVersionsList";
-import { PromptVersionTimelineItem } from "@phoenix/pages/prompt/PromptVersionSummary";
+import { Timeline } from "@tracer/components";
+import { PromptLatestVersionsList } from "@tracer/pages/prompt/PromptLatestVersionsList";
+import { PromptVersionsList } from "@tracer/pages/prompt/PromptVersionsList";
+import { PromptVersionTimelineItem } from "@tracer/pages/prompt/PromptVersionSummary";
 
 import type {
   PromptVersionFixture,
@@ -87,7 +87,7 @@ export const Default: StoryFn = () => (
 Default.tags = ["!dev"];
 
 /**
- * A minimal version is what Phoenix records when nobody fills anything in
+ * A minimal version is what Tracer records when nobody fills anything in
  * and authentication is off: a number, an ID and a time.
  */
 export const VersionCountAndData: StoryFn = () => (
@@ -213,7 +213,7 @@ ItemTags.tags = ["!dev"];
 ItemTags.parameters = { themeLayout: "column" };
 
 /**
- * A version's author shows only when Phoenix knows who saved it. Versions
+ * A version's author shows only when Tracer knows who saved it. Versions
  * saved with authentication off, or before it was turned on, have none, and
  * so do versions whose author's account was deleted.
  */

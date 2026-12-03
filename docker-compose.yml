@@ -1,5 +1,5 @@
 services:
-  phoenix:
+  tracer:
     build:
       dockerfile: ./Dockerfile
       context: .
@@ -9,7 +9,7 @@ services:
       - 6006:6006
       - 4317:4317
     environment:
-      - PHOENIX_SQL_DATABASE_URL=postgresql://postgres:postgres@db:5432/postgres
+      - TRACER_SQL_DATABASE_URL=postgresql://postgres:postgres@db:5432/postgres
   db:
     image: postgres:16
     restart: always

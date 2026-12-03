@@ -3,11 +3,11 @@ import type { HTMLAttributes, Ref, RefObject } from "react";
 import { useLayoutEffect, useState } from "react";
 import { useObjectRef } from "react-aria";
 
-import type { EdgeFadeEdge } from "@phoenix/components/core/layout";
-import { edgeFadeCSS } from "@phoenix/components/core/layout";
-import { Skeleton } from "@phoenix/components/core/loading";
-import type { ComponentSize } from "@phoenix/components/core/types";
-import { classNames } from "@phoenix/utils/classNames";
+import type { EdgeFadeEdge } from "@tracer/components/core/layout";
+import { edgeFadeCSS } from "@tracer/components/core/layout";
+import { Skeleton } from "@tracer/components/core/loading";
+import type { ComponentSize } from "@tracer/components/core/types";
+import { classNames } from "@tracer/utils/classNames";
 
 const ITEM_HEIGHTS: Record<ComponentSize, string> = {
   S: "var(--global-dimension-size-450)",

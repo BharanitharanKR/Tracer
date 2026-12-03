@@ -4,7 +4,7 @@ import { graphql, usePreloadedQuery } from "react-relay";
 import { Outlet, useLoaderData, useLocation, useNavigate } from "react-router";
 import invariant from "tiny-invariant";
 
-import { useAdvertiseAgentContext } from "@phoenix/agent/context/useAdvertiseAgentContext";
+import { useAdvertiseAgentContext } from "@tracer/agent/context/useAdvertiseAgentContext";
 import {
   Counter,
   Flex,
@@ -16,15 +16,15 @@ import {
   TabList,
   Tabs,
   Token,
-} from "@phoenix/components";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { DatasetLabelConfigButton } from "@phoenix/components/dataset";
-import { TableSkeleton } from "@phoenix/components/table";
-import { DatasetProvider } from "@phoenix/contexts/DatasetContext";
-import type { datasetLoader } from "@phoenix/pages/dataset/datasetLoader";
-import { DatasetMetricsPageSkeleton } from "@phoenix/pages/dataset/metrics/DatasetMetricsPage";
-import { ExperimentsEmpty } from "@phoenix/pages/experiments/ExperimentsEmpty";
-import { ExperimentsPageSkeleton } from "@phoenix/pages/experiments/ExperimentsPage";
+} from "@tracer/components";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { DatasetLabelConfigButton } from "@tracer/components/dataset";
+import { TableSkeleton } from "@tracer/components/table";
+import { DatasetProvider } from "@tracer/contexts/DatasetContext";
+import type { datasetLoader } from "@tracer/pages/dataset/datasetLoader";
+import { DatasetMetricsPageSkeleton } from "@tracer/pages/dataset/metrics/DatasetMetricsPage";
+import { ExperimentsEmpty } from "@tracer/pages/experiments/ExperimentsEmpty";
+import { ExperimentsPageSkeleton } from "@tracer/pages/experiments/ExperimentsPage";
 
 import type {
   DatasetPageQuery,

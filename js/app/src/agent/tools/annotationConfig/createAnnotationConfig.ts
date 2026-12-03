@@ -1,6 +1,6 @@
 import { commitMutation, graphql } from "react-relay";
 
-import RelayEnvironment from "@phoenix/RelayEnvironment";
+import RelayEnvironment from "@tracer/RelayEnvironment";
 
 import type { createAnnotationConfigAssociateMutation } from "./__generated__/createAnnotationConfigAssociateMutation.graphql";
 import type { createAnnotationConfigToolMutation } from "./__generated__/createAnnotationConfigToolMutation.graphql";

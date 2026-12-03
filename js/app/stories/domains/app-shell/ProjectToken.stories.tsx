@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { Flex } from "@phoenix/components";
-import { ProjectToken } from "@phoenix/components/project";
+import { Flex } from "@tracer/components";
+import { ProjectToken } from "@tracer/components/project";
 
 const GRADIENTS = [
   { gradientStartColor: "#5bdbff", gradientEndColor: "#1c76fd" },

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const authFetchMock = vi.hoisted(() => vi.fn());
 
-vi.mock("@phoenix/authFetch", () => ({
+vi.mock("@tracer/authFetch", () => ({
   authFetch: authFetchMock,
 }));
 

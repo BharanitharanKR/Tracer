@@ -1,9 +1,9 @@
 import { css } from "@emotion/react";
 import type { ReactNode, Ref } from "react";
 
-import { Heading, VisuallyHidden } from "@phoenix/components/core/content";
-import type { StylableProps } from "@phoenix/components/core/types";
-import { classNames } from "@phoenix/utils/classNames";
+import { Heading, VisuallyHidden } from "@tracer/components/core/content";
+import type { StylableProps } from "@tracer/components/core/types";
+import { classNames } from "@tracer/utils/classNames";
 
 import { sectionNavSectionCSS } from "./styles";
 

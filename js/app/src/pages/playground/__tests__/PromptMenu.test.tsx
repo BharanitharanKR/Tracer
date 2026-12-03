@@ -4,9 +4,9 @@ import { RelayEnvironmentProvider } from "react-relay";
 import { createMockEnvironment, MockPayloadGenerator } from "relay-test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { installTestMatchMedia } from "@phoenix/__tests__/installTestMatchMedia";
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
-import { PreferencesProvider, ThemeProvider } from "@phoenix/contexts";
+import { installTestMatchMedia } from "@tracer/__tests__/installTestMatchMedia";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
+import { PreferencesProvider, ThemeProvider } from "@tracer/contexts";
 
 import type { PromptMenuValue } from "../PromptMenu";
 import { PromptMenu } from "../PromptMenu";

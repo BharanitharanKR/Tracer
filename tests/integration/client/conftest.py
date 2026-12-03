@@ -2,7 +2,7 @@ from secrets import token_hex
 from typing import Iterator, Mapping
 
 import pytest
-from phoenix.client import Client
+from tracer.client import Client
 from strawberry.relay import GlobalID
 
 from .._helpers import (
@@ -31,10 +31,10 @@ def _env(
         **_env_smtp,
     }
     # A file-backed database lets tests read the subprocess server's deployment seed.
-    database_url = env.get("PHOENIX_SQL_DATABASE_URL", "")
+    database_url = env.get("TRACER_SQL_DATABASE_URL", "")
     if _is_memory_sqlite(database_url):
-        database = tmp_path_factory.mktemp("client-app") / "phoenix.db"
-        env["PHOENIX_SQL_DATABASE_URL"] = f"sqlite:///{database}"
+        database = tmp_path_factory.mktemp("client-app") / "tracer.db"
+        env["TRACER_SQL_DATABASE_URL"] = f"sqlite:///{database}"
     return env
 
 

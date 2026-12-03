@@ -20,38 +20,38 @@ from sqlalchemy import select, update
 from strawberry.relay.types import GlobalID
 from vcr.request import Request as VCRRequest  # type: ignore[import-untyped]
 
-from phoenix.db import models
-from phoenix.db.types.annotation_configs import (
+from tracer.db import models
+from tracer.db.types.annotation_configs import (
     AnnotationType,
     CategoricalAnnotationValue,
     CategoricalOutputConfig,
     OptimizationDirection,
 )
-from phoenix.db.types.evaluators import InputMapping
-from phoenix.db.types.experiment_config import OpenAIConnectionConfig
-from phoenix.db.types.model_provider import (
+from tracer.db.types.evaluators import InputMapping
+from tracer.db.types.experiment_config import OpenAIConnectionConfig
+from tracer.db.types.model_provider import (
     AuthenticationMethodApiKey,
     GenerativeModelCustomerProviderConfig,
     OpenAICustomProviderConfig,
 )
-from phoenix.db.types.prompts import PromptMessageRole, PromptTemplateFormat
-from phoenix.server.api import subscriptions
-from phoenix.server.api.input_types.ChatCompletionInput import ChatCompletionInput
-from phoenix.server.api.input_types.PromptInvocationParametersInput import (
+from tracer.db.types.prompts import PromptMessageRole, PromptTemplateFormat
+from tracer.server.api import subscriptions
+from tracer.server.api.input_types.ChatCompletionInput import ChatCompletionInput
+from tracer.server.api.input_types.PromptInvocationParametersInput import (
     AnthropicThinkingEnabledInput,
     PromptAnthropicInvocationParametersInput,
     PromptAnthropicThinkingConfigInput,
     PromptInvocationParametersInput,
 )
-from phoenix.server.api.input_types.PromptVersionInput import (
+from tracer.server.api.input_types.PromptVersionInput import (
     ChatPromptVersionInput,
     ContentPartInput,
     PromptChatTemplateInput,
     PromptMessageInput,
     TextContentValueInput,
 )
-from phoenix.server.api.subscriptions import _stream_single_chat_completion
-from phoenix.server.api.types.ChatCompletionSubscriptionPayload import (
+from tracer.server.api.subscriptions import _stream_single_chat_completion
+from tracer.server.api.types.ChatCompletionSubscriptionPayload import (
     ChatCompletionSubscriptionError,
     ChatCompletionSubscriptionExperiment,
     ChatCompletionSubscriptionPayload,
@@ -60,23 +60,23 @@ from phoenix.server.api.types.ChatCompletionSubscriptionPayload import (
     TextChunk,
     ToolCallChunk,
 )
-from phoenix.server.api.types.Dataset import Dataset
-from phoenix.server.api.types.DatasetExample import DatasetExample
-from phoenix.server.api.types.DatasetVersion import DatasetVersion
-from phoenix.server.api.types.Evaluator import DatasetEvaluator
-from phoenix.server.api.types.Experiment import Experiment
-from phoenix.server.api.types.GenerativeProvider import GenerativeProviderKey
-from phoenix.server.api.types.node import from_global_id
-from phoenix.server.daemons.experiment_runner import (
+from tracer.server.api.types.Dataset import Dataset
+from tracer.server.api.types.DatasetExample import DatasetExample
+from tracer.server.api.types.DatasetVersion import DatasetVersion
+from tracer.server.api.types.Evaluator import DatasetEvaluator
+from tracer.server.api.types.Experiment import Experiment
+from tracer.server.api.types.GenerativeProvider import GenerativeProviderKey
+from tracer.server.api.types.node import from_global_id
+from tracer.server.daemons.experiment_runner import (
     ExperimentRunner,
     RunningExperiment,
     TaskWorkItem,
     WorkItem,
 )
-from phoenix.server.encryption import EncryptionService
-from phoenix.server.experiments.utils import is_experiment_project_name
-from phoenix.server.types import DbSessionFactory
-from phoenix.trace.attributes import flatten, get_attribute_value
+from tracer.server.encryption import EncryptionService
+from tracer.server.experiments.utils import is_experiment_project_name
+from tracer.server.types import DbSessionFactory
+from tracer.trace.attributes import flatten, get_attribute_value
 from tests.unit._helpers import verify_experiment_examples_junction_table
 from tests.unit.graphql import AsyncGraphQLClient
 from tests.unit.vcr import CustomVCR
@@ -250,8 +250,8 @@ class TestChatCompletionSubscription:
         openai_api_key: str,
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
-        """PHOENIX_PLAYGROUND_TIMEOUT_SECONDS is what the playground waits for the next chunk."""
-        monkeypatch.setenv("PHOENIX_PLAYGROUND_TIMEOUT_SECONDS", "1")
+        """TRACER_PLAYGROUND_TIMEOUT_SECONDS is what the playground waits for the next chunk."""
+        monkeypatch.setenv("TRACER_PLAYGROUND_TIMEOUT_SECONDS", "1")
         second_chunk_released = anyio.Event()
 
         async def stalled_stream(

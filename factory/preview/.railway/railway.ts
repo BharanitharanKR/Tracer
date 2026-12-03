@@ -29,7 +29,7 @@ const instances = revisions.flatMap((revision, revisionIndex) =>
     }
     return [
       {
-        name: `phoenix-${revision}-${engine}`,
+        name: `tracer-${revision}-${engine}`,
         engine,
         imageRef:
           revision === "base"
@@ -141,7 +141,7 @@ export default defineRailway(({ projectName }) => {
       "Link the preview Railway project before applying the configuration"
     );
   }
-  const phoenixResources = instances.flatMap(
+  const tracerResources = instances.flatMap(
     ({ name, engine, imageRef, receiverPort }) => {
       if (!imageRef) {
         throw new Error(`Missing preview image for ${name}`);
@@ -149,29 +149,29 @@ export default defineRailway(({ projectName }) => {
       const database =
         engine === "postgres" ? postgres(`${name}-db`) : undefined;
       const collectorEndpoint = `http://log-collector.railway.internal:${receiverPort}`;
-      const phoenix = service(name, {
+      const tracer = service(name, {
         source: image(imageRef),
         healthcheck: "/healthz",
         env: {
           PORT: "6006",
-          PHOENIX_PORT: "6006",
-          PHOENIX_ENABLE_AUTH: "false",
-          PHOENIX_LOGGING_MODE: "structured",
-          PHOENIX_SERVER_INSTRUMENTATION_OTLP_LOG_COLLECTOR_HTTP_ENDPOINT:
+          TRACER_PORT: "6006",
+          TRACER_ENABLE_AUTH: "false",
+          TRACER_LOGGING_MODE: "structured",
+          TRACER_SERVER_INSTRUMENTATION_OTLP_LOG_COLLECTOR_HTTP_ENDPOINT:
             collectorEndpoint,
-          PHOENIX_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_HTTP_ENDPOINT:
+          TRACER_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_HTTP_ENDPOINT:
             collectorEndpoint,
-          PHOENIX_ENABLE_PROMETHEUS: "true",
+          TRACER_ENABLE_PROMETHEUS: "true",
           ...(database && {
-            PHOENIX_SQL_DATABASE_URL: database.env.DATABASE_URL,
-            PHOENIX_SQL_DATABASE_SCHEMA: databaseSchema,
+            TRACER_SQL_DATABASE_URL: database.env.DATABASE_URL,
+            TRACER_SQL_DATABASE_SCHEMA: databaseSchema,
           }),
         },
       });
-      return database ? [database, phoenix] : [phoenix];
+      return database ? [database, tracer] : [tracer];
     }
   );
   return project(projectName, {
-    resources: [lgtmData, lgtm, grafanaMcp, logCollector, ...phoenixResources],
+    resources: [lgtmData, lgtm, grafanaMcp, logCollector, ...tracerResources],
   });
 });

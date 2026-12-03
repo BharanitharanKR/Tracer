@@ -1,7 +1,7 @@
 """Saves a better `support-system` prompt and runs it as an experiment on `support-questions`.
 
 Run from `/app`. The evaluators reuse the baseline's four names so the two experiments
-line up in Phoenix.
+line up in Tracer.
 """
 
 from __future__ import annotations
@@ -15,9 +15,9 @@ from typing import Any
 
 sys.path.insert(0, os.getcwd())
 import support_app  # noqa: E402
-from phoenix.client import Client  # noqa: E402
-from phoenix.client.types.prompts import PromptVersion  # noqa: E402
-from phoenix.evals import LLM, ClassificationEvaluator  # noqa: E402
+from tracer.client import Client  # noqa: E402
+from tracer.client.types.prompts import PromptVersion  # noqa: E402
+from tracer.evals import LLM, ClassificationEvaluator  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 RULE_IDS = set(re.findall(r"^### (\S+)", (Path.cwd() / "policies.md").read_text(), re.M))

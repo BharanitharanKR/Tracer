@@ -8,13 +8,13 @@ conversation data that needs to be merged. A single trace reconstructs the
 entire user-facing transcript — no session-level fetching is required. We
 then segment that transcript into turns (split on ``user`` messages).
 
-The Phoenix REST API returns span attributes fully flattened with dotted,
+The Tracer REST API returns span attributes fully flattened with dotted,
 index-numbered keys, e.g.::
 
     llm.input_messages.2.message.role
     llm.input_messages.2.message.tool_calls.0.tool_call.function.name
 
-We unflatten them with the same :func:`phoenix.trace.attributes.unflatten`
+We unflatten them with the same :func:`tracer.trace.attributes.unflatten`
 helper the ingestion path uses, then normalize into :class:`Message` objects.
 """
 
@@ -26,9 +26,9 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
-from phoenix.client.__generated__ import v1
+from tracer.client.__generated__ import v1
 
-from phoenix.trace.attributes import get_attribute_value, unflatten
+from tracer.trace.attributes import get_attribute_value, unflatten
 
 logger = logging.getLogger(__name__)
 

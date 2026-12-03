@@ -11,15 +11,15 @@ import {
   OverlayFrameProvider,
   Text,
   View,
-} from "@phoenix/components";
-import { Heading } from "@phoenix/components/core/content";
+} from "@tracer/components";
+import { Heading } from "@tracer/components/core/content";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@phoenix/components/core/dialog";
-import { useDefaultDrawerSize } from "@phoenix/components/core/overlay/useDefaultDrawerSize";
+} from "@tracer/components/core/dialog";
+import { useDefaultDrawerSize } from "@tracer/components/core/overlay/useDefaultDrawerSize";
 
 const meta: Meta = {
   title: "Design System/Overlays/Drawer",

@@ -28,15 +28,15 @@ import {
   SearchField,
   type Selection,
   useFilter,
-} from "@phoenix/components";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
-import { SearchIcon } from "@phoenix/components/core/field";
-import { NewLabelForm } from "@phoenix/components/label";
-import { usePromptLabelMutations } from "@phoenix/components/prompt/usePromptLabelMutations";
-import type { PromptLabelConfigButton_allLabels$key } from "@phoenix/pages/prompt/__generated__/PromptLabelConfigButton_allLabels.graphql";
-import type { PromptLabelConfigButton_promptLabels$key } from "@phoenix/pages/prompt/__generated__/PromptLabelConfigButton_promptLabels.graphql";
-import type { PromptLabelConfigButtonUnsetLabelsMutation } from "@phoenix/pages/prompt/__generated__/PromptLabelConfigButtonUnsetLabelsMutation.graphql";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components";
+import { CompactEmptyState } from "@tracer/components/core/empty";
+import { SearchIcon } from "@tracer/components/core/field";
+import { NewLabelForm } from "@tracer/components/label";
+import { usePromptLabelMutations } from "@tracer/components/prompt/usePromptLabelMutations";
+import type { PromptLabelConfigButton_allLabels$key } from "@tracer/pages/prompt/__generated__/PromptLabelConfigButton_allLabels.graphql";
+import type { PromptLabelConfigButton_promptLabels$key } from "@tracer/pages/prompt/__generated__/PromptLabelConfigButton_promptLabels.graphql";
+import type { PromptLabelConfigButtonUnsetLabelsMutation } from "@tracer/pages/prompt/__generated__/PromptLabelConfigButtonUnsetLabelsMutation.graphql";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { PromptLabelConfigButtonQuery } from "./__generated__/PromptLabelConfigButtonQuery.graphql";
 import type { PromptLabelConfigButtonSetLabelsMutation } from "./__generated__/PromptLabelConfigButtonSetLabelsMutation.graphql";

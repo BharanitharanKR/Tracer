@@ -1,7 +1,7 @@
 import { css, keyframes } from "@emotion/react";
 
-import { useTheme } from "@phoenix/contexts";
-import type { ProviderTheme } from "@phoenix/contexts";
+import { useTheme } from "@tracer/contexts";
+import type { ProviderTheme } from "@tracer/contexts";
 
 const chatLanternBeforeRight = keyframes`
   0% {

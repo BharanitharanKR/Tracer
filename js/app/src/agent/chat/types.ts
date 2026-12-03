@@ -1,15 +1,15 @@
 import type { UIMessage } from "ai";
 
-import type { components } from "@phoenix/api/__generated__/v1";
+import type { components } from "@tracer/api/__generated__/v1";
 
-export type PhoenixAssistantMessageMetadata =
-  components["schemas"]["PhoenixAssistantMessageMetadata"];
+export type TracerAssistantMessageMetadata =
+  components["schemas"]["TracerAssistantMessageMetadata"];
 
-export type PhoenixUserMessageMetadata =
-  components["schemas"]["PhoenixUserMessageMetadata"];
+export type TracerUserMessageMetadata =
+  components["schemas"]["TracerUserMessageMetadata"];
 
 export type AgentMessageMetadata = NonNullable<
-  components["schemas"]["PhoenixUIMessage"]["metadata"]
+  components["schemas"]["TracerUIMessage"]["metadata"]
 >;
 
 /** Wire schema of the transient `data-session-summary` stream chunk. */
@@ -40,18 +40,18 @@ export type AgentUIMessagePart = AgentUIMessage["parts"][number];
 /** Narrow a message's metadata to the assistant shape. */
 export function getAssistantMessageMetadata(
   message: AgentUIMessage
-): PhoenixAssistantMessageMetadata | undefined {
-  const phoenixMetadata = message.metadata?.phoenix;
-  return phoenixMetadata?.type === "assistant" ? phoenixMetadata : undefined;
+): TracerAssistantMessageMetadata | undefined {
+  const tracerMetadata = message.metadata?.tracer;
+  return tracerMetadata?.type === "assistant" ? tracerMetadata : undefined;
 }
 
 /** Whether a user-role transcript message is a durable compaction point. */
 export function isCompactionMessage(message: AgentUIMessage): boolean {
-  const phoenixMetadata = message.metadata?.phoenix;
+  const tracerMetadata = message.metadata?.tracer;
   return (
     message.role === "user" &&
-    phoenixMetadata?.type === "user" &&
-    phoenixMetadata.isCompactionMessage === true
+    tracerMetadata?.type === "user" &&
+    tracerMetadata.isCompactionMessage === true
   );
 }
 

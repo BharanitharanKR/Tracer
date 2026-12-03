@@ -1,14 +1,14 @@
 import { Suspense } from "react";
 
-import { Dialog, LinkButton } from "@phoenix/components";
+import { Dialog, LinkButton } from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
-import { TraceDetails, TraceDetailsSkeleton } from "@phoenix/pages/trace";
+} from "@tracer/components/core/dialog";
+import { TraceDetails, TraceDetailsSkeleton } from "@tracer/pages/trace";
 
 export function PlaygroundRunTraceDetailsDialog({
   traceId,

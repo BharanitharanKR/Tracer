@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 
-import { Text } from "@phoenix/components/core/content";
-import { TextSkeleton } from "@phoenix/components/core/loading";
-import { isPositiveNumber } from "@phoenix/utils/numberUtils";
+import { Text } from "@tracer/components/core/content";
+import { TextSkeleton } from "@tracer/components/core/loading";
+import { isPositiveNumber } from "@tracer/utils/numberUtils";
 
 import { useSequentialChartColors } from "../colors";
 import { SegmentChart, SegmentChartSkeleton } from "../SegmentChart";

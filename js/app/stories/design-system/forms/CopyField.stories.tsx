@@ -1,7 +1,7 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 
-import type { CopyFieldProps } from "@phoenix/components";
-import { CopyField, CopyInput, Flex, Label, Text } from "@phoenix/components";
+import type { CopyFieldProps } from "@tracer/components";
+import { CopyField, CopyInput, Flex, Label, Text } from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 
@@ -51,7 +51,7 @@ export const Default = {
 };
 
 export const Overflow: StoryFn = () => (
-  <CopyField value="pip install arize-phoenix[evals,llama-index,openai] && phoenix serve --port 6006">
+  <CopyField value="pip install tracer[evals,llama-index,openai] && tracer serve --port 6006">
     <Label>Install Command</Label>
     <CopyInput />
     <Text slot="description">Copy and paste into your terminal</Text>
@@ -80,7 +80,7 @@ export const ExampleUsage: StoryFn = () => (
       <CopyInput />
     </CopyField>
 
-    <CopyField value="pip install arize-phoenix">
+    <CopyField value="pip install tracer">
       <Label>Install Command</Label>
       <CopyInput />
       <Text slot="description">Copy and paste into your terminal</Text>

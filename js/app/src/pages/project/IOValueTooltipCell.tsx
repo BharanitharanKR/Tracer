@@ -12,8 +12,8 @@ import {
   TextErrorBoundaryFallback,
   TooltipTrigger,
   TriggerWrap,
-} from "@phoenix/components";
-import { DynamicContent } from "@phoenix/components/DynamicContent";
+} from "@tracer/components";
+import { DynamicContent } from "@tracer/components/DynamicContent";
 
 import type { IOValueTooltipCellSessionInputQuery } from "./__generated__/IOValueTooltipCellSessionInputQuery.graphql";
 import type { IOValueTooltipCellSessionOutputQuery } from "./__generated__/IOValueTooltipCellSessionOutputQuery.graphql";

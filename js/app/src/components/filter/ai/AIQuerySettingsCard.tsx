@@ -1,5 +1,5 @@
-import { Card, Switch, View } from "@phoenix/components";
-import { usePreferencesContext } from "@phoenix/contexts/PreferencesContext";
+import { Card, Switch, View } from "@tracer/components";
+import { usePreferencesContext } from "@tracer/contexts/PreferencesContext";
 
 import { AIQuerySettingsForm } from "./AIQuerySettingsForm";
 

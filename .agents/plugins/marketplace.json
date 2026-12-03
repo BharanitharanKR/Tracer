@@ -1,14 +1,14 @@
 {
-  "name": "arize-phoenix",
+  "name": "tracer",
   "interface": {
-    "displayName": "Arize Phoenix"
+    "displayName": "Tracer"
   },
   "plugins": [
     {
-      "name": "arize-phoenix",
+      "name": "tracer",
       "source": {
         "source": "local",
-        "path": "./plugins/codex/arize-phoenix"
+        "path": "./plugins/codex/tracer"
       },
       "policy": {
         "installation": "AVAILABLE",

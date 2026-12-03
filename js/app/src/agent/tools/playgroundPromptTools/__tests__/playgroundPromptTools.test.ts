@@ -2,14 +2,14 @@ import {
   applyWritePromptTools,
   getPromptToolsSnapshot,
   parseWritePromptToolsInput,
-} from "@phoenix/agent/tools/playgroundPromptTools";
+} from "@tracer/agent/tools/playgroundPromptTools";
 import {
   _resetInstanceId,
   _resetToolId,
   createPlaygroundStore,
   type PlaygroundStore,
   type Tool,
-} from "@phoenix/store/playground";
+} from "@tracer/store/playground";
 
 const newStore = () =>
   createPlaygroundStore({ datasetId: null, modelConfigByProvider: {} });
@@ -38,7 +38,7 @@ const functionTool = (id: number, name: string, extra = {}): Tool => ({
 
 describe("playground prompt tools agent tools", () => {
   beforeEach(() => {
-    localStorage.removeItem("arize-phoenix-agent");
+    localStorage.removeItem("tracer-agent");
     _resetInstanceId();
     _resetToolId();
   });

@@ -5,19 +5,19 @@ from typing import Any, cast
 
 import pytest
 
-from phoenix.db.models import LanguageName, SandboxBackendType
-from phoenix.server.sandbox import SANDBOX_ADAPTER_METADATA
-from phoenix.server.sandbox.types import _RuntimePackageInstallation
+from tracer.db.models import LanguageName, SandboxBackendType
+from tracer.server.sandbox import SANDBOX_ADAPTER_METADATA
+from tracer.server.sandbox.types import _RuntimePackageInstallation
 
 _ADAPTER_MODULES: dict[SandboxBackendType, tuple[str, str]] = {
-    "WASM": ("phoenix.server.sandbox.wasm_backend", "WASMAdapter"),
-    "E2B": ("phoenix.server.sandbox.e2b_backend", "E2BAdapter"),
-    "DAYTONA": ("phoenix.server.sandbox.daytona_backend", "DaytonaAdapter"),
-    "VERCEL": ("phoenix.server.sandbox.vercel_backend", "VercelAdapter"),
-    "DENO": ("phoenix.server.sandbox.deno_backend", "DenoAdapter"),
-    "MODAL": ("phoenix.server.sandbox.modal_backend", "ModalAdapter"),
-    "MONTY": ("phoenix.server.sandbox.monty_backend", "MontyAdapter"),
-    "DOCKER": ("phoenix.server.sandbox.docker_backend", "DockerAdapter"),
+    "WASM": ("tracer.server.sandbox.wasm_backend", "WASMAdapter"),
+    "E2B": ("tracer.server.sandbox.e2b_backend", "E2BAdapter"),
+    "DAYTONA": ("tracer.server.sandbox.daytona_backend", "DaytonaAdapter"),
+    "VERCEL": ("tracer.server.sandbox.vercel_backend", "VercelAdapter"),
+    "DENO": ("tracer.server.sandbox.deno_backend", "DenoAdapter"),
+    "MODAL": ("tracer.server.sandbox.modal_backend", "ModalAdapter"),
+    "MONTY": ("tracer.server.sandbox.monty_backend", "MontyAdapter"),
+    "DOCKER": ("tracer.server.sandbox.docker_backend", "DockerAdapter"),
 }
 
 

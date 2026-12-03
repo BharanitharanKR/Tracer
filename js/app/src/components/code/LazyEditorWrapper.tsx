@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
-import { useDeferredVisibility } from "@phoenix/hooks/useDeferredVisibility";
+import { useDeferredVisibility } from "@tracer/hooks/useDeferredVisibility";
 
 type LazyEditorWrapperProps = {
   /**

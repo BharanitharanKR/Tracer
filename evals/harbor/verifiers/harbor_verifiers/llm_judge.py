@@ -1,6 +1,6 @@
 """LLM judges for Harbor verifiers.
 
-Set ``PHOENIX_EVAL_JUDGE_MODEL`` and ``PHOENIX_EVAL_JUDGE_PROVIDER`` to override
+Set ``TRACER_EVAL_JUDGE_MODEL`` and ``TRACER_EVAL_JUDGE_PROVIDER`` to override
 the defaults. The task's ``[verifier]`` table must allow the provider host.
 """
 
@@ -8,10 +8,10 @@ from __future__ import annotations
 
 import os
 
-from phoenix.evals import LLM, ClassificationEvaluator, Score
+from tracer.evals import LLM, ClassificationEvaluator, Score
 
-JUDGE_PROVIDER = os.environ.get("PHOENIX_EVAL_JUDGE_PROVIDER", "openai")
-JUDGE_MODEL = os.environ.get("PHOENIX_EVAL_JUDGE_MODEL", "gpt-5.6-luna")
+JUDGE_PROVIDER = os.environ.get("TRACER_EVAL_JUDGE_PROVIDER", "openai")
+JUDGE_MODEL = os.environ.get("TRACER_EVAL_JUDGE_MODEL", "gpt-5.6-luna")
 
 _REFERENCE_TEMPLATE = """You are grading the final reply of an AI agent that was asked a question about data in an observability tool. You are given the reference answer.
 

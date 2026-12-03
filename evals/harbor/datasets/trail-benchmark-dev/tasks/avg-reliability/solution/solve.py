@@ -3,7 +3,7 @@
 
 from statistics import mean
 
-from harbor_verifiers.phoenix_api import (
+from harbor_verifiers.tracer_api import (
     project_spans,
     spans_by_trace,
     trace_annotation_scores,

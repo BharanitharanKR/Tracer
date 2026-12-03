@@ -30,7 +30,7 @@ By default, `pytest` is configured to run in verbose mode. When running a large 
 - **Type checking**: Strict mode with mypy
 - **Linting**: Use `make format-python lint-python` (never run ruff directly)
 - **Import style**: Multi-line imports allowed
-- See existing code in `src/phoenix/` for patterns
+- See existing code in `src/tracer/` for patterns
 
 ## Workflow
 
@@ -41,7 +41,7 @@ By default, `pytest` is configured to run in verbose mode. When running a large 
 
 ## Project Structure
 
-- `src/phoenix/` - Main Python source (FastAPI server, GraphQL API, DB models)
-- `packages/` - Sub-packages (phoenix-client, phoenix-evals, phoenix-otel)
+- `src/tracer/` - Main Python source (FastAPI server, GraphQL API, DB models)
+- `packages/` - Sub-packages (tracer-client, tracer-evals, tracer-otel)
 - `tests/` - Unit and integration tests
 - `uv.lock` - Pinned Python dependencies

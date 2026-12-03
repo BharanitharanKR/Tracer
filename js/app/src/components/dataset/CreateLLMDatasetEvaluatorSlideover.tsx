@@ -2,38 +2,38 @@ import { Suspense, useCallback, useMemo, useState } from "react";
 import { graphql, useMutation } from "react-relay";
 import invariant from "tiny-invariant";
 
-import type { EvaluatorSubmitResult } from "@phoenix/agent/tools/llmEvaluatorDraft";
-import { Dialog } from "@phoenix/components/core/dialog";
-import { Loading } from "@phoenix/components/core/loading";
-import type { ViewportModalOverlayProps } from "@phoenix/components/core/overlay";
+import type { EvaluatorSubmitResult } from "@tracer/agent/tools/llmEvaluatorDraft";
+import { Dialog } from "@tracer/components/core/dialog";
+import { Loading } from "@tracer/components/core/loading";
+import type { ViewportModalOverlayProps } from "@tracer/components/core/overlay";
 import {
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components/core/overlay";
-import type { CreateLLMDatasetEvaluatorSlideover_createLLMEvaluatorMutation } from "@phoenix/components/dataset/__generated__/CreateLLMDatasetEvaluatorSlideover_createLLMEvaluatorMutation.graphql";
-import { EditLLMEvaluatorDialogContent } from "@phoenix/components/evaluators/EditLLMEvaluatorDialogContent";
-import { EvaluatorPlaygroundProvider } from "@phoenix/components/evaluators/EvaluatorPlaygroundProvider";
+} from "@tracer/components/core/overlay";
+import type { CreateLLMDatasetEvaluatorSlideover_createLLMEvaluatorMutation } from "@tracer/components/dataset/__generated__/CreateLLMDatasetEvaluatorSlideover_createLLMEvaluatorMutation.graphql";
+import { EditLLMEvaluatorDialogContent } from "@tracer/components/evaluators/EditLLMEvaluatorDialogContent";
+import { EvaluatorPlaygroundProvider } from "@tracer/components/evaluators/EvaluatorPlaygroundProvider";
 import {
   createLLMEvaluatorPayload,
   getOutputConfigValidationErrors,
-} from "@phoenix/components/evaluators/utils";
-import { EvaluatorStoreProvider } from "@phoenix/contexts/EvaluatorContext";
-import { useNotifySuccess } from "@phoenix/contexts/NotificationContext";
+} from "@tracer/components/evaluators/utils";
+import { EvaluatorStoreProvider } from "@tracer/contexts/EvaluatorContext";
+import { useNotifySuccess } from "@tracer/contexts/NotificationContext";
 import {
   usePlaygroundContext,
   usePlaygroundStore,
-} from "@phoenix/contexts/PlaygroundContext";
+} from "@tracer/contexts/PlaygroundContext";
 import {
   DEFAULT_LLM_EVALUATOR_STORE_VALUES,
   type EvaluatorStoreInstance,
   type EvaluatorStoreProps,
-} from "@phoenix/store/evaluatorStore";
-import type { ClassificationEvaluatorAnnotationConfig } from "@phoenix/types";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/store/evaluatorStore";
+import type { ClassificationEvaluatorAnnotationConfig } from "@tracer/types";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 import {
   convertPromptVersionMessagesToPlaygroundInstanceMessages,
   type PromptVersionMessageFragments,
-} from "@phoenix/utils/promptUtils";
+} from "@tracer/utils/promptUtils";
 
 export type CreateLLMDatasetEvaluatorInitialState = {
   name: string;

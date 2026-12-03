@@ -8,8 +8,8 @@ from typing import Any
 import pytest
 from pydantic_ai.ui.vercel_ai.response_types import BaseChunk, DataChunk
 
-from phoenix.db.types.data_stream_protocol import UIMessage
-from phoenix.server.agents.vercel_ui_message_stream import (
+from tracer.db.types.data_stream_protocol import UIMessage
+from tracer.server.agents.vercel_ui_message_stream import (
     UIMessageStreamError,
     read_ui_message_stream,
 )
@@ -48,7 +48,7 @@ UNSUPPORTED_BY_PYDANTIC_AI = {
         "pydantic-ai does not model AI SDK v7 custom chunks or parts"
     ),
     # pydantic-ai models the reasoning id on ``ReasoningStartChunk`` but not on the
-    # ``ReasoningUIPart`` it materializes, so Phoenix reads the id to correlate the block's
+    # ``ReasoningUIPart`` it materializes, so Tracer reads the id to correlate the block's
     # deltas and then has nowhere upstream-compatible to persist it. Carrying it locally
     # would fork the vendored part from upstream; these two fixtures are skipped instead.
     "processUIMessageStream > reasoning": "pydantic-ai ReasoningUIPart does not model id",
@@ -56,7 +56,7 @@ UNSUPPORTED_BY_PYDANTIC_AI = {
         "pydantic-ai ReasoningUIPart does not model id"
     ),
     # ``reset-step`` arrived with ai@7.0.77. pydantic-ai models ``start-step`` and
-    # ``finish-step`` but has no chunk for it, so Phoenix cannot parse the fixture at all.
+    # ``finish-step`` but has no chunk for it, so Tracer cannot parse the fixture at all.
     (
         "processUIMessageStream > reset-step > "
         "removes parts from the current step and accepts retried parts"
@@ -170,9 +170,9 @@ def test_every_pydantic_ai_chunk_type_has_a_fixture() -> None:
     assert set(_CHUNK_TYPES) <= fixture_chunk_types
 
 
-def test_every_phoenix_data_chunk_type_has_a_fixture() -> None:
-    from phoenix.server.agents.ui_message_stream import AgentErrorChunk
-    from phoenix.server.api.routers.agents import (
+def test_every_tracer_data_chunk_type_has_a_fixture() -> None:
+    from tracer.server.agents.ui_message_stream import AgentErrorChunk
+    from tracer.server.api.routers.agents import (
         SessionSummaryChunk,
         TranscriptPersistedChunk,
     )
@@ -180,7 +180,7 @@ def test_every_phoenix_data_chunk_type_has_a_fixture() -> None:
     fixture_chunk_types = {
         chunk["type"] for fixture in _FIXTURES for chunk in fixture["input"]["chunks"]
     }
-    phoenix_chunk_types = {
+    tracer_chunk_types = {
         chunk_class.model_fields["type"].default
         for chunk_class in (
             AgentErrorChunk,
@@ -189,4 +189,4 @@ def test_every_phoenix_data_chunk_type_has_a_fixture() -> None:
         )
     }
 
-    assert phoenix_chunk_types <= fixture_chunk_types
+    assert tracer_chunk_types <= fixture_chunk_types

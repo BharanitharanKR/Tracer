@@ -3,8 +3,8 @@ import type { CSSProperties, PropsWithChildren } from "react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { Button as AriaButton, DialogTrigger } from "react-aria-components";
 
-import { StopPropagation } from "@phoenix/components/StopPropagation";
-import { classNames } from "@phoenix/utils/classNames";
+import { StopPropagation } from "@tracer/components/StopPropagation";
+import { classNames } from "@tracer/utils/classNames";
 
 import { Dialog } from "../dialog";
 import { Flex } from "../layout";

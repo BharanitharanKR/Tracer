@@ -2,11 +2,11 @@ import { css } from "@emotion/react";
 import { Fragment } from "react";
 import type { CSSProperties } from "react";
 
-import { Flex, Text } from "@phoenix/components";
-import { inlineDividerCSS } from "@phoenix/components/core/styles";
-import type { TextSize } from "@phoenix/components/core/types";
-import { assertUnreachable } from "@phoenix/typeUtils";
-import { formatFloat } from "@phoenix/utils/numberFormatUtils";
+import { Flex, Text } from "@tracer/components";
+import { inlineDividerCSS } from "@tracer/components/core/styles";
+import type { TextSize } from "@tracer/components/core/types";
+import { assertUnreachable } from "@tracer/typeUtils";
+import { formatFloat } from "@tracer/utils/numberFormatUtils";
 
 import { AnnotationColorSwatch } from "./AnnotationColorSwatch";
 import { AnnotationScoreText } from "./AnnotationScoreText";

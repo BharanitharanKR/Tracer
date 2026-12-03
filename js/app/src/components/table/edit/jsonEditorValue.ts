@@ -1,4 +1,4 @@
-import { EMPTY_JSON_OBJECT_EDITOR_TEXT } from "@phoenix/utils/jsonUtils";
+import { EMPTY_JSON_OBJECT_EDITOR_TEXT } from "@tracer/utils/jsonUtils";
 
 /**
  * The text the cell editor shows for a JSON value.

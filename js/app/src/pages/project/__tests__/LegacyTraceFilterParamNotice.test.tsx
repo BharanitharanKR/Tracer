@@ -3,13 +3,13 @@ import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter, useLocation } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { SPAN_FILTER_CONDITION_PARAM } from "@phoenix/constants/searchParams";
+import { SPAN_FILTER_CONDITION_PARAM } from "@tracer/constants/searchParams";
 
 const notificationMocks = vi.hoisted(() => ({
   notify: vi.fn(),
 }));
 
-vi.mock("@phoenix/contexts/NotificationContext", () => ({
+vi.mock("@tracer/contexts/NotificationContext", () => ({
   useNotify: () => notificationMocks.notify,
 }));
 

@@ -8,14 +8,14 @@ import invariant from "tiny-invariant";
 import {
   type GenerativeModelSDK,
   SDK_DEFAULT_PROVIDER,
-} from "@phoenix/constants/generativeConstants";
-import type { EditCustomProviderButtonQuery$data } from "@phoenix/pages/settings/__generated__/EditCustomProviderButtonQuery.graphql";
-import { assertUnreachable } from "@phoenix/typeUtils";
+} from "@tracer/constants/generativeConstants";
+import type { EditCustomProviderButtonQuery$data } from "@tracer/pages/settings/__generated__/EditCustomProviderButtonQuery.graphql";
+import { assertUnreachable } from "@tracer/typeUtils";
 import {
   safelyJSONStringify,
   safelyParseJSONObjectString,
-} from "@phoenix/utils/jsonUtils";
-import { compressObject } from "@phoenix/utils/objectUtils";
+} from "@tracer/utils/jsonUtils";
+import { compressObject } from "@tracer/utils/objectUtils";
 
 import type { PatchGenerativeModelCustomProviderMutationInput } from "./__generated__/EditCustomProviderButtonPatchMutation.graphql";
 import type {

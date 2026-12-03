@@ -5,10 +5,10 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@phoenix/components";
-import type { UseDatasetLabelMutationsParams } from "@phoenix/components/dataset/useDatasetLabelMutations";
-import { useDatasetLabelMutations } from "@phoenix/components/dataset/useDatasetLabelMutations";
-import { NewLabelForm } from "@phoenix/components/label";
+} from "@tracer/components";
+import type { UseDatasetLabelMutationsParams } from "@tracer/components/dataset/useDatasetLabelMutations";
+import { useDatasetLabelMutations } from "@tracer/components/dataset/useDatasetLabelMutations";
+import { NewLabelForm } from "@tracer/components/label";
 
 type NewDatasetLabelDialogProps = UseDatasetLabelMutationsParams & {
   onCompleted: () => void;

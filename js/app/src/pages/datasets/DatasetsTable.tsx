@@ -21,9 +21,9 @@ import {
   Link,
   LinkButton,
   Token,
-} from "@phoenix/components";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { StopPropagation } from "@phoenix/components/StopPropagation";
+} from "@tracer/components";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { StopPropagation } from "@tracer/components/StopPropagation";
 import {
   ACTIONS_COLUMN_ID,
   CellWithControlsWrap,
@@ -31,23 +31,23 @@ import {
   ColumnOrderingProvider,
   CompactJSONCell,
   useColumnOrder,
-} from "@phoenix/components/table";
+} from "@tracer/components/table";
 import {
   getCommonPinningStyles,
   selectableTableCSS,
-} from "@phoenix/components/table/styles";
-import { TableEmptyWrap } from "@phoenix/components/table/TableEmptyWrap";
+} from "@tracer/components/table/styles";
+import { TableEmptyWrap } from "@tracer/components/table/TableEmptyWrap";
 import type {
   CellContext,
   ColumnDef,
-} from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { TimestampCell } from "@phoenix/components/table/TimestampCell";
-import { UserDisplay } from "@phoenix/components/user/UserDisplay";
-import { useNotifySuccess, useViewerCanModify } from "@phoenix/contexts";
-import { useDatasetsTableContext } from "@phoenix/contexts/DatasetsTableContext";
-import { toggleArrayItem } from "@phoenix/utils/arrayUtils";
-import { makeSafeColumnId } from "@phoenix/utils/tableUtils";
+} from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { TimestampCell } from "@tracer/components/table/TimestampCell";
+import { UserDisplay } from "@tracer/components/user/UserDisplay";
+import { useNotifySuccess, useViewerCanModify } from "@tracer/contexts";
+import { useDatasetsTableContext } from "@tracer/contexts/DatasetsTableContext";
+import { toggleArrayItem } from "@tracer/utils/arrayUtils";
+import { makeSafeColumnId } from "@tracer/utils/tableUtils";
 
 import type { DatasetsTable_datasets$key } from "./__generated__/DatasetsTable_datasets.graphql";
 import type {

@@ -12,7 +12,7 @@ import {
 } from "react-aria-components";
 import type { AriaMenuOptions } from "react-aria/useMenu";
 
-import { classNames } from "@phoenix/utils/classNames";
+import { classNames } from "@tracer/utils/classNames";
 
 import { Heading, Text } from "../content";
 import { Icon, Icons } from "../icon";
@@ -323,10 +323,10 @@ export function resolveMenuContainerOverlayProps({
  * This is the container for the menu items, and should be used in conjunction with MenuTrigger and Menu.
  * It includes a popover, as well as height, padding, and other styling.
  *
- * Phoenix menus are deliberately non-modal: a transient pick-one control must
+ * Tracer menus are deliberately non-modal: a transient pick-one control must
  * not lock document scrolling or hide the rest of the app from assistive
  * technology (React Aria's modal `ariaHideOutside` walk is also measurably
- * slow on Phoenix's large DOM). The dismissal guarantee a modal underlay
+ * slow on Tracer's large DOM). The dismissal guarantee a modal underlay
  * would have provided is preserved by `closeOnInteractOutside`, which
  * consumes the outside press that closes the menu so it cannot also activate
  * whatever sits beneath. Submenus rely on React Aria's submenu dismissal

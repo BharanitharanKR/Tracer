@@ -6,9 +6,9 @@
  * provider-agnostic.
  */
 
-import type { ModelConfig } from "@phoenix/store/playground";
-import type { CanonicalResponseFormat } from "@phoenix/store/playground/types";
-import { assertUnreachable } from "@phoenix/typeUtils";
+import type { ModelConfig } from "@tracer/store/playground";
+import type { CanonicalResponseFormat } from "@tracer/store/playground/types";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 import type { PromptInvocationParametersReadableFragment$data } from "../__generated__/PromptInvocationParametersReadableFragment.graphql";
 import type { PromptInvocationParametersInput } from "../__generated__/UpsertPromptFromTemplateDialogCreateMutation.graphql";

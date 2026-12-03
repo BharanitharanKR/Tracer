@@ -28,7 +28,7 @@ pg_ctl_path=$(ls /usr/lib/postgresql/*/bin/pg_ctl 2>/dev/null | sort -V | tail -
 pg_user=factory
 pg_dir=/tmp/factory-pg
 pg_port=15432
-pg_url="postgresql://phoenix@127.0.0.1:$pg_port/phoenix"
+pg_url="postgresql://tracer@127.0.0.1:$pg_port/tracer"
 pg_status="unavailable (no pg_ctl)"
 run_as_pg_user() {
   if [ "$(id -u)" -eq 0 ]; then
@@ -49,13 +49,13 @@ if [ -n "$pg_ctl_path" ]; then
     mkdir -p "$pg_dir"
   fi
   if [ ! -s "$pg_dir/data/PG_VERSION" ]; then
-    run_as_pg_user "$pg_bin/initdb -D $pg_dir/data -U phoenix --auth=trust" >"$pg_dir/initdb.log" 2>&1
+    run_as_pg_user "$pg_bin/initdb -D $pg_dir/data -U tracer --auth=trust" >"$pg_dir/initdb.log" 2>&1
   fi
   if ! run_as_pg_user "$pg_bin/pg_ctl -D $pg_dir/data status" >/dev/null 2>&1; then
     run_as_pg_user "$pg_bin/pg_ctl -D $pg_dir/data -l $pg_dir/server.log -o '-p $pg_port -k $pg_dir' -w start" >/dev/null 2>&1
   fi
   if run_as_pg_user "$pg_bin/pg_isready -h 127.0.0.1 -p $pg_port" >/dev/null 2>&1; then
-    run_as_pg_user "$pg_bin/createdb -h 127.0.0.1 -p $pg_port -U phoenix phoenix" >/dev/null 2>&1
+    run_as_pg_user "$pg_bin/createdb -h 127.0.0.1 -p $pg_port -U tracer tracer" >/dev/null 2>&1
     pg_status=ok
   else
     pg_status="failed to start; see $pg_dir/server.log and $pg_dir/initdb.log"
@@ -133,15 +133,15 @@ else
   echo "postgresql: $pg_status; rely on CI for --db postgresql"
 fi
 echo "server for an acceptance test (stop it with kill when the test is done):"
-echo "  SQLite:     PHOENIX_WORKING_DIR=/tmp/factory-phoenix PHOENIX_PORT=6006 PHOENIX_GRPC_PORT=4317 uv run --no-sync phoenix serve &"
+echo "  SQLite:     TRACER_WORKING_DIR=/tmp/factory-tracer TRACER_PORT=6006 TRACER_GRPC_PORT=4317 uv run --no-sync tracer serve &"
 if [ "$pg_status" = ok ]; then
-  echo "  PostgreSQL: PHOENIX_SQL_DATABASE_URL=$pg_url PHOENIX_PORT=6006 PHOENIX_GRPC_PORT=4317 uv run --no-sync phoenix serve &"
+  echo "  PostgreSQL: TRACER_SQL_DATABASE_URL=$pg_url TRACER_PORT=6006 TRACER_GRPC_PORT=4317 uv run --no-sync tracer serve &"
 fi
 echo "  wait for: curl -sf http://127.0.0.1:6006/healthz; OTLP at http://127.0.0.1:6006/v1/traces and grpc 127.0.0.1:4317; UI at http://127.0.0.1:6006"
 echo "fresh storage for the acceptance test's after run, with the server stopped:"
-echo "  SQLite:     rm -rf /tmp/factory-phoenix"
+echo "  SQLite:     rm -rf /tmp/factory-tracer"
 if [ "$pg_status" = ok ]; then
-  echo "  PostgreSQL: $pg_bin/dropdb -h 127.0.0.1 -p $pg_port -U phoenix phoenix && $pg_bin/createdb -h 127.0.0.1 -p $pg_port -U phoenix phoenix"
+  echo "  PostgreSQL: $pg_bin/dropdb -h 127.0.0.1 -p $pg_port -U tracer tracer && $pg_bin/createdb -h 127.0.0.1 -p $pg_port -U tracer tracer"
 fi
 if [ "$browser_status" = ok ]; then
   echo "browser: ok ($(agent-browser --version 2>/dev/null), Chromium $chromium_path)"

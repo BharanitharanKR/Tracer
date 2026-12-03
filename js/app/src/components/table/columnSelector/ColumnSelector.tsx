@@ -15,8 +15,8 @@ import {
   MenuHeader,
   Popover,
   VisuallyHidden,
-} from "@phoenix/components";
-import { dndDragFeedbackCSS, dndRowHandleCSS } from "@phoenix/components/dnd";
+} from "@tracer/components";
+import { dndDragFeedbackCSS, dndRowHandleCSS } from "@tracer/components/dnd";
 
 import { ColumnOrderingProvider, orderColumns } from "../columnOrdering";
 

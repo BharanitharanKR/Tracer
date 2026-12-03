@@ -3,7 +3,7 @@
 
 import json
 
-from harbor_verifiers.phoenix_api import (
+from harbor_verifiers.tracer_api import (
     project_spans,
     span_costs,
     spans_by_trace,

@@ -1,0 +1,29 @@
+Tracer
+=======
+
+Tracer is a modified version of Arize Phoenix.
+
+  Original work:  Arize Phoenix, https://github.com/Arize-ai/phoenix
+  Upstream commit: 050a1f0f338132af569d201264010e7fdf019cc4 (2026-12-03)
+  Copyright:      Arize AI, Inc. All Rights Reserved.
+  License:        Elastic License 2.0 (ELv2), see LICENSE.
+                  Patent notice, see IP_NOTICE.
+
+Modifications made in this copy
+-------------------------------
+- The product, packages, modules, CLI, environment variables, UI text and
+  documentation were renamed from "Phoenix" / "Arize Phoenix" to "Tracer":
+    arize-phoenix          -> tracer          (Python, import name `tracer`)
+    arize-phoenix-client   -> tracer-client
+    arize-phoenix-otel     -> tracer-otel
+    arize-phoenix-evals    -> tracer-evals
+    @arizeai/phoenix-*     -> tracer-*        (npm packages)
+    PHOENIX_* env vars     -> TRACER_*
+    `phoenix` CLI command  -> `tracer`
+- Left unchanged: all license, copyright and patent notices; the CLA and
+  changelogs; vendored third-party code; packages/phoenix-sqlean (still
+  published upstream as `arize-phoenix-sqlean`); and links to upstream
+  documentation, repositories and assets.
+
+The licensor's license, copyright and patent notices are reproduced unaltered
+in LICENSE, IP_NOTICE and the LICENSE files of the individual packages.

@@ -9,7 +9,7 @@ from security_scan import semgrep_findings
     not os.environ.get("FACTORY_SEMGREP"), reason="requires the pinned Semgrep executable"
 )
 def test_semgrep_scans_python_with_starred_type_annotation(tmp_path: Path) -> None:
-    project_source = Path(__file__).resolve().parents[1] / "src/phoenix/server/api/types/Project.py"
+    project_source = Path(__file__).resolve().parents[1] / "src/tracer/server/api/types/Project.py"
     source = tmp_path / project_source.name
     contents = project_source.read_text().rstrip("\n") + "\n\n"
     finding_line = contents.count("\n") + 1

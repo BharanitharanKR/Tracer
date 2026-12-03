@@ -8,8 +8,8 @@ const LOCAL_ROW = '.sidebar-item[data-ref-id="storybook_internal"]';
  * context-menu button, which must not open the Overview.
  */
 const GROUP_TOGGLE_SELECTOR = `${LOCAL_ROW}[data-nodetype="group"] > button:first-child`;
-const OVERVIEW_ROW_ATTRIBUTE = "data-phoenix-overview-row";
-const OVERVIEW_STYLE_ELEMENT_ID = "phoenix-sidebar-overview-styles";
+const OVERVIEW_ROW_ATTRIBUTE = "data-tracer-overview-row";
+const OVERVIEW_STYLE_ELEMENT_ID = "tracer-sidebar-overview-styles";
 
 /**
  * The docs id of a folder's `Overview` page (`<Folder>/Overview.mdx`). The
@@ -26,7 +26,7 @@ function overviewIdFor(api: API, folderId: string) {
  * Overview folder rows, marked by `sync` so the split composition below never
  * touches a plain folder, whose whole row is (correctly) one toggle.
  */
-const OVERVIEW_FOLDER_ATTRIBUTE = "data-phoenix-overview-folder";
+const OVERVIEW_FOLDER_ATTRIBUTE = "data-tracer-overview-folder";
 const OVERVIEW_FOLDER = `.sidebar-item[${OVERVIEW_FOLDER_ATTRIBUTE}]`;
 const FOLDER_BUTTON = `${OVERVIEW_FOLDER} > button:first-child`;
 /**
@@ -44,7 +44,7 @@ const LEAF_BASE_PADDING = 22;
 const STORYBOOK_INDENT_STEP = 18;
 /** The per-level indent every local row is given instead. */
 const INDENT_STEP = 12;
-const DEPTH_ATTRIBUTE = "data-phoenix-depth";
+const DEPTH_ATTRIBUTE = "data-tracer-depth";
 /** Storybook's 8px chevron glyph, and the row's 28px minimum height. */
 const CHEVRON_GLYPH = 8;
 const ROW_HEIGHT = 28;

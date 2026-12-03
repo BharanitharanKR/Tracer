@@ -6,10 +6,10 @@ import { userEvent } from "storybook/test";
 import type { Mock } from "vitest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { AnnotationOptimizationConfig } from "@phoenix/components/annotation/optimizationUtils";
-import type { AnnotationSummary } from "@phoenix/components/annotation/types";
-import { PreferencesProvider } from "@phoenix/contexts/PreferencesContext";
-import { ThemeProvider } from "@phoenix/contexts/ThemeContext";
+import type { AnnotationOptimizationConfig } from "@tracer/components/annotation/optimizationUtils";
+import type { AnnotationSummary } from "@tracer/components/annotation/types";
+import { PreferencesProvider } from "@tracer/contexts/PreferencesContext";
+import { ThemeProvider } from "@tracer/contexts/ThemeContext";
 
 import {
   SessionTurnList,

@@ -16,13 +16,13 @@ import {
   SelectItem,
   SelectValue,
   Text,
-} from "@phoenix/components";
-import type { GenerativeModelType } from "@phoenix/constants/generativeConstants";
-import { GENERATIVE_MODEL_TYPE_OPTIONS } from "@phoenix/constants/generativeConstants";
-import type { GenerativeModelKind } from "@phoenix/pages/settings/__generated__/ModelsTable_generativeModels.graphql";
-import type { settingsModelsLoaderQuery } from "@phoenix/pages/settings/__generated__/settingsModelsLoaderQuery.graphql";
-import type { SettingsModelsLoaderType } from "@phoenix/pages/settings/settingsModelsLoader";
-import { settingsModelsLoaderGql } from "@phoenix/pages/settings/settingsModelsLoader";
+} from "@tracer/components";
+import type { GenerativeModelType } from "@tracer/constants/generativeConstants";
+import { GENERATIVE_MODEL_TYPE_OPTIONS } from "@tracer/constants/generativeConstants";
+import type { GenerativeModelKind } from "@tracer/pages/settings/__generated__/ModelsTable_generativeModels.graphql";
+import type { settingsModelsLoaderQuery } from "@tracer/pages/settings/__generated__/settingsModelsLoaderQuery.graphql";
+import type { SettingsModelsLoaderType } from "@tracer/pages/settings/settingsModelsLoader";
+import { settingsModelsLoaderGql } from "@tracer/pages/settings/settingsModelsLoader";
 
 import { ModelsTable } from "./ModelsTable";
 import { NewModelButton } from "./NewModelButton";
@@ -122,7 +122,7 @@ export function SettingsModelsPage() {
         subTitle={modelCostManifestDescription}
         titleExtra={
           <DocumentationHelp topic="modelPricing">
-            Manage the model matching rules and token prices Phoenix uses to
+            Manage the model matching rules and token prices Tracer uses to
             calculate costs.
           </DocumentationHelp>
         }

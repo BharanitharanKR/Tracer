@@ -9,7 +9,7 @@ from unittest import mock
 import pytest
 from fastapi import HTTPException, Request
 
-from phoenix.server.rate_limiters import (
+from tracer.server.rate_limiters import (
     AdaptiveTokenBucket,
     RateLimiter,
     RateLimitError,
@@ -562,10 +562,10 @@ def _single_token_server_rate_limiter() -> ServerRateLimiter:
     "path,root_path",
     [
         pytest.param("/oauth2/register", "", id="at-domain-root"),
-        # Under PHOENIX_HOST_ROOT_PATH the request path carries the root-path
+        # Under TRACER_HOST_ROOT_PATH the request path carries the root-path
         # prefix, which an exact match against the registered pattern would
         # silently miss, disabling rate limiting.
-        pytest.param("/phoenix/oauth2/register", "/phoenix", id="under-root-path"),
+        pytest.param("/tracer/oauth2/register", "/tracer", id="under-root-path"),
     ],
 )
 async def test_fastapi_ip_rate_limiter_limits_matching_path(path: str, root_path: str) -> None:
@@ -585,7 +585,7 @@ async def test_fastapi_ip_rate_limiter_ignores_non_matching_path() -> None:
         dependency = fastapi_ip_rate_limiter(
             _single_token_server_rate_limiter(), paths=["/oauth2/register"]
         )
-        request = _build_request("/phoenix/healthz", root_path="/phoenix")
+        request = _build_request("/tracer/healthz", root_path="/tracer")
         for _ in range(5):
             await dependency(request)
 
@@ -597,7 +597,7 @@ async def test_fastapi_ip_rate_limiter_does_not_match_root_path_prefixed_pattern
         dependency = fastapi_ip_rate_limiter(
             _single_token_server_rate_limiter(), paths=["/oauth2/register"]
         )
-        request = _build_request("/phoenix/oauth2/register")
+        request = _build_request("/tracer/oauth2/register")
         for _ in range(5):
             await dependency(request)
 
@@ -606,7 +606,7 @@ async def test_fastapi_ip_rate_limiter_does_not_match_root_path_prefixed_pattern
 
 
 def test_brute_force_allows_login_under_threshold() -> None:
-    from phoenix.server.rate_limiters import BruteForceLoginRateLimiter
+    from tracer.server.rate_limiters import BruteForceLoginRateLimiter
 
     start = time.time()
     with freeze_time(start):
@@ -618,7 +618,7 @@ def test_brute_force_allows_login_under_threshold() -> None:
 
 
 def test_brute_force_blocks_after_max_attempts() -> None:
-    from phoenix.server.rate_limiters import (
+    from tracer.server.rate_limiters import (
         BruteForceLoginLimitExceeded,
         BruteForceLoginRateLimiter,
     )
@@ -634,7 +634,7 @@ def test_brute_force_blocks_after_max_attempts() -> None:
 
 
 def test_brute_force_resets_on_success() -> None:
-    from phoenix.server.rate_limiters import BruteForceLoginRateLimiter
+    from tracer.server.rate_limiters import BruteForceLoginRateLimiter
 
     start = time.time()
     with freeze_time(start):
@@ -649,7 +649,7 @@ def test_brute_force_resets_on_success() -> None:
 
 
 def test_brute_force_unblocks_after_window() -> None:
-    from phoenix.server.rate_limiters import (
+    from tracer.server.rate_limiters import (
         BruteForceLoginLimitExceeded,
         BruteForceLoginRateLimiter,
     )
@@ -669,7 +669,7 @@ def test_brute_force_unblocks_after_window() -> None:
 
 
 def test_brute_force_resets_failed_count_after_lockout_expires() -> None:
-    from phoenix.server.rate_limiters import (
+    from tracer.server.rate_limiters import (
         BruteForceLoginLimitExceeded,
         BruteForceLoginRateLimiter,
     )
@@ -696,7 +696,7 @@ def test_brute_force_resets_failed_count_after_lockout_expires() -> None:
 
 
 def test_brute_force_normalizes_key() -> None:
-    from phoenix.server.rate_limiters import (
+    from tracer.server.rate_limiters import (
         BruteForceLoginLimitExceeded,
         BruteForceLoginRateLimiter,
     )
@@ -711,7 +711,7 @@ def test_brute_force_normalizes_key() -> None:
 
 
 def test_brute_force_partition_cleanup() -> None:
-    from phoenix.server.rate_limiters import (
+    from tracer.server.rate_limiters import (
         BruteForceLoginLimitExceeded,
         BruteForceLoginRateLimiter,
     )
@@ -916,11 +916,11 @@ async def test_rate_limiter_alimit_event_gate_blocks_concurrent_requests() -> No
 # --- RateLimitError tests ---
 
 
-def test_rate_limit_error_is_phoenix_exception() -> None:
-    from phoenix.exceptions import PhoenixException
+def test_rate_limit_error_is_tracer_exception() -> None:
+    from tracer.exceptions import TracerException
 
     err = RateLimitError("too many requests")
-    assert isinstance(err, PhoenixException)
+    assert isinstance(err, TracerException)
     assert isinstance(err, Exception)
 
 

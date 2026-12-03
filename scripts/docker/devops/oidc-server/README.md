@@ -1,4 +1,4 @@
-# Phoenix OIDC Debug Server
+# Tracer OIDC Debug Server
 
 A **fully spec-compliant OpenID Connect 1.0** server implementation for testing and debugging authentication flows. This server is designed for development environments and provides comprehensive logging to help understand the OIDC protocol.
 
@@ -115,8 +115,8 @@ OIDC_ISSUER=http://localhost:9000
 OIDC_PUBLIC_BASE_URL=http://localhost:9000
 
 # Client Configuration
-OIDC_CLIENT_ID=phoenix-oidc-client-id
-OIDC_CLIENT_SECRET=phoenix-oidc-client-secret-abc-123
+OIDC_CLIENT_ID=tracer-oidc-client-id
+OIDC_CLIENT_SECRET=tracer-oidc-client-secret-abc-123
 
 # Authentication Method: "oidc" | "pkce-public" | "pkce-confidential" | "all"
 OIDC_CLIENT_AUTH_METHOD=all
@@ -173,7 +173,7 @@ sequenceDiagram
 
     alt Single User
         Auth->>Auth: Auto-login
-    else Multiple Users (Phoenix client)
+    else Multiple Users (Tracer client)
         Auth->>Browser: Show user selector
         Browser->>User: Display users
         User->>Browser: Select user
@@ -412,7 +412,7 @@ Returns the JSON Web Key Set with public keys for token verification.
       "kty": "RSA",
       "n": "w7Zdfmece8ia...",
       "e": "AQAB",
-      "kid": "phoenix-dev-key-1",
+      "kid": "tracer-dev-key-1",
       "alg": "RS256",
       "use": "sig"
     }
@@ -510,7 +510,7 @@ Authorization: Basic {BASE64(client_id:client_secret)}  [Optional]
   "email": "user@example.com",
   "name": "John Doe",
   "iss": "http://localhost:9000",
-  "aud": "phoenix-oidc-client-id",
+  "aud": "tracer-oidc-client-id",
   "exp": 1234567890,
   "iat": 1234564290,
   "at_hash": "E9Melhoa2OwvFrEM...",
@@ -540,7 +540,7 @@ Authorization: Bearer {access_token}
   "email": "user@example.com",
   "name": "John Doe",
   "role": "admin",
-  "groups": ["phoenix-admins", "full-access"]
+  "groups": ["tracer-admins", "full-access"]
 }
 ```
 
@@ -557,7 +557,7 @@ Returns server health status.
 ```json
 {
   "status": "ok",
-  "service": "phoenix-oidc-dev",
+  "service": "tracer-oidc-dev",
   "timestamp": "2025-10-03T10:30:00.000Z",
   "users": 3
 }
@@ -600,8 +600,8 @@ The server recognizes these client IDs:
 
 ```typescript
 const clients = {
-  "phoenix-oidc-client-id": {
-    secret: "phoenix-oidc-client-secret-abc-123",
+  "tracer-oidc-client-id": {
+    secret: "tracer-oidc-client-secret-abc-123",
     type: "confidential",
   },
   "grafana-oidc-client-id": {
@@ -805,7 +805,7 @@ Header.Payload.Signature
 Header (Base64URL encoded):
 {
   "alg": "RS256",
-  "kid": "phoenix-dev-key-1"
+  "kid": "tracer-dev-key-1"
 }
 
 Payload (Base64URL encoded):
@@ -886,7 +886,7 @@ await fetch("/token", { code: "abc123" }); // ERROR: invalid_grant
 
 ```bash
 # 1. Get authorization code
-curl -v "http://localhost:9000/auth?response_type=code&client_id=phoenix-oidc-client-id&redirect_uri=http://localhost:3000/callback&scope=openid%20email&state=random123"
+curl -v "http://localhost:9000/auth?response_type=code&client_id=tracer-oidc-client-id&redirect_uri=http://localhost:3000/callback&scope=openid%20email&state=random123"
 
 # 2. Extract code from redirect Location header
 CODE="..."
@@ -897,8 +897,8 @@ curl -X POST http://localhost:9000/token \
   -d "grant_type=authorization_code" \
   -d "code=$CODE" \
   -d "redirect_uri=http://localhost:3000/callback" \
-  -d "client_id=phoenix-oidc-client-id" \
-  -d "client_secret=phoenix-oidc-client-secret-abc-123"
+  -d "client_id=tracer-oidc-client-id" \
+  -d "client_secret=tracer-oidc-client-secret-abc-123"
 
 # 4. Get user info
 ACCESS_TOKEN="..."
@@ -917,7 +917,7 @@ echo "Verifier: $CODE_VERIFIER"
 echo "Challenge: $CODE_CHALLENGE"
 
 # 2. Authorization request with challenge
-curl -v "http://localhost:9000/auth?response_type=code&client_id=phoenix-oidc-client-id&redirect_uri=http://localhost:3000/callback&scope=openid&state=random123&code_challenge=$CODE_CHALLENGE&code_challenge_method=S256"
+curl -v "http://localhost:9000/auth?response_type=code&client_id=tracer-oidc-client-id&redirect_uri=http://localhost:3000/callback&scope=openid&state=random123&code_challenge=$CODE_CHALLENGE&code_challenge_method=S256"
 
 # 3. Exchange code with verifier
 CODE="..."
@@ -926,7 +926,7 @@ curl -X POST http://localhost:9000/token \
   -d "grant_type=authorization_code" \
   -d "code=$CODE" \
   -d "redirect_uri=http://localhost:3000/callback" \
-  -d "client_id=phoenix-oidc-client-id" \
+  -d "client_id=tracer-oidc-client-id" \
   -d "code_verifier=$CODE_VERIFIER"
 ```
 
@@ -1058,7 +1058,7 @@ pnpm lint
 
 ## License
 
-This OIDC server is part of the Phoenix project.
+This OIDC server is part of the Tracer project.
 
 ---
 
@@ -1073,4 +1073,4 @@ This is a debug/development server. For production use cases, consider:
 
 ---
 
-**Built with ❤️ for debugging Phoenix authentication flows**
+**Built with ❤️ for debugging Tracer authentication flows**

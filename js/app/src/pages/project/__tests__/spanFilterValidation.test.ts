@@ -10,7 +10,7 @@ vi.mock("relay-runtime", () => ({
   graphql: relayMocks.graphql,
 }));
 
-vi.mock("@phoenix/RelayEnvironment", () => ({ default: {} }));
+vi.mock("@tracer/RelayEnvironment", () => ({ default: {} }));
 
 import {
   ORPHAN_AWARE_ROOT_SPANS_CONDITION,

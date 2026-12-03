@@ -13,15 +13,15 @@ from openinference.semconv.trace import (
     ToolCallAttributes,
 )
 
-from phoenix.db.models import Span
-from phoenix.server.api.helpers.dataset_helpers import (
+from tracer.db.models import Span
+from tracer.server.api.helpers.dataset_helpers import (
     _get_message,
     _merge_assistant_output_items,
     get_dataset_example_input,
     get_dataset_example_output,
     get_experiment_example_output,
 )
-from phoenix.trace.attributes import unflatten
+from tracer.trace.attributes import unflatten
 
 # DocumentAttributes
 DOCUMENT_CONTENT = DocumentAttributes.DOCUMENT_CONTENT

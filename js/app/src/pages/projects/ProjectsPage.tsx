@@ -22,7 +22,7 @@ import {
 import { useNavigate } from "react-router";
 import type { Subscription } from "relay-runtime";
 
-import type { FlexProps } from "@phoenix/components";
+import type { FlexProps } from "@tracer/components";
 import {
   DebouncedSearch,
   Flex,
@@ -33,39 +33,39 @@ import {
   Skeleton,
   Text,
   View,
-} from "@phoenix/components";
-import { CanModify } from "@phoenix/components/auth";
-import { EmptyState, EmptyStateGraphic } from "@phoenix/components/core/empty";
-import { LoadMoreButton } from "@phoenix/components/core/LoadMoreButton";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
+} from "@tracer/components";
+import { CanModify } from "@tracer/components/auth";
+import { EmptyState, EmptyStateGraphic } from "@tracer/components/core/empty";
+import { LoadMoreButton } from "@tracer/components/core/LoadMoreButton";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
 import {
   ConnectedTimeRangeSelector,
   type TimeRangeISOStrings,
   useTimeRange,
   useTimeRangeSearch,
-} from "@phoenix/components/datetime";
-import { TopNavActions } from "@phoenix/components/nav";
-import { GradientCircle } from "@phoenix/components/project/GradientCircle";
-import { TableSkeleton } from "@phoenix/components/table";
-import { selectableTableCSS } from "@phoenix/components/table/styles";
-import { TableEmptyWrap } from "@phoenix/components/table/TableEmptyWrap";
-import type { ColumnDef } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { TimestampCell } from "@phoenix/components/table/TimestampCell";
-import { LatencyText } from "@phoenix/components/trace/LatencyText";
+} from "@tracer/components/datetime";
+import { TopNavActions } from "@tracer/components/nav";
+import { GradientCircle } from "@tracer/components/project/GradientCircle";
+import { TableSkeleton } from "@tracer/components/table";
+import { selectableTableCSS } from "@tracer/components/table/styles";
+import { TableEmptyWrap } from "@tracer/components/table/TableEmptyWrap";
+import type { ColumnDef } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { TimestampCell } from "@tracer/components/table/TimestampCell";
+import { LatencyText } from "@tracer/components/trace/LatencyText";
 import {
   useNotifySuccess,
   usePreferencesContext,
   useViewerCanModify,
-} from "@phoenix/contexts";
-import { useInterval } from "@phoenix/hooks";
+} from "@tracer/contexts";
+import { useInterval } from "@tracer/hooks";
 import type {
   ProjectsPageProjectMetricsQuery,
   ProjectsPageProjectMetricsQuery$data,
-} from "@phoenix/pages/projects/__generated__/ProjectsPageProjectMetricsQuery.graphql";
-import { ProjectViewModeToggle } from "@phoenix/pages/projects/ProjectViewModeToggle";
-import type { ProjectSortOrder } from "@phoenix/store/preferencesStore";
-import { intFormatter } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/pages/projects/__generated__/ProjectsPageProjectMetricsQuery.graphql";
+import { ProjectViewModeToggle } from "@tracer/pages/projects/ProjectViewModeToggle";
+import type { ProjectSortOrder } from "@tracer/store/preferencesStore";
+import { intFormatter } from "@tracer/utils/numberFormatUtils";
 
 import type {
   ProjectsPageProjectsFragment$data,

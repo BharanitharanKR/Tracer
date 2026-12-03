@@ -1,6 +1,6 @@
 import type { ProgressBarProps as ReactAriaProgressBarProps } from "react-aria-components";
 
-import type { ComponentSize, StyleProps } from "@phoenix/components/core/types";
+import type { ComponentSize, StyleProps } from "@tracer/components/core/types";
 
 export interface ProgressCircleProps extends ReactAriaProgressBarProps {
   /**

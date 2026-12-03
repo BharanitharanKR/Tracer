@@ -9,14 +9,14 @@ from typing import Any
 import pytest
 from sqlalchemy import text
 
-from phoenix.server.mcp.sql.errors import AnalyticsSqlError
-from phoenix.server.mcp.sql.execute import (
+from tracer.server.mcp.sql.errors import AnalyticsSqlError
+from tracer.server.mcp.sql.execute import (
     ExecuteParams,
     StatementAdmissionController,
     execute_analytics_sql,
 )
-from phoenix.server.mcp.sql.teaching import describe_sql_schema
-from phoenix.server.types import DbSessionFactory
+from tracer.server.mcp.sql.teaching import describe_sql_schema
+from tracer.server.types import DbSessionFactory
 
 # Permitted constructs evaluated against nonempty analytics tables.
 PERMITTED = [
@@ -406,7 +406,7 @@ async def test_queue_slot_is_returned_when_a_waiter_is_cancelled() -> None:
     """
     import asyncio
 
-    from phoenix.server.mcp.sql.execute import StatementAdmissionController
+    from tracer.server.mcp.sql.execute import StatementAdmissionController
 
     controller = StatementAdmissionController("sqlite")
     await controller.acquire()
@@ -434,7 +434,7 @@ async def test_queue_slot_is_returned_when_a_waiter_is_cancelled_twice() -> None
     """
     import asyncio
 
-    from phoenix.server.mcp.sql.execute import StatementAdmissionController
+    from tracer.server.mcp.sql.execute import StatementAdmissionController
 
     controller = StatementAdmissionController("sqlite")
     await controller.acquire()
@@ -465,7 +465,7 @@ async def test_row_limit_is_clamped(
     authorised caller asking for ten million rows should not be able to decide
     how much memory the server spends answering.
     """
-    from phoenix.server.mcp.sql.execute import MAX_ROW_LIMIT
+    from tracer.server.mcp.sql.execute import MAX_ROW_LIMIT
 
     db, db_path = analytics_sqlite_db
     result = await execute_analytics_sql(
@@ -507,7 +507,7 @@ async def test_sqlite_group_concat_preserves_requested_order(
 async def test_sqlite_rejects_disallowed_functions(
     analytics_sqlite_db: tuple[DbSessionFactory, str], sql: str
 ) -> None:
-    from phoenix.server.mcp.sql.errors import AnalyticsSqlError, ErrorCode
+    from tracer.server.mcp.sql.errors import AnalyticsSqlError, ErrorCode
 
     db, db_path = analytics_sqlite_db
     with pytest.raises(AnalyticsSqlError) as exc:
@@ -519,7 +519,7 @@ async def test_sqlite_refuses_postgres_extract_syntax_before_execution(
     analytics_sqlite_db: tuple[DbSessionFactory, str],
 ) -> None:
     """SQLGlot parses EXTRACT for SQLite even though SQLite cannot execute it."""
-    from phoenix.server.mcp.sql.errors import AnalyticsSqlError, ErrorCode
+    from tracer.server.mcp.sql.errors import AnalyticsSqlError, ErrorCode
 
     db, db_path = analytics_sqlite_db
     with pytest.raises(AnalyticsSqlError) as exc:
@@ -723,7 +723,7 @@ async def test_cancelling_a_query_stops_the_worker(
     the load-bearing assertion — raising it means the cancel reached a query
     that was genuinely still running.
     """
-    from phoenix.server.mcp.sql import execute as execute_module
+    from tracer.server.mcp.sql import execute as execute_module
 
     db, db_path = analytics_sqlite_db
     controller = StatementAdmissionController("sqlite")

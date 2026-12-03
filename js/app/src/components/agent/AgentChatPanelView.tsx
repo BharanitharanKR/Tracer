@@ -10,16 +10,16 @@ import {
   Icons,
   LinkButton,
   Text,
-} from "@phoenix/components";
-import { fadedDividerBottomCSS } from "@phoenix/components/core/layout";
-import { compactResizeHandleCSS } from "@phoenix/components/resize/styles";
-import { useViewerCanModify } from "@phoenix/contexts/ViewerContext";
+} from "@tracer/components";
+import { fadedDividerBottomCSS } from "@tracer/components/core/layout";
+import { compactResizeHandleCSS } from "@tracer/components/resize/styles";
+import { useViewerCanModify } from "@tracer/contexts/ViewerContext";
 import type {
   AgentFabPlacement,
   AgentPosition,
-} from "@phoenix/store/agentStore";
-import { DRAFT_SESSION_ID } from "@phoenix/store/agentStore";
-import type { Size } from "@phoenix/types/geometry";
+} from "@tracer/store/agentStore";
+import { DRAFT_SESSION_ID } from "@tracer/store/agentStore";
+import type { Size } from "@tracer/types/geometry";
 
 import type { EditAgentSessionTitleDialog_session$key } from "./__generated__/EditAgentSessionTitleDialog_session.graphql";
 import { InlineEditAgentSessionTitle } from "./EditAgentSessionTitleDialog";

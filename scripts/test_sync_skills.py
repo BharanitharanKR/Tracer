@@ -12,9 +12,9 @@ class TestMarkInternal(unittest.TestCase):
     def test_marks_internal_without_duplicate_keys(self) -> None:
         for metadata in (
             "",
-            "metadata:\n  author: Phoenix\n",
-            "metadata:\n  author: Phoenix\n  internal: false\n",
-            "metadata:\n  author: Phoenix\n  internal: true\n",
+            "metadata:\n  author: Tracer\n",
+            "metadata:\n  author: Tracer\n  internal: false\n",
+            "metadata:\n  author: Tracer\n  internal: true\n",
         ):
             with self.subTest(metadata=metadata), tempfile.TemporaryDirectory() as directory:
                 skill_file = Path(directory) / "SKILL.md"
@@ -34,7 +34,7 @@ class TestMarkInternal(unittest.TestCase):
                 self.assertEqual(top["description"], "A contributor skill")
                 self.assertTrue(marked.endswith("---\nSkill instructions.\n"))
                 if "author:" in metadata:
-                    self.assertEqual(fields["author"], "Phoenix")
+                    self.assertEqual(fields["author"], "Tracer")
 
                 _mark_internal(skill_file)()
 

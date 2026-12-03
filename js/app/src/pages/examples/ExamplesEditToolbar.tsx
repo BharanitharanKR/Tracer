@@ -12,10 +12,10 @@ import {
   Tooltip,
   TooltipTrigger,
   TriggerWrap,
-} from "@phoenix/components";
-import { EditableTableToolbar } from "@phoenix/components/table";
-import type { EditableTableStore } from "@phoenix/types/table";
-import { generateUUID } from "@phoenix/utils/uuidUtils";
+} from "@tracer/components";
+import { EditableTableToolbar } from "@tracer/components/table";
+import type { EditableTableStore } from "@tracer/types/table";
+import { generateUUID } from "@tracer/utils/uuidUtils";
 
 import type { DatasetExampleTableRow } from "./datasetExampleTableTypes";
 import { getDuplicateExternalIdRowIds } from "./duplicateExternalIds";

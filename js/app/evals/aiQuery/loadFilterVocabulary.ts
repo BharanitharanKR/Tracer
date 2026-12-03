@@ -1,5 +1,5 @@
-import type { SessionFilterVocabularyTerm } from "@phoenix/pages/project/sessionFilterDSL";
-import type { TraceFilterVocabularyTerm } from "@phoenix/pages/project/traceFilterDSL";
+import type { SessionFilterVocabularyTerm } from "@tracer/pages/project/sessionFilterDSL";
+import type { TraceFilterVocabularyTerm } from "@tracer/pages/project/traceFilterDSL";
 
 type FilterVocabulary = {
   session: readonly SessionFilterVocabularyTerm[];
@@ -52,17 +52,17 @@ export function loadFilterVocabulary(): Promise<FilterVocabulary> {
 }
 
 async function fetchFilterVocabulary(): Promise<FilterVocabulary> {
-  const phoenixHost = process.env.PHOENIX_HOST ?? "http://localhost:6006";
+  const tracerHost = process.env.TRACER_HOST ?? "http://localhost:6006";
   const projectName =
-    process.env.PHOENIX_EVAL_VOCABULARY_PROJECT ?? DEFAULT_PROJECT_NAME;
+    process.env.TRACER_EVAL_VOCABULARY_PROJECT ?? DEFAULT_PROJECT_NAME;
   const headers = new Headers({ "Content-Type": "application/json" });
-  const apiKey = process.env.PHOENIX_API_KEY;
+  const apiKey = process.env.TRACER_API_KEY;
   if (apiKey) {
     headers.set("Authorization", `Bearer ${apiKey}`);
   }
   // Appended rather than resolved with `new URL("/graphql", host)`, which
-  // would drop the path prefix of a subpath-deployed Phoenix.
-  const graphqlUrl = `${phoenixHost.replace(/\/+$/, "")}/graphql`;
+  // would drop the path prefix of a subpath-deployed Tracer.
+  const graphqlUrl = `${tracerHost.replace(/\/+$/, "")}/graphql`;
   const response = await fetch(graphqlUrl, {
     method: "POST",
     headers,
@@ -70,19 +70,19 @@ async function fetchFilterVocabulary(): Promise<FilterVocabulary> {
   });
   if (!response.ok) {
     throw new Error(
-      `Could not load filter vocabulary from Phoenix: ${response.status} ${response.statusText}`
+      `Could not load filter vocabulary from Tracer: ${response.status} ${response.statusText}`
     );
   }
   const payload = (await response.json()) as FilterVocabularyResponse;
   if (payload.errors?.length) {
     throw new Error(
-      `Could not load filter vocabulary from Phoenix: ${payload.errors.map(({ message }) => message).join("; ")}`
+      `Could not load filter vocabulary from Tracer: ${payload.errors.map(({ message }) => message).join("; ")}`
     );
   }
   const project = payload.data?.project;
   if (!project) {
     throw new Error(
-      `AI query filter evals require a Phoenix project named "${projectName}" (set PHOENIX_EVAL_VOCABULARY_PROJECT to target a different one).`
+      `AI query filter evals require a Tracer project named "${projectName}" (set TRACER_EVAL_VOCABULARY_PROJECT to target a different one).`
     );
   }
   return {

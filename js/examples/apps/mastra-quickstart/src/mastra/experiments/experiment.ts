@@ -1,7 +1,7 @@
 import { openai } from "@ai-sdk/openai";
-import { runExperiment } from "@arizeai/phoenix-client/experiments";
-import type { Example } from "@arizeai/phoenix-client/types/datasets";
-import { createClassificationEvaluator } from "@arizeai/phoenix-evals";
+import { runExperiment } from "tracer-client/experiments";
+import type { Example } from "tracer-client/types/datasets";
+import { createClassificationEvaluator } from "tracer-evals";
 import { Agent } from "@mastra/core/agent";
 import { Mastra } from "@mastra/core/mastra";
 

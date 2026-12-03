@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 
-import { Flex, Link, Text, Token } from "@phoenix/components";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
+import { Flex, Link, Text, Token } from "@tracer/components";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
 
 export const PromptCell = ({
   prompt,

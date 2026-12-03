@@ -1,5 +1,5 @@
-import type { AgentClientActionResult } from "@phoenix/store/agentStore";
-import type { PlaygroundStore } from "@phoenix/store/playground";
+import type { AgentClientActionResult } from "@tracer/store/agentStore";
+import type { PlaygroundStore } from "@tracer/store/playground";
 
 import { parseSetPlaygroundRepetitionsInput } from "./parsers";
 

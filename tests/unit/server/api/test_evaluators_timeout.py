@@ -6,23 +6,23 @@ from typing import ClassVar
 
 import pytest
 
-from phoenix.db.types.annotation_configs import (
+from tracer.db.types.annotation_configs import (
     CategoricalAnnotationValue,
     CategoricalOutputConfig,
     OptimizationDirection,
 )
-from phoenix.db.types.evaluators import InputMapping
-from phoenix.server.api.evaluators import CodeEvaluatorRunner
-from phoenix.server.sandbox.result_protocol import (
-    PHOENIX_RESULT_BEGIN,
-    PHOENIX_RESULT_END,
+from tracer.db.types.evaluators import InputMapping
+from tracer.server.api.evaluators import CodeEvaluatorRunner
+from tracer.server.sandbox.result_protocol import (
+    TRACER_RESULT_BEGIN,
+    TRACER_RESULT_END,
 )
-from phoenix.server.sandbox.session_manager import SandboxSessionManager
-from phoenix.server.sandbox.types import ExecutionResult, SandboxBackend
+from tracer.server.sandbox.session_manager import SandboxSessionManager
+from tracer.server.sandbox.types import ExecutionResult, SandboxBackend
 
 
 def _fenced(payload: str) -> str:
-    return f"{PHOENIX_RESULT_BEGIN}\n{payload}\n{PHOENIX_RESULT_END}\n"
+    return f"{TRACER_RESULT_BEGIN}\n{payload}\n{TRACER_RESULT_END}\n"
 
 
 def _categorical_config() -> CategoricalOutputConfig:

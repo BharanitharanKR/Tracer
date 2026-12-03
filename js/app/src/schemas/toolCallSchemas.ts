@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-import type { ToolCallPart } from "@phoenix/schemas/promptSchemas";
-import { assertUnreachable } from "@phoenix/typeUtils";
-import { safelyParseJSON } from "@phoenix/utils/jsonUtils";
+import type { ToolCallPart } from "@tracer/schemas/promptSchemas";
+import { assertUnreachable } from "@tracer/typeUtils";
+import { safelyParseJSON } from "@tracer/utils/jsonUtils";
 
 import type { JSONLiteral } from "./jsonLiteralSchema";
 import { jsonLiteralSchema } from "./jsonLiteralSchema";

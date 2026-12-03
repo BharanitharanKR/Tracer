@@ -15,13 +15,13 @@ import {
   YAxis,
 } from "recharts";
 
-import { AnnotationScoreText } from "@phoenix/components/annotation";
-import { useTheme } from "@phoenix/contexts";
-import { getWordColor } from "@phoenix/utils/colorUtils";
+import { AnnotationScoreText } from "@tracer/components/annotation";
+import { useTheme } from "@tracer/contexts";
+import { getWordColor } from "@tracer/utils/colorUtils";
 import {
   floatFormatter,
   percentFormatter,
-} from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/utils/numberFormatUtils";
 
 import type {
   AnnotationMetricsChartPoint,

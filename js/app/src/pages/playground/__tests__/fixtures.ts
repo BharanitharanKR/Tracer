@@ -1,12 +1,12 @@
 import type {
   AnthropicToolDefinition,
   OpenAIChatCompletionsToolDefinition,
-} from "@phoenix/schemas";
+} from "@tracer/schemas";
 import type {
   AnthropicToolCall,
   OpenAIToolCall,
-} from "@phoenix/schemas/toolCallSchemas";
-import type { CanonicalToolDefinition } from "@phoenix/store/playground";
+} from "@tracer/schemas/toolCallSchemas";
+import type { CanonicalToolDefinition } from "@tracer/store/playground";
 
 import type { PlaygroundSpan } from "../spanPlaygroundPageLoader";
 

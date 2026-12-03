@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
 
-import { Text } from "@phoenix/components";
+import { Text } from "@tracer/components";
 
 const laneEmptyCSS = css`
   display: flex;

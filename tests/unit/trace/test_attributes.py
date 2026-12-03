@@ -4,7 +4,7 @@ from typing import Any
 
 import pytest
 
-from phoenix.trace.attributes import get_attribute_value, load_json_strings, unflatten
+from tracer.trace.attributes import get_attribute_value, load_json_strings, unflatten
 
 
 @pytest.mark.parametrize(

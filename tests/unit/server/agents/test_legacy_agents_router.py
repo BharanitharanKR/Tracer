@@ -1,5 +1,5 @@
 """HTTP-level tests pinning the deprecated ``/agents/server/sessions/{id}/chat``
-contract used by published CLI clients (``@arizeai/phoenix-cli`` <= 1.10.x).
+contract used by published CLI clients (``tracer-cli`` <= 1.10.x).
 
 These clients mint their own UUID session id and POST the full Vercel-AI
 ``messages`` transcript each turn, so the legacy route must keep accepting
@@ -17,14 +17,14 @@ from pydantic_ai.models.test import TestModel
 from sqlalchemy import select
 from strawberry.relay import GlobalID
 
-from phoenix.config import get_env_phoenix_agents_assistant_project_name
-from phoenix.db import models
-from phoenix.server.types import DbSessionFactory
-from phoenix.tracers import Tracer
+from tracer.config import get_env_tracer_agents_assistant_project_name
+from tracer.db import models
+from tracer.server.types import DbSessionFactory
+from tracer.tracers import Tracer
 from tests.unit._helpers import _agent_session_model_kwargs, _message_uuid
 
-_LEGACY_BUILD_MODEL_PATCH_TARGET = "phoenix.server.api.routers.legacy_agents.build_model"
-_BUILD_MODEL_PATCH_TARGET = "phoenix.server.api.routers.agents.build_model"
+_LEGACY_BUILD_MODEL_PATCH_TARGET = "tracer.server.api.routers.legacy_agents.build_model"
+_BUILD_MODEL_PATCH_TARGET = "tracer.server.api.routers.agents.build_model"
 
 _CLIENT_MINTED_SESSION_ID = "12345678-1234-4123-8123-123456789012"
 
@@ -92,15 +92,15 @@ async def test_legacy_chat_route_streams_a_turn_for_a_client_owned_transcript(
     assert "start" in chunk_types
     assert "text-delta" in chunk_types
     assert "finish" in chunk_types
-    # The Phoenix metadata chunk echoes the client-minted session id.
-    phoenix_metadata_chunks = [
+    # The Tracer metadata chunk echoes the client-minted session id.
+    tracer_metadata_chunks = [
         chunk["messageMetadata"]
         for chunk in chunks
         if chunk.get("type") == "message-metadata" and "sessionId" in chunk["messageMetadata"]
     ]
-    assert phoenix_metadata_chunks
-    assert phoenix_metadata_chunks[-1]["sessionId"] == _CLIENT_MINTED_SESSION_ID
-    assert phoenix_metadata_chunks[-1]["usage"]["tokens"]["total"] > 0
+    assert tracer_metadata_chunks
+    assert tracer_metadata_chunks[-1]["sessionId"] == _CLIENT_MINTED_SESSION_ID
+    assert tracer_metadata_chunks[-1]["usage"]["tokens"]["total"] > 0
 
 
 async def test_legacy_chat_route_is_stateless(
@@ -163,7 +163,7 @@ async def test_force_tracing_overrides_legacy_request_flags(
     """The compatibility route retains main's forced-tracing behavior even
     when an old client omits the per-request observability flags."""
     _mock_legacy_model(monkeypatch)
-    monkeypatch.setenv("PHOENIX_AGENTS_FORCE_TRACING", "true")
+    monkeypatch.setenv("TRACER_AGENTS_FORCE_TRACING", "true")
     tracer_calls: list[dict[str, Any]] = []
     original_tracer = Tracer
 
@@ -171,7 +171,7 @@ async def test_force_tracing_overrides_legacy_request_flags(
         tracer_calls.append(kwargs)
         return original_tracer(**{**kwargs, "enable_remote_export": False})
 
-    monkeypatch.setattr("phoenix.server.api.routers.legacy_agents.Tracer", _build_tracer)
+    monkeypatch.setattr("tracer.server.api.routers.legacy_agents.Tracer", _build_tracer)
 
     response = await httpx_client.post(
         f"/agents/server/sessions/{_CLIENT_MINTED_SESSION_ID}/chat",
@@ -184,7 +184,7 @@ async def test_force_tracing_overrides_legacy_request_flags(
     async with db() as session:
         project = await session.scalar(
             select(models.Project).where(
-                models.Project.name == get_env_phoenix_agents_assistant_project_name()
+                models.Project.name == get_env_tracer_agents_assistant_project_name()
             )
         )
         assert project is not None
@@ -214,7 +214,7 @@ async def test_new_chat_route_is_unaffected_by_the_legacy_registration(
             **_agent_session_model_kwargs(),
             user_id=None,
             title="Already titled",
-            project_name=get_env_phoenix_agents_assistant_project_name(),
+            project_name=get_env_tracer_agents_assistant_project_name(),
         )
         session.add(agent_session)
         await session.flush()

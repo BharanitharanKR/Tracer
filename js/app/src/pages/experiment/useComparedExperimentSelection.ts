@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useSearchParams } from "react-router";
 
-import type { ComparedExperimentSelection } from "@phoenix/pages/dataset/metrics/types";
+import type { ComparedExperimentSelection } from "@tracer/pages/dataset/metrics/types";
 
 /**
  * The compared experiments picked in the URL's `experimentId` params, base

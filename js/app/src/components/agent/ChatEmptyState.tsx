@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import type { CSSProperties, ReactNode } from "react";
 
-import { Icon, Icons } from "@phoenix/components";
+import { Icon, Icons } from "@tracer/components";
 
 import { ChatEmptyShaderHero } from "./ChatEmptyShaderHero";
 
@@ -20,13 +20,13 @@ export type EmptyStateQuickAction = {
 export const DEFAULT_QUICK_ACTIONS: EmptyStateQuickAction[] = [
   {
     icon: <Icons.Bulb />,
-    label: "How do I use Phoenix?",
-    prompt: "How do I use Phoenix?",
+    label: "How do I use Tracer?",
+    prompt: "How do I use Tracer?",
   },
   {
     icon: <Icons.Book />,
     label: "Explain a concept",
-    prompt: "Explain a Phoenix concept to me.",
+    prompt: "Explain a Tracer concept to me.",
   },
   {
     icon: <Icons.Trace />,

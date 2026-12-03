@@ -12,14 +12,14 @@ import {
   Icons,
   MatchText,
   useFilter,
-} from "@phoenix/components";
-import { useViewer } from "@phoenix/contexts/ViewerContext";
-import { RouteNavigationIcon } from "@phoenix/routing/RouteNavigationIcon";
+} from "@tracer/components";
+import { useViewer } from "@tracer/contexts/ViewerContext";
+import { RouteNavigationIcon } from "@tracer/routing/RouteNavigationIcon";
 import type {
   RecentlyViewedResource,
   RecentlyViewedResourceType,
-} from "@phoenix/store/recentlyViewedStore";
-import { useRecentlyViewedStore } from "@phoenix/store/recentlyViewedStore";
+} from "@tracer/store/recentlyViewedStore";
+import { useRecentlyViewedStore } from "@tracer/store/recentlyViewedStore";
 
 import type { GlobalSearchPaletteQuery } from "./__generated__/GlobalSearchPaletteQuery.graphql";
 import { getMatchingSearchDestinationSections } from "./searchDestinations";
@@ -102,7 +102,7 @@ export function GlobalSearchPalette({
         <CommandPalette
           isOpen={isOpen}
           onOpenChange={onOpenChange}
-          aria-label="Search Phoenix"
+          aria-label="Search Tracer"
           placeholder="Search pages, projects, datasets, experiments, prompts…"
           inputValue={inputValue}
           isPending={isPending}

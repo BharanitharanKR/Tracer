@@ -22,20 +22,20 @@ import {
   OverflowRow,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   AnnotationSummaryGroupToken,
   AnnotationSummaryGroupTokens,
-} from "@phoenix/components/annotation/AnnotationSummaryGroup";
+} from "@tracer/components/annotation/AnnotationSummaryGroup";
 import {
   TraceAnnotationSummaryGroupToken,
   TraceAnnotationSummaryGroupTokens,
-} from "@phoenix/components/annotation/TraceAnnotationSummaryGroup";
-import type { Annotation } from "@phoenix/components/annotation/types";
-import { useProjectAnnotationConfigsByName } from "@phoenix/components/annotation/useProjectAnnotationConfigsByName";
-import { ContextualHelp } from "@phoenix/components/core/tooltip/ContextualHelp";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { useTimeRange } from "@phoenix/components/datetime";
+} from "@tracer/components/annotation/TraceAnnotationSummaryGroup";
+import type { Annotation } from "@tracer/components/annotation/types";
+import { useProjectAnnotationConfigsByName } from "@tracer/components/annotation/useProjectAnnotationConfigsByName";
+import { ContextualHelp } from "@tracer/components/core/tooltip/ContextualHelp";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { useTimeRange } from "@tracer/components/datetime";
 import {
   ColumnHeaderCell,
   ColumnOrderingProvider,
@@ -45,41 +45,41 @@ import {
   RowExpandToggleButton,
   useTableRowsExpanded,
   useColumnOrder,
-} from "@phoenix/components/table";
+} from "@tracer/components/table";
 import {
   CHECKBOX_COLUMN_ID,
   CHECKBOX_COLUMN_PINNING,
-} from "@phoenix/components/table/constants";
+} from "@tracer/components/table/constants";
 import {
   expandableSelectableTableCSS,
   TABLE_DATA_CELL_CLASS,
   getCommonPinningStyles,
-} from "@phoenix/components/table/styles";
+} from "@tracer/components/table/styles";
 import type {
   CellContext,
   ColumnDef,
   Table,
-} from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { TimestampCell } from "@phoenix/components/table/TimestampCell";
-import { useShiftClickRowSelection } from "@phoenix/components/table/useShiftClickRowSelection";
-import { TraceTokenCosts } from "@phoenix/components/trace";
-import { LatencyText } from "@phoenix/components/trace/LatencyText";
-import { SpanCumulativeTokenCount } from "@phoenix/components/trace/SpanCumulativeTokenCount";
-import { SpanKindToken } from "@phoenix/components/trace/SpanKindToken";
-import { SpanStatusIndicator } from "@phoenix/components/trace/SpanStatusIndicator";
-import { SpanTokenCosts } from "@phoenix/components/trace/SpanTokenCosts";
-import { SpanTokenCount } from "@phoenix/components/trace/SpanTokenCount";
-import { SPAN_FILTER_CONDITION_PARAM } from "@phoenix/constants/searchParams";
-import { useStreamState } from "@phoenix/contexts/StreamStateContext";
-import { useTracingContext } from "@phoenix/contexts/TracingContext";
-import { SpanTraceAnnotationTooltipFilterActions } from "@phoenix/pages/project/AnnotationTooltipFilterActions";
-import { MetadataTableCell } from "@phoenix/pages/project/MetadataTableCell";
-import { ModelNameTableCell } from "@phoenix/pages/project/ModelNameTableCell";
-import { useSpanFilterActions } from "@phoenix/pages/project/SpanFiltersContext";
-import { useTracePagination } from "@phoenix/pages/trace/TracePaginationContext";
-import { isSpanRowSelected } from "@phoenix/utils/traceSelectionUtils";
-import { getTraceDetailsPath } from "@phoenix/utils/urlUtils";
+} from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { TimestampCell } from "@tracer/components/table/TimestampCell";
+import { useShiftClickRowSelection } from "@tracer/components/table/useShiftClickRowSelection";
+import { TraceTokenCosts } from "@tracer/components/trace";
+import { LatencyText } from "@tracer/components/trace/LatencyText";
+import { SpanCumulativeTokenCount } from "@tracer/components/trace/SpanCumulativeTokenCount";
+import { SpanKindToken } from "@tracer/components/trace/SpanKindToken";
+import { SpanStatusIndicator } from "@tracer/components/trace/SpanStatusIndicator";
+import { SpanTokenCosts } from "@tracer/components/trace/SpanTokenCosts";
+import { SpanTokenCount } from "@tracer/components/trace/SpanTokenCount";
+import { SPAN_FILTER_CONDITION_PARAM } from "@tracer/constants/searchParams";
+import { useStreamState } from "@tracer/contexts/StreamStateContext";
+import { useTracingContext } from "@tracer/contexts/TracingContext";
+import { SpanTraceAnnotationTooltipFilterActions } from "@tracer/pages/project/AnnotationTooltipFilterActions";
+import { MetadataTableCell } from "@tracer/pages/project/MetadataTableCell";
+import { ModelNameTableCell } from "@tracer/pages/project/ModelNameTableCell";
+import { useSpanFilterActions } from "@tracer/pages/project/SpanFiltersContext";
+import { useTracePagination } from "@tracer/pages/trace/TracePaginationContext";
+import { isSpanRowSelected } from "@tracer/utils/traceSelectionUtils";
+import { getTraceDetailsPath } from "@tracer/utils/urlUtils";
 
 import type {
   SpansTable_spans$key,

@@ -5,8 +5,8 @@
  * LLM turn), plus the negatives a relevance eval must catch: wrong entity/time, empty or
  * errored results, action-tool status output, and tangential-but-unhelpful content.
  */
-import * as px from "@arizeai/phoenix-client/vitest";
-import { createRetrievalRelevanceEvaluator } from "@arizeai/phoenix-evals";
+import * as px from "tracer-client/vitest";
+import { createRetrievalRelevanceEvaluator } from "tracer-evals";
 
 import {
   createLabelAccumulator,
@@ -29,9 +29,9 @@ type Example = {
 const examplesByCategory: Record<string, Example[]> = {
   rag: [
     {
-      input: "How do I set a data retention policy on traces in Phoenix?",
+      input: "How do I set a data retention policy on traces in Tracer?",
       context:
-        "Data retention in Phoenix is controlled per-project. Go to Settings > Data Retention and choose a policy, e.g. delete traces older than 30 days.\n\nTrace retention can also be set with the PHOENIX_TRACE_RETENTION environment variable.",
+        "Data retention in Tracer is controlled per-project. Go to Settings > Data Retention and choose a policy, e.g. delete traces older than 30 days.\n\nTrace retention can also be set with the TRACER_TRACE_RETENTION environment variable.",
       expectedLabel: "relevant",
     },
     {
@@ -41,15 +41,15 @@ const examplesByCategory: Record<string, Example[]> = {
       expectedLabel: "relevant",
     },
     {
-      input: "How do I export spans from Phoenix to a dataframe?",
+      input: "How do I export spans from Tracer to a dataframe?",
       context:
         "Call client.spans.get_spans_dataframe(project_identifier=...) to pull spans into a pandas DataFrame.\n\nAttributes come back as flattened columns prefixed with 'attributes.'.",
       expectedLabel: "relevant",
     },
     {
-      input: "How do I rotate my Phoenix API key?",
+      input: "How do I rotate my Tracer API key?",
       context:
-        "Phoenix supports embeddings visualization with UMAP projections for drift analysis across inference stores.\n\nThe evals module ships several built-in LLM-as-a-judge metrics.",
+        "Tracer supports embeddings visualization with UMAP projections for drift analysis across inference stores.\n\nThe evals module ships several built-in LLM-as-a-judge metrics.",
       expectedLabel: "irrelevant",
     },
     {
@@ -62,13 +62,13 @@ const examplesByCategory: Record<string, Example[]> = {
   rag_partial: [
     {
       input:
-        "What auth methods does Phoenix support for the collector endpoint?",
+        "What auth methods does Tracer support for the collector endpoint?",
       context:
         "Bearer tokens are accepted on the OTLP collector endpoint.\n\nThe UMAP projection view helps analyze embedding drift.\n\nRecipes for chunking documents are covered in the ingestion guide.",
       expectedLabel: "relevant",
     },
     {
-      input: "How much does Phoenix cost?",
+      input: "How much does Tracer cost?",
       context:
         "Some unrelated notes about dashboard theming and keyboard shortcuts.\n\nSelf-hosted Phoenix is free and open source; the Arize AX cloud tier bills on ingested spans.",
       expectedLabel: "relevant",
@@ -76,21 +76,21 @@ const examplesByCategory: Record<string, Example[]> = {
   ],
   tool_kb: [
     {
-      input: "What Python versions does the phoenix client support?",
+      input: "What Python versions does the tracer client support?",
       context:
         '{"supported_python": ["3.9", "3.10", "3.11", "3.12", "3.13"], "notes": "3.8 reached end of life"}',
       expectedLabel: "relevant",
     },
     {
-      input: "What database backends does Phoenix support?",
+      input: "What database backends does Tracer support?",
       context:
-        '{"backends": ["SQLite (default)", "PostgreSQL"], "note": "Set PHOENIX_SQL_DATABASE_URL to use Postgres."}',
+        '{"backends": ["SQLite (default)", "PostgreSQL"], "note": "Set TRACER_SQL_DATABASE_URL to use Postgres."}',
       expectedLabel: "relevant",
     },
     {
-      input: "Does Phoenix bill per span or per trace?",
+      input: "Does Tracer bill per span or per trace?",
       context:
-        "Getting started: install arize-phoenix with pip and call px.launch_app() to open the UI locally.",
+        "Getting started: install tracer with pip and call px.launch_app() to open the UI locally.",
       expectedLabel: "irrelevant",
     },
   ],
@@ -114,37 +114,37 @@ const examplesByCategory: Record<string, Example[]> = {
       expectedLabel: "irrelevant",
     },
     {
-      input: "What is the current release version of arize-phoenix?",
+      input: "What is the current release version of tracer?",
       context:
-        "A 2021 blog post announcing the very first public preview of Phoenix and its original feature set.",
+        "A 2021 blog post announcing the very first public preview of Tracer and its original feature set.",
       expectedLabel: "irrelevant",
     },
   ],
   mcp_docs: [
     {
       input:
-        "Using the Phoenix docs, how do I create a dataset from a dataframe?",
+        "Using the Tracer docs, how do I create a dataset from a dataframe?",
       context:
         "Use px.Client().upload_dataset(dataframe=df, input_keys=[...], output_keys=[...], dataset_name='my-dataset') to create a dataset from a pandas DataFrame.",
       expectedLabel: "relevant",
     },
     {
-      input: "How do I run an experiment over a dataset in Phoenix?",
+      input: "How do I run an experiment over a dataset in Tracer?",
       context:
         "Call px.Client().run_experiment(dataset=ds, task=my_task, evaluators=[...]) to run an experiment; results appear under the Experiments tab.",
       expectedLabel: "relevant",
     },
     {
       input:
-        "Using the Phoenix docs, how do I create a dataset from a dataframe?",
+        "Using the Tracer docs, how do I create a dataset from a dataframe?",
       context:
         "Datasets are versioned; each upload creates a new immutable version. Older content is not covered here.",
       expectedLabel: "irrelevant",
     },
     {
-      input: "Using the Phoenix docs, how do I add annotations to a span?",
+      input: "Using the Tracer docs, how do I add annotations to a span?",
       context:
-        "The tracing quickstart shows how to install the OpenTelemetry SDK and point the collector endpoint at a local Phoenix instance.",
+        "The tracing quickstart shows how to install the OpenTelemetry SDK and point the collector endpoint at a local Tracer instance.",
       expectedLabel: "irrelevant",
     },
   ],
@@ -229,15 +229,15 @@ const examplesByCategory: Record<string, Example[]> = {
   ],
   tangential: [
     {
-      input: "How do I configure OAuth2 SSO login for the Phoenix UI?",
+      input: "How do I configure OAuth2 SSO login for the Tracer UI?",
       context:
-        "To enable OAuth2/OIDC SSO, set PHOENIX_OAUTH2_CLIENT_ID and PHOENIX_OAUTH2_CLIENT_SECRET and configure the identity provider's redirect URL.",
+        "To enable OAuth2/OIDC SSO, set TRACER_OAUTH2_CLIENT_ID and TRACER_OAUTH2_CLIENT_SECRET and configure the identity provider's redirect URL.",
       expectedLabel: "relevant",
     },
     {
-      input: "How do I configure OAuth2 SSO login for the Phoenix UI?",
+      input: "How do I configure OAuth2 SSO login for the Tracer UI?",
       context:
-        "Phoenix supports API-key authentication via the PHOENIX_API_KEY header for programmatic access to the REST API.",
+        "Tracer supports API-key authentication via the TRACER_API_KEY header for programmatic access to the REST API.",
       expectedLabel: "irrelevant",
     },
   ],

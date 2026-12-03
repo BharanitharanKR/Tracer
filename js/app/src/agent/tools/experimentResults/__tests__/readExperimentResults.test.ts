@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import type { readExperimentResultsQuery } from "@phoenix/agent/tools/experimentResults/__generated__/readExperimentResultsQuery.graphql";
-import { shapeExperimentResults } from "@phoenix/agent/tools/experimentResults/readExperimentResults";
+import type { readExperimentResultsQuery } from "@tracer/agent/tools/experimentResults/__generated__/readExperimentResultsQuery.graphql";
+import { shapeExperimentResults } from "@tracer/agent/tools/experimentResults/readExperimentResults";
 
 type QueryData = readExperimentResultsQuery["response"];
 

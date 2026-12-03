@@ -5,7 +5,7 @@
  * project these static specs into the visible form fields for a model/config.
  */
 
-import { assertUnreachable } from "@phoenix/typeUtils";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 import {
   ANTHROPIC_OUTPUT_CONFIG_EFFORT_FORM_VALUES,
@@ -29,16 +29,16 @@ type CanonicalParameterName =
   | "TOP_P";
 
 /**
- * Discriminator for Phoenix's canonical, normalized invocation-parameter
+ * Discriminator for Tracer's canonical, normalized invocation-parameter
  * representation. Each family corresponds to one of the canonical config
  * shapes — `OpenAIConfig`, `AnthropicConfig`, `GoogleConfig`, `AwsConfig` —
  * and selects which provider adapter (storage, form-field projection, prompt
  * serialization) to use.
  *
- * The grouping is about Phoenix's internal representation, not SDK wire
+ * The grouping is about Tracer's internal representation, not SDK wire
  * formats. The many providers under `OPENAI` (AZURE_OPENAI, DEEPSEEK, XAI,
  * GROQ, TOGETHER, OLLAMA, …) all consume the OpenAI SDK in practice, but
- * what makes them share a family here is that Phoenix stores and edits
+ * what makes them share a family here is that Tracer stores and edits
  * their invocation parameters with one canonical shape.
  */
 export const InvocationFamily = {
@@ -52,7 +52,7 @@ export type InvocationFamily =
 
 /**
  * Resolves the canonical-config family for a given `ModelProvider`. Used to
- * pick the right Phoenix provider adapter (canonical config type, form-field
+ * pick the right Tracer provider adapter (canonical config type, form-field
  * projection, prompt serialization) for a model.
  *
  * See {@link InvocationFamily} for what the family represents.

@@ -1,6 +1,6 @@
 import { commitMutation, fetchQuery, graphql } from "react-relay";
 
-import RelayEnvironment from "@phoenix/RelayEnvironment";
+import RelayEnvironment from "@tracer/RelayEnvironment";
 
 import type { applyPatchExperimentMutation } from "./__generated__/applyPatchExperimentMutation.graphql";
 import type { applyPatchExperimentSnapshotQuery } from "./__generated__/applyPatchExperimentSnapshotQuery.graphql";

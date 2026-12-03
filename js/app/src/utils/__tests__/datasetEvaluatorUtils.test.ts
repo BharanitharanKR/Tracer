@@ -1,7 +1,7 @@
 import {
   getOptimizationBounds,
   getOptimizationValueFromConfig,
-} from "@phoenix/components/annotation/optimizationUtils";
+} from "@tracer/components/annotation/optimizationUtils";
 
 import {
   datasetEvaluatorToAnnotationConfigs,

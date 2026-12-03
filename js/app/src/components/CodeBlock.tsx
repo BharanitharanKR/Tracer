@@ -1,6 +1,6 @@
-import { PythonBlock, TypeScriptBlock } from "@phoenix/components/code";
-import type { ProgrammingLanguage } from "@phoenix/types/code";
-import { assertUnreachable } from "@phoenix/typeUtils";
+import { PythonBlock, TypeScriptBlock } from "@tracer/components/code";
+import type { ProgrammingLanguage } from "@tracer/types/code";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 export function CodeBlock({
   language,

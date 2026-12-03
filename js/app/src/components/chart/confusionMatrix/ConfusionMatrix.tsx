@@ -1,9 +1,9 @@
 import { Fragment } from "react";
 
-import type { ComponentSize } from "@phoenix/components/core/types";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { classNames } from "@phoenix/utils/classNames";
-import { formatInt, formatPercent } from "@phoenix/utils/numberFormatUtils";
+import type { ComponentSize } from "@tracer/components/core/types";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { classNames } from "@tracer/utils/classNames";
+import { formatInt, formatPercent } from "@tracer/utils/numberFormatUtils";
 
 import type { SequentialColorInterpolator } from "../colors";
 import { useSequentialBlueColorInterpolator } from "../colors";
@@ -41,7 +41,7 @@ export type ConfusionMatrixProps = {
    * pick a scale whose 1-end is its most colorful (wrap with
    * `reverseColorInterpolator` to flip one, or build a custom ramp with
    * `createSequentialColorInterpolator`, both from
-   * `@phoenix/components/chart`). Defaults to the theme-aware Phoenix
+   * `@tracer/components/chart`). Defaults to the theme-aware Tracer
    * sequential blues, which gain color with density.
    */
   colorInterpolator?: SequentialColorInterpolator;

@@ -1,8 +1,8 @@
 import { graphql, useFragment, useLazyLoadQuery } from "react-relay";
 
-import { TraceAnnotationSummaryGroupStacks } from "@phoenix/components/annotation/TraceAnnotationSummaryGroup";
-import { useProjectAnnotationConfigsByName } from "@phoenix/components/annotation/useProjectAnnotationConfigsByName";
-import type { TraceHeaderTraceAnnotationsFragment$key } from "@phoenix/pages/trace/__generated__/TraceHeaderTraceAnnotationsFragment.graphql";
+import { TraceAnnotationSummaryGroupStacks } from "@tracer/components/annotation/TraceAnnotationSummaryGroup";
+import { useProjectAnnotationConfigsByName } from "@tracer/components/annotation/useProjectAnnotationConfigsByName";
+import type { TraceHeaderTraceAnnotationsFragment$key } from "@tracer/pages/trace/__generated__/TraceHeaderTraceAnnotationsFragment.graphql";
 
 import type { TraceHeaderTraceAnnotationsQuery } from "./__generated__/TraceHeaderTraceAnnotationsQuery.graphql";
 

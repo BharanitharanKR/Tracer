@@ -2,8 +2,8 @@ import { useEffect } from "react";
 import { fetchQuery, graphql, useRelayEnvironment } from "react-relay";
 import { matchPath, useLocation } from "react-router";
 
-import type { RecentlyViewedResource } from "@phoenix/store/recentlyViewedStore";
-import { useRecentlyViewedStore } from "@phoenix/store/recentlyViewedStore";
+import type { RecentlyViewedResource } from "@tracer/store/recentlyViewedStore";
+import { useRecentlyViewedStore } from "@tracer/store/recentlyViewedStore";
 
 import type { RecentlyViewedTrackerNodeQuery } from "./__generated__/RecentlyViewedTrackerNodeQuery.graphql";
 

@@ -11,11 +11,11 @@ import {
   TooltipArrow,
   TooltipTrigger,
   TriggerWrap,
-} from "@phoenix/components";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { SandboxProviderIcon } from "@phoenix/components/sandbox/SandboxProviderIcon";
-import { getSandboxConfigSettings } from "@phoenix/pages/settings/sandboxes/utils";
-import type { SandboxBackendType } from "@phoenix/types";
+} from "@tracer/components";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { SandboxProviderIcon } from "@tracer/components/sandbox/SandboxProviderIcon";
+import { getSandboxConfigSettings } from "@tracer/pages/settings/sandboxes/utils";
+import type { SandboxBackendType } from "@tracer/types";
 
 import type { SandboxConfigLabelDetailsQuery } from "./__generated__/SandboxConfigLabelDetailsQuery.graphql";
 

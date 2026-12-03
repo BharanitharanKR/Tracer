@@ -7,9 +7,9 @@ import pytest
 import sqlalchemy as sa
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.server.api.types.GenerativeModel import GenerativeModel
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.api.types.GenerativeModel import GenerativeModel
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 

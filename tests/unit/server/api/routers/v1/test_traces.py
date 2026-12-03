@@ -18,8 +18,8 @@ from opentelemetry.proto.trace.v1.trace_pb2 import ResourceSpans, ScopeSpans
 from sqlalchemy import insert, select
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.types import DbSessionFactory
 
 
 @pytest.fixture

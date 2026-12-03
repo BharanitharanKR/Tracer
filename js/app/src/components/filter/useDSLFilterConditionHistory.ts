@@ -5,7 +5,7 @@ import type {
 import debounce from "lodash/debounce";
 import { useCallback, useEffect, useMemo } from "react";
 
-import { FILTER_HISTORY_STORAGE_KEY_PREFIX } from "@phoenix/constants/storageConstants";
+import { FILTER_HISTORY_STORAGE_KEY_PREFIX } from "@tracer/constants/storageConstants";
 
 import { createDSLFilterCompletionSource } from "./dslFilterConditionFieldUtils";
 

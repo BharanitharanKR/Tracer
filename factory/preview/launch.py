@@ -1,4 +1,4 @@
-"""Start Phoenix and seed it; seed failures leave the server running."""
+"""Start Tracer and seed it; seed failures leave the server running."""
 
 import os
 import signal
@@ -13,14 +13,14 @@ from typing import Any
 
 import seed_log
 
-SEED_PATH = Path("/phoenix/preview/seed.py")
+SEED_PATH = Path("/tracer/preview/seed.py")
 
 children: list[subprocess.Popen[bytes]] = []
 stopping = False
 
 
 def base_url() -> str:
-    return f"http://127.0.0.1:{os.environ.get('PHOENIX_PORT') or '6006'}"
+    return f"http://127.0.0.1:{os.environ.get('TRACER_PORT') or '6006'}"
 
 
 def forward(signum: int, _frame: object) -> None:
@@ -53,7 +53,7 @@ def run_seed(url: str) -> None:
     if not SEED_PATH.exists() or not SEED_PATH.read_text().strip():
         print(seed_log.NO_SEED_LINE, flush=True)
         return
-    env = {**os.environ, "PHOENIX_BASE_URL": url, "PHOENIX_COLLECTOR_ENDPOINT": url}
+    env = {**os.environ, "TRACER_BASE_URL": url, "TRACER_COLLECTOR_ENDPOINT": url}
     print(seed_log.START_LINE, flush=True)
     seed = subprocess.Popen(
         [sys.executable, str(SEED_PATH)],
@@ -81,7 +81,7 @@ def run_seed(url: str) -> None:
 
 
 def main() -> int:
-    server = subprocess.Popen([sys.executable, "-m", "phoenix.server.main", "serve"])
+    server = subprocess.Popen([sys.executable, "-m", "tracer.server.main", "serve"])
     children.append(server)
     signal.signal(signal.SIGTERM, forward)
     signal.signal(signal.SIGINT, forward)

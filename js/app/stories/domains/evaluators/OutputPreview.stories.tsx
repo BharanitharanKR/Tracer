@@ -4,16 +4,16 @@ import { RelayEnvironmentProvider } from "react-relay";
 import { Environment, Network, RecordSource, Store } from "relay-runtime";
 import { userEvent, within } from "storybook/test";
 
-import { Flex } from "@phoenix/components";
-import type { EvaluatorOutputPreviewMutation } from "@phoenix/components/evaluators/__generated__/EvaluatorOutputPreviewMutation.graphql";
-import { makeLLMEvaluatorInstance } from "@phoenix/components/evaluators/EvaluatorChatTemplate/utils";
-import { EvaluatorOutputPreview } from "@phoenix/components/evaluators/EvaluatorOutputPreview";
-import { AgentProvider } from "@phoenix/contexts/AgentContext";
-import { CredentialsProvider } from "@phoenix/contexts/CredentialsContext";
-import { EvaluatorStoreProvider } from "@phoenix/contexts/EvaluatorContext";
-import { PlaygroundProvider } from "@phoenix/contexts/PlaygroundContext";
-import type { AnnotationConfig } from "@phoenix/store/evaluatorStore";
-import type { ClassificationEvaluatorAnnotationConfig } from "@phoenix/types";
+import { Flex } from "@tracer/components";
+import type { EvaluatorOutputPreviewMutation } from "@tracer/components/evaluators/__generated__/EvaluatorOutputPreviewMutation.graphql";
+import { makeLLMEvaluatorInstance } from "@tracer/components/evaluators/EvaluatorChatTemplate/utils";
+import { EvaluatorOutputPreview } from "@tracer/components/evaluators/EvaluatorOutputPreview";
+import { AgentProvider } from "@tracer/contexts/AgentContext";
+import { CredentialsProvider } from "@tracer/contexts/CredentialsContext";
+import { EvaluatorStoreProvider } from "@tracer/contexts/EvaluatorContext";
+import { PlaygroundProvider } from "@tracer/contexts/PlaygroundContext";
+import type { AnnotationConfig } from "@tracer/store/evaluatorStore";
+import type { ClassificationEvaluatorAnnotationConfig } from "@tracer/types";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

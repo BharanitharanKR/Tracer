@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { Flex } from "@phoenix/components";
-import { AnnotationTargetTypeToken } from "@phoenix/components/annotation/AnnotationTargetTypeToken";
+import { Flex } from "@tracer/components";
+import { AnnotationTargetTypeToken } from "@tracer/components/annotation/AnnotationTargetTypeToken";
 
 const meta = {
   title: "Domains/Annotations/Annotation Target Type Token",

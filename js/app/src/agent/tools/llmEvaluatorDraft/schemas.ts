@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-import { outputConfigDraftSchema } from "@phoenix/agent/tools/codeEvaluatorDraft";
-import { emptyToolInputSchema } from "@phoenix/agent/tools/emptyToolInput";
-import { normalizeAliases } from "@phoenix/agent/tools/playgroundPrompt";
+import { outputConfigDraftSchema } from "@tracer/agent/tools/codeEvaluatorDraft";
+import { emptyToolInputSchema } from "@tracer/agent/tools/emptyToolInput";
+import { normalizeAliases } from "@tracer/agent/tools/playgroundPrompt";
 
 export const readLlmEvaluatorDraftInputSchema = emptyToolInputSchema;
 

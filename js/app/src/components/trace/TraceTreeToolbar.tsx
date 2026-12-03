@@ -8,8 +8,8 @@ import {
   Icons,
   Tooltip,
   TooltipTrigger,
-} from "@phoenix/components";
-import { usePreferencesContext } from "@phoenix/contexts/PreferencesContext";
+} from "@tracer/components";
+import { usePreferencesContext } from "@tracer/contexts/PreferencesContext";
 
 import { useTraceTree } from "./TraceTreeContext";
 import { COMPACT_BREAKPOINT } from "./traceTreeStyles";

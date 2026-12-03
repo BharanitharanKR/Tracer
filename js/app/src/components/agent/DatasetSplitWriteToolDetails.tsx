@@ -1,4 +1,4 @@
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
 
 import { DatasetWriteApprovalCard } from "./DatasetWriteApprovalCard";
 import { ToolPartCodeBlock, ToolPartLabel } from "./ToolPartPrimitives";

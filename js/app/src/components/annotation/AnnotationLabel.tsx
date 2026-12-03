@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 import type { PropsWithChildren } from "react";
 
-import { AnnotationNameAndValue } from "@phoenix/components/annotation/AnnotationNameAndValue";
-import { outlinedPillCSS } from "@phoenix/components/core/styles";
+import { AnnotationNameAndValue } from "@tracer/components/annotation/AnnotationNameAndValue";
+import { outlinedPillCSS } from "@tracer/components/core/styles";
 
 import type { Annotation, AnnotationDisplayPreference } from "./types";
 

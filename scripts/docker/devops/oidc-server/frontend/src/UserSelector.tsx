@@ -24,7 +24,7 @@ export default function UserSelector() {
     setUrlParams(currentParams);
     // Detect PKCE flow by checking for code_challenge parameter
     setIsPKCE(currentParams.has("code_challenge"));
-    window.history.replaceState(null, "", "/phoenix");
+    window.history.replaceState(null, "", "/tracer");
     fetch(`${config.apiBase}/users`)
       .then((response) => response.json())
       .then((data: User[]) => {

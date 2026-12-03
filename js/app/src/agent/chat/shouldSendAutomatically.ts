@@ -5,7 +5,7 @@ import {
   type UIMessage,
 } from "ai";
 
-import { isRecord } from "@phoenix/utils/typeUtils";
+import { isRecord } from "@tracer/utils/typeUtils";
 
 import {
   isResolvedClientToolOutputPart,
@@ -76,7 +76,7 @@ export function shouldKeepTurnOpenForPendingToolOutput({
 /**
  * Whether a resolved tool part was closed out by a lifecycle cleanup rather
  * than a real result: marked in {@link LocallyInterruptedToolCallIds} by this
- * client, or persisted with `phoenix.outcome = "interrupted"`.
+ * client, or persisted with `tracer.outcome = "interrupted"`.
  */
 export function isInterruptedToolCallPart({
   part,
@@ -101,10 +101,10 @@ export function isInterruptedToolCallPart({
 function hasPersistedInterruptedOutcome(part: {
   callProviderMetadata?: unknown;
 }): boolean {
-  const phoenixMetadata: unknown = isRecord(part.callProviderMetadata)
-    ? part.callProviderMetadata.phoenix
+  const tracerMetadata: unknown = isRecord(part.callProviderMetadata)
+    ? part.callProviderMetadata.tracer
     : null;
-  return isRecord(phoenixMetadata) && phoenixMetadata.outcome === "interrupted";
+  return isRecord(tracerMetadata) && tracerMetadata.outcome === "interrupted";
 }
 
 function hasInterruptedToolCall({

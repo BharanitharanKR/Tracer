@@ -201,14 +201,14 @@ def generate_certs() -> None:
     print("\n========== Connection String ==========")
     print("Use this connection string to connect with SSL/TLS:")
     print(
-        f"postgresql://postgres:phoenix@localhost:5432/postgres?sslmode=verify-full"
+        f"postgresql://postgres:tracer@localhost:5432/postgres?sslmode=verify-full"
         f"&sslcert={certs_dir / 'client.crt'}"
         f"&sslkey={certs_dir / 'client.key'}"
         f"&sslrootcert={certs_dir / 'root.crt'}"
     )
     print("\nOr in key-value format:")
     print(
-        f"host=localhost port=5432 dbname=postgres user=postgres password=phoenix "
+        f"host=localhost port=5432 dbname=postgres user=postgres password=tracer "
         f"sslmode=verify-full sslcert={certs_dir / 'client.crt'} "
         f"sslkey={certs_dir / 'client.key'} "
         f"sslrootcert={certs_dir / 'root.crt'}"

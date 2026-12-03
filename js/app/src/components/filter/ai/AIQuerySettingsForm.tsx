@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 
-import { Flex, Icon, Icons, Label, Loading, Text } from "@phoenix/components";
-import { fieldBaseCSS } from "@phoenix/components/core/field/styles";
-import { usePreferencesContext } from "@phoenix/contexts/PreferencesContext";
+import { Flex, Icon, Icons, Label, Loading, Text } from "@tracer/components";
+import { fieldBaseCSS } from "@tracer/components/core/field/styles";
+import { usePreferencesContext } from "@tracer/contexts/PreferencesContext";
 
 import { AIQueryModelPicker } from "./AIQueryModelPicker";
 import { CardFootnote } from "./CardFootnote";
@@ -12,7 +12,7 @@ import { resolveAIQueryModelConfig } from "./types";
  * The AI query configuration for the settings and profile cards: the
  * feature description and, when the feature is enabled, the model choice —
  * one picker offering Browser AI (the on-device built-in model, the default
- * where available) alongside providers called through the Phoenix server
+ * where available) alongside providers called through the Tracer server
  * with credentials configured there. The hosting card owns the enable
  * switch (in its header); the filter field's gear popover renders the
  * compact dropdown instead. All surfaces read and write the same persisted

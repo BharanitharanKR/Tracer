@@ -3,8 +3,8 @@ import {
   ONE_HOUR_MS,
   ONE_MINUTE_MS,
   ONE_WEEK_MS,
-} from "@phoenix/constants/timeConstants";
-import { assertUnreachable } from "@phoenix/typeUtils";
+} from "@tracer/constants/timeConstants";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 /**
  * Get the half-open time range represented by a chart bin.

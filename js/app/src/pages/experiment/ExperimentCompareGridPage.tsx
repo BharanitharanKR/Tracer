@@ -11,9 +11,9 @@ import {
   METRIC_CHARTS_CONTENT_PANEL_ID,
   MetricChartsPanel,
   useMetricChartsLayout,
-} from "@phoenix/components/chart";
-import { TableSkeleton } from "@phoenix/components/table";
-import type { ExperimentComparePageQueriesCompareGridQuery as ExperimentComparePageQueriesCompareGridQueryType } from "@phoenix/pages/experiment/__generated__/ExperimentComparePageQueriesCompareGridQuery.graphql";
+} from "@tracer/components/chart";
+import { TableSkeleton } from "@tracer/components/table";
+import type { ExperimentComparePageQueriesCompareGridQuery as ExperimentComparePageQueriesCompareGridQueryType } from "@tracer/pages/experiment/__generated__/ExperimentComparePageQueriesCompareGridQuery.graphql";
 
 import {
   ExperimentCompareGridCharts,

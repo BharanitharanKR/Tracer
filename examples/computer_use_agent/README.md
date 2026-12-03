@@ -15,8 +15,8 @@ This repository contains examples for building a **Computer Use (Operator) Agent
 - **Computer Use Agent Workflow:** Built using **LangGraph**
 - **Anthropic Model Integration:** Uses **Anthropic's Computer Use beta models**
 - **Prebuilt Tools:** Includes tools for **Bash execution, file editing, and system operations**
-- **Instrumentation with Phoenix:**  Auto-instrumentation with OpenInference decorators to fully instrument the agent
-- **End-to-end tracing:** Track agent performance using Phoenix
+- **Instrumentation with Tracer:**  Auto-instrumentation with OpenInference decorators to fully instrument the agent
+- **End-to-end tracing:** Track agent performance using Tracer
 
 
 ---  
@@ -26,7 +26,7 @@ This repository contains examples for building a **Computer Use (Operator) Agent
 - **Anthropic API Key**  
 - **Python 3.x**  
 - **LangGraph library**  
-- **Phoenix for instrumentation**  
+- **Tracer for instrumentation**  
 - **Gradio for UI**
 ---  
 
@@ -62,9 +62,9 @@ Once the container is running, access the Ubuntu environment using **noVNC**:
 ### 3. Input all the required configurations in the webpage
 
 * **Anthropic API Key**
-* **Phoenix API Key**
-* **Phoenix Collector Endpoint**
-* **Phoenix Project Name**
+* **Tracer API Key**
+* **Tracer Collector Endpoint**
+* **Tracer Project Name**
 
 ### 4. Run the Agent
 - Provide input commands, and the agent will execute them inside the **Ubuntu virtual machine**.  

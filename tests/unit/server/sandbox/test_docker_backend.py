@@ -8,8 +8,8 @@ import httpx2
 import pytest
 from pydantic import SecretStr
 
-from phoenix.server.sandbox import docker_backend
-from phoenix.server.sandbox.docker_backend import DockerSandboxBackend
+from tracer.server.sandbox import docker_backend
+from tracer.server.sandbox.docker_backend import DockerSandboxBackend
 
 
 def _b64(value: str) -> str:

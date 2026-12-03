@@ -8,7 +8,7 @@ Stack Used:
 
 - LlamaIndex workflows for orchestration
 - Tavily API as the search engine api
-- Arize Phoenix for tracing and evaluation
+- Tracer for tracing and evaluation
 
 ## How to use
 
@@ -25,7 +25,7 @@ cd examples/llamaindex-workflows-research-agent
 pip install -r requirements.txt
 ```
 
-- Create `.env` file and add `OPENAI_API_KEY`, `TAVILY_API_KEY` and `PHOENIX_API_KEY`
+- Create `.env` file and add `OPENAI_API_KEY`, `TAVILY_API_KEY` and `TRACER_API_KEY`
 
 ```bash
 cp .env.example .env

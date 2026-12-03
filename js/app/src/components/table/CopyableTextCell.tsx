@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 
-import { CopyToClipboardButton, Text } from "@phoenix/components";
-import { truncateSingleCSS } from "@phoenix/components/core/utility/Truncate";
+import { CopyToClipboardButton, Text } from "@tracer/components";
+import { truncateSingleCSS } from "@tracer/components/core/utility/Truncate";
 
 import { CellWithControlsWrap } from "./CellWithControlsWrap";
 

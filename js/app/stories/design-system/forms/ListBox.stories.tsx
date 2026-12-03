@@ -1,8 +1,8 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 import type { Selection } from "react-aria-components";
 
-import { ListBox, ListBoxItem } from "@phoenix/components";
-import { LAST_N_TIME_RANGES } from "@phoenix/components/datetime/constants";
+import { ListBox, ListBoxItem } from "@tracer/components";
+import { LAST_N_TIME_RANGES } from "@tracer/components/datetime/constants";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

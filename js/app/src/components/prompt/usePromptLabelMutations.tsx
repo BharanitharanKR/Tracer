@@ -1,8 +1,8 @@
 import { useCallback, useState } from "react";
 import { ConnectionHandler, graphql, useMutation } from "react-relay";
 
-import type { LabelParams } from "@phoenix/components/label";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+import type { LabelParams } from "@tracer/components/label";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { usePromptLabelMutationsCreateLabelMutation } from "./__generated__/usePromptLabelMutationsCreateLabelMutation.graphql";
 

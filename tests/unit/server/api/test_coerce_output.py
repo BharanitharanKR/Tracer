@@ -4,14 +4,14 @@ import math
 
 import pytest
 
-from phoenix.db.types.annotation_configs import (
+from tracer.db.types.annotation_configs import (
     CategoricalAnnotationValue,
     CategoricalOutputConfig,
     ContinuousOutputConfig,
     FreeformOutputConfig,
     OptimizationDirection,
 )
-from phoenix.server.api.coerce_output import _coerce_output
+from tracer.server.api.coerce_output import _coerce_output
 
 
 def _cat(

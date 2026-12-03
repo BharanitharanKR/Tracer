@@ -14,7 +14,7 @@ students taking CS146S".
 ## Audience
 
 First- and second-year master's students with a rigorous CS systems core
-(threading, memory models, C, algorithms), **zero** Phoenix familiarity, and a
+(threading, memory models, C, algorithms), **zero** Tracer familiarity, and a
 mentor.
 
 That sets the bar: reading one specific, scoped module or file is the intended
@@ -47,8 +47,8 @@ Prefer a spread of complexity: the cohort needs `size:S` issues to start on, not
 only hard ones.
 
 Candidate areas, **illustrative not exhaustive** — a well-specified,
-self-contained issue anywhere in the repo can qualify: `arize-phoenix-evals`,
-`arize-phoenix-client`, OpenTelemetry instrumentation, agent tracing,
+self-contained issue anywhere in the repo can qualify: `tracer-evals`,
+`tracer-client`, OpenTelemetry instrumentation, agent tracing,
 OpenInference instrumentation, REST API CRUD endpoints, or any bug with a clear
 reproduction, including a scoped UI/CSS/layout bug.
 

@@ -3,7 +3,7 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from phoenix.server.cost_tracking.helpers import (
+from tracer.server.cost_tracking.helpers import (
     get_aggregated_tokens,
     get_model_name,
     get_priced_model_type,
@@ -283,7 +283,7 @@ class TestGetAggregatedTokens:
         # The function actually returns (0, 0, 0) for invalid inputs, not (None, None, None)
         assert result == (0, 0, 0)
 
-    @patch("phoenix.server.cost_tracking.helpers.get_attribute_value")
+    @patch("tracer.server.cost_tracking.helpers.get_attribute_value")
     def test_get_aggregated_tokens_attribute_value_error(
         self, mock_get_attribute_value: Mock
     ) -> None:

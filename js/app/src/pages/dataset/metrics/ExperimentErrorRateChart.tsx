@@ -11,11 +11,11 @@ import {
   defaultTooltipProps,
   useInteractiveLegend,
   useSemanticChartColors,
-} from "@phoenix/components/chart";
+} from "@tracer/components/chart";
 import {
   intFormatter,
   percentFormatter,
-} from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/utils/numberFormatUtils";
 
 import {
   ExperimentBaselineValueLine,

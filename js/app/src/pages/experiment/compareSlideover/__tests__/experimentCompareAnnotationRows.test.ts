@@ -1,4 +1,4 @@
-import type { AnnotationOptimizationConfig } from "@phoenix/components/annotation/optimizationUtils";
+import type { AnnotationOptimizationConfig } from "@tracer/components/annotation/optimizationUtils";
 
 import {
   buildLaneAnnotationRow,

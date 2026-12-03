@@ -64,7 +64,7 @@ DEFAULT_DB_HOST: str = "localhost"
 DEFAULT_DB_PORT: int = 5432
 DEFAULT_DB_NAME: str = "postgres"
 DEFAULT_DB_USER: str = "postgres"
-DEFAULT_DB_PASSWORD: str = "phoenix"
+DEFAULT_DB_PASSWORD: str = "tracer"
 
 # Regex patterns for extracting metrics
 EXECUTION_TIME_PATTERN: str = r"Execution Time: (\d+\.\d+) ms"

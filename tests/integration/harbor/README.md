@@ -1,9 +1,9 @@
 # Harbor plugin integration tests
 
-These tests run real Harbor jobs against Phoenix. They require Docker, download Terminal-Bench
+These tests run real Harbor jobs against Tracer. They require Docker, download Terminal-Bench
 tasks, and make paid model API calls, so they run manually rather than in the normal test suite or CI.
 
-Start Phoenix with `make dev-backend`, or use an existing server. From another terminal at the
+Start Tracer with `make dev-backend`, or use an existing server. From another terminal at the
 repository root, run the compaction case with `OPENAI_API_KEY` available to the command:
 
 ```bash
@@ -27,10 +27,10 @@ variable. If omitted, it runs `terminus,compaction,multi-step`.
 The multi-step case passes that key to Claude Code and uses API billing, not subscription billing.
 Override models with `HARBOR_ATIF_MODEL` and `HARBOR_ATIF_CLAUDE_MODEL`.
 
-The runner builds the current Phoenix client wheel. Harbor defaults to `0.21.0`, the minimum
+The runner builds the current Tracer client wheel. Harbor defaults to `0.21.0`, the minimum
 supported version; use `HARBOR_VERSION` to test another version.
 
-Set `HARBOR_E2E_ENDPOINT` to keep results in your existing Phoenix instance. Without it, the runner
+Set `HARBOR_E2E_ENDPOINT` to keep results in your existing Tracer instance. Without it, the runner
 starts a temporary server with a separate database. Successful runs remove their temporary
-workspace unless `HARBOR_E2E_KEEP=1`. Failed runs keep it and print its path. An external Phoenix
+workspace unless `HARBOR_E2E_KEEP=1`. Failed runs keep it and print its path. An external Tracer
 server's data is not removed.

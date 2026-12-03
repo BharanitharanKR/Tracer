@@ -788,7 +788,7 @@ def render_digest(
                 "",
                 f"## {title}",
                 "",
-                "| Dataset | Example | Evaluator | Pytest node ID | Evidence | Phoenix |",
+                "| Dataset | Example | Evaluator | Pytest node ID | Evidence | Tracer |",
                 "| --- | --- | --- | --- | --- | --- |",
                 *_evidence_lines(evidence, initial_urls, retry_urls),
             ]

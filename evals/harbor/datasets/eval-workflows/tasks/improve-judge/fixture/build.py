@@ -845,7 +845,7 @@ def main() -> None:
     assert any(map(retrieves_plus, hidden)), "no production trace shows the Plus rules"
 
     write_json(
-        HERE / "phoenix_seed.json",
+        HERE / "tracer_seed.json",
         {
             "projects": {PROJECT: [span for case in visible for span in case["spans"]]},
             "span_annotations": [judge_annotation(case) for case in visible]

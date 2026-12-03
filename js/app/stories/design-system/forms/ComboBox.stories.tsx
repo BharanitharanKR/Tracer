@@ -1,12 +1,12 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 import { userEvent, within } from "storybook/test";
 
-import { Flex, Input, Label, TextField, View } from "@phoenix/components";
-import type { ComboBoxProps } from "@phoenix/components/core/combobox/ComboBox";
+import { Flex, Input, Label, TextField, View } from "@tracer/components";
+import type { ComboBoxProps } from "@tracer/components/core/combobox/ComboBox";
 import {
   ComboBox,
   ComboBoxItem,
-} from "@phoenix/components/core/combobox/ComboBox";
+} from "@tracer/components/core/combobox/ComboBox";
 
 import { LONG_PROMPT_NAMES } from "../../constants/menuFixtures";
 import { OptionGrid } from "../../utils/OptionGrid";

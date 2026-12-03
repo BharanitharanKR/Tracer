@@ -1,5 +1,5 @@
 /**
- * The Phoenix Storybook taxonomy: three roots, and the subjects and product
+ * The Tracer Storybook taxonomy: three roots, and the subjects and product
  * surfaces beneath them.
  *
  * This is the single source of truth. `.storybook/preview.tsx` builds its

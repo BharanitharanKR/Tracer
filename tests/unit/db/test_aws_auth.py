@@ -3,7 +3,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 from sqlalchemy import URL
 
-from phoenix.db.aws_auth import create_aws_engine
+from tracer.db.aws_auth import create_aws_engine
 
 
 def _make_url(
@@ -71,7 +71,7 @@ class TestEngineWiring:
 
         with (
             patch("aioboto3.Session", return_value=session),
-            patch("phoenix.db.aws_auth.create_async_engine", mock_cae),
+            patch("tracer.db.aws_auth.create_async_engine", mock_cae),
         ):
             create_aws_engine(
                 _make_url(),
@@ -95,7 +95,7 @@ class TestEngineWiring:
 
         with (
             patch("aioboto3.Session", return_value=session),
-            patch("phoenix.db.aws_auth.create_async_engine", mock_cae),
+            patch("tracer.db.aws_auth.create_async_engine", mock_cae),
             patch("asyncpg.connect", mock_connect),
         ):
             create_aws_engine(_make_url(), connect_args)
@@ -122,7 +122,7 @@ class TestEngineWiring:
 
         with (
             patch("aioboto3.Session", return_value=session),
-            patch("phoenix.db.aws_auth.create_async_engine", mock_cae),
+            patch("tracer.db.aws_auth.create_async_engine", mock_cae),
             patch("asyncpg.connect", mock_connect),
         ):
             create_aws_engine(url, {})
@@ -149,7 +149,7 @@ class TestTokenGenerationBehavior:
 
         with (
             patch("aioboto3.Session", return_value=session),
-            patch("phoenix.db.aws_auth.create_async_engine", mock_cae),
+            patch("tracer.db.aws_auth.create_async_engine", mock_cae),
             patch("asyncpg.connect", mock_connect),
         ):
             create_aws_engine(_make_url(), {})
@@ -177,7 +177,7 @@ class TestTokenGenerationBehavior:
 
         with (
             patch("aioboto3.Session", return_value=session),
-            patch("phoenix.db.aws_auth.create_async_engine", mock_cae),
+            patch("tracer.db.aws_auth.create_async_engine", mock_cae),
             patch("asyncpg.connect", mock_connect),
         ):
             create_aws_engine(url, {})

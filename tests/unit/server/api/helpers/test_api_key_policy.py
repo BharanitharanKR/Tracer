@@ -1,6 +1,6 @@
 import pytest
 
-from phoenix.server.api.helpers.api_key_policy import (
+from tracer.server.api.helpers.api_key_policy import (
     ApiKeyOwner,
     UserApiKeyAuthorization,
     can_revoke_user_api_key,

@@ -16,7 +16,7 @@ from fastapi import FastAPI
 from fastmcp import Client, FastMCP
 from fastmcp.exceptions import ToolError
 
-from phoenix.server.mcp.skills import (
+from tracer.server.mcp.skills import (
     MCP_SKILLS_ROOT,
     PXI_PUBLIC_SKILLS_ROOT,
     PXI_SKILLS_ROOT,
@@ -26,11 +26,11 @@ from phoenix.server.mcp.skills import (
     load_skills,
     merge_skills,
 )
-from phoenix.server.mcp_server import build_phoenix_mcp_server
-from phoenix.server.monty_runtime import MontyRuntime
-from phoenix.server.types import DbSessionFactory
+from tracer.server.mcp_server import build_tracer_mcp_server
+from tracer.server.monty_runtime import MontyRuntime
+from tracer.server.types import DbSessionFactory
 
-_GRAPHQL_SKILL_DIR = PXI_SKILLS_ROOT / "phoenix-graphql"
+_GRAPHQL_SKILL_DIR = PXI_SKILLS_ROOT / "tracer-graphql"
 
 
 def _unused_db() -> DbSessionFactory:
@@ -41,7 +41,7 @@ def _unused_db() -> DbSessionFactory:
 
 
 def _server(*roots: Path, **kwargs: Any) -> FastMCP:
-    mcp, _ = build_phoenix_mcp_server(
+    mcp, _ = build_tracer_mcp_server(
         FastAPI(), code_mode=False, read_only=True, db=_unused_db(), skills_roots=roots, **kwargs
     )
     return mcp
@@ -65,7 +65,7 @@ class TestAdvertisedInstructions:
         assert "`load_skill_reference`" in instructions
 
     async def test_no_roots_means_no_skills(self) -> None:
-        mcp, _ = build_phoenix_mcp_server(
+        mcp, _ = build_tracer_mcp_server(
             FastAPI(), code_mode=False, read_only=True, db=_unused_db()
         )
         async with Client(mcp) as client:
@@ -77,7 +77,7 @@ class TestAdvertisedInstructions:
 class TestTools:
     async def test_load_skill_returns_the_file_verbatim(self) -> None:
         async with Client(_server(PXI_SKILLS_ROOT)) as client:
-            loaded = await _text(client, "load_skill", skill_name="phoenix-graphql")
+            loaded = await _text(client, "load_skill", skill_name="tracer-graphql")
 
         assert loaded == (_GRAPHQL_SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
 
@@ -91,7 +91,7 @@ class TestTools:
             content = await _text(
                 client,
                 "load_skill_reference",
-                skill_name="phoenix-graphql",
+                skill_name="tracer-graphql",
                 reference_name="references/datasets.md",
             )
 
@@ -100,12 +100,12 @@ class TestTools:
 
     async def test_unknown_names_are_errors_that_say_what_exists(self) -> None:
         async with Client(_server(PXI_SKILLS_ROOT)) as client:
-            with pytest.raises(ToolError, match="phoenix-graphql"):
+            with pytest.raises(ToolError, match="tracer-graphql"):
                 await client.call_tool("load_skill", {"skill_name": "nope"})
             with pytest.raises(ToolError, match="references/datasets.md"):
                 await client.call_tool(
                     "load_skill_reference",
-                    {"skill_name": "phoenix-graphql", "reference_name": "nope"},
+                    {"skill_name": "tracer-graphql", "reference_name": "nope"},
                 )
 
     async def test_the_parameter_schemas_enumerate_the_catalog(self) -> None:
@@ -142,7 +142,7 @@ class TestTools:
         the exception, and in exchange leave the catalog ``execute`` reaches."""
         runtime = MontyRuntime()
         try:
-            mcp, _ = build_phoenix_mcp_server(
+            mcp, _ = build_tracer_mcp_server(
                 FastAPI(),
                 monty_runtime=runtime,
                 code_mode=True,
@@ -169,7 +169,7 @@ class TestTools:
     async def test_execute_names_no_skill_tools_when_there_are_none(self) -> None:
         runtime = MontyRuntime()
         try:
-            mcp, _ = build_phoenix_mcp_server(
+            mcp, _ = build_tracer_mcp_server(
                 FastAPI(), monty_runtime=runtime, code_mode=True, read_only=True, db=_unused_db()
             )
             async with Client(mcp) as client:
@@ -191,7 +191,7 @@ class TestLoadSkills:
         assert names == public + pxi
         assert public == sorted(public)
         assert pxi == sorted(pxi)
-        assert {"phoenix-graphql", "datasets"} <= set(pxi)
+        assert {"tracer-graphql", "datasets"} <= set(pxi)
         assert not set(public) & set(pxi)
 
     def test_references_are_named_by_their_path_from_the_skill_root(self, tmp_path: Path) -> None:
@@ -322,7 +322,7 @@ async def test_external_skills_reach_instructions_and_tools(
 ) -> None:
     for name in ["first-skill", "second-skill"]:
         _write_skill(tmp_path / name)
-    monkeypatch.setenv("PHOENIX_SKILLS_PATHS", str(tmp_path))
+    monkeypatch.setenv("TRACER_SKILLS_PATHS", str(tmp_path))
     skills = load_external_skills()
     assert {skill.name for skill in skills} == {"first-skill", "second-skill"}
     async with Client(_server(MCP_SKILLS_ROOT, external_skills=skills)) as client:
@@ -339,7 +339,7 @@ def test_individual_skill_symlink_and_relative_path(
     _write_skill(tmp_path / "installed" / "a-skill")
     (tmp_path / "a-skill").symlink_to(tmp_path / "installed" / "a-skill", target_is_directory=True)
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setenv("PHOENIX_SKILLS_PATHS", "./a-skill")
+    monkeypatch.setenv("TRACER_SKILLS_PATHS", "./a-skill")
     assert [skill.name for skill in load_external_skills()] == ["a-skill"]
 
 
@@ -348,9 +348,9 @@ def test_external_skill_cannot_override_builtin_skill(
 ) -> None:
     _write_skill(tmp_path / "datasets")
     _write_skill(tmp_path / "a-skill")
-    monkeypatch.setenv("PHOENIX_SKILLS_PATHS", str(tmp_path))
+    monkeypatch.setenv("TRACER_SKILLS_PATHS", str(tmp_path))
 
-    with caplog.at_level(logging.ERROR, logger="phoenix.server.mcp.skills"):
+    with caplog.at_level(logging.ERROR, logger="tracer.server.mcp.skills"):
         skills = load_external_skills()
 
     assert [skill.name for skill in skills] == ["a-skill"]
@@ -364,9 +364,9 @@ def test_external_skill_duplicates_keep_the_first_and_log(
 ) -> None:
     _write_skill(tmp_path / "one" / "a-skill")
     _write_skill(tmp_path / "two" / "a-skill")
-    monkeypatch.setenv("PHOENIX_SKILLS_PATHS", f"{tmp_path / 'one'},{tmp_path / 'two'}")
+    monkeypatch.setenv("TRACER_SKILLS_PATHS", f"{tmp_path / 'one'},{tmp_path / 'two'}")
 
-    with caplog.at_level(logging.ERROR, logger="phoenix.server.mcp.skills"):
+    with caplog.at_level(logging.ERROR, logger="tracer.server.mcp.skills"):
         skills = load_external_skills()
 
     assert [skill.path for skill in skills] == [tmp_path / "one" / "a-skill"]
@@ -380,9 +380,9 @@ def test_unparseable_external_skill_is_skipped_and_logged(
     _write_skill(tmp_path / "a-skill")
     (tmp_path / "broken").mkdir()
     (tmp_path / "broken" / "SKILL.md").write_text("---\nname: broken\n---\nno description\n")
-    monkeypatch.setenv("PHOENIX_SKILLS_PATHS", str(tmp_path))
+    monkeypatch.setenv("TRACER_SKILLS_PATHS", str(tmp_path))
 
-    with caplog.at_level(logging.ERROR, logger="phoenix.server.mcp.skills"):
+    with caplog.at_level(logging.ERROR, logger="tracer.server.mcp.skills"):
         skills = load_external_skills()
 
     assert [skill.name for skill in skills] == ["a-skill"]
@@ -393,16 +393,16 @@ def test_unparseable_external_skill_is_skipped_and_logged(
 def test_external_root_without_skills_warns(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ) -> None:
-    monkeypatch.setenv("PHOENIX_SKILLS_PATHS", str(tmp_path))
+    monkeypatch.setenv("TRACER_SKILLS_PATHS", str(tmp_path))
 
-    with caplog.at_level(logging.WARNING, logger="phoenix.server.mcp.skills"):
+    with caplog.at_level(logging.WARNING, logger="tracer.server.mcp.skills"):
         assert load_external_skills() == ()
 
     assert f"Skills root {tmp_path} contains no skill directories" in caplog.text
 
 
 def test_missing_external_root_still_fails(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("PHOENIX_SKILLS_PATHS", str(tmp_path / "nowhere"))
+    monkeypatch.setenv("TRACER_SKILLS_PATHS", str(tmp_path / "nowhere"))
     with pytest.raises(ValueError, match="not a directory"):
         load_external_skills()
 
@@ -413,7 +413,7 @@ def test_external_skill_cannot_override_a_skill_only_the_mount_serves(
     pxi = {skill.name for skill in load_skills(PXI_SKILLS_ROOTS)}
     mount_only = next(s.name for s in load_skills((MCP_SKILLS_ROOT,)) if s.name not in pxi)
     _write_skill(tmp_path / mount_only)
-    monkeypatch.setenv("PHOENIX_SKILLS_PATHS", str(tmp_path))
+    monkeypatch.setenv("TRACER_SKILLS_PATHS", str(tmp_path))
 
     skills = load_external_skills()
 

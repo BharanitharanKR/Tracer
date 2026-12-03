@@ -1,6 +1,6 @@
 from secrets import token_hex
 
-from phoenix.db.types.token_price_customization import (
+from tracer.db.types.token_price_customization import (
     ThresholdBasedTokenPriceCustomization,
     TokenPriceCustomization,
     TokenPriceCustomizationParser,

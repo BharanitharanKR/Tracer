@@ -17,16 +17,16 @@ import {
   useInteractiveLegend,
   useSemanticChartColors,
   useSequentialChartColors,
-} from "@phoenix/components/chart";
-import { useTimeBinScale } from "@phoenix/hooks/useTimeBin";
-import { useUTCOffsetMinutes } from "@phoenix/hooks/useUTCOffsetMinutes";
-import { CountTimeSeriesTooltipContent } from "@phoenix/pages/project/metrics/CountTimeSeriesTooltipContent";
-import type { ProjectMetricViewProps } from "@phoenix/pages/project/metrics/types";
+} from "@tracer/components/chart";
+import { useTimeBinScale } from "@tracer/hooks/useTimeBin";
+import { useUTCOffsetMinutes } from "@tracer/hooks/useUTCOffsetMinutes";
+import { CountTimeSeriesTooltipContent } from "@tracer/pages/project/metrics/CountTimeSeriesTooltipContent";
+import type { ProjectMetricViewProps } from "@tracer/pages/project/metrics/types";
 import {
   PROJECT_METRICS_CHART_SYNC_ID,
   useMetricQueryFetchOptions,
-} from "@phoenix/pages/project/metrics/types";
-import { intShortFormatter } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/pages/project/metrics/types";
+import { intShortFormatter } from "@tracer/utils/numberFormatUtils";
 
 import type { SpanCountTimeSeriesQuery } from "./__generated__/SpanCountTimeSeriesQuery.graphql";
 

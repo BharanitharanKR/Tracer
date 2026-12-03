@@ -1,4 +1,4 @@
-import type { CodeEvaluatorLanguage } from "@phoenix/types";
+import type { CodeEvaluatorLanguage } from "@tracer/types";
 
 /**
  * A pre-defined code evaluator snippet. The same idea as the built-in

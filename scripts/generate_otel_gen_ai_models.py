@@ -33,7 +33,7 @@ SEMCONV_REF = "494d44d5bcc9"
 OUTPUT_PATH = (
     Path(__file__).resolve().parent.parent
     / "src"
-    / "phoenix"
+    / "tracer"
     / "trace"
     / "gen_ai"
     / "__generated__"

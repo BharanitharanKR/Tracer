@@ -144,7 +144,7 @@ test.describe("Prompt Management", () => {
     await expect(descriptionHeader).not.toBeVisible();
     await expect
       .poll(() =>
-        page.evaluate(() => localStorage.getItem("arize-phoenix-prompts-table"))
+        page.evaluate(() => localStorage.getItem("tracer-prompts-table"))
       )
       .toContain('"columnVisibility":{"description":false}');
 

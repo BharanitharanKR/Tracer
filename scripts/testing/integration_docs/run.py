@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Run configured Phoenix integration documentation examples.
+"""Run configured Tracer integration documentation examples.
 
 Each entry in ``integrations.json`` describes a documentation page, its
 language, the code sections to assemble, required credentials, and its
 verification criteria. The harness parses every selected page before checking
 credentials, runs examples in disposable environments, verifies their result
-against Phoenix, and writes aggregate JSON and Markdown reports.
+against Tracer, and writes aggregate JSON and Markdown reports.
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ DEFAULT_ENDPOINT = "http://127.0.0.1:6006"
 # Current OpenTelemetry instrumentation still imports ``pkg_resources``.
 # Setuptools removed that module in 82.0.0, so keep the disposable harness
 # environments on the last compatible release line until OTel drops the import.
-PYTHON_BASE_PACKAGES = ("arize-phoenix-otel", "setuptools<82")
+PYTHON_BASE_PACKAGES = ("tracer-otel", "setuptools<82")
 FENCE = re.compile(r"^```(?P<language>[\w+-]+)[^\n]*\n(?P<body>[\s\S]*?)^```", re.MULTILINE)
 IMPORT = re.compile(
     r'^import\s+(?P<name>[A-Za-z_]\w*)\s+from\s+["\'](?P<path>[^"\']+)["\'];?',
@@ -132,7 +132,7 @@ def load_specs(config_path: Path = CONFIG_PATH) -> list[IntegrationSpec]:
                     f"Integration {integration_id} setup language {code_language!r} "
                     f"must match {language!r}"
                 )
-            if verification.get("kind") != "phoenix_spans":
+            if verification.get("kind") != "tracer_spans":
                 raise HarnessError(
                     f"Integration {integration_id} has unsupported verifier "
                     f"{verification.get('kind')!r}"
@@ -464,14 +464,14 @@ def request_json(url: str, api_key: str | None) -> dict[str, Any]:
     return payload
 
 
-def verify_phoenix_spans(
+def verify_tracer_spans(
     spec: IntegrationSpec,
     endpoint: str,
     api_key: str | None,
     start_time: datetime,
     project: str,
 ) -> dict[str, Any]:
-    """Poll the Phoenix spans API until a span satisfies the configured rules."""
+    """Poll the Tracer spans API until a span satisfies the configured rules."""
     project_path = urllib.parse.quote(project, safe="")
     query = urllib.parse.urlencode(
         {
@@ -494,7 +494,7 @@ def verify_phoenix_spans(
             payload = request_json(url, api_key)
             spans = payload.get("data", [])
             if not isinstance(spans, list):
-                raise HarnessError("Phoenix spans response did not contain a data list")
+                raise HarnessError("Tracer spans response did not contain a data list")
             for span in spans:
                 attrs = span.get("attributes", {})
                 if required_kind and span.get("span_kind") != required_kind:
@@ -511,7 +511,7 @@ def verify_phoenix_spans(
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
             last_error = str(exc)
         time.sleep(2)
-    raise HarnessError(f"Timed out waiting for a matching Phoenix span: {last_error}")
+    raise HarnessError(f"Timed out waiting for a matching Tracer span: {last_error}")
 
 
 def validate_output(spec: IntegrationSpec, stdout: str) -> None:
@@ -539,20 +539,20 @@ def run_example(
     project: str,
     lint_only: bool = False,
 ) -> str:
-    with tempfile.TemporaryDirectory(prefix=f"phoenix-doc-{spec.id}-") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix=f"tracer-doc-{spec.id}-") as temp_dir:
         temp = Path(temp_dir)
         env = os.environ.copy()
-        env["PHOENIX_COLLECTOR_ENDPOINT"] = endpoint
-        env["PHOENIX_PROJECT_NAME"] = project
-        if api_key := env.get("PHOENIX_API_KEY"):
-            # Phoenix-aware exporters read PHOENIX_API_KEY, while generic OTLP
+        env["TRACER_COLLECTOR_ENDPOINT"] = endpoint
+        env["TRACER_PROJECT_NAME"] = project
+        if api_key := env.get("TRACER_API_KEY"):
+            # Tracer-aware exporters read TRACER_API_KEY, while generic OTLP
             # exporters need the standard OTEL headers variable.
             encoded_api_key = urllib.parse.quote(api_key, safe="")
             env["OTEL_EXPORTER_OTLP_HEADERS"] = f"authorization=Bearer%20{encoded_api_key}"
-            env["PHOENIX_CLIENT_HEADERS"] = f"authorization=Bearer%20{encoded_api_key}"
+            env["TRACER_CLIENT_HEADERS"] = f"authorization=Bearer%20{encoded_api_key}"
         if spec.id == "mastra-typescript":
             # Mastra's ArizeExporter expects the complete OTLP HTTP URL.
-            env["PHOENIX_COLLECTOR_ENDPOINT"] = endpoint.rstrip("/") + "/v1/traces"
+            env["TRACER_COLLECTOR_ENDPOINT"] = endpoint.rstrip("/") + "/v1/traces"
         if spec.id == "crewai-python":
             # CrewAI stores app data under the user's platform data directory.
             # Isolate that storage inside this disposable example environment.
@@ -760,7 +760,7 @@ def check_health(endpoint: str) -> None:
     request = urllib.request.Request(f"{endpoint.rstrip('/')}/healthz")
     with urllib.request.urlopen(request, timeout=10) as response:
         if response.status != 200:
-            raise HarnessError(f"Phoenix health check returned HTTP {response.status}")
+            raise HarnessError(f"Tracer health check returned HTTP {response.status}")
 
 
 def project_name(spec: IntegrationSpec) -> str:
@@ -777,7 +777,7 @@ def run_one(spec: IntegrationSpec, endpoint: str) -> dict[str, Any]:
         "document": str(spec.document.relative_to(REPO_ROOT)),
         "language": spec.language,
         "started_at": started.isoformat(),
-        "phoenix_endpoint": endpoint,
+        "tracer_endpoint": endpoint,
         "project": project,
         "status": "fail",
     }
@@ -835,10 +835,10 @@ def run_one(spec: IntegrationSpec, endpoint: str) -> dict[str, Any]:
             return result
         result["stdout"] = stdout.strip()
         validate_output(spec, stdout)
-        span = verify_phoenix_spans(
+        span = verify_tracer_spans(
             spec,
             endpoint,
-            os.environ.get("PHOENIX_API_KEY"),
+            os.environ.get("TRACER_API_KEY"),
             started,
             project,
         )
@@ -940,7 +940,7 @@ def main() -> int:
     parser.add_argument(
         "--shard", help="Run one deterministic shard, formatted as INDEX/TOTAL (1-based)"
     )
-    parser.add_argument("--endpoint", default=os.environ.get("PHOENIX_ENDPOINT", DEFAULT_ENDPOINT))
+    parser.add_argument("--endpoint", default=os.environ.get("TRACER_ENDPOINT", DEFAULT_ENDPOINT))
     parser.add_argument(
         "--output-dir", type=Path, default=REPO_ROOT / "ci-results/integration-docs"
     )

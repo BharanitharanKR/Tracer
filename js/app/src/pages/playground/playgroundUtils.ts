@@ -1,44 +1,44 @@
 import { z } from "zod";
 
-import { TemplateFormats } from "@phoenix/components/templateEditor/constants";
-import { getTemplateFormatUtils } from "@phoenix/components/templateEditor/templateEditorUtils";
-import type { TemplateFormat } from "@phoenix/components/templateEditor/types";
+import { TemplateFormats } from "@tracer/components/templateEditor/constants";
+import { getTemplateFormatUtils } from "@tracer/components/templateEditor/templateEditorUtils";
+import type { TemplateFormat } from "@tracer/components/templateEditor/types";
 import {
   ChatRoleMap,
   DEFAULT_CHAT_ROLE,
   DEFAULT_MODEL_PROVIDER,
   DEFAULT_OPENAI_API_TYPE,
   ProviderToCredentialsConfigMap,
-} from "@phoenix/constants/generativeConstants";
+} from "@tracer/constants/generativeConstants";
 import {
   anthropicToolDefinitionSchema,
   awsToolDefinitionSchema,
   geminiToolDefinitionSchema,
   openAIChatCompletionsToolDefinitionSchema,
   openAIResponsesToolDefinitionSchema,
-} from "@phoenix/schemas";
-import type { JSONLiteral } from "@phoenix/schemas/jsonLiteralSchema";
-import type { PhoenixToolEditorType } from "@phoenix/schemas/phoenixToolTypeSchemas";
+} from "@tracer/schemas";
+import type { JSONLiteral } from "@tracer/schemas/jsonLiteralSchema";
+import type { TracerToolEditorType } from "@tracer/schemas/tracerToolTypeSchemas";
 import type {
   AnthropicToolCall,
   LlmProviderToolCall,
   OpenAIToolCall,
-} from "@phoenix/schemas/toolCallSchemas";
+} from "@tracer/schemas/toolCallSchemas";
 import {
   createAnthropicToolCall,
   createOpenAIToolCall,
   findToolCallArguments,
   findToolCallId,
   findToolCallName,
-} from "@phoenix/schemas/toolCallSchemas";
+} from "@tracer/schemas/toolCallSchemas";
 import {
   anthropicToolChoiceSchema,
   awsToolChoiceSchema,
   googleToolChoiceSchema,
   openAIToolChoiceSchema,
   rawToolChoiceFromInvocationParametersSchema,
-} from "@phoenix/schemas/toolChoiceSchemas";
-import type { CredentialsState } from "@phoenix/store/credentialsStore";
+} from "@tracer/schemas/toolChoiceSchemas";
+import type { CredentialsState } from "@tracer/store/credentialsStore";
 import type {
   CanonicalResponseFormat,
   CanonicalToolChoice,
@@ -50,17 +50,17 @@ import type {
   PlaygroundNormalizedInstance,
   PlaygroundStore,
   Tool,
-} from "@phoenix/store/playground";
+} from "@tracer/store/playground";
 import {
   createNormalizedPlaygroundInstance,
   generateMessageId,
   generateToolId,
-} from "@phoenix/store/playground";
-import { assertUnreachable, isStringKeyedObject } from "@phoenix/typeUtils";
+} from "@tracer/store/playground";
+import { assertUnreachable, isStringKeyedObject } from "@tracer/typeUtils";
 import {
   formatContentAsString,
   safelyParseJSON,
-} from "@phoenix/utils/jsonUtils";
+} from "@tracer/utils/jsonUtils";
 
 import type {
   ChatCompletionOverDatasetInput,
@@ -369,11 +369,11 @@ export function getOutputFromAttributes({
 }
 
 /**
- * Converts an OpenInference model provider to a Phoenix model provider.
+ * Converts an OpenInference model provider to a Tracer model provider.
  * @param provider the OpenInference model provider
- * @returns the Phoenix model provider or null if the provider is not supported / defined
+ * @returns the Tracer model provider or null if the provider is not supported / defined
  */
-export function openInferenceModelProviderToPhoenixModelProvider(
+export function openInferenceModelProviderToTracerModelProvider(
   provider: string | undefined | null
 ): ModelProvider | null {
   if (provider == null) {
@@ -429,7 +429,7 @@ export function getBaseModelConfigFromAttributes(parsedAttributes: unknown): {
   const { success, data } = modelConfigSchema.safeParse(parsedAttributes);
   if (success) {
     const provider =
-      openInferenceModelProviderToPhoenixModelProvider(data.llm.provider) ||
+      openInferenceModelProviderToTracerModelProvider(data.llm.provider) ||
       getModelProviderFromModelName(data.llm.model_name);
     const { baseUrl } = getUrlInfoFromAttributes(parsedAttributes);
     const azureConfig =
@@ -627,7 +627,7 @@ export function inferOpenAIApiTypeFromSpan(
  * from span attributes until vendor-specific OpenInference conventions exist.
  *
  * Important: This currently only works for two types of spans:
- * - Phoenix playground spans (URL present → parsed for deployment/endpoint)
+ * - Tracer playground spans (URL present → parsed for deployment/endpoint)
  * - LangChain spans (metadata.ls_model_name)
  *
  * Note: For Azure, `llm.model_name` is NOT the deployment name.
@@ -642,7 +642,7 @@ export function inferOpenAIApiTypeFromSpan(
  *    the deploymentName.
  *
  * Notes:
- * - URL is typically only included for spans emitted by the Phoenix playground;
+ * - URL is typically only included for spans emitted by the Tracer playground;
  *   external OpenTelemetry spans may not include it, so we rely on metadata
  *   when necessary.
  * - This is a temporary stopgap until vendor-specific OpenInference conventions
@@ -1419,7 +1419,7 @@ export const createTool = ({
   definition,
 }: {
   toolNumber: number;
-  type?: PhoenixToolEditorType;
+  type?: TracerToolEditorType;
   definition?: CanonicalToolDefinition;
 }): Tool => {
   const defaultDefinition: CanonicalToolDefinition =
@@ -2066,7 +2066,7 @@ export function toolFromEditorJSON({
 }: {
   value: unknown;
   id: number;
-  editorType: PhoenixToolEditorType;
+  editorType: TracerToolEditorType;
 }): Tool | null {
   if (!isStringKeyedObject(value)) {
     return null;

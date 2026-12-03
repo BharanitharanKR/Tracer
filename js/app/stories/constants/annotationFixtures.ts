@@ -1,5 +1,5 @@
-import type { AnnotationOptimizationConfig } from "@phoenix/components/annotation/optimizationUtils";
-import type { AnnotationSummary } from "@phoenix/components/annotation/types";
+import type { AnnotationOptimizationConfig } from "@tracer/components/annotation/optimizationUtils";
+import type { AnnotationSummary } from "@tracer/components/annotation/types";
 
 /**
  * Configs for the fixture evals. `tone` sets no optimization direction, so

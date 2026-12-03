@@ -25,24 +25,24 @@ import {
   Link,
   Text,
   View,
-} from "@phoenix/components";
-import { AnnotationLabel } from "@phoenix/components/annotation";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
+} from "@tracer/components";
+import { AnnotationLabel } from "@tracer/components/annotation";
+import { CompactEmptyState } from "@tracer/components/core/empty";
 import {
   CHECKBOX_COLUMN_ID,
   CHECKBOX_COLUMN_PINNING,
-} from "@phoenix/components/table/constants";
-import { IndeterminateCheckboxCell } from "@phoenix/components/table/IndeterminateCheckboxCell";
+} from "@tracer/components/table/constants";
+import { IndeterminateCheckboxCell } from "@tracer/components/table/IndeterminateCheckboxCell";
 import {
   getCommonPinningStyles,
   tableCSS,
-} from "@phoenix/components/table/styles";
+} from "@tracer/components/table/styles";
 import type {
   CellContext,
   ColumnDef,
-} from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { useNotifySuccess } from "@phoenix/contexts";
+} from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { useNotifySuccess } from "@tracer/contexts";
 
 import type { ProjectAnnotationConfigCardContent_project_annotations$key } from "./__generated__/ProjectAnnotationConfigCardContent_project_annotations.graphql";
 import type { ProjectAnnotationConfigCardContentAddAnnotationConfigToProjectMutation } from "./__generated__/ProjectAnnotationConfigCardContentAddAnnotationConfigToProjectMutation.graphql";

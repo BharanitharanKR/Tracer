@@ -1,4 +1,4 @@
-from phoenix.server.sandbox.result_protocol import (
+from tracer.server.sandbox.result_protocol import (
     append_framed_result,
     extract_framed_result,
     frame_result,

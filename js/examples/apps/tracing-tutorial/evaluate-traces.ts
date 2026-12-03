@@ -1,5 +1,5 @@
 /**
- * Phoenix Tracing Tutorial - LLM-as-Judge Evaluation
+ * Tracer Tracing Tutorial - LLM-as-Judge Evaluation
  *
  * This script evaluates spans to help debug why traces failed:
  * - Tool spans: Did lookupOrderStatus return an error?
@@ -15,9 +15,9 @@
 
 import { openai } from "@ai-sdk/openai";
 import { SemanticConventions } from "@arizeai/openinference-semantic-conventions";
-import { logSessionAnnotations } from "@arizeai/phoenix-client/sessions";
-import { getSpans, logSpanAnnotations } from "@arizeai/phoenix-client/spans";
-import { createClassificationEvaluator } from "@arizeai/phoenix-evals";
+import { logSessionAnnotations } from "tracer-client/sessions";
+import { getSpans, logSpanAnnotations } from "tracer-client/spans";
+import { createClassificationEvaluator } from "tracer-evals";
 
 // =============================================================================
 // Configuration
@@ -152,7 +152,7 @@ async function fetchEvaluationSpans({
   } catch (error) {
     console.error("❌ Failed to fetch spans:", error);
     console.log("\n💡 Make sure:");
-    console.log("   1. Phoenix is running at http://localhost:6006");
+    console.log("   1. Tracer is running at http://localhost:6006");
     console.log(`   2. You've run 'pnpm ${command}' to generate traces first`);
     return undefined;
   }
@@ -196,11 +196,11 @@ function groupSpansBySession(spans: SpanData[]): Map<string, SpanData[]> {
 
 async function evaluateTraces() {
   console.log("=".repeat(60));
-  console.log("Phoenix Tracing Tutorial - Child Span Evaluation");
+  console.log("Tracer Tracing Tutorial - Child Span Evaluation");
   console.log("=".repeat(60));
 
-  // Step 1: Fetch spans from Phoenix
-  console.log("\n📥 Fetching spans from Phoenix...");
+  // Step 1: Fetch spans from Tracer
+  console.log("\n📥 Fetching spans from Tracer...");
   console.log(`   Project: ${PROJECT_NAME}`);
 
   const spans = await fetchEvaluationSpans({ limit: 100, command: "start" });
@@ -301,15 +301,15 @@ async function evaluateTraces() {
     await new Promise((resolve) => setTimeout(resolve, 500));
   }
 
-  // Step 4: Log annotations to Phoenix
+  // Step 4: Log annotations to Tracer
   console.log("\n" + "-".repeat(60));
-  console.log("📤 Logging evaluation results to Phoenix...");
+  console.log("📤 Logging evaluation results to Tracer...");
 
   if (annotations.length > 0) {
     try {
       await logSpanAnnotations({
         spanAnnotations: annotations,
-        sync: false, // async mode - Phoenix processes in background
+        sync: false, // async mode - Tracer processes in background
       });
       console.log(`✅ Logged ${annotations.length} evaluation annotations`);
     } catch (error) {
@@ -355,7 +355,7 @@ async function evaluateTraces() {
   }
 
   console.log("\n" + "=".repeat(60));
-  console.log("👀 Open Phoenix UI at http://localhost:6006");
+  console.log("👀 Open Tracer UI at http://localhost:6006");
   console.log("");
   console.log("Now click into traces you marked as unhelpful to see:");
   console.log("   - 'tool_result' = 'error' → Order not found");
@@ -371,11 +371,11 @@ async function evaluateTraces() {
 
 async function evaluateSessions() {
   console.log("=".repeat(60));
-  console.log("Phoenix Tracing Tutorial - Session-Level Evaluation");
+  console.log("Tracer Tracing Tutorial - Session-Level Evaluation");
   console.log("=".repeat(60));
 
-  // Step 1: Fetch spans from Phoenix
-  console.log("\n📥 Fetching spans from Phoenix...");
+  // Step 1: Fetch spans from Tracer
+  console.log("\n📥 Fetching spans from Tracer...");
   console.log(`   Project: ${PROJECT_NAME}`);
 
   const spans = await fetchEvaluationSpans({
@@ -497,9 +497,9 @@ async function evaluateSessions() {
     await new Promise((resolve) => setTimeout(resolve, 500));
   }
 
-  // Step 4: Log session annotations to Phoenix
+  // Step 4: Log session annotations to Tracer
   console.log("\n" + "-".repeat(60));
-  console.log("📤 Logging session evaluation results to Phoenix...");
+  console.log("📤 Logging session evaluation results to Tracer...");
 
   if (sessionAnnotations.length > 0) {
     try {
@@ -548,7 +548,7 @@ async function evaluateSessions() {
   }
 
   console.log("\n" + "=".repeat(60));
-  console.log("👀 Open Phoenix UI at http://localhost:6006");
+  console.log("👀 Open Tracer UI at http://localhost:6006");
   console.log("");
   console.log("What to look for:");
   console.log("   1. Go to the Sessions tab to see all conversations");

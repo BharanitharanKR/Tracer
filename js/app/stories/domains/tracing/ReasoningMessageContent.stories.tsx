@@ -1,9 +1,9 @@
 import { css } from "@emotion/react";
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { MarkdownDisplayProvider } from "@phoenix/components/markdown";
-import { PreferencesProvider } from "@phoenix/contexts";
-import { ReasoningMessageContent } from "@phoenix/pages/trace/span/ReasoningMessageContent";
+import { MarkdownDisplayProvider } from "@tracer/components/markdown";
+import { PreferencesProvider } from "@tracer/contexts";
+import { ReasoningMessageContent } from "@tracer/pages/trace/span/ReasoningMessageContent";
 
 const containerCSS = css`
   width: 100%;

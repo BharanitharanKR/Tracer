@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 
-import type { DividerSize, DividerVariant } from "@phoenix/components";
-import { Divider, fadedDividerBottomCSS, Flex } from "@phoenix/components";
+import type { DividerSize, DividerVariant } from "@tracer/components";
+import { Divider, fadedDividerBottomCSS, Flex } from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

@@ -5,8 +5,8 @@ import {
   Breadcrumbs,
   CopyActionMenu,
   Flex,
-} from "@phoenix/components";
-import { useMatchesWithCrumb } from "@phoenix/hooks/useMatchesWithCrumb";
+} from "@tracer/components";
+import { useMatchesWithCrumb } from "@tracer/hooks/useMatchesWithCrumb";
 
 export function NavBreadcrumb() {
   const matchesWithCrumb = useMatchesWithCrumb();

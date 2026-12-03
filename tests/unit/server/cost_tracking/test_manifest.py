@@ -5,7 +5,7 @@ from typing import Any
 
 import pytest
 
-from phoenix.server.cost_tracking.manifest import (
+from tracer.server.cost_tracking.manifest import (
     SUPPORTED_SCHEMA_VERSION,
     ManifestError,
     parse_manifest,

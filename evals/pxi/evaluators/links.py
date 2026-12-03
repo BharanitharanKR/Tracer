@@ -4,7 +4,7 @@ import re
 from typing import Any
 from urllib.parse import unquote, urlparse
 
-from phoenix.evals import create_evaluator
+from tracer.evals import create_evaluator
 
 _LINK_PADDING = r"[ \t]*(?:\r?\n[ \t]*)?"
 _MARKDOWN_LINK_RE = re.compile(rf"\[[^\]]+\]\({_LINK_PADDING}([^)\s]+){_LINK_PADDING}\)")

@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 
-import { svgSize as glyphSize } from "@phoenix/components/agent/PxiGlyph";
-import { APP_FLOATING_Z_INDEX } from "@phoenix/components/core/zIndex";
+import { svgSize as glyphSize } from "@tracer/components/agent/PxiGlyph";
+import { APP_FLOATING_Z_INDEX } from "@tracer/components/core/zIndex";
 
 import { dslFilterBadgeGrowIn } from "../styles";
 

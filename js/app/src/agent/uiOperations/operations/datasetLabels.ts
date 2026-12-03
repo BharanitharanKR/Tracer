@@ -2,7 +2,7 @@ import {
   createDatasetLabelInputSchema,
   deleteDatasetLabelsInputSchema,
   setDatasetLabelsInputSchema,
-} from "@phoenix/agent/tools/datasetLabels/schemas";
+} from "@tracer/agent/tools/datasetLabels/schemas";
 
 import type { UIOperationDescriptor } from "../types";
 import { defineUIOperation } from "../types";
@@ -27,7 +27,7 @@ export const createDatasetLabelOperation = defineUIOperation({
   description:
     "Create a new dataset label and, by default, attach it to the dataset the user is viewing. " +
     "A label is a tag used to organize and find datasets. Label names are unique across this " +
-    "Phoenix instance; if the name is taken the call fails and you should pick a different " +
+    "Tracer instance; if the name is taken the call fails and you should pick a different " +
     "name. To attach a label that already exists, use dataset.label.set instead.",
   inputSchema: createDatasetLabelInputSchema,
   operationKind: "approval",

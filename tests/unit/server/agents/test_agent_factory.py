@@ -31,8 +31,8 @@ from pydantic_ai.tools import ToolDefinition
 from pydantic_ai.toolsets import ApprovalRequiredToolset, FilteredToolset
 from typing_extensions import TypeIs, assert_never
 
-from phoenix.db.types.data_stream_protocol import EditPermission
-from phoenix.db.types.data_stream_protocol.ui_state_types import (
+from tracer.db.types.data_stream_protocol import EditPermission
+from tracer.db.types.data_stream_protocol.ui_state_types import (
     CodeEvaluatorUIContext,
     DatasetUIContext,
     LlmEvaluatorUIContext,
@@ -41,31 +41,31 @@ from phoenix.db.types.data_stream_protocol.ui_state_types import (
     PlaygroundUIContext,
     ProjectUIContext,
 )
-from phoenix.server.agents.agent_factory import build_agent as _build_agent
-from phoenix.server.agents.agent_factory import build_agent_tracer
-from phoenix.server.agents.capabilities import (
+from tracer.server.agents.agent_factory import build_agent as _build_agent
+from tracer.server.agents.agent_factory import build_agent_tracer
+from tracer.server.agents.capabilities import (
     GitHubMCPCapability,
     build_anthropic_prompt_cache_capability,
 )
-from phoenix.server.agents.capabilities.github_mcp import GITHUB_WRITE_TOOLS
-from phoenix.server.agents.capabilities.tools.internal import CallSubAgentCapability
-from phoenix.server.agents.capabilities.tools.internal.bash import BashCapability
-from phoenix.server.agents.context import ResolvedContexts
-from phoenix.server.agents.github import GitHubMCPConfig
-from phoenix.server.agents.prompts import AgentPrompts
-from phoenix.server.agents.pydantic_ai import (
+from tracer.server.agents.capabilities.github_mcp import GITHUB_WRITE_TOOLS
+from tracer.server.agents.capabilities.tools.internal import CallSubAgentCapability
+from tracer.server.agents.capabilities.tools.internal.bash import BashCapability
+from tracer.server.agents.context import ResolvedContexts
+from tracer.server.agents.github import GitHubMCPConfig
+from tracer.server.agents.prompts import AgentPrompts
+from tracer.server.agents.pydantic_ai import (
     OpenInferenceAgentWrapper,
     OpenInferenceModelWrapper,
 )
-from phoenix.server.agents.types import (
+from tracer.server.agents.types import (
     AgentDependencies,
 )
-from phoenix.server.api.context import Context
-from phoenix.server.bearer_auth import PhoenixUser
-from phoenix.server.mcp.skills import PXI_SKILLS_ROOTS, load_skills
-from phoenix.server.mcp_server import build_phoenix_mcp_server
-from phoenix.server.monty_runtime import MontyRuntime
-from phoenix.server.types import DbSessionFactory
+from tracer.server.api.context import Context
+from tracer.server.bearer_auth import TracerUser
+from tracer.server.mcp.skills import PXI_SKILLS_ROOTS, load_skills
+from tracer.server.mcp_server import build_tracer_mcp_server
+from tracer.server.monty_runtime import MontyRuntime
+from tracer.server.types import DbSessionFactory
 from tests.unit.conftest import OfflineDocsMCPServer
 
 _DEFAULT_PROMPTS = AgentPrompts()
@@ -117,7 +117,7 @@ def model() -> TestModel:
 
 
 def _stub_principal(*, is_viewer: bool) -> Any:
-    principal = Mock(spec=PhoenixUser)
+    principal = Mock(spec=TracerUser)
     principal.identity = "1"
     principal.is_viewer = is_viewer
     return principal
@@ -156,7 +156,7 @@ def _pxi_mcp_server() -> Any:
     async def projects() -> list[str]:
         return []
 
-    server, _ = build_phoenix_mcp_server(
+    server, _ = build_tracer_mcp_server(
         app,
         monty_runtime=MontyRuntime(),
         code_mode=True,
@@ -465,7 +465,7 @@ class TestSystemBlockCacheBoundary:
         anthropic_model: AnthropicModel,
         captured_request: CapturedRequest,
     ) -> None:
-        agent = build_agent(model=anthropic_model, phoenix_mcp_server=_pxi_mcp_server())
+        agent = build_agent(model=anthropic_model, tracer_mcp_server=_pxi_mcp_server())
         deps = AgentDependencies(contexts=ResolvedContexts())
 
         await agent.run("hello", deps=deps)
@@ -473,7 +473,7 @@ class TestSystemBlockCacheBoundary:
         cached_blocks, _ = _partition_system_blocks_by_cache_breakpoint(captured_request.body)
         cached_text = _get_concatenated_text(cached_blocks)
         assert "<available_skills>" in cached_text
-        assert "<phoenix_project_context>" in cached_text
+        assert "<tracer_project_context>" in cached_text
 
     async def test_nothing_sits_after_the_cache_breakpoint(
         self,
@@ -482,8 +482,8 @@ class TestSystemBlockCacheBoundary:
     ) -> None:
         """The system prompt is entirely static, so the breakpoint sits at its
         end and there is nothing behind it to reprocess. Per-run state rides on
-        the user's turn as a `<phoenix_ui_state>` block instead."""
-        agent = build_agent(model=anthropic_model, phoenix_mcp_server=_pxi_mcp_server())
+        the user's turn as a `<tracer_ui_state>` block instead."""
+        agent = build_agent(model=anthropic_model, tracer_mcp_server=_pxi_mcp_server())
         deps = AgentDependencies(
             contexts=ResolvedContexts(
                 playground=PlaygroundUIContext(type="playground"),
@@ -506,9 +506,9 @@ class TestSystemBlockCacheBoundary:
         for documented in (
             _DEFAULT_PROMPTS.base,
             "<available_skills>",
-            "<phoenix_project_context>",
-            "<phoenix_playground_context>",
-            "<phoenix_gql_mutations_policy>",
+            "<tracer_project_context>",
+            "<tracer_playground_context>",
+            "<tracer_gql_mutations_policy>",
         ):
             assert documented in cached_text
         assert _RENDERED_UI_STATE_MARKER not in cached_text
@@ -647,7 +647,7 @@ class TestPrefixStabilityAcrossNavigation:
         agent = build_agent(
             model=anthropic_model,
             headless=headless,
-            phoenix_mcp_server=_pxi_mcp_server(),
+            tracer_mcp_server=_pxi_mcp_server(),
         )
 
         await agent.run("hello", deps=AgentDependencies(contexts=ResolvedContexts()))
@@ -680,7 +680,7 @@ class TestUIContextInstructions:
 
     The prose covers every case unconditionally and lives in the cached system
     prompt; the values deciding which case applies ride on the user's turn as a
-    `<phoenix_ui_state>` block instead."""
+    `<tracer_ui_state>` block instead."""
 
     async def test_playground_selection_never_reaches_the_system_prompt(
         self,
@@ -714,7 +714,7 @@ class TestUIContextInstructions:
         cached_blocks, _ = _partition_system_blocks_by_cache_breakpoint(captured_request.body)
         cached_text = _get_concatenated_text(cached_blocks)
         for documented in (
-            "<phoenix_playground_context>",
+            "<tracer_playground_context>",
             "ui.playground.model.list",
             "ui.playground.model.set",
         ):
@@ -759,18 +759,18 @@ class TestUIContextInstructions:
             assert uncached_blocks == []
             cached_text = _get_concatenated_text(cached_blocks)
             for tag in (
-                "<phoenix_project_context>",
-                "<phoenix_trace_context>",
-                "<phoenix_span_context>",
-                "<phoenix_playground_context>",
-                "<phoenix_dataset_context>",
-                "<phoenix_gql_mutations_policy>",
+                "<tracer_project_context>",
+                "<tracer_trace_context>",
+                "<tracer_span_context>",
+                "<tracer_playground_context>",
+                "<tracer_dataset_context>",
+                "<tracer_gql_mutations_policy>",
             ):
                 assert tag in cached_text
 
 
 @pytest.mark.parametrize("headless", [False, True])
-class TestPhoenixMCPTools:
+class TestTracerMCPTools:
     """The REST API reaches the model as tools only when a server is supplied."""
 
     @staticmethod
@@ -781,7 +781,7 @@ class TestPhoenixMCPTools:
         async def projects() -> list[str]:
             return []
 
-        server, _ = build_phoenix_mcp_server(
+        server, _ = build_tracer_mcp_server(
             app,
             monty_runtime=MontyRuntime(),
             code_mode=True,
@@ -802,7 +802,7 @@ class TestPhoenixMCPTools:
         await agent.run("hello", deps=AgentDependencies(contexts=ResolvedContexts()))
 
         joined_system = "\n".join(_get_system_texts(captured_request.body))
-        assert '<tool_group name="phoenix_rest_api">' not in joined_system
+        assert '<tool_group name="tracer_rest_api">' not in joined_system
         assert "execute" not in _get_tool_names(captured_request.body)
 
     async def test_advertised_with_a_server(
@@ -814,7 +814,7 @@ class TestPhoenixMCPTools:
         agent = build_agent(
             model=anthropic_model,
             headless=headless,
-            phoenix_mcp_server=self._read_only_mcp_server(),
+            tracer_mcp_server=self._read_only_mcp_server(),
         )
 
         await agent.run("hello", deps=AgentDependencies(contexts=ResolvedContexts()))
@@ -823,7 +823,7 @@ class TestPhoenixMCPTools:
         # The derived endpoints arrive behind `execute`, not one tool each.
         assert "execute" in tool_names
         assert not any(name.startswith("projects_v1") for name in tool_names)
-        assert '<tool_group name="phoenix_rest_api">' in "\n".join(
+        assert '<tool_group name="tracer_rest_api">' in "\n".join(
             _get_system_texts(captured_request.body)
         )
 
@@ -875,10 +875,10 @@ class TestHeadlessMode:
         assert instructions is not None
         if headless:
             assert tool_names.isdisjoint(_BROWSER_TOOL_NAMES)
-            assert "<phoenix_project_context>" not in instructions
+            assert "<tracer_project_context>" not in instructions
         else:
             assert _BROWSER_TOOL_NAMES <= tool_names
-            assert "<phoenix_project_context>" in instructions
+            assert "<tracer_project_context>" in instructions
 
     async def test_headless_tool_order_is_main_order_without_browser_tools(
         self,
@@ -1105,7 +1105,7 @@ class TestSkills:
         agent = build_agent(
             model=anthropic_model,
             headless=headless,
-            phoenix_mcp_server=_pxi_mcp_server(),
+            tracer_mcp_server=_pxi_mcp_server(),
         )
         deps = AgentDependencies(contexts=ResolvedContexts())
 
@@ -1128,7 +1128,7 @@ class TestSkills:
         agent = build_agent(
             model=anthropic_model,
             headless=headless,
-            phoenix_mcp_server=_pxi_mcp_server(),
+            tracer_mcp_server=_pxi_mcp_server(),
         )
 
         await agent.run("hello", deps=AgentDependencies(contexts=ResolvedContexts()))
@@ -1148,7 +1148,7 @@ class TestSkills:
         agent = build_agent(
             model=anthropic_model,
             headless=headless,
-            phoenix_mcp_server=_pxi_mcp_server(),
+            tracer_mcp_server=_pxi_mcp_server(),
         )
         deps = AgentDependencies(contexts=ResolvedContexts())
 

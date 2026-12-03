@@ -6,7 +6,7 @@ import {
   Flex,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 import { ReadonlyJSONBlock } from "../ReadonlyJSONBlock";
 import { defaultCardProps } from "./constants";

@@ -3,7 +3,7 @@ export function getAnthropicCodePython({
 }: {
   projectName: string;
 }): string {
-  return `from phoenix.otel import register
+  return `from tracer.otel import register
 
 tracer_provider = register(
   project_name="${projectName}",
@@ -26,7 +26,7 @@ export function getAnthropicCodeTypescript({
 }: {
   projectName: string;
 }): string {
-  return `import { register } from "@arizeai/phoenix-otel";
+  return `import { register } from "tracer-otel";
 import { AnthropicInstrumentation } from "@arizeai/openinference-instrumentation-anthropic";
 import Anthropic from "@anthropic-ai/sdk";
 

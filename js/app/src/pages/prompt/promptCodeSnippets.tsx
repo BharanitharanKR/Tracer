@@ -1,12 +1,12 @@
 import { template } from "lodash";
 
-import type { OpenAIMessage } from "@phoenix/schemas/messageSchemas";
+import type { OpenAIMessage } from "@tracer/schemas/messageSchemas";
 import {
   fromOpenAIMessage,
   promptMessageToOpenAI,
-} from "@phoenix/schemas/messageSchemas";
-import type { ProgrammingLanguage } from "@phoenix/types/code";
-import { isObject } from "@phoenix/typeUtils";
+} from "@tracer/schemas/messageSchemas";
+import type { ProgrammingLanguage } from "@tracer/types/code";
+import { isObject } from "@tracer/typeUtils";
 
 import type { PromptCodeExportCard__main$data as PromptVersion } from "./__generated__/PromptCodeExportCard__main.graphql";
 
@@ -81,7 +81,7 @@ type LanguageConfig = {
     messages: string;
   }) => string;
   /**
-   * A function that generates a string on how to pull the prompt using the phoenix client
+   * A function that generates a string on how to pull the prompt using the tracer client
    */
   clientTemplate: (params: { versionId: string; tab: string }) => string;
 };
@@ -123,7 +123,7 @@ response.then((completion) => console.log(completion.choices[0].message));
 const openaiClientTemplatePython = template(
   `
 from openai import OpenAI
-from phoenix.client import Client
+from tracer.client import Client
 
 prompt = Client().prompts.get(prompt_version_id="<%= versionId %>")
 
@@ -135,8 +135,8 @@ print(response.choices[0].message.content)
 
 const openaiClientTemplateTypeScript = template(
   `
-import { Client } from "@arizeai/phoenix-client";
-import { toSDK, getPrompt } from "@arizeai/phoenix-client/prompts";
+import { Client } from "tracer-client";
+import { toSDK, getPrompt } from "tracer-client/prompts";
 
 const client = new Client();
 const openai = new OpenAI();
@@ -202,7 +202,7 @@ console.log(response.content);
 const anthropicClientTemplatePython = template(
   `
 from anthropic import Anthropic
-from phoenix.client import Client
+from tracer.client import Client
 
 prompt = Client().prompts.get(prompt_version_id="<%= versionId %>")
 # Format the prompt template with the appropriate variables
@@ -213,8 +213,8 @@ resp = Anthropic().messages.create(**prompt.format(variables={ "variable": "valu
 const anthropicClientTemplateTypeScript = template(
   `
 import Anthropic from "@anthropic-ai/sdk";
-import { Client } from "@arizeai/phoenix-client";
-import { toSDK, getPrompt } from "@arizeai/phoenix-client/prompts";
+import { Client } from "tracer-client";
+import { toSDK, getPrompt } from "tracer-client/prompts";
 
 const client = new Client();
 const anthropic = new Anthropic();
@@ -440,7 +440,7 @@ const preparePromptData = (
 /**
  * Convert OpenAI messages to OpenAI SDK messages, for use in the native SDK
  *
- * @todo The playground really needs to manage messages fully in Phoenix Prompt format, or, in
+ * @todo The playground really needs to manage messages fully in Tracer Prompt format, or, in
  * native SDK format. This in-between format is a mess.
  *
  * @param message the message to convert

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { editCodeEvaluatorDraftInputSchema } from "@phoenix/agent/tools/codeEvaluatorDraft";
+import { editCodeEvaluatorDraftInputSchema } from "@tracer/agent/tools/codeEvaluatorDraft";
 
 import type { UIOperationDescriptor } from "../types";
 import { defineUIOperation } from "../types";
@@ -70,7 +70,7 @@ export const readCodeEvaluatorDraftOperation = defineUIOperation({
 /**
  * The catalog entry replacing the `edit_code_evaluator_draft` client-action
  * tool. The input schema is reused from the existing tool module
- * (`@phoenix/agent/tools/codeEvaluatorDraft`); the description moves here
+ * (`@tracer/agent/tools/codeEvaluatorDraft`); the description moves here
  * verbatim from the Python `DESCRIPTION`, with tool references rewritten to
  * operation names. Approval: the browser stages an inline diff and the
  * promise resolves only after the user accepts or rejects it.

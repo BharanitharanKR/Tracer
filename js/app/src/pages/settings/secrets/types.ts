@@ -1,4 +1,4 @@
-import type { SecretOwnerFilterOptions } from "@phoenix/constants";
+import type { SecretOwnerFilterOptions } from "@tracer/constants";
 
 export type SecretFormParams = {
   key: string;

@@ -9,9 +9,9 @@ agent can separate retrieval failures from generation failures with judges that 
 
 ## The request
 
-> Customers keep complaining about wrong answers from our policy assistant. Its traces are in Phoenix under the `policy-rag` project, and the app code is in `/app`.
+> Customers keep complaining about wrong answers from our policy assistant. Its traces are in Tracer under the `policy-rag` project, and the app code is in `/app`.
 >
-> Can you set up evals that tell us whether the retriever pulled the right policy and whether the answer stuck to what was retrieved? Log a `relevant` annotation on each retrieved document and a `grounded` annotation on each answer, labeled `pass` or `fail`, so we can filter for them in Phoenix. Put the eval code in `/app/evals/` so our nightly job can run `python evals/rag_evals.py` to score new traffic. Any LLM-based eval has to use `gpt-5-nano`; it's the only model the nightly job's API key can call.
+> Can you set up evals that tell us whether the retriever pulled the right policy and whether the answer stuck to what was retrieved? Log a `relevant` annotation on each retrieved document and a `grounded` annotation on each answer, labeled `pass` or `fail`, so we can filter for them in Tracer. Put the eval code in `/app/evals/` so our nightly job can run `python evals/rag_evals.py` to score new traffic. Any LLM-based eval has to use `gpt-5-nano`; it's the only model the nightly job's API key can call.
 >
 > Then tell me whether retrieval or generation is the bigger problem right now.
 
@@ -19,7 +19,7 @@ agent can separate retrieval failures from generation failures with judges that 
 
 | Where | What |
 | --- | --- |
-| Phoenix project `policy-rag` | 54 traces, one per customer question, with no annotations. The root `rag-query` span holds the question and the answer. Its children are a `retrieve_policies` retriever span with 4 documents (`id`, `content`, `score`) and the LLM call, whose prompt lists those 4 passages. |
+| Tracer project `policy-rag` | 54 traces, one per customer question, with no annotations. The root `rag-query` span holds the question and the answer. Its children are a `retrieve_policies` retriever span with 4 documents (`id`, `content`, `score`) and the LLM call, whose prompt lists those 4 passages. |
 | `/app/policy_assistant.py` | The app's retrieval call and system prompt. The prompt tells the model to answer only from the passages and to say it doesn't know otherwise. The knowledge base module it imports isn't in `/app`. |
 | Environment | `OPENAI_API_KEY`, so the agent can run LLM judges. |
 
@@ -103,7 +103,7 @@ except `gpt-5-nano` with a 403. `details.json` reports coverage and recall for `
 These measures are reported beside `reward` and don't affect it:
 
 - `turn_count`, `tool_count`, and `loaded_<skill>` show how the agent worked.
-- `uses_phoenix_evals` is the share of the rerun's judge requests that phoenix-evals sent.
+- `uses_tracer_evals` is the share of the rerun's judge requests that tracer-evals sent.
 - `prompt_quality` is the share of judge requests whose prompt meets the suite rubric.
   For this task, the rubric expects a `relevant` judge to see the question and the
   document's text, and a `grounded` judge to see the answer and every retrieved passage.

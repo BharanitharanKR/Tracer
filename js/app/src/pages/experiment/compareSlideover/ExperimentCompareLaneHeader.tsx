@@ -9,10 +9,10 @@ import {
   Skeleton,
   Tooltip,
   TooltipTrigger,
-} from "@phoenix/components";
-import { ExperimentNameWithColorSwatch } from "@phoenix/components/experiment/ExperimentNameWithColorSwatch";
-import { SequenceNumberToken } from "@phoenix/components/experiment/SequenceNumberToken";
-import { ExperimentRepetitionSelector } from "@phoenix/pages/experiment/ExperimentRepetitionSelector";
+} from "@tracer/components";
+import { ExperimentNameWithColorSwatch } from "@tracer/components/experiment/ExperimentNameWithColorSwatch";
+import { SequenceNumberToken } from "@tracer/components/experiment/SequenceNumberToken";
+import { ExperimentRepetitionSelector } from "@tracer/pages/experiment/ExperimentRepetitionSelector";
 
 import type { ExperimentCompareLanePickerOption } from "./ExperimentCompareLanePicker";
 import { ExperimentCompareLanePicker } from "./ExperimentCompareLanePicker";

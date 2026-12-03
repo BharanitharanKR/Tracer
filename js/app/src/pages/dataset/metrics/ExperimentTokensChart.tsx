@@ -10,11 +10,11 @@ import {
   defaultTooltipProps,
   useCategoryChartColors,
   useInteractiveLegend,
-} from "@phoenix/components/chart";
+} from "@tracer/components/chart";
 import {
   intFormatter,
   intShortFormatter,
-} from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/utils/numberFormatUtils";
 
 import {
   ExperimentBaselineValueLine,

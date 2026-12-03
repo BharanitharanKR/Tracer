@@ -1,4 +1,4 @@
-import type { AgentContext } from "@phoenix/agent/context/agentContextTypes";
+import type { AgentContext } from "@tracer/agent/context/agentContextTypes";
 
 export const COMPACTION_PLACEHOLDER_TOKEN_THRESHOLD = 100_000;
 

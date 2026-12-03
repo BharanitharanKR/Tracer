@@ -3,8 +3,8 @@ import logging
 import pytest
 import strawberry
 
-from phoenix.server.api.exceptions import NotFound, PhoenixErrorMasker
-from phoenix.server.api.schema import PhoenixSchema
+from tracer.server.api.exceptions import NotFound, TracerErrorMasker
+from tracer.server.api.schema import TracerSchema
 
 SECRET = "alice@example.com"
 
@@ -22,16 +22,16 @@ class Query:
 
 @pytest.fixture
 def schema() -> strawberry.Schema:
-    return PhoenixSchema(query=Query, extensions=[PhoenixErrorMasker])
+    return TracerSchema(query=Query, extensions=[TracerErrorMasker])
 
 
 @pytest.fixture(autouse=True)
 def _capture_error_logs(caplog: pytest.LogCaptureFixture) -> None:
     caplog.set_level(logging.DEBUG, logger="strawberry.execution")
-    caplog.set_level(logging.DEBUG, logger="phoenix.server.api.schema")
+    caplog.set_level(logging.DEBUG, logger="tracer.server.api.schema")
 
 
-class TestPhoenixSchemaProcessErrors:
+class TestTracerSchemaProcessErrors:
     async def test_expected_errors_are_not_logged(
         self, schema: strawberry.Schema, caplog: pytest.LogCaptureFixture
     ) -> None:
@@ -47,7 +47,7 @@ class TestPhoenixSchemaProcessErrors:
 
         assert result.errors
         (record,) = caplog.records
-        assert record.name == "phoenix.server.api.schema"
+        assert record.name == "tracer.server.api.schema"
         assert record.levelno == logging.ERROR
         assert record.getMessage() == "GraphQL operation Q failed at path ['boom']"
         assert record.exc_info is not None

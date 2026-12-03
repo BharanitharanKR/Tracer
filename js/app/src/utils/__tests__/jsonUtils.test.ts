@@ -1174,7 +1174,7 @@ describe("blankJSONValue", () => {
   it("keeps keys and clears leaf values", () => {
     expect(
       blankJSONValue({
-        question: "What is Phoenix?",
+        question: "What is Tracer?",
         attempts: 3,
         graded: true,
         note: null,

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { AgentCapabilities } from "@phoenix/agent/extensions/capabilities";
-import { createAgentStore } from "@phoenix/store/agentStore";
+import type { AgentCapabilities } from "@tracer/agent/extensions/capabilities";
+import { createAgentStore } from "@tracer/store/agentStore";
 
 import { dispatchUIOperationCall } from "../dispatch";
 import {

@@ -5,9 +5,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   GenerativeUI,
   LEGACY_JSON_RENDER_DATA_PART_TYPE,
-} from "@phoenix/components/agent/generativeUI";
-import { getSpecAndState } from "@phoenix/components/agent/generativeUI/specParts";
-import { ThemeProvider } from "@phoenix/contexts/ThemeContext";
+} from "@tracer/components/agent/generativeUI";
+import { getSpecAndState } from "@tracer/components/agent/generativeUI/specParts";
+import { ThemeProvider } from "@tracer/contexts/ThemeContext";
 
 let container: HTMLDivElement;
 let root: Root;

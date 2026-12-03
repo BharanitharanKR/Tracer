@@ -14,9 +14,9 @@ import {
   Text,
   TextField,
   View,
-} from "@phoenix/components";
-import type { Annotation } from "@phoenix/components/annotation";
-import { EXPLANATION_LABEL_WIDTH } from "@phoenix/components/annotation/constants";
+} from "@tracer/components";
+import type { Annotation } from "@tracer/components/annotation";
+import { EXPLANATION_LABEL_WIDTH } from "@tracer/components/annotation/constants";
 
 export const AnnotationInputExplanation = ({
   annotation,

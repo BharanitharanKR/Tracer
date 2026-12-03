@@ -4,8 +4,8 @@ from typing import Any, Mapping, Optional
 
 import pytest
 
-from phoenix.db import models
-from phoenix.server.cost_tracking.cost_model_lookup import CostModelLookup
+from tracer.db import models
+from tracer.server.cost_tracking.cost_model_lookup import CostModelLookup
 
 
 class TestCostModelLookup:

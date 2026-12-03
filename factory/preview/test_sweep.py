@@ -29,13 +29,13 @@ def test_cleanup_ignores_matching_name_without_ownership_marker(
         lambda: [
             {
                 "id": "unowned",
-                "name": "phoenix-preview-pr-17",
+                "name": "tracer-preview-pr-17",
                 "description": "",
                 "workspaceId": WORKSPACE_ID,
             },
             {
                 "id": "other-workspace",
-                "name": "phoenix-preview-pr-17",
+                "name": "tracer-preview-pr-17",
                 "description": "factory-preview:Arize-ai/phoenix#17",
                 "workspaceId": "other-workspace",
             },
@@ -60,7 +60,7 @@ def owned_project(*, pr_number: int) -> dict[str, Any]:
     return {
         "id": f"project-{pr_number}",
         "workspaceId": WORKSPACE_ID,
-        "name": f"phoenix-preview-pr-{pr_number}",
+        "name": f"tracer-preview-pr-{pr_number}",
         "description": f"factory-preview:Arize-ai/phoenix#{pr_number}",
         "environments": {"edges": []},
     }

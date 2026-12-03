@@ -2,7 +2,7 @@
     <a target="_blank" href="https://phoenix.arize.com" style="background:none">
         <picture>
             <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arize-ai/phoenix/main/assets/brand/arize-phoenix-banner-dark.svg">
-            <img alt="phoenix banner" src="https://raw.githubusercontent.com/Arize-ai/phoenix/main/assets/brand/arize-phoenix-banner-light.svg" width="100%">
+            <img alt="tracer banner" src="https://raw.githubusercontent.com/Arize-ai/phoenix/main/assets/brand/arize-phoenix-banner-light.svg" width="100%">
         </picture>
     </a>
     <br/>
@@ -40,13 +40,13 @@
     <a target="_blank" href="https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server">
         <img src="https://badge.mcpx.dev?status=on" title="MCP Enabled"/>
     </a>
-    <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=phoenix&config=eyJ1cmwiOiJodHRwOi8vbG9jYWxob3N0OjYwMDYvbWNwIn0%3D"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Arize Phoenix MCP server to Cursor" height=20 /></a>
+    <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=tracer&config=eyJ1cmwiOiJodHRwOi8vbG9jYWxob3N0OjYwMDYvbWNwIn0%3D"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Tracer MCP server to Cursor" height=20 /></a>
     <img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=8e8e8b34-7900-43fa-a38f-1f070bd48c64&page=README.zh-TW.md" />
 </p>
 
 <p align="center">
     <a target="_blank" href="https://github.com/Arize-ai/phoenix/stargazers">
-        <img alt="Star Arize Phoenix on GitHub" src="https://img.shields.io/github/stars/Arize-ai/phoenix?style=social&label=Star%20on%20GitHub" />
+        <img alt="Star Tracer on GitHub" src="https://img.shields.io/github/stars/Arize-ai/phoenix?style=social&label=Star%20on%20GitHub" />
     </a>
 </p>
 
@@ -64,16 +64,16 @@ Arize Phoenix 是 Arize 推出的開源 AI 可觀測性平台，專為實驗、�
 - [**_實驗 (Experiments)_**](https://arize.com/docs/phoenix/datasets-and-experiments/overview-datasets#experiments) - 追蹤並評估提示詞、LLM 與檢索的變更。
 - [**_Playground_**](https://arize.com/docs/phoenix/prompt-engineering/overview-prompts)- 最佳化提示詞、比較模型、調整參數，並重新播放已追蹤的 LLM 呼叫。
 - [**_提示詞管理 (Prompt Management)_**](https://arize.com/docs/phoenix/prompt-engineering/overview-prompts/prompt-management)- 透過版本控管、標籤與實驗，系統化地管理並測試提示詞的變更。
-- [**_PXI (Phoenix Intelligence)_**](https://arize.com/docs/phoenix/pxi) - 內建於 Phoenix 的 AI 工程代理，可協助除錯追蹤、反覆改進提示詞，以及瀏覽產品功能。
-- [**_遠端 MCP 伺服器 (Remote MCP Server)_**](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server) - 將 Claude Code、Cursor 及其他 MCP 用戶端直接連線至 Phoenix 執行個體的 `/mcp` 端點，以查詢追蹤、資料集、實驗等內容。
+- [**_PXI (Tracer Intelligence)_**](https://arize.com/docs/phoenix/pxi) - 內建於 Tracer 的 AI 工程代理，可協助除錯追蹤、反覆改進提示詞，以及瀏覽產品功能。
+- [**_遠端 MCP 伺服器 (Remote MCP Server)_**](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server) - 將 Claude Code、Cursor 及其他 MCP 用戶端直接連線至 Tracer 執行個體的 `/mcp` 端點，以查詢追蹤、資料集、實驗等內容。
 
 <p align="center">
     <video src="https://storage.googleapis.com/arize-phoenix-assets/assets/videos/tracing_realtime.mp4" controls muted loop playsinline width="800"></video>
 </p>
 
-Phoenix 不受限於特定供應商或程式語言，並內建支援熱門框架（[OpenAI Agents SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai-agents-sdk)、[Claude Agent SDK](https://arize.com/docs/phoenix/integrations/python/claude-agent-sdk)、[LangGraph](https://arize.com/docs/phoenix/tracing/integrations-tracing/langchain)、[Vercel AI SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/vercel-ai-sdk)、[Mastra](https://arize.com/docs/phoenix/integrations/typescript/mastra)、[CrewAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/crewai)、[LlamaIndex](https://arize.com/docs/phoenix/tracing/integrations-tracing/llamaindex)、[DSPy](https://arize.com/docs/phoenix/tracing/integrations-tracing/dspy)）以及 LLM 供應商（[OpenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai)、[Anthropic](https://arize.com/docs/phoenix/tracing/integrations-tracing/anthropic)、[Google GenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/google-genai)、[Google ADK](https://arize.com/docs/phoenix/integrations/llm-providers/google-gen-ai/google-adk-tracing)、[AWS Bedrock](https://arize.com/docs/phoenix/tracing/integrations-tracing/bedrock)、[OpenRouter](https://arize.com/docs/phoenix/integrations/python/openrouter)、[LiteLLM](https://arize.com/docs/phoenix/tracing/integrations-tracing/litellm) 等）。如需了解自動檢測的詳細資訊，請參閱 [OpenInference](https://github.com/Arize-ai/openinference) 專案。
+Tracer 不受限於特定供應商或程式語言，並內建支援熱門框架（[OpenAI Agents SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai-agents-sdk)、[Claude Agent SDK](https://arize.com/docs/phoenix/integrations/python/claude-agent-sdk)、[LangGraph](https://arize.com/docs/phoenix/tracing/integrations-tracing/langchain)、[Vercel AI SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/vercel-ai-sdk)、[Mastra](https://arize.com/docs/phoenix/integrations/typescript/mastra)、[CrewAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/crewai)、[LlamaIndex](https://arize.com/docs/phoenix/tracing/integrations-tracing/llamaindex)、[DSPy](https://arize.com/docs/phoenix/tracing/integrations-tracing/dspy)）以及 LLM 供應商（[OpenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai)、[Anthropic](https://arize.com/docs/phoenix/tracing/integrations-tracing/anthropic)、[Google GenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/google-genai)、[Google ADK](https://arize.com/docs/phoenix/integrations/llm-providers/google-gen-ai/google-adk-tracing)、[AWS Bedrock](https://arize.com/docs/phoenix/tracing/integrations-tracing/bedrock)、[OpenRouter](https://arize.com/docs/phoenix/integrations/python/openrouter)、[LiteLLM](https://arize.com/docs/phoenix/tracing/integrations-tracing/litellm) 等）。如需了解自動檢測的詳細資訊，請參閱 [OpenInference](https://github.com/Arize-ai/openinference) 專案。
 
-Phoenix 幾乎可在任何環境中執行，包括您的本機電腦、容器化部署或雲端。請參閱 [環境](https://arize.com/docs/phoenix/self-hosting) 以了解各選項的逐步說明，或直接前往 [追蹤快速入門](https://arize.com/docs/phoenix/get-started/get-started-tracing)。
+Tracer 幾乎可在任何環境中執行，包括您的本機電腦、容器化部署或雲端。請參閱 [環境](https://arize.com/docs/phoenix/self-hosting) 以了解各選項的逐步說明，或直接前往 [追蹤快速入門](https://arize.com/docs/phoenix/get-started/get-started-tracing)。
 
 > [!NOTE]
 > Phoenix 為開源且可自行託管。若需要託管式平台，Arize 提供 [Arize AX](https://arize.com/products/ax/?utm_source=github&utm_medium=community&utm_campaign=px-to-ax&utm_content=readme-zh-tw) — 兩者皆可使用相同的 OpenTelemetry/OpenInference 檢測。請參閱 [完整比較](https://arize.com/docs/phoenix/resources/frequently-asked-questions/what-is-the-difference-between-phoenix-and-arize)。
@@ -92,17 +92,17 @@ Phoenix 幾乎可在任何環境中執行，包括您的本機電腦、容器化
 
 ## 在本機執行
 
-透過 `pip` 或 `conda` 安裝 Phoenix，即可擁有功能完整的 Phoenix。如需所有安裝與託管選項，請參閱 [安裝指南](https://arize.com/docs/phoenix)。
+透過 `pip` 或 `conda` 安裝 Tracer，即可擁有功能完整的 Tracer。如需所有安裝與託管選項，請參閱 [安裝指南](https://arize.com/docs/phoenix)。
 
 ```shell
-pip install arize-phoenix
-phoenix serve
+pip install tracer
+tracer serve
 ```
 
 或者使用 [`uvx`](https://docs.astral.sh/uv/) 免安裝直接執行：
 
 ```shell
-uvx arize-phoenix serve
+uvx tracer serve
 ```
 
 ## 追蹤您的應用程式
@@ -110,15 +110,15 @@ uvx arize-phoenix serve
 傳送追蹤資料最快的方式，是讓您的 [程式設計代理](https://arize.com/docs/phoenix/integrations/developer-tools/coding-agents)（Claude Code、Codex、Cursor 等）為您的應用程式加上檢測。請在專案目錄中執行：
 
 ```shell
-npx @arizeai/phoenix-cli setup
-# 或者，若已安裝 Phoenix：px setup
+npx tracer-cli setup
+# 或者，若已安裝 Tracer：px setup
 ```
 
 Setup 會偵測您使用的框架與 LLM 供應商，安裝合適的 [OpenInference](https://github.com/Arize-ai/openinference) 檢測套件，並設定追蹤資料匯出。偏好在程式碼中自行設定？請參閱 [追蹤文件](https://arize.com/docs/phoenix/tracing/llm-traces)。
 
 ## 部署
 
-Phoenix 容器映像檔可透過 [Docker Hub](https://hub.docker.com/r/arizephoenix/phoenix) 取得，並可使用 Docker 部署，或透過 [Helm chart](https://github.com/Arize-ai/phoenix/tree/main/helm) 部署至 Kubernetes。
+Tracer 容器映像檔可透過 [Docker Hub](https://hub.docker.com/r/arizephoenix/phoenix) 取得，並可使用 Docker 部署，或透過 [Helm chart](https://github.com/Arize-ai/phoenix/tree/main/helm) 部署至 Kubernetes。
 
 如需 Docker Compose、Kubernetes/Helm 及其他部署選項，請參閱 [自行託管文件](https://arize.com/docs/phoenix/self-hosting)。
 
@@ -135,32 +135,32 @@ Phoenix 容器映像檔可透過 [Docker Hub](https://hub.docker.com/r/arizephoe
 </p>
 
 > [!NOTE]
-> Google Cloud 按鈕會在 Cloud Shell 中從原始碼建置 Phoenix，而不是部署預先建置的 Docker Hub 映像檔。Azure 範本提供的是純 HTTP 服務（Azure Container Instances 不會終止 TLS）— 在正式環境使用前，請在前端加上 TLS 代理，例如 Application Gateway。
+> Google Cloud 按鈕會在 Cloud Shell 中從原始碼建置 Tracer，而不是部署預先建置的 Docker Hub 映像檔。Azure 範本提供的是純 HTTP 服務（Azure Container Instances 不會終止 TLS）— 在正式環境使用前，請在前端加上 TLS 代理，例如 Application Gateway。
 
 ## 套件
 
-`arize-phoenix` 套件包含完整的 Phoenix 平台。不過，若您已部署 Phoenix 平台，也可以搭配使用輕量級的 Python 子套件與 TypeScript 套件。
+`tracer` 套件包含完整的 Tracer 平台。不過，若您已部署 Tracer 平台，也可以搭配使用輕量級的 Python 子套件與 TypeScript 套件。
 
 ### Python 子套件
 
 | 套件                                                                                       | 版本與文件                                                                                                                                                                                                                                                                      | 說明                                                                                |
 | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| [arize-phoenix-otel](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-otel)     | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-otel)](https://pypi.org/project/arize-phoenix-otel/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/otel/en/latest/index.html)       | 為 OpenTelemetry 基本元件提供輕量級封裝，並內建適用於 Phoenix 的預設設定 |
-| [arize-phoenix-client](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-client) | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-client)](https://pypi.org/project/arize-phoenix-client/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/client/en/latest/index.html) | 透過 OpenAPI REST 介面與 Phoenix 伺服器互動的輕量級用戶端  |
-| [arize-phoenix-evals](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-evals)   | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-evals)](https://pypi.org/project/arize-phoenix-evals/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/evals/en/latest/index.html)    | 用於評估 LLM 應用程式的工具，涵蓋 RAG 相關性、回答相關性等   |
+| [tracer-otel](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-otel)     | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-otel)](https://pypi.org/project/arize-phoenix-otel/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/otel/en/latest/index.html)       | 為 OpenTelemetry 基本元件提供輕量級封裝，並內建適用於 Tracer 的預設設定 |
+| [tracer-client](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-client) | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-client)](https://pypi.org/project/arize-phoenix-client/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/client/en/latest/index.html) | 透過 OpenAPI REST 介面與 Tracer 伺服器互動的輕量級用戶端  |
+| [tracer-evals](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-evals)   | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-evals)](https://pypi.org/project/arize-phoenix-evals/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/evals/en/latest/index.html)    | 用於評估 LLM 應用程式的工具，涵蓋 RAG 相關性、回答相關性等   |
 
 ### TypeScript 子套件
 
 | 套件                                                                                             | 版本與文件                                                                                                                                                                                                                                                                                 | 說明                                                                                                  |
 | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| [@arizeai/phoenix-otel](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-otel)     | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-otel)](https://www.npmjs.com/package/@arizeai/phoenix-otel) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                           | 為 OpenTelemetry 基本元件提供輕量級封裝，並內建適用於 Phoenix 的預設設定                   |
-| [@arizeai/phoenix-client](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-client) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-client)](https://www.npmjs.com/package/@arizeai/phoenix-client) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                       | Arize Phoenix API 用戶端                                                                             |
-| [@arizeai/phoenix-evals](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-evals)   | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-evals)](https://www.npmjs.com/package/@arizeai/phoenix-evals) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                         | 適用於 LLM 應用程式的 TypeScript 評估函式庫（Alpha 版）                                           |
-| [@arizeai/phoenix-cli](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-cli)       | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-cli)](https://www.npmjs.com/package/@arizeai/phoenix-cli) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli) | 用於擷取追蹤、資料集與實驗的 CLI，可搭配 Claude Code、Cursor 及其他程式設計代理使用 |
+| [tracer-otel](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-otel)     | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-otel)](https://www.npmjs.com/package/@arizeai/phoenix-otel) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                           | 為 OpenTelemetry 基本元件提供輕量級封裝，並內建適用於 Tracer 的預設設定                   |
+| [tracer-client](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-client) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-client)](https://www.npmjs.com/package/@arizeai/phoenix-client) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                       | Tracer API 用戶端                                                                             |
+| [tracer-evals](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-evals)   | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-evals)](https://www.npmjs.com/package/@arizeai/phoenix-evals) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                         | 適用於 LLM 應用程式的 TypeScript 評估函式庫（Alpha 版）                                           |
+| [tracer-cli](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-cli)       | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-cli)](https://www.npmjs.com/package/@arizeai/phoenix-cli) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli) | 用於擷取追蹤、資料集與實驗的 CLI，可搭配 Claude Code、Cursor 及其他程式設計代理使用 |
 
 ## 追蹤整合
 
-Phoenix 建構於 OpenTelemetry 之上，不受限於特定供應商、程式語言或框架。如需追蹤整合與範例應用程式的詳細資訊，請參閱 [OpenInference](https://github.com/Arize-ai/openinference) 專案與 [整合文件](https://arize.com/docs/phoenix/integrations)。
+Tracer 建構於 OpenTelemetry 之上，不受限於特定供應商、程式語言或框架。如需追蹤整合與範例應用程式的詳細資訊，請參閱 [OpenInference](https://github.com/Arize-ai/openinference) 專案與 [整合文件](https://arize.com/docs/phoenix/integrations)。
 
 **Python 整合**
 | | 整合 | 套件 | 版本 |
@@ -264,7 +264,7 @@ Phoenix 建構於 OpenTelemetry 之上，不受限於特定供應商、程式語
 
 ## 沙箱
 
-在託管式沙箱供應商中執行 Phoenix [程式碼評估器](https://arize.com/docs/phoenix/evaluation/server-evals/code-evaluators)，以取得核心層級的隔離，並可在執行時安裝相依套件。
+在託管式沙箱供應商中執行 Tracer [程式碼評估器](https://arize.com/docs/phoenix/evaluation/server-evals/code-evaluators)，以取得核心層級的隔離，並可在執行時安裝相依套件。
 
 | 整合                                                                     | 說明                                                    | 文件                                                                            |
 | --------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -276,19 +276,19 @@ Phoenix 建構於 OpenTelemetry 之上，不受限於特定供應商、程式語
 
 ## 適用於人類與程式設計代理
 
-Phoenix 的設計讓人類與 AI 程式設計代理都能操作。代理（Claude Code、Codex、Cursor 等）可透過以下三種介面處理您的追蹤、資料集與實驗：
+Tracer 的設計讓人類與 AI 程式設計代理都能操作。代理（Claude Code、Codex、Cursor 等）可透過以下三種介面處理您的追蹤、資料集與實驗：
 
-- **[CLI](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli)** — `npx @arizeai/phoenix-cli` 可擷取追蹤、資料集與實驗，並為您的應用程式加上檢測（`setup`），讓代理能在終端機中取得情境並採取行動。
-- **[Skills](https://docs.anthropic.com/en/docs/claude-code/skills)** — [`skills/`](../../skills/) 封裝了多種工作流程，教導代理如何使用 Phoenix 進行除錯、評估與追蹤。
-- **[遠端 MCP 伺服器](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server)** — 將任何 MCP 用戶端連線至執行個體的 `/mcp` 端點，直接查詢 Phoenix。
+- **[CLI](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli)** — `npx tracer-cli` 可擷取追蹤、資料集與實驗，並為您的應用程式加上檢測（`setup`），讓代理能在終端機中取得情境並採取行動。
+- **[Skills](https://docs.anthropic.com/en/docs/claude-code/skills)** — [`skills/`](../../skills/) 封裝了多種工作流程，教導代理如何使用 Tracer 進行除錯、評估與追蹤。
+- **[遠端 MCP 伺服器](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server)** — 將任何 MCP 用戶端連線至執行個體的 `/mcp` 端點，直接查詢 Tracer。
 
 如需設定與使用方式，請參閱 [程式設計代理文件](https://arize.com/docs/phoenix/integrations/developer-tools/coding-agents)。
 
 | 技能                                              | 說明                                                                                                                |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| [phoenix-cli](../../skills/phoenix-cli/)         | 使用 Phoenix CLI 除錯 LLM 應用程式 — 擷取追蹤、分析錯誤、檢視實驗，並查詢 GraphQL API |
-| [phoenix-evals](../../skills/phoenix-evals/)     | 使用 Phoenix 為 AI/LLM 應用程式建構並執行評估器                                                             |
-| [phoenix-tracing](../../skills/phoenix-tracing/) | 用於追蹤 LLM 應用程式的 OpenInference 語意慣例與檢測                                        |
+| [tracer-cli](../../skills/tracer-cli/)         | 使用 Tracer CLI 除錯 LLM 應用程式 — 擷取追蹤、分析錯誤、檢視實驗，並查詢 GraphQL API |
+| [tracer-evals](../../skills/tracer-evals/)     | 使用 Tracer 為 AI/LLM 應用程式建構並執行評估器                                                             |
+| [tracer-tracing](../../skills/tracer-tracing/) | 用於追蹤 LLM 應用程式的 OpenInference 語意慣例與檢測                                        |
 
 ## 安全性與隱私權
 
@@ -296,9 +296,9 @@ Phoenix 的設計讓人類與 AI 程式設計代理都能操作。代理（Claud
 
 ### 遙測
 
-根據預設，Phoenix 會收集基本的網站分析資料（例如頁面瀏覽次數、UI 互動），以協助我們了解 Phoenix 的使用方式並改善產品。**我們絕不會收集您的任何追蹤資料、評估結果或任何敏感資訊。**
+根據預設，Tracer 會收集基本的網站分析資料（例如頁面瀏覽次數、UI 互動），以協助我們了解 Tracer 的使用方式並改善產品。**我們絕不會收集您的任何追蹤資料、評估結果或任何敏感資訊。**
 
-您可以設定以下環境變數來停用遙測：`PHOENIX_TELEMETRY_ENABLED=false`
+您可以設定以下環境變數來停用遙測：`TRACER_TELEMETRY_ENABLED=false`
 
 ## 社群
 
@@ -326,7 +326,7 @@ Copyright 2025 Arize AI, Inc. All Rights Reserved.
 
 ## Star History
 
-Phoenix is fully open source and built in the open. If it helps you, please [⭐ star the repo](https://github.com/Arize-ai/phoenix) to support the project.
+Tracer is fully open source and built in the open. If it helps you, please [⭐ star the repo](https://github.com/Arize-ai/phoenix) to support the project.
 
 <a href="https://www.star-history.com/?repos=arize-ai%2Fphoenix&type=date&legend=top-left">
  <picture>

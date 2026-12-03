@@ -67,7 +67,7 @@ def _mock_server(
 
 
 def _app() -> _helpers._AppInfo:
-    return _helpers._AppInfo({"PHOENIX_SQL_DATABASE_URL": "sqlite:///test.db"})
+    return _helpers._AppInfo({"TRACER_SQL_DATABASE_URL": "sqlite:///test.db"})
 
 
 def test_server_kills_process_when_startup_times_out(monkeypatch: pytest.MonkeyPatch) -> None:

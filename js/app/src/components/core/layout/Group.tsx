@@ -3,8 +3,8 @@ import type { Ref } from "react";
 import type { GroupProps as AriaGroupProps } from "react-aria-components";
 import { Group as AriaGroup } from "react-aria-components";
 
-import { SizeProvider } from "@phoenix/components/core/contexts/SizeContext";
-import type { ComponentSize } from "@phoenix/components/core/types";
+import { SizeProvider } from "@tracer/components/core/contexts/SizeContext";
+import type { ComponentSize } from "@tracer/components/core/types";
 
 /**
  * A forwardRef wrapper around react-aria-components Group.

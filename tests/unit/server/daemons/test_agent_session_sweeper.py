@@ -4,17 +4,17 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from sqlalchemy import select
 
-from phoenix.config import EPHEMERAL_AGENT_SESSION_TIME_TO_LIVE_HOURS
-from phoenix.db import models
-from phoenix.db.types.data_stream_protocol import PhoenixUIMessage
-from phoenix.server.daemons.agent_session_sweeper import AgentSessionSweeper
-from phoenix.server.daemons.system_settings import SystemSettings
-from phoenix.server.settings.registry import (
+from tracer.config import EPHEMERAL_AGENT_SESSION_TIME_TO_LIVE_HOURS
+from tracer.db import models
+from tracer.db.types.data_stream_protocol import TracerUIMessage
+from tracer.server.daemons.agent_session_sweeper import AgentSessionSweeper
+from tracer.server.daemons.system_settings import SystemSettings
+from tracer.server.settings.registry import (
     DEFAULT_AGENT_SESSION_MAX_COUNT_PER_USER,
     SETTINGS_REGISTRY,
     AgentSessionRetentionSetting,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 from tests.unit._helpers import _agent_session_model_kwargs, _message_uuid, _user_role_id
 
 
@@ -116,7 +116,7 @@ async def test_agent_session_sweeper_deletes_only_expired_sessions_and_cascades(
         session.add(
             models.AgentSessionMessage(
                 agent_session_id=expired_id,
-                message=PhoenixUIMessage(id=_message_uuid("message-1"), role="user", parts=[]),
+                message=TracerUIMessage(id=_message_uuid("message-1"), role="user", parts=[]),
             )
         )
         session.add(
@@ -383,7 +383,7 @@ async def test_sweeper_loop_sweeps_on_start_when_opted_in(
         first_pass_done.set()
         await asyncio.Event().wait()
 
-    monkeypatch.setattr("phoenix.server.daemons.agent_session_sweeper.sleep", park)
+    monkeypatch.setattr("tracer.server.daemons.agent_session_sweeper.sleep", park)
     settings = await _make_settings(db)
     async with AgentSessionSweeper(db, settings=settings):
         await asyncio.wait_for(first_pass_done.wait(), timeout=10)

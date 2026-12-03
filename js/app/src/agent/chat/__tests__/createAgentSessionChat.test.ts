@@ -2,23 +2,23 @@ import { isToolUIPart } from "ai";
 import { Environment, Network, RecordSource, Store } from "relay-runtime";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { createClientToolTimingRecorder } from "@phoenix/agent/chat/clientToolTimings";
+import { createClientToolTimingRecorder } from "@tracer/agent/chat/clientToolTimings";
 import {
   applyClientToolTimingMetadata,
   createAgentSessionChat,
   getTurnClientState,
-} from "@phoenix/agent/chat/createAgentSessionChat";
-import { PENDING_TOOL_CALL_NOT_RESTORED_ERROR } from "@phoenix/agent/chat/rehydratePendingToolCalls";
+} from "@tracer/agent/chat/createAgentSessionChat";
+import { PENDING_TOOL_CALL_NOT_RESTORED_ERROR } from "@tracer/agent/chat/rehydratePendingToolCalls";
 import type {
   AgentUIMessage,
   AgentUIMessagePart,
-} from "@phoenix/agent/chat/types";
-import { ASK_USER_TOOL_NAME } from "@phoenix/agent/tools/elicit";
-import { EDIT_PROMPT_TOOL_NAME } from "@phoenix/agent/tools/playgroundPrompt";
-import { createAgentStore } from "@phoenix/store/agentStore";
+} from "@tracer/agent/chat/types";
+import { ASK_USER_TOOL_NAME } from "@tracer/agent/tools/elicit";
+import { EDIT_PROMPT_TOOL_NAME } from "@tracer/agent/tools/playgroundPrompt";
+import { createAgentStore } from "@tracer/store/agentStore";
 
 const CLIENT_EXECUTION_METADATA = {
-  phoenix: { toolExecutionEnvironment: "client" },
+  tracer: { toolExecutionEnvironment: "client" },
 };
 
 function createRelayEnvironment() {
@@ -75,7 +75,7 @@ describe("applyClientToolTimingMetadata", () => {
     const part = updated[0]?.parts.find((candidate) => isToolUIPart(candidate));
     expect(part).toMatchObject({
       callProviderMetadata: {
-        phoenix: {
+        tracer: {
           toolExecutionEnvironment: "client",
           clientStartedAt: "2026-08-11T16:08:57.143Z",
           clientEndedAt: "2026-08-11T16:08:57.150Z",

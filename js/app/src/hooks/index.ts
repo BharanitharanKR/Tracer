@@ -2,7 +2,7 @@
 export { useLocale } from "react-aria-components";
 
 // Custom hooks
-export { useAgentDataChangeFetchKey } from "@phoenix/agent/shared/useAgentDataChangeFetchKey";
+export { useAgentDataChangeFetchKey } from "@tracer/agent/shared/useAgentDataChangeFetchKey";
 export * from "./useDebouncedChange";
 export * from "./useDeferredVisibility";
 export * from "./useFrozenWhileHidden";
@@ -16,7 +16,7 @@ export * from "./useDimensions";
 export * from "./useTimeFormatters";
 export * from "./useCurrentTime";
 export * from "./useUnnestedValue";
-export * from "./useLatestPhoenixVersion";
+export * from "./useLatestTracerVersion";
 export * from "./usePersistedState";
 export * from "./useOwnedPreloadedQuery";
 export * from "./useScopedHotkeys";

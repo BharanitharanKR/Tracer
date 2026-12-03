@@ -8,8 +8,8 @@ import type {
   StyleProps,
   TextColorValue,
   TextSize,
-} from "@phoenix/components/core/types";
-import { classNames } from "@phoenix/utils/classNames";
+} from "@tracer/components/core/types";
+import { classNames } from "@tracer/utils/classNames";
 
 import { useStyleProps } from "../utils";
 import { textBaseCSS } from "./styles";

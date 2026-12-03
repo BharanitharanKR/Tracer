@@ -1,10 +1,10 @@
-"""Online `user_friction` evaluator: the built-in phoenix-evals judge over PXI turns.
+"""Online `user_friction` evaluator: the built-in tracer-evals judge over PXI turns.
 
 Judges whether the turn's (human) user message expresses friction with the
 assistant's preceding behavior. The conversation history is reconstructed
 from the turn's own last LLM span (the history the agent itself saw),
 rendered in two tiers (compact prior turns, detailed reacted-to turn), and
-passed to the built-in :class:`UserFrictionEvaluator` from phoenix-evals.
+passed to the built-in :class:`UserFrictionEvaluator` from tracer-evals.
 
 The judge provider/model is the shared PXI online judge configuration (see
 :mod:`evals.pxi.online_evals.judge`).
@@ -16,8 +16,8 @@ import logging
 from collections.abc import Sequence
 from functools import lru_cache
 
-from phoenix.client.__generated__ import v1
-from phoenix.evals.evaluators import Score
+from tracer.client.__generated__ import v1
+from tracer.evals.evaluators import Score
 
 from evals.pxi.online_evals import judge
 from evals.pxi.online_evals.conversation import Turn, segment_turns, transcript
@@ -33,7 +33,7 @@ MAX_JUDGE_INPUT_CHARS = 50_000
 
 @lru_cache(maxsize=1)
 def _judge():  # type: ignore[no-untyped-def]  # heavy import deferred
-    from phoenix.evals.metrics import UserFrictionEvaluator
+    from tracer.evals.metrics import UserFrictionEvaluator
 
     return UserFrictionEvaluator(llm=judge.judge_llm())
 

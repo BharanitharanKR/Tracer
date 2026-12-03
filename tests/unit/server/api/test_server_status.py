@@ -7,11 +7,11 @@ from typing import Any, Optional, cast
 import pytest
 from pydantic import SecretStr
 
-from phoenix.db.models import UserRoleName
-from phoenix.server.api.queries import Query
-from phoenix.server.api.types.ServerStatus import ServerStatus
-from phoenix.server.bearer_auth import PhoenixUser
-from phoenix.server.types import (
+from tracer.db.models import UserRoleName
+from tracer.server.api.queries import Query
+from tracer.server.api.types.ServerStatus import ServerStatus
+from tracer.server.bearer_auth import TracerUser
+from tracer.server.types import (
     AccessTokenAttributes,
     AccessTokenClaims,
     AccessTokenId,
@@ -21,9 +21,9 @@ from phoenix.server.types import (
 from tests.unit.graphql import AsyncGraphQLClient
 
 
-def _user(role: UserRoleName) -> PhoenixUser:
+def _user(role: UserRoleName) -> TracerUser:
     user_id = UserId(1)
-    return PhoenixUser(
+    return TracerUser(
         user_id,
         AccessTokenClaims(
             subject=user_id,
@@ -42,7 +42,7 @@ class _Context:
         *,
         auth_enabled: bool,
         key_is_public: bool,
-        user: Optional[PhoenixUser],
+        user: Optional[TracerUser],
     ) -> None:
         self.auth_enabled = auth_enabled
         self.secret = None if key_is_public else SecretStr("configured-secret")
@@ -50,7 +50,7 @@ class _Context:
         self._user = user
 
     @property
-    def user(self) -> PhoenixUser:
+    def user(self) -> TracerUser:
         if self._user is None:
             raise AssertionError("viewer is not read when authentication is disabled")
         return self._user
@@ -89,7 +89,7 @@ async def test_database_encryption_key_is_public_follows_admin_access(
 async def test_database_encryption_key_is_public_without_secret(
     gql_client: AsyncGraphQLClient,
 ) -> None:
-    # The unit app has no PHOENIX_SECRET, so create_app must flag the key as public.
+    # The unit app has no TRACER_SECRET, so create_app must flag the key as public.
     result = await gql_client.execute(query="{ serverStatus { databaseEncryptionKeyIsPublic } }")
     assert not result.errors
     assert result.data == {"serverStatus": {"databaseEncryptionKeyIsPublic": True}}

@@ -2,7 +2,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { graphql, useLazyLoadQuery, useMutation } from "react-relay";
 import invariant from "tiny-invariant";
 
-import type { EvaluatorSubmitResult } from "@phoenix/agent/tools/codeEvaluatorDraft";
+import type { EvaluatorSubmitResult } from "@tracer/agent/tools/codeEvaluatorDraft";
 import {
   Dialog,
   Empty,
@@ -10,35 +10,35 @@ import {
   Loading,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
-import type { ViewportModalOverlayProps } from "@phoenix/components";
-import type { EditCodeDatasetEvaluatorSlideover_createCodeEvaluatorVersionMutation } from "@phoenix/components/dataset/__generated__/EditCodeDatasetEvaluatorSlideover_createCodeEvaluatorVersionMutation.graphql";
-import type { EditCodeDatasetEvaluatorSlideover_datasetEvaluatorQuery } from "@phoenix/components/dataset/__generated__/EditCodeDatasetEvaluatorSlideover_datasetEvaluatorQuery.graphql";
-import type { EditCodeDatasetEvaluatorSlideover_patchCodeEvaluatorMutation } from "@phoenix/components/dataset/__generated__/EditCodeDatasetEvaluatorSlideover_patchCodeEvaluatorMutation.graphql";
-import type { EditCodeDatasetEvaluatorSlideover_updateDatasetCodeEvaluatorMutation } from "@phoenix/components/dataset/__generated__/EditCodeDatasetEvaluatorSlideover_updateDatasetCodeEvaluatorMutation.graphql";
-import { mapSandboxConfigOptions } from "@phoenix/components/evaluators/CodeEvaluatorLanguageSandboxFields";
+} from "@tracer/components";
+import type { ViewportModalOverlayProps } from "@tracer/components";
+import type { EditCodeDatasetEvaluatorSlideover_createCodeEvaluatorVersionMutation } from "@tracer/components/dataset/__generated__/EditCodeDatasetEvaluatorSlideover_createCodeEvaluatorVersionMutation.graphql";
+import type { EditCodeDatasetEvaluatorSlideover_datasetEvaluatorQuery } from "@tracer/components/dataset/__generated__/EditCodeDatasetEvaluatorSlideover_datasetEvaluatorQuery.graphql";
+import type { EditCodeDatasetEvaluatorSlideover_patchCodeEvaluatorMutation } from "@tracer/components/dataset/__generated__/EditCodeDatasetEvaluatorSlideover_patchCodeEvaluatorMutation.graphql";
+import type { EditCodeDatasetEvaluatorSlideover_updateDatasetCodeEvaluatorMutation } from "@tracer/components/dataset/__generated__/EditCodeDatasetEvaluatorSlideover_updateDatasetCodeEvaluatorMutation.graphql";
+import { mapSandboxConfigOptions } from "@tracer/components/evaluators/CodeEvaluatorLanguageSandboxFields";
 import {
   createDefaultFreeformOutputConfig,
   EditCodeEvaluatorDialogContent,
-} from "@phoenix/components/evaluators/EditCodeEvaluatorDialogContent";
+} from "@tracer/components/evaluators/EditCodeEvaluatorDialogContent";
 import {
   buildOutputConfigsInput,
   normalizeInputMapping,
-} from "@phoenix/components/evaluators/utils";
-import { EvaluatorStoreProvider } from "@phoenix/contexts/EvaluatorContext";
-import { useNotifySuccess } from "@phoenix/contexts/NotificationContext";
+} from "@tracer/components/evaluators/utils";
+import { EvaluatorStoreProvider } from "@tracer/contexts/EvaluatorContext";
+import { useNotifySuccess } from "@tracer/contexts/NotificationContext";
 import {
   EVALUATOR_MAPPING_SOURCE_DEFAULT,
   type EvaluatorStoreInstance,
   type EvaluatorStoreProps,
-} from "@phoenix/store/evaluatorStore";
+} from "@tracer/store/evaluatorStore";
 import type {
   ClassificationEvaluatorAnnotationConfig,
   ContinuousEvaluatorAnnotationConfig,
   FreeformEvaluatorAnnotationConfig,
-} from "@phoenix/types";
-import type { Mutable } from "@phoenix/typeUtils";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/types";
+import type { Mutable } from "@tracer/typeUtils";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 type EditCodeDatasetEvaluatorSlideoverProps = {
   datasetEvaluatorId?: string | null;

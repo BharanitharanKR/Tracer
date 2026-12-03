@@ -16,12 +16,12 @@ export const mastra = new Mastra({
     configs: {
       arize: {
         serviceName:
-          process.env.PHOENIX_PROJECT_NAME || "mastra-tracing-quickstart",
+          process.env.TRACER_PROJECT_NAME || "mastra-tracing-quickstart",
         exporters: [
           new ArizeExporter({
-            endpoint: process.env.PHOENIX_COLLECTOR_ENDPOINT,
-            apiKey: process.env.PHOENIX_API_KEY,
-            projectName: process.env.PHOENIX_PROJECT_NAME,
+            endpoint: process.env.TRACER_COLLECTOR_ENDPOINT,
+            apiKey: process.env.TRACER_API_KEY,
+            projectName: process.env.TRACER_PROJECT_NAME,
           }),
         ],
       },

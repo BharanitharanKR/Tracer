@@ -1,7 +1,7 @@
 /**
  * Client-side parser for server-issued `RedactedString` values.
  *
- * Server wire format (see `src/phoenix/server/redaction.py`):
+ * Server wire format (see `src/tracer/server/redaction.py`):
  *   <DELIM>REDACTED<DELIM><preview><DELIM><fernet-token>
  * where `<DELIM>` is U+E000 (Private Use Area) and `<preview>` is the last
  * few plaintext characters (or empty if the plaintext was too short).

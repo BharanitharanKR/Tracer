@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { PlaygroundInstance } from "@phoenix/store/playground";
+import type { PlaygroundInstance } from "@tracer/store/playground";
 
 import {
   areExperimentScaffoldsForAgentEqual,

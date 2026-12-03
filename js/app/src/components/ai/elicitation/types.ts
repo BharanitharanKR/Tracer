@@ -1,7 +1,7 @@
 import type {
   ElicitationQuestion,
   ElicitToolOutput,
-} from "@phoenix/agent/tools/elicit";
+} from "@tracer/agent/tools/elicit";
 
 /**
  * Props for the root {@link ElicitationCarousel} component.

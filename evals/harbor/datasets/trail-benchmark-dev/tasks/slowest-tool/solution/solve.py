@@ -5,7 +5,7 @@ from collections import defaultdict
 from datetime import datetime
 from statistics import mean
 
-from harbor_verifiers.phoenix_api import project_spans, write_answer
+from harbor_verifiers.tracer_api import project_spans, write_answer
 
 durations: dict[str, list[float]] = defaultdict(list)
 for span in project_spans("research-assistant"):

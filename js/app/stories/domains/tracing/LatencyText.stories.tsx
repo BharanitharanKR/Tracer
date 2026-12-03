@@ -1,7 +1,7 @@
 import type { Meta, StoryFn } from "@storybook/react";
 
-import type { LatencyThresholds } from "@phoenix/components/trace/LatencyText";
-import { LatencyText } from "@phoenix/components/trace/LatencyText";
+import type { LatencyThresholds } from "@tracer/components/trace/LatencyText";
+import { LatencyText } from "@tracer/components/trace/LatencyText";
 
 const meta: Meta = {
   title: "Domains/Tracing/Latency Text",

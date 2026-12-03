@@ -68,13 +68,13 @@ export class TokenFactory {
 
     Logger.logTokenEvent("access_token_creation", "access", {
       claims,
-      key_id: "phoenix-dev-key-1",
+      key_id: "tracer-dev-key-1",
       algorithm: "RS256",
     });
 
     const startTime = Date.now();
     const token = await new SignJWT(claims)
-      .setProtectedHeader({ alg: "RS256", kid: "phoenix-dev-key-1" })
+      .setProtectedHeader({ alg: "RS256", kid: "tracer-dev-key-1" })
       .sign(this.keyPair.privateKey);
 
     Logger.logEvent("access_token_created", {
@@ -129,14 +129,14 @@ export class TokenFactory {
 
     Logger.logTokenEvent("id_token_creation", "id", {
       claims,
-      key_id: "phoenix-dev-key-1",
+      key_id: "tracer-dev-key-1",
       algorithm: "RS256",
       audience: this.audienceClientId,
     });
 
     const startTime = Date.now();
     const token = await new SignJWT(claims)
-      .setProtectedHeader({ alg: "RS256", kid: "phoenix-dev-key-1" })
+      .setProtectedHeader({ alg: "RS256", kid: "tracer-dev-key-1" })
       .sign(this.keyPair.privateKey);
 
     Logger.logEvent("id_token_created", {

@@ -29,7 +29,7 @@ export class SMTPHandler {
       allowInsecureAuth: true,
       authOptional: true,
       secure: false,
-      banner: "Phoenix Development SMTP Server",
+      banner: "Tracer Development SMTP Server",
       logger: false,
       onConnect: this.handleConnect.bind(this),
       onData: this.handleData.bind(this),

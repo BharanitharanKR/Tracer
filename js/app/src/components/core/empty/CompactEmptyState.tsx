@@ -6,8 +6,8 @@ import {
   ComboBoxStateContext,
 } from "react-aria-components";
 
-import { Text } from "@phoenix/components/core/content";
-import { Icon, Icons } from "@phoenix/components/core/icon";
+import { Text } from "@tracer/components/core/content";
+import { Icon, Icons } from "@tracer/components/core/icon";
 
 import { subtleEmptyTextCSS } from "./styles";
 
@@ -60,7 +60,7 @@ const compactEmptyStateCSS = css`
 `;
 
 interface CompactEmptyStateProps {
-  /** A Phoenix `<Icon>` rendered at 24px, centered above the description. */
+  /** A Tracer `<Icon>` rendered at 24px, centered above the description. */
   icon: ReactNode;
   /** Subtle short description shown beneath the icon; wraps to ~180px wide. */
   description: ReactNode;

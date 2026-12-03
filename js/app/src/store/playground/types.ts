@@ -1,9 +1,9 @@
 import { z } from "zod";
 
-import type { TemplateFormat } from "@phoenix/components/templateEditor/types";
-import type { ProviderInvocationConfig } from "@phoenix/pages/playground/providerAdapters";
-import type { chatMessageSchema } from "@phoenix/pages/playground/schemas";
-import type { PhoenixToolEditorType } from "@phoenix/schemas/phoenixToolTypeSchemas";
+import type { TemplateFormat } from "@tracer/components/templateEditor/types";
+import type { ProviderInvocationConfig } from "@tracer/pages/playground/providerAdapters";
+import type { chatMessageSchema } from "@tracer/pages/playground/schemas";
+import type { TracerToolEditorType } from "@tracer/schemas/tracerToolTypeSchemas";
 /**
  * Provider-agnostic canonical tool choice stored on PlaygroundInstance.
  * Mirrors the DB PromptToolChoice enum plus an optional function name.
@@ -52,7 +52,7 @@ export type CanonicalToolDefinition = {
 
 import type { ModelConfigByProvider } from "../preferencesStore";
 export type GenAIOperationType = "chat" | "text_completion";
-import type { PartialOutputToolCall } from "@phoenix/pages/playground/PlaygroundToolCall";
+import type { PartialOutputToolCall } from "@tracer/pages/playground/PlaygroundToolCall";
 
 /**
  * A chat message with a role and content
@@ -149,28 +149,28 @@ export type ModelConfig = {
 /**
  * A normalized function tool. The `definition` is the *canonical* (provider-
  * agnostic) function shape — name, parameters (JSON Schema), strict flag,
- * description. This is the shape Phoenix renders in the editor UI, references
+ * description. This is the shape Tracer renders in the editor UI, references
  * by name in tool-choice, and converts to the active provider's wire format
  * at display time.
  */
 export type FunctionTool = {
   kind: "function";
   id: number;
-  editorType: PhoenixToolEditorType;
+  editorType: TracerToolEditorType;
   definition: CanonicalToolDefinition;
 };
 
 /**
- * A vendor passthrough tool. Phoenix stores the raw JSON object verbatim and
+ * A vendor passthrough tool. Tracer stores the raw JSON object verbatim and
  * forwards it to the provider SDK at request time without parsing or
  * validation. Used for builtin / vendor-specific tools (OpenAI Responses
  * `web_search`, Anthropic `computer_use`, Bedrock provider-specific tool
- * configs, etc.) whose schemas Phoenix doesn't model.
+ * configs, etc.) whose schemas Tracer doesn't model.
  */
 export type RawTool = {
   kind: "raw";
   id: number;
-  editorType: PhoenixToolEditorType;
+  editorType: TracerToolEditorType;
   raw: Record<string, unknown>;
 };
 
@@ -191,10 +191,10 @@ export type RawTool = {
  *   - `raw` tools are *passthrough*: kept as opaque JSON and forwarded to the
  *     provider SDK as-is. Vendor builtins (`web_search`, `computer_use`, ...)
  *     have provider-specific config shapes that change frequently and aren't
- *     useful to normalize — Phoenix has no editor UI for them beyond the JSON
+ *     useful to normalize — Tracer has no editor UI for them beyond the JSON
  *     blob, no parameter validation to do, and no cross-provider portability
  *     to gain. Treating them as opaque means new vendor tools work the day
- *     OpenAI / Anthropic ship them, with zero Phoenix code changes.
+ *     OpenAI / Anthropic ship them, with zero Tracer code changes.
  *
  * Consequences callers should know about:
  *   - Raw tools cannot be referenced by name in `SPECIFIC_FUNCTION` tool

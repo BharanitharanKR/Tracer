@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { Counter } from "@phoenix/components";
+import { Counter } from "@tracer/components";
 
 export function GitHubStarCount() {
   const [starCount, setStarCount] = useState<number | null>(null);

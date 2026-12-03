@@ -7,7 +7,7 @@ import urllib.parse
 import urllib.request
 from typing import Any
 
-from harbor_verifiers.phoenix_api import PHOENIX_URL, client, project_spans, write_answer
+from harbor_verifiers.tracer_api import TRACER_URL, client, project_spans, write_answer
 
 PROJECT = "support-chat"
 MIN_RECALL = 0.9
@@ -29,7 +29,7 @@ def trace_annotations(trace_ids: list[str], name: str) -> list[dict[str, Any]]:
             if cursor:
                 params["cursor"] = cursor
             url = (
-                f"{PHOENIX_URL}/v1/projects/{urllib.parse.quote(PROJECT)}/trace_annotations?"
+                f"{TRACER_URL}/v1/projects/{urllib.parse.quote(PROJECT)}/trace_annotations?"
                 + urllib.parse.urlencode(params, doseq=True)
             )
             with urllib.request.urlopen(url, timeout=60) as response:

@@ -1,7 +1,7 @@
 import type { PropsWithChildren } from "react";
 import { createContext, useContext, useState } from "react";
 
-import { usePreferencesContext } from "@phoenix/contexts";
+import { usePreferencesContext } from "@tracer/contexts";
 
 /** Split from the request context so a new request re-renders no control. */
 const OpenSpanAsideContext = createContext<(() => void) | null>(null);

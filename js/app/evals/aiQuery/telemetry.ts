@@ -9,12 +9,12 @@ const TRACER_NAME = "ai-query-evals";
 /**
  * The tracer behind the AI SDK telemetry integration, resolved from
  * `trace.getTracer()` on every call rather than captured once at module
- * load: this module loads before the Phoenix test runner mounts its
+ * load: this module loads before the Tracer test runner mounts its
  * provider, and a tracer captured that early binds to a provider that
  * never receives the delegate — silently dropping every span. Lazy lookup
  * follows whichever provider is mounted (and no-ops on dry runs). Shared
- * with the phoenix-evals judge so its calls are traced exactly once —
- * phoenix-evals skips appending its own integration when a global one
+ * with the tracer-evals judge so its calls are traced exactly once —
+ * tracer-evals skips appending its own integration when a global one
  * already carries this tracer instance.
  */
 export const evalTracer: Tracer = {
@@ -43,7 +43,7 @@ if (!globalThis.__aiQueryEvalsTelemetryRegistered) {
   registerTelemetry(
     // @ai-sdk/otel compiles against a slightly newer `ai` than the app's,
     // so its structurally equivalent Telemetry type doesn't unify with
-    // ours. Runtime compatibility is the same contract phoenix-evals
+    // ours. Runtime compatibility is the same contract tracer-evals
     // relies on when it registers this integration itself.
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     new OpenTelemetry({

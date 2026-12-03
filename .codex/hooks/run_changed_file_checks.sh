@@ -73,7 +73,7 @@ run_once_for_hash() {
 }
 
 collect_matches '\.py$' py_files
-collect_matches 'src/phoenix/db/migrations/versions' migration_files
+collect_matches 'src/tracer/db/migrations/versions' migration_files
 collect_matches '(^|/)(pyproject\.toml|uv\.lock)$' python_dep_files
 collect_matches 'schemas/openapi\.json$' openapi_files
 

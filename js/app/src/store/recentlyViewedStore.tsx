@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { devtools, persist } from "zustand/middleware";
 
-import { RECENTLY_VIEWED_STORAGE_KEY } from "@phoenix/constants/storageConstants";
+import { RECENTLY_VIEWED_STORAGE_KEY } from "@tracer/constants/storageConstants";
 
 export type RecentlyViewedResourceType =
   | "project"

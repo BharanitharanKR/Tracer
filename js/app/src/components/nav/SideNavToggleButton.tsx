@@ -4,7 +4,7 @@ import {
   Icons,
   Tooltip,
   TooltipTrigger,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 export function SideNavToggleButton({
   isExpanded,

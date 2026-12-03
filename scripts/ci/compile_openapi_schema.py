@@ -1,7 +1,7 @@
 import json
 from argparse import ArgumentParser
 
-from phoenix.server.api.openapi.schema import get_openapi_schema
+from tracer.server.api.openapi.schema import get_openapi_schema
 
 if __name__ == "__main__":
     parser = ArgumentParser()

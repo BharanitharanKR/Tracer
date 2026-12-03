@@ -114,9 +114,9 @@ const requiredToolParametersJsonSchema = z.looseObject({
 /**
  * The schema for an OpenAI Chat Completions tool definition
  *
- * The tool wrapper is intentionally strict so Phoenix only canonicalizes when
+ * The tool wrapper is intentionally strict so Tracer only canonicalizes when
  * no wrapper fields would be dropped. Nested JSON schema objects remain loose
- * to preserve schema keywords Phoenix does not model explicitly.
+ * to preserve schema keywords Tracer does not model explicitly.
  */
 export const openAIChatCompletionsToolDefinitionSchema = z.strictObject({
   type: z.literal("function").describe("The type of the tool"),

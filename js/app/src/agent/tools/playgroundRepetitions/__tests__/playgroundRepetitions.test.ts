@@ -1,17 +1,17 @@
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
 import {
   createSetPlaygroundRepetitionsClientAction,
   parseSetPlaygroundRepetitionsInput,
-} from "@phoenix/agent/tools/playgroundRepetitions";
+} from "@tracer/agent/tools/playgroundRepetitions";
 import {
   NUM_MAX_PLAYGROUND_REPETITIONS,
   NUM_MIN_PLAYGROUND_REPETITIONS,
-} from "@phoenix/pages/playground/constants";
+} from "@tracer/pages/playground/constants";
 import {
   _resetInstanceId,
   _resetMessageId,
   createPlaygroundStore,
-} from "@phoenix/store/playground";
+} from "@tracer/store/playground";
 
 installTestStorage();
 

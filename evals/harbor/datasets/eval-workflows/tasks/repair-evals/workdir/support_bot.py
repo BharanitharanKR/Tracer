@@ -1,7 +1,7 @@
 """Larkspur Home's support bot: answers order, shipping, and delivery questions.
 
 Messages arrive from the website chat widget and from the support inbox. Each request
-is traced with OpenInference to the `support-bot` project in Phoenix as a
+is traced with OpenInference to the `support-bot` project in Tracer as a
 `handle_message` agent span with tool, retriever, and LLM children.
 """
 

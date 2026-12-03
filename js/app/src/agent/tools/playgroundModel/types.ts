@@ -4,9 +4,9 @@ import type {
   AvailableBuiltinModel,
   AvailableCustomModel,
   ModelCatalog,
-} from "@phoenix/components/generative/useModelMenuData";
-import type { PlaygroundStore } from "@phoenix/store/playground";
-import type { ModelConfigByProvider } from "@phoenix/store/preferencesStore";
+} from "@tracer/components/generative/useModelMenuData";
+import type { PlaygroundStore } from "@tracer/store/playground";
+import type { ModelConfigByProvider } from "@tracer/store/preferencesStore";
 
 import type {
   listPlaygroundModelTargetsInputSchema,

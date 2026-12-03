@@ -2,20 +2,20 @@ import type { ReactNode } from "react";
 import { useCallback, useMemo, useState } from "react";
 import { graphql, useFragment, useLazyLoadQuery } from "react-relay";
 
-import { Alert, Flex } from "@phoenix/components";
-import { JSONText } from "@phoenix/components/code/JSONText";
+import { Alert, Flex } from "@tracer/components";
+import { JSONText } from "@tracer/components/code/JSONText";
 import {
   PreformattedTextCell,
   ResizableTable,
-} from "@phoenix/components/table";
-import type { ColumnDef } from "@phoenix/components/table/tableFeatures";
-import { TimestampCell } from "@phoenix/components/table/TimestampCell";
-import { AnnotatorKindToken } from "@phoenix/components/trace/AnnotatorKindToken";
-import { SpanAnnotationDeleteButton } from "@phoenix/components/trace/SpanAnnotationDeleteButton";
-import { UserDisplay } from "@phoenix/components/user/UserDisplay";
-import { NOTE_ANNOTATION_NAME } from "@phoenix/constants/annotationConstants";
-import { useNotifySuccess } from "@phoenix/contexts";
-import type { NotificationHookParams } from "@phoenix/contexts/NotificationContext";
+} from "@tracer/components/table";
+import type { ColumnDef } from "@tracer/components/table/tableFeatures";
+import { TimestampCell } from "@tracer/components/table/TimestampCell";
+import { AnnotatorKindToken } from "@tracer/components/trace/AnnotatorKindToken";
+import { SpanAnnotationDeleteButton } from "@tracer/components/trace/SpanAnnotationDeleteButton";
+import { UserDisplay } from "@tracer/components/user/UserDisplay";
+import { NOTE_ANNOTATION_NAME } from "@tracer/constants/annotationConstants";
+import { useNotifySuccess } from "@tracer/contexts";
+import type { NotificationHookParams } from "@tracer/contexts/NotificationContext";
 
 import type {
   SpanAnnotationsTable_annotations$data,

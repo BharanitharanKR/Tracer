@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { UserDisplay } from "@phoenix/components/user/UserDisplay";
+import { UserDisplay } from "@tracer/components/user/UserDisplay";
 
 const meta: Meta<typeof UserDisplay> = {
   title: "Domains/App shell/User Display",

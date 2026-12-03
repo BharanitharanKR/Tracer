@@ -1,0 +1,188 @@
+---
+title: "Release Notes"
+description: "Breaking changes in Tracer v14.0.0: CLI restructuring, legacy client removal, evaluations endpoint removal, evals 1.0 removal, and GraphQL pagination."
+---
+
+# Breaking Change: CLI Now Subcommand-First
+
+April 7, 2026
+
+**Breaking change in tracer 14.0.0**
+
+The Tracer server CLI is now **subcommand-first**. Flags that previously preceded the subcommand must now follow it.
+
+**Before:**
+
+```bash
+tracer --dev serve
+tracer --host 0.0.0.0 --port 6006 serve
+python -m tracer.server.main --dev --dev-vite-port 5173 serve
+```
+
+**After:**
+
+```bash
+tracer serve --dev
+tracer serve --host 0.0.0.0 --port 6006
+python -m tracer.server.main serve --dev --dev-vite-port 5173
+```
+
+The `db migrate` subcommand is unchanged. Pass `--database-url` directly to the subcommand that needs it, or rely on `TRACER_SQL_DATABASE_URL`:
+
+```bash
+tracer serve --database-url "postgresql://..."
+tracer db migrate --database-url "postgresql://..."
+```
+
+The deprecated `--enable-websockets` flag has been removed. Use `tracer serve --help` or `tracer db migrate --help` for full option listings.
+
+# Breaking Change: Legacy `px.Client()` Removed
+
+April 7, 2026
+
+**Breaking change in tracer 14.0.0**
+
+`tracer.session.client.Client` (accessed as `px.Client()`) has been removed. All client interactions now go through `tracer-client`.
+
+```bash
+pip install tracer-client
+```
+
+**Before:**
+
+```python
+import tracer as px
+
+client = px.Client(endpoint="http://localhost:6006")
+spans_df = client.get_spans_dataframe()
+```
+
+**After:**
+
+```python
+from tracer.client import Client
+
+client = Client(base_url="http://localhost:6006")
+spans_df = client.spans.get_spans_dataframe()
+```
+
+The `endpoint` parameter is now `base_url`. When omitted, the client falls back to environment variables or `http://localhost:6006`. The new client organizes methods under resource namespaces (`.spans`, `.traces`, `.datasets`, `.experiments`) instead of flat methods on the client object.
+
+See the [v14 migration guide](https://github.com/Arize-ai/phoenix/blob/main/MIGRATION.md) for a full method-by-method mapping.
+
+# Breaking Change: `/v1/evaluations` Endpoint Removed
+
+April 7, 2026
+
+**Breaking change in tracer 14.0.0**
+
+The `POST /v1/evaluations` and `GET /v1/evaluations` REST endpoints have been removed. Use the annotations API instead:
+
+| Previous | Replacement |
+| :------- | :---------- |
+| `POST /v1/evaluations` (span evals) | `POST /v1/span_annotations` |
+| `POST /v1/evaluations` (trace evals) | `POST /v1/trace_annotations` |
+| `POST /v1/evaluations` (document evals) | `POST /v1/document_annotations` |
+| `GET /v1/evaluations` | `client.spans.get_span_annotations(...)` |
+
+**Before:**
+
+```python
+from tracer.trace import SpanEvaluations
+import tracer as px
+
+px.Client().log_evaluations(
+    SpanEvaluations(eval_name="Hallucination", dataframe=results_df)
+)
+```
+
+**After:**
+
+```python
+from tracer.client import Client
+
+Client().spans.log_span_annotations_dataframe(
+    dataframe=results_df,
+    annotation_name="Hallucination",
+    annotator_kind="LLM",
+)
+```
+
+`protobuf` is no longer a direct dependency of the Tracer server (it remains a transitive dependency via OpenTelemetry gRPC packages).
+
+# Breaking Change: Evals 1.0 Removed
+
+April 7, 2026
+
+**Breaking change in tracer-evals 3.0.0, tracer-client 2.3.1+**
+
+`tracer-evals` 3.0.0 removes the legacy evals 1.0 module and the legacy experiments module from the Tracer server package.
+
+**Removed from `tracer-evals`:**
+- The entire `legacy/` subpackage and its `models/` wrappers
+- `MultimodalPrompt`, `PromptPartContentType`, and `PromptPart` types — all adapter methods now use `PromptLike`
+
+**Removed from `tracer`:**
+- `tracer.experiments` — the legacy experiment execution module (`functions.py`, `tracing.py`, `evaluators/`)
+- `tracer.experiments.types` — use `tracer.client.__generated__.v1.DatasetExample` instead
+
+**Experiments migration:**
+
+```python
+# Before
+from tracer.experiments.types import Example
+from tracer.experiments.evaluators import create_evaluator
+from tracer.experiments import run_experiment, evaluate_experiment
+
+experiment = run_experiment(dataset, task, evaluators=[...])
+
+# After
+from tracer.client.__generated__.v1 import DatasetExample as Example
+from tracer.client.experiments import create_evaluator, run_experiment, evaluate_experiment
+
+experiment = run_experiment(dataset=dataset, task=task, evaluators=[...])
+```
+
+The `tracer-client` experiments module (`tracer.client.experiments`) is the replacement and has no dependency on `tracer-evals`.
+
+# Breaking Change: GraphQL Forward Pagination Requires `first`
+
+April 7, 2026
+
+**Breaking change in tracer 14.0.0**
+
+Three GraphQL connection fields now require an explicit `first` argument and no longer accept backward pagination (`last`/`before`):
+
+| Type | Field | Max `first` |
+| :--- | :---- | :---------- |
+| `Project` | `spans` | 1000 |
+| `Trace` | `spans` | 1000 |
+| `ProjectSession` | `traces` | 1000 |
+
+**Before:**
+
+```graphql
+query {
+  project(id: "...") {
+    spans {
+      edges { node { name } }
+    }
+  }
+}
+```
+
+**After:**
+
+```graphql
+query {
+  project(id: "...") {
+    spans(first: 100) {
+      edges { node { name } }
+    }
+  }
+}
+```
+
+Queries that omit `first` will fail with `"first" is required`. Queries that pass `first` greater than 1000 will fail with `"first" must be less than or equal to 1000`. Backward pagination with `last`/`before` is no longer supported on these fields.
+
+This change protects the server from unbounded queries that could cause excessive memory usage and slow response times.

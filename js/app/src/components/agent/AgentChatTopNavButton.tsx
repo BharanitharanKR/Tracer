@@ -2,8 +2,8 @@ import { css } from "@emotion/react";
 import { useEffect, useState } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 
-import { TooltipTrigger } from "@phoenix/components";
-import { useAgentContext, useAgentStore } from "@phoenix/contexts/AgentContext";
+import { TooltipTrigger } from "@tracer/components";
+import { useAgentContext, useAgentStore } from "@tracer/contexts/AgentContext";
 
 import { AgentChatWidgetTooltip, OPEN_AGENT_HOTKEY } from "./AgentChatWidget";
 import { PxiButton } from "./PxiButton";

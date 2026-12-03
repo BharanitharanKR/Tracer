@@ -1,4 +1,4 @@
-import { isPlainObject } from "@phoenix/utils/jsonUtils";
+import { isPlainObject } from "@tracer/utils/jsonUtils";
 
 /**
  * Best-effort OpenAI API classification from recorded span attributes.

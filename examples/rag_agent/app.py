@@ -23,19 +23,19 @@ SYSTEM_MESSAGE_FOR_AGENT_WORKFLOW = """
 
 
 def initialize_agent(
-    phoenix_key,
+    tracer_key,
     project_name,
     openai_key,
     user_session_id,
     vector_source_web_url,
-    phoenix_endpoint_v1,
+    tracer_endpoint_v1,
 ):
     from tools import initialize_tool_llm
 
-    os.environ["PHOENIX_API_KEY"] = phoenix_key
+    os.environ["TRACER_API_KEY"] = tracer_key
     os.environ["OPENAI_API_KEY"] = openai_key
-    os.environ["USER_AGENT"] = "Phoenix-RAG-Agent"
-    endpoint = phoenix_endpoint_v1 or "http://localhost:6006"
+    os.environ["USER_AGENT"] = "Tracer-RAG-Agent"
+    endpoint = tracer_endpoint_v1 or "http://localhost:6006"
     if endpoint and not endpoint.endswith("/v1/traces"):
         endpoint = endpoint.rstrip("/") + "/v1/traces"
     agent_tracer = initialize_instrumentor(project_name, endpoint)
@@ -113,12 +113,12 @@ with gr.Blocks() as demo:
         with gr.Column(scale=1, min_width=250):
             gr.Markdown("### Configuration Panel ⚙️")
 
-            phoenix_input = gr.Textbox(
-                label="Phoenix API Key (Only required for Phoenix Cloud)", type="password"
+            tracer_input = gr.Textbox(
+                label="Tracer API Key (Only required for Tracer Cloud)", type="password"
             )
             project_input = gr.Textbox(label="Project Name", value="Agentic Rag Demo")
             openai_input = gr.Textbox(label="OpenAI API Key", type="password")
-            phoenix_endpoint = gr.Textbox(label="Phoenix Endpoint")
+            tracer_endpoint = gr.Textbox(label="Tracer Endpoint")
             web_url = gr.Textbox(
                 label="Vector Source Web URL",
                 value="https://lilianweng.github.io/posts/2023-06-23-agent/",
@@ -129,12 +129,12 @@ with gr.Blocks() as demo:
             set_button.click(
                 fn=initialize_agent,
                 inputs=[
-                    phoenix_input,
+                    tracer_input,
                     project_input,
                     openai_input,
                     session_id,
                     web_url,
-                    phoenix_endpoint,
+                    tracer_endpoint,
                 ],
                 outputs=[agent, tracer, openai_tool_model, session_id, output_message],
             )

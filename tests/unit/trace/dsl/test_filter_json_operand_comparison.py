@@ -34,9 +34,9 @@ from typing import Any
 import pytest
 from sqlalchemy import insert, select
 
-from phoenix.db import models
-from phoenix.server.types import DbSessionFactory
-from phoenix.trace.dsl.filter import SpanFilter
+from tracer.db import models
+from tracer.server.types import DbSessionFactory
+from tracer.trace.dsl.filter import SpanFilter
 
 _TS = datetime(2026, 1, 1, tzinfo=timezone.utc)
 

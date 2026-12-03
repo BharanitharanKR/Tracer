@@ -1,11 +1,11 @@
-import { createClassificationEvaluator } from "@arizeai/phoenix-evals";
+import { createClassificationEvaluator } from "tracer-evals";
 import type { LanguageModel } from "ai";
 
 import {
   formatAIQueryFieldLines,
   formatAIQueryNoteLines,
-} from "@phoenix/components/filter/ai/buildAIQueryPrompt";
-import type { AIQueryDSL } from "@phoenix/components/filter/ai/types";
+} from "@tracer/components/filter/ai/buildAIQueryPrompt";
+import type { AIQueryDSL } from "@tracer/components/filter/ai/types";
 
 import { evalTracer } from "./telemetry";
 
@@ -42,7 +42,7 @@ export function createFilterEquivalenceJudge({
   return createClassificationEvaluator<FilterEquivalenceRecord>({
     name: "filter_equivalence",
     model,
-    // The shared tracer keeps the judge's call traced once: phoenix-evals
+    // The shared tracer keeps the judge's call traced once: tracer-evals
     // sees the global integration already carries it and appends nothing.
     telemetry: { tracer: evalTracer },
     choices: { equivalent: 1, not_equivalent: 0 },

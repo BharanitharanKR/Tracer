@@ -3,17 +3,17 @@ import type { PreloadedQuery } from "react-relay";
 import { usePreloadedQuery } from "react-relay";
 import { Outlet } from "react-router";
 
-import { ErrorBoundary } from "@phoenix/components/exception";
-import type { ErrorBoundaryFallbackProps } from "@phoenix/components/exception/types";
-import { TableSkeleton } from "@phoenix/components/table";
+import { ErrorBoundary } from "@tracer/components/exception";
+import type { ErrorBoundaryFallbackProps } from "@tracer/components/exception/types";
+import { TableSkeleton } from "@tracer/components/table";
 import {
   ProjectPageQueriesSessionsQuery,
   useProjectPageQueryReferenceContext,
-} from "@phoenix/pages/project/ProjectPageQueries";
-import { SessionsTable } from "@phoenix/pages/project/SessionsTable";
-import { TableMetricsChartsPanelGroup } from "@phoenix/pages/project/TableMetricsCharts";
-import { SessionPaginationProvider } from "@phoenix/pages/trace/SessionPaginationContext";
-import { TracingRoot } from "@phoenix/pages/TracingRoot";
+} from "@tracer/pages/project/ProjectPageQueries";
+import { SessionsTable } from "@tracer/pages/project/SessionsTable";
+import { TableMetricsChartsPanelGroup } from "@tracer/pages/project/TableMetricsCharts";
+import { SessionPaginationProvider } from "@tracer/pages/trace/SessionPaginationContext";
+import { TracingRoot } from "@tracer/pages/TracingRoot";
 
 import type { ProjectPageQueriesSessionsQuery as ProjectPageSessionsQueryType } from "./__generated__/ProjectPageQueriesSessionsQuery.graphql";
 import { DSLFilterErrorFallback } from "./DSLFilterErrorFallback";

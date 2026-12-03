@@ -11,13 +11,13 @@ import {
   Tooltip,
   TooltipTrigger,
   View,
-} from "@phoenix/components";
-import { TitledPanel } from "@phoenix/components/react-resizable-panels";
+} from "@tracer/components";
+import { TitledPanel } from "@tracer/components/react-resizable-panels";
 import {
   NewAnnotationButton,
   SpanAnnotationsEditor,
-} from "@phoenix/components/trace/SpanAnnotationsEditor";
-import { usePreferencesContext } from "@phoenix/contexts";
+} from "@tracer/components/trace/SpanAnnotationsEditor";
+import { usePreferencesContext } from "@tracer/contexts";
 
 import type { SpanAside_span$key } from "./__generated__/SpanAside_span.graphql";
 import { useSpanAsideOpenRequest } from "./SpanAsideContext";

@@ -1,7 +1,7 @@
 import { type PropsWithChildren, useMemo } from "react";
 
-import { EvaluatorInputVariablesProvider } from "@phoenix/components/evaluators/EvaluatorInputVariablesContext/EvaluatorInputVariablesProvider";
-import { jsonSchemaZodSchema } from "@phoenix/schemas";
+import { EvaluatorInputVariablesProvider } from "@tracer/components/evaluators/EvaluatorInputVariablesContext/EvaluatorInputVariablesProvider";
+import { jsonSchemaZodSchema } from "@tracer/schemas";
 
 export const CodeEvaluatorInputVariablesProvider = ({
   children,

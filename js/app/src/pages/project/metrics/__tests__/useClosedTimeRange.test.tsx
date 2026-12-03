@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   type TimeRangeContextType,
   TimeRangeContext,
-} from "@phoenix/components/datetime";
+} from "@tracer/components/datetime";
 
 import { useClosedTimeRange } from "../useClosedTimeRange";
 

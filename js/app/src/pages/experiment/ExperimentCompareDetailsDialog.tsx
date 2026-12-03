@@ -9,9 +9,9 @@ import {
   Flex,
   LinkButton,
   TitleWithID,
-} from "@phoenix/components";
-import { ExperimentCompareDetails } from "@phoenix/components/experiment/ExperimentCompareDetails";
-import { ExampleDetailsPaginator } from "@phoenix/pages/experiment/ExampleDetailsPaginator";
+} from "@tracer/components";
+import { ExperimentCompareDetails } from "@tracer/components/experiment/ExperimentCompareDetails";
+import { ExampleDetailsPaginator } from "@tracer/pages/experiment/ExampleDetailsPaginator";
 
 export function ExperimentCompareDetailsDialog({
   selectedExampleId,

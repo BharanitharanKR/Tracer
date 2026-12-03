@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from secrets import token_hex
 from typing import Optional
 
-from phoenix.server.api.input_types.UserRoleInput import UserRoleInput
+from tracer.server.api.input_types.UserRoleInput import UserRoleInput
 from tests.integration._mock_ldap_server import _LDAPServer
 
 from .._helpers import (
@@ -54,7 +54,7 @@ def _create_test_user(
         ldap_server: Mock LDAP server to add user to
         suffix: Unique suffix (e.g., token_hex(4))
         base_username: Base username before suffix
-        role: Expected Phoenix role
+        role: Expected Tracer role
         groups: LDAP groups (defaults to role-appropriate groups)
 
     Returns:
@@ -120,7 +120,7 @@ def _verify_user_created(
     test_user: LDAPTestUser,
     expected_username: Optional[str] = None,
 ) -> _User:
-    """Verify user was created in Phoenix DB with correct attributes.
+    """Verify user was created in Tracer DB with correct attributes.
 
     Args:
         app: Application info
@@ -159,8 +159,8 @@ def _ldap_login(
     )
     return (
         response.status_code,
-        response.cookies.get("phoenix-access-token"),
-        response.cookies.get("phoenix-refresh-token"),
+        response.cookies.get("tracer-access-token"),
+        response.cookies.get("tracer-refresh-token"),
     )
 
 
@@ -362,9 +362,9 @@ class TestLDAPAuthentication:
 class TestLDAPUserIdentificationStrategies:
     """Test LDAP user identification strategies.
 
-    Phoenix supports two modes:
+    Tracer supports two modes:
     1. Simple Mode (default): Email is the identifier. Email changes create new users.
-    2. Enterprise Mode (PHOENIX_LDAP_ATTR_UNIQUE_ID): Stable ID is the identifier.
+    2. Enterprise Mode (TRACER_LDAP_ATTR_UNIQUE_ID): Stable ID is the identifier.
        Email changes preserve identity.
     """
 
@@ -658,8 +658,8 @@ class TestLDAPConfiguration:
         Critical behavior for allow_sign_up=false:
         1. Admin creates LDAP user with email "john@example.com"
         2. User logs in via LDAP with any username
-        3. Phoenix gets email from LDAP authentication
-        4. Phoenix looks up user by email → finds user
+        3. Tracer gets email from LDAP authentication
+        4. Tracer looks up user by email → finds user
         5. Login succeeds and attributes synced from LDAP
         """
         # Step 1: Admin pre-creates LDAP user (only needs email)
@@ -820,7 +820,7 @@ class TestLDAPPosixGroupSearch:
 class TestLDAPPosixMemberUidGroupSearch:
     """Test LDAP POSIX memberUid group search with GROUP_SEARCH_FILTER_USER_ATTR.
 
-    This tests the code path where Phoenix must read a specific attribute (e.g., uid)
+    This tests the code path where Tracer must read a specific attribute (e.g., uid)
     from the user entry to substitute into the group search filter.
 
     Configuration:
@@ -924,7 +924,7 @@ class TestLDAPPosixMemberUidGroupSearch:
 class TestLDAPNoEmailMode:
     """Test LDAP no-email mode (null email markers).
 
-    When PHOENIX_LDAP_ATTR_EMAIL="" is configured, Phoenix generates null email
+    When TRACER_LDAP_ATTR_EMAIL="" is configured, Tracer generates null email
     markers for users instead of reading email from LDAP. Users are identified
     by their unique_id (entryUUID).
 

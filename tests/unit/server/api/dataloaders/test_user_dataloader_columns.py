@@ -3,9 +3,9 @@ from typing import Any
 
 import pytest
 
-from phoenix.db import models
-from phoenix.server.api.dataloaders.users import UsersDataLoader
-from phoenix.server.api.dataloaders.version_authors import VersionAuthorsDataLoader
+from tracer.db import models
+from tracer.server.api.dataloaders.users import UsersDataLoader
+from tracer.server.api.dataloaders.version_authors import VersionAuthorsDataLoader
 
 _SENSITIVE_COLUMNS = (
     "password_hash",

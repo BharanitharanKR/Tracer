@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 import { useEffect, useState } from "react";
 
-import { useTheme } from "@phoenix/contexts";
-import type { ProviderTheme } from "@phoenix/contexts";
+import { useTheme } from "@tracer/contexts";
+import type { ProviderTheme } from "@tracer/contexts";
 
 import {
   PxiShaderGlyphDark,

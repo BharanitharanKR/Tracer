@@ -5,11 +5,11 @@ import httpx2
 import pytest
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.server.api.types.Project import Project
-from phoenix.server.api.types.ProjectSession import ProjectSession
-from phoenix.server.api.types.Trace import Trace
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.api.types.Project import Project
+from tracer.server.api.types.ProjectSession import ProjectSession
+from tracer.server.api.types.Trace import Trace
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 from ...._helpers import _add_project, _add_project_session, _add_span, _add_trace, _node
@@ -398,7 +398,7 @@ async def test_project_session_traces_require_first(
     monkeypatch: pytest.MonkeyPatch,
     gql_client: AsyncGraphQLClient,
 ) -> None:
-    monkeypatch.setenv("PHOENIX_MASK_INTERNAL_SERVER_ERRORS", "false")
+    monkeypatch.setenv("TRACER_MASK_INTERNAL_SERVER_ERRORS", "false")
     async with db() as session:
         project = await _add_project(session)
         project_session = await _add_project_session(session, project)
@@ -437,7 +437,7 @@ async def test_project_session_traces_limit_first_page_size(
     monkeypatch: pytest.MonkeyPatch,
     gql_client: AsyncGraphQLClient,
 ) -> None:
-    monkeypatch.setenv("PHOENIX_MASK_INTERNAL_SERVER_ERRORS", "false")
+    monkeypatch.setenv("TRACER_MASK_INTERNAL_SERVER_ERRORS", "false")
     async with db() as session:
         project = await _add_project(session)
         project_session = await _add_project_session(session, project)

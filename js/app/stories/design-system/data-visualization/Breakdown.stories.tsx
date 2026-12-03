@@ -1,18 +1,18 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { Divider, Flex } from "@phoenix/components";
+import { Divider, Flex } from "@tracer/components";
 import type {
   BreakdownDimension,
   BreakdownSegment,
-} from "@phoenix/components/chart";
+} from "@tracer/components/chart";
 import {
   BreakdownBars,
   BreakdownBarsSkeleton,
   BreakdownTable,
   BreakdownTableSkeleton,
   useCategoryChartColors,
-} from "@phoenix/components/chart";
-import { formatInt } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/components/chart";
+import { formatInt } from "@tracer/utils/numberFormatUtils";
 
 const formatGigabytes = (bytes: number) => `${(bytes / 1e9).toFixed(1)} GB`;
 

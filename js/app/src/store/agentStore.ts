@@ -6,37 +6,37 @@ import { devtools, persist } from "zustand/middleware";
 import {
   agentContextKey,
   type AgentContext,
-} from "@phoenix/agent/context/agentContextTypes";
+} from "@tracer/agent/context/agentContextTypes";
 import {
   createDefaultAgentCapabilities,
   type AgentCapabilities,
   type AgentCapabilityKey,
-} from "@phoenix/agent/extensions/capabilities";
-import type { PendingDatasetWrite } from "@phoenix/agent/shared/pendingDatasetWrite";
-import type { PendingAnnotationConfigWrite } from "@phoenix/agent/tools/annotationConfig";
-import type { PendingBatchSpanAnnotate } from "@phoenix/agent/tools/batchSpanAnnotate";
-import type { PendingCodeEvaluatorEdit } from "@phoenix/agent/tools/codeEvaluatorDraft";
-import type { PendingElicitation } from "@phoenix/agent/tools/elicit";
-import type { PendingLlmEvaluatorEdit } from "@phoenix/agent/tools/llmEvaluatorDraft";
-import type { PendingNavigation } from "@phoenix/agent/tools/navigation/types";
-import type { PendingPatchExperiment } from "@phoenix/agent/tools/patchExperiment";
-import type { PendingLoadDataset } from "@phoenix/agent/tools/playgroundLoadDataset";
+} from "@tracer/agent/extensions/capabilities";
+import type { PendingDatasetWrite } from "@tracer/agent/shared/pendingDatasetWrite";
+import type { PendingAnnotationConfigWrite } from "@tracer/agent/tools/annotationConfig";
+import type { PendingBatchSpanAnnotate } from "@tracer/agent/tools/batchSpanAnnotate";
+import type { PendingCodeEvaluatorEdit } from "@tracer/agent/tools/codeEvaluatorDraft";
+import type { PendingElicitation } from "@tracer/agent/tools/elicit";
+import type { PendingLlmEvaluatorEdit } from "@tracer/agent/tools/llmEvaluatorDraft";
+import type { PendingNavigation } from "@tracer/agent/tools/navigation/types";
+import type { PendingPatchExperiment } from "@tracer/agent/tools/patchExperiment";
+import type { PendingLoadDataset } from "@tracer/agent/tools/playgroundLoadDataset";
 import type {
   PendingPromptEdit,
   PendingPromptInstanceRemoval,
-} from "@phoenix/agent/tools/playgroundPrompt";
-import type { PendingPromptToolWrite } from "@phoenix/agent/tools/playgroundPromptTools";
-import type { PendingSavePrompt } from "@phoenix/agent/tools/playgroundSavePrompt";
-import type { PendingScriptApproval } from "@phoenix/agent/uiOperations/pendingScriptApproval";
+} from "@tracer/agent/tools/playgroundPrompt";
+import type { PendingPromptToolWrite } from "@tracer/agent/tools/playgroundPromptTools";
+import type { PendingSavePrompt } from "@tracer/agent/tools/playgroundSavePrompt";
+import type { PendingScriptApproval } from "@tracer/agent/uiOperations/pendingScriptApproval";
 import {
   addRecentAgentModel,
   DEFAULT_MODEL_MENU_VALUE,
   normalizeRecentAgentModels,
-} from "@phoenix/components/agent/agentModelConfig";
-import type { ModelMenuValue } from "@phoenix/components/generative/ModelMenu";
-import { ASSISTANT_STORAGE_BASE_KEY } from "@phoenix/constants/storageConstants";
-import { getDefaultInvocationConfig } from "@phoenix/pages/playground/providerAdapters";
-import { scopeStorageKeyToBasename } from "@phoenix/utils/storageUtils";
+} from "@tracer/components/agent/agentModelConfig";
+import type { ModelMenuValue } from "@tracer/components/generative/ModelMenu";
+import { ASSISTANT_STORAGE_BASE_KEY } from "@tracer/constants/storageConstants";
+import { getDefaultInvocationConfig } from "@tracer/pages/playground/providerAdapters";
+import { scopeStorageKeyToBasename } from "@tracer/utils/storageUtils";
 
 import type { ModelConfig } from "./playground/types";
 
@@ -74,11 +74,11 @@ export const GITHUB_PAT_CREDENTIAL_KEY =
 export type AgentServerConfig = {
   /** Remote collector used for optional agent trace export. */
   collectorEndpoint: string | null;
-  /** Local Phoenix project used for PXI trace persistence. */
+  /** Local Tracer project used for PXI trace persistence. */
   assistantProjectName: string;
-  /** Whether tracing and remote export are forced by the Phoenix instance. */
+  /** Whether tracing and remote export are forced by the Tracer instance. */
   forceTracing: boolean;
-  /** Whether this Phoenix instance allows PXI web search/fetch. */
+  /** Whether this Tracer instance allows PXI web search/fetch. */
   webAccessEnabled: boolean;
   assistantEnabled: boolean;
   /** Deploy-time ceiling for the PXI GitHub tools (env configuration). */
@@ -112,15 +112,15 @@ export type AgentTraceRecordingSettings = {
 };
 
 export type AgentObservabilitySettings = {
-  /** Whether PXI traces should be persisted in the current Phoenix instance. */
+  /** Whether PXI traces should be persisted in the current Tracer instance. */
   storeLocalTraces: boolean;
   /** Whether PXI traces should also be exported to a remote collector. */
   exportRemoteTraces: boolean;
   /**
-   * Whether the authenticated Phoenix user's email should be attached to PXI
+   * Whether the authenticated Tracer user's email should be attached to PXI
    * traces as the OpenInference `user.id` attribute. Defaults to false so
    * user attribution is opt-in. The backend only honours this flag for
-   * authenticated PhoenixUser requests — the browser cannot supply an
+   * authenticated TracerUser requests — the browser cannot supply an
    * arbitrary user value.
    */
   attachUserId: boolean;
@@ -630,7 +630,7 @@ export interface AgentState extends AgentProps {
   ) => void;
   // This client's interrupted marks, buffered here because the AI SDK's
   // `addToolOutput` has no metadata channel; sends stamp them onto parts as
-  // `phoenix.outcome`, the durable form.
+  // `tracer.outcome`, the durable form.
   locallyInterruptedToolCallIds: Partial<Record<string, true>>;
   markToolCallInterrupted: (toolCallId: string) => void;
 }

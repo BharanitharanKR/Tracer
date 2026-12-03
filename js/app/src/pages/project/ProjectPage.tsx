@@ -25,26 +25,26 @@ import {
   Tab,
   TabList,
   Tabs,
-} from "@phoenix/components";
-import { CHART_PANEL_STRIP_DEFAULT_HEIGHT_PIXELS } from "@phoenix/components/chart";
+} from "@tracer/components";
+import { CHART_PANEL_STRIP_DEFAULT_HEIGHT_PIXELS } from "@tracer/components/chart";
 import {
   ConnectedTimeRangeSelector,
   type TimeRangeISOStrings,
   useTimeRange,
-} from "@phoenix/components/datetime";
-import { TopNavActions } from "@phoenix/components/nav";
+} from "@tracer/components/datetime";
+import { TopNavActions } from "@tracer/components/nav";
 import {
   SESSION_FILTER_CONDITION_PARAM,
   SPAN_FILTER_CONDITION_PARAM,
   TRACE_FILTER_CONDITION_PARAM,
-} from "@phoenix/constants/searchParams";
-import { useNotify } from "@phoenix/contexts/NotificationContext";
+} from "@tracer/constants/searchParams";
+import { useNotify } from "@tracer/contexts/NotificationContext";
 import {
   StreamStateProvider,
   useStreamState,
-} from "@phoenix/contexts/StreamStateContext";
-import { useProjectRootPath } from "@phoenix/hooks/useProjectRootPath";
-import { clearSelectionScopedParams } from "@phoenix/utils/urlUtils";
+} from "@tracer/contexts/StreamStateContext";
+import { useProjectRootPath } from "@tracer/hooks/useProjectRootPath";
+import { clearSelectionScopedParams } from "@tracer/utils/urlUtils";
 
 import type { ProjectOnboardingOverlay_project$key } from "./__generated__/ProjectOnboardingOverlay_project.graphql";
 import type { ProjectPageQueriesProjectConfigQuery as ProjectPageProjectConfigQueryType } from "./__generated__/ProjectPageQueriesProjectConfigQuery.graphql";

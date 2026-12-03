@@ -1,5 +1,5 @@
 /**
- * Phoenix tracing for the Eve agent.
+ * Tracer tracing for the Eve agent.
  *
  * Eve auto-discovers agent/instrumentation.ts and runs it once at server
  * startup, before any agent code. register() attaches a global OpenTelemetry
@@ -21,18 +21,18 @@ import {
   ensureCollectorEndpoint,
   OTLPTraceExporter,
   register,
-} from "@arizeai/phoenix-otel";
+} from "tracer-otel";
 import { defineInstrumentation } from "eve/instrumentation";
 
 export default defineInstrumentation({
   setup: ({ agentName }) => {
     // Accepts a base URL or one that already carries the OTLP /v1/traces path.
     const traceUrl = ensureCollectorEndpoint(
-      process.env.PHOENIX_COLLECTOR_ENDPOINT ?? "http://localhost:6006"
+      process.env.TRACER_COLLECTOR_ENDPOINT ?? "http://localhost:6006"
     );
 
     register({
-      projectName: process.env.PHOENIX_PROJECT_NAME ?? agentName,
+      projectName: process.env.TRACER_PROJECT_NAME ?? agentName,
       spanProcessors: [
         // The simple (non-batched) processor delivers each span as it ends,
         // which is safe on the short-lived serverless functions Eve deploys to.
@@ -40,9 +40,9 @@ export default defineInstrumentation({
         new OpenInferenceSimpleSpanProcessor({
           exporter: new OTLPTraceExporter({
             url: traceUrl,
-            // Only needed when Phoenix has auth enabled.
-            headers: process.env.PHOENIX_API_KEY
-              ? { Authorization: `Bearer ${process.env.PHOENIX_API_KEY}` }
+            // Only needed when Tracer has auth enabled.
+            headers: process.env.TRACER_API_KEY
+              ? { Authorization: `Bearer ${process.env.TRACER_API_KEY}` }
               : undefined,
           }),
           spanFilter: isOpenInferenceSpan,

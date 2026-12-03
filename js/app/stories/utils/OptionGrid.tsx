@@ -2,7 +2,7 @@ import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 import { Fragment } from "react";
 
-import { Text } from "@phoenix/components";
+import { Text } from "@tracer/components";
 
 /**
  * A row or column heading. `code` marks a literal prop value (`S`, `danger`,

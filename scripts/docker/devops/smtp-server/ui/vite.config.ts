@@ -3,7 +3,7 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react()],
-  base: "/mail/", // Must include route prefix like Phoenix does
+  base: "/mail/", // Must include route prefix like Tracer does
   build: {
     outDir: "dist",
     emptyOutDir: true,

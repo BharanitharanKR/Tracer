@@ -17,16 +17,16 @@ import {
   ListItem,
   Text,
   View,
-} from "@phoenix/components";
-import { CodeEvaluatorSourceCodeBlock } from "@phoenix/components/evaluators/CodeEvaluatorSourceCodeBlock";
-import { SandboxProviderIcon } from "@phoenix/components/sandbox/SandboxProviderIcon";
-import { useViewerCanViewSandboxes } from "@phoenix/contexts";
-import type { CodeDatasetEvaluatorDetails_datasetEvaluator$key } from "@phoenix/pages/dataset/evaluators/__generated__/CodeDatasetEvaluatorDetails_datasetEvaluator.graphql";
-import type { datasetEvaluatorDetailsLoaderQuery } from "@phoenix/pages/dataset/evaluators/__generated__/datasetEvaluatorDetailsLoaderQuery.graphql";
+} from "@tracer/components";
+import { CodeEvaluatorSourceCodeBlock } from "@tracer/components/evaluators/CodeEvaluatorSourceCodeBlock";
+import { SandboxProviderIcon } from "@tracer/components/sandbox/SandboxProviderIcon";
+import { useViewerCanViewSandboxes } from "@tracer/contexts";
+import type { CodeDatasetEvaluatorDetails_datasetEvaluator$key } from "@tracer/pages/dataset/evaluators/__generated__/CodeDatasetEvaluatorDetails_datasetEvaluator.graphql";
+import type { datasetEvaluatorDetailsLoaderQuery } from "@tracer/pages/dataset/evaluators/__generated__/datasetEvaluatorDetailsLoaderQuery.graphql";
 import {
   getSandboxConfigSettings,
   LanguageWithIcon,
-} from "@phoenix/pages/settings/sandboxes/utils";
+} from "@tracer/pages/settings/sandboxes/utils";
 
 type SandboxBackendInfo =
   datasetEvaluatorDetailsLoaderQuery["response"]["sandboxBackends"][number];

@@ -14,7 +14,7 @@ export const markdownCSS = css`
   }
 
   /* Streamdown's root div uses Tailwind "space-y-4" for vertical rhythm.
-   * Since Phoenix doesn't load Tailwind, we replicate the spacing with
+   * Since Tracer doesn't load Tailwind, we replicate the spacing with
    * flex + gap on the root container. */
   & > div {
     display: flex;
@@ -33,7 +33,7 @@ export const markdownCSS = css`
    *
    * It expects Tailwind utility classes (text-[var(--sdm-c,inherit)],
    * dark:text-[var(--shiki-dark,…)], etc.) to read those properties.
-   * Phoenix doesn't use Tailwind, so we provide the equivalent rules,
+   * Tracer doesn't use Tailwind, so we provide the equivalent rules,
    * scoped to the code block body to avoid any bleed.
    * ------------------------------------------------------------------- */
 
@@ -132,7 +132,7 @@ export const markdownCSS = css`
     }
 
     /* Size icons to match IconButton size="S" and apply fill so
-       Phoenix Icons (which rely on the Icon wrapper) inherit color. */
+       Tracer Icons (which rely on the Icon wrapper) inherit color. */
     & svg {
       width: var(--global-code-block-actions-icon-size);
       height: var(--global-code-block-actions-icon-size);
@@ -165,7 +165,7 @@ export const markdownCSS = css`
   }
 
   /* Each highlighted line is a <span class="block …">. Tailwind's "block"
-   * utility (display:block) has no CSS backing in Phoenix, so lines collapse
+   * utility (display:block) has no CSS backing in Tracer, so lines collapse
    * onto a single row. We restore the block display for direct-child spans
    * of <code> to get one line per span. */
   [data-streamdown="code-block-body"] code > span {

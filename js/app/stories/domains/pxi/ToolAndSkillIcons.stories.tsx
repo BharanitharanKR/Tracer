@@ -5,16 +5,16 @@ import { useState } from "react";
 import {
   DOCS_FILESYSTEM_QUERY_TOOL_NAME,
   DOCS_SEARCH_TOOL_NAME,
-} from "@phoenix/agent/tools/docs";
+} from "@tracer/agent/tools/docs";
 import {
   ToolPart,
   type ToolPartType,
-} from "@phoenix/components/agent/ToolPart";
-import { Heading } from "@phoenix/components/core/content";
-import { View } from "@phoenix/components/core/view";
-import { AgentChatRuntimeProvider } from "@phoenix/contexts/AgentChatRuntimeContext";
-import { AgentContext } from "@phoenix/contexts/AgentContext";
-import { createAgentStore } from "@phoenix/store/agentStore";
+} from "@tracer/components/agent/ToolPart";
+import { Heading } from "@tracer/components/core/content";
+import { View } from "@tracer/components/core/view";
+import { AgentChatRuntimeProvider } from "@tracer/contexts/AgentChatRuntimeContext";
+import { AgentContext } from "@tracer/contexts/AgentContext";
+import { createAgentStore } from "@tracer/store/agentStore";
 
 const containerCSS = css`
   max-width: 780px;
@@ -80,7 +80,7 @@ const toolIconItems = [
       toolName: "bash",
       state: "input-available",
       input: {
-        command: "phoenix-gql --query-file /tmp/slow-traces.graphql",
+        command: "tracer-gql --query-file /tmp/slow-traces.graphql",
         summary: "Query slow traces",
       },
     }),
@@ -185,7 +185,7 @@ const toolIconItems = [
     part: makePart({
       toolName: DOCS_SEARCH_TOOL_NAME,
       state: "input-available",
-      input: { query: "How do I compare Phoenix experiments?" },
+      input: { query: "How do I compare Tracer experiments?" },
     }),
   },
   {
@@ -256,8 +256,8 @@ const builtInSkillIconItems = [
   "datasets",
   "evaluators",
   "experiments",
-  "phoenix-error-analysis",
-  "phoenix-graphql",
+  "tracer-error-analysis",
+  "tracer-graphql",
   "playground",
 ].map((skillName) => ({
   skillName,

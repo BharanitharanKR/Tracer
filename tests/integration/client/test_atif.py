@@ -1,8 +1,8 @@
 """End-to-end coverage for uploading ATIF trajectories as spans.
 
-Conversion is unit-tested in ``packages/phoenix-client/tests``; what needs a
+Conversion is unit-tested in ``packages/tracer-client/tests``; what needs a
 live server is whether the resulting span batch survives a round trip. That
-Phoenix accepts every span, resolves the parent links, and stores the batch as
+Tracer accepts every span, resolves the parent links, and stores the batch as
 one connected trace.
 
 The fixtures are real Harbor terminus-2 trajectories: one main run plus the
@@ -17,12 +17,12 @@ from secrets import token_hex
 from typing import Any, Dict, Iterator, List
 
 import pytest
-from phoenix.client import Client
-from phoenix.client.__generated__ import v1
-from phoenix.client.helpers.atif import (  # pyright: ignore[reportPrivateUsage]
+from tracer.client import Client
+from tracer.client.__generated__ import v1
+from tracer.client.helpers.atif import (  # pyright: ignore[reportPrivateUsage]
     _convert_atif_trajectories_to_spans,
 )
-from phoenix.client.helpers.atif._reparent import (  # pyright: ignore[reportPrivateUsage]
+from tracer.client.helpers.atif._reparent import (  # pyright: ignore[reportPrivateUsage]
     _reparent_spans_under_common_parent,
 )
 
@@ -31,7 +31,7 @@ from .._helpers import _AppInfo, _until_spans_exist
 _FIXTURES = (
     Path(__file__).resolve().parents[3]
     / "packages"
-    / "phoenix-client"
+    / "tracer-client"
     / "tests"
     / "client"
     / "helpers"
@@ -100,7 +100,7 @@ class TestAtifTrajectoryUpload:
         # Every span landed in the trial's trace.
         assert {s["context"]["trace_id"] for s in fetched} == {trace_id}
 
-        # Every parent link resolves to a span Phoenix actually stored.
+        # Every parent link resolves to a span Tracer actually stored.
         stored_ids = {s["context"]["span_id"] for s in fetched}
         unresolvable = [
             s["name"] for s in fetched if s.get("parent_id") and s["parent_id"] not in stored_ids
@@ -130,7 +130,7 @@ class TestAtifTrajectoryUpload:
     ) -> None:
         """Caller-supplied trial identity keeps separate uploads disjoint.
 
-        Phoenix enforces globally unique span IDs. The Harbor integration gives
+        Tracer enforces globally unique span IDs. The Harbor integration gives
         every trajectory a stable ID derived from its logical trial before
         conversion; reparenting deliberately preserves those IDs.
         """

@@ -2,7 +2,7 @@ from typing import Any
 
 import pytest
 
-from phoenix.utilities.error_handling import graceful_fallback
+from tracer.utilities.error_handling import graceful_fallback
 
 
 def test_graceful_fallback_forwards_call_to_fallback_function() -> None:

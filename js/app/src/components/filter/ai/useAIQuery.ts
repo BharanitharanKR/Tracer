@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import {
   downloadBrowserModel,
   getBrowserModelAvailability,
-} from "@phoenix/components/generative/browserAI";
-import { usePreferencesContext } from "@phoenix/contexts/PreferencesContext";
+} from "@tracer/components/generative/browserAI";
+import { usePreferencesContext } from "@tracer/contexts/PreferencesContext";
 
 import type { DSLFilterConditionValidationResult } from "../DSLFilterConditionField";
 import { createAIQueryModel } from "./createAIQueryModel";
@@ -61,7 +61,7 @@ export function toErrorMessage(error: unknown, fallback = "AI query failed") {
 /**
  * Orchestrates one natural-language → filter-expression translation at a
  * time: resolves the configured model (on-device browser model by default,
- * a provider called through the Phoenix server otherwise), downloads the
+ * a provider called through the Tracer server otherwise), downloads the
  * browser model on first use, streams the forming expression through
  * `onDelta`, and resolves with a {@link AIQueryGenerateResult} describing
  * how the run ended.

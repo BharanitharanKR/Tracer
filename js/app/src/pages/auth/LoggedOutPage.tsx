@@ -1,12 +1,12 @@
 import { css } from "@emotion/react";
 import { useSearchParams } from "react-router";
 
-import { Alert, Flex, LinkButton, View } from "@phoenix/components";
+import { Alert, Flex, LinkButton, View } from "@tracer/components";
 
 import { getAuthErrorMessage } from "./authErrors";
 import { AuthLayout } from "./AuthLayout";
 import { OAuth2Login } from "./OAuth2Login";
-import { PhoenixLogo } from "./PhoenixLogo";
+import { TracerLogo } from "./TracerLogo";
 
 const oAuthLoginButtonListCSS = css`
   display: flex;
@@ -29,7 +29,7 @@ export function LoggedOutPage() {
     <AuthLayout>
       <Flex direction="column" gap="size-200" alignItems="center">
         <View paddingBottom="size-200">
-          <PhoenixLogo />
+          <TracerLogo />
         </View>
       </Flex>
       <View paddingBottom="size-100">

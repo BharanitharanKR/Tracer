@@ -124,7 +124,7 @@ const viewportDialogCases: Record<string, ViewportDialogCase> = {
 };
 
 // Runs only in the `app-frame` project (see playwright.config.ts), which
-// provides the assistant-enabled Phoenix server these tests require.
+// provides the assistant-enabled Tracer server these tests require.
 test.describe("overlay audit", () => {
   test.describe("viewport dialogs (Tier 1)", () => {
     for (const [title, dialogCase] of Object.entries(viewportDialogCases)) {

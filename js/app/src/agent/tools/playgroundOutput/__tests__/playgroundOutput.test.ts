@@ -1,10 +1,10 @@
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
-import { createReadPlaygroundOutputClientAction } from "@phoenix/agent/tools/playgroundOutput";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
+import { createReadPlaygroundOutputClientAction } from "@tracer/agent/tools/playgroundOutput";
 import {
   _resetInstanceId,
   _resetMessageId,
   createPlaygroundStore,
-} from "@phoenix/store/playground";
+} from "@tracer/store/playground";
 
 installTestStorage();
 

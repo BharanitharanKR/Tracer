@@ -11,7 +11,7 @@ import { defineConfig, devices } from "@playwright/test";
 const isCI = !!process.env.CI;
 const skipFirefox = process.env.CI_PLAYWRIGHT_SKIP_FIREFOX === "true";
 const skipWebKit = process.env.CI_PLAYWRIGHT_SKIP_WEBKIT === "true";
-const basePort = Number(process.env.PHOENIX_PORT ?? "6006");
+const basePort = Number(process.env.TRACER_PORT ?? "6006");
 const baseURL =
   process.env.PLAYWRIGHT_BASE_URL ?? `http://localhost:${basePort}`;
 const isPxiE2E = process.env.PXI_E2E === "true";
@@ -30,7 +30,7 @@ const appFrameSpecs = [
   "**/overlay-audit.spec.ts",
 ];
 const appFramePort = basePort + 1;
-const appFrameGrpcPort = Number(process.env.PHOENIX_GRPC_PORT ?? "4317") + 1;
+const appFrameGrpcPort = Number(process.env.TRACER_GRPC_PORT ?? "4317") + 1;
 const appFrameBaseURL = `http://localhost:${appFramePort}`;
 
 const browserProjects: { name: string; use: Project["use"] }[] = [
@@ -106,7 +106,7 @@ export default defineConfig({
     /* CI runners are slower; use one centralized expect timeout policy */
     timeout: isCI ? 30_000 : 10_000,
   },
-  // PXI specs share one Phoenix server/database and mutate agent-visible setup.
+  // PXI specs share one Tracer server/database and mutate agent-visible setup.
   workers: isPxiE2E ? 1 : undefined,
   fullyParallel: !isPxiE2E,
   testDir: "./tests",
@@ -139,7 +139,7 @@ export default defineConfig({
       reuseExistingServer: !isCI,
       timeout: isCI ? 240_000 : 120_000,
     },
-    // Second Phoenix server for the app-frame project (see appFrameSpecs
+    // Second Tracer server for the app-frame project (see appFrameSpecs
     // above): assistant enabled, ports offset by one, Prometheus off because
     // its exporter binds a fixed :9090 that the main server owns. PXI runs
     // bring their own single server and never select the app-frame project.
@@ -152,10 +152,10 @@ export default defineConfig({
             reuseExistingServer: !isCI,
             timeout: isCI ? 240_000 : 120_000,
             env: {
-              PHOENIX_PORT: String(appFramePort),
-              PHOENIX_GRPC_PORT: String(appFrameGrpcPort),
-              PHOENIX_E2E_ENABLE_AGENT_ASSISTANT: "true",
-              PHOENIX_ENABLE_PROMETHEUS: "False",
+              TRACER_PORT: String(appFramePort),
+              TRACER_GRPC_PORT: String(appFrameGrpcPort),
+              TRACER_E2E_ENABLE_AGENT_ASSISTANT: "true",
+              TRACER_ENABLE_PROMETHEUS: "False",
             },
           },
         ]),

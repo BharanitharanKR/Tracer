@@ -8,10 +8,10 @@ import { whenBodyReady } from "./whenBodyReady";
 const DEFAULT_DOCS_NAME = "Docs";
 /** A search result's text: its title line, then its path line. */
 const RESULT_LABEL_SELECTOR = ".search-result-item--label";
-const HIDDEN_TITLE_ATTRIBUTE = "data-phoenix-docs-title-hidden";
-const HIDDEN_SEGMENT_ATTRIBUTE = "data-phoenix-overview-segment-hidden";
-const SUBJECT_TITLE_CLASS = "phoenix-docs-subject-title";
-const STYLE_ELEMENT_ID = "phoenix-search-docs-title-styles";
+const HIDDEN_TITLE_ATTRIBUTE = "data-tracer-docs-title-hidden";
+const HIDDEN_SEGMENT_ATTRIBUTE = "data-tracer-overview-segment-hidden";
+const SUBJECT_TITLE_CLASS = "tracer-docs-subject-title";
+const STYLE_ELEMENT_ID = "tracer-search-docs-title-styles";
 
 /**
  * Drop the trailing `Overview` from a subject Overview's path, so

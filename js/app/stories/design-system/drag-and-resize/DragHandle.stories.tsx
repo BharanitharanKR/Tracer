@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { Flex, Text, View } from "@phoenix/components";
-import { DragHandle } from "@phoenix/components/dnd/DragHandle";
+import { Flex, Text, View } from "@tracer/components";
+import { DragHandle } from "@tracer/components/dnd/DragHandle";
 
 /**
  * Shared grab affordance for dnd-kit sortables. Wire `ref` to `useSortable`'s

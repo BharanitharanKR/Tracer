@@ -1,8 +1,8 @@
-import { getAgentCapabilityDefinition } from "@phoenix/agent/extensions/capabilities";
-import { Badge, Icons } from "@phoenix/components";
-import { useAgentContext, useAgentStore } from "@phoenix/contexts/AgentContext";
-import { useIsAdminOrAuthDisabled } from "@phoenix/contexts/ViewerContext";
-import { SettingsSwitchRow } from "@phoenix/pages/settings/SettingsAgentsShared";
+import { getAgentCapabilityDefinition } from "@tracer/agent/extensions/capabilities";
+import { Badge, Icons } from "@tracer/components";
+import { useAgentContext, useAgentStore } from "@tracer/contexts/AgentContext";
+import { useIsAdminOrAuthDisabled } from "@tracer/contexts/ViewerContext";
+import { SettingsSwitchRow } from "@tracer/pages/settings/SettingsAgentsShared";
 
 import { SystemSettingsWarning } from "./SystemSettingsWarning";
 
@@ -38,8 +38,8 @@ export function AgentWebAccessSettings() {
           adminMessage={
             <>
               Disabled by server configuration (
-              <code>PHOENIX_ALLOW_EXTERNAL_RESOURCES</code> /{" "}
-              <code>PHOENIX_AGENTS_DISABLE_WEB_ACCESS</code>).
+              <code>TRACER_ALLOW_EXTERNAL_RESOURCES</code> /{" "}
+              <code>TRACER_AGENTS_DISABLE_WEB_ACCESS</code>).
             </>
           }
         />

@@ -2,14 +2,14 @@ import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 import { Link as RouterLink } from "react-router";
 
-import { Flex, Icon, Icons, Text } from "@phoenix/components";
-import { getEditPermissionLabel } from "@phoenix/components/agent/AgentEditPermissionMenu";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
+import { Flex, Icon, Icons, Text } from "@tracer/components";
+import { getEditPermissionLabel } from "@tracer/components/agent/AgentEditPermissionMenu";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
 import {
   getEffectiveAttachUserId,
   getEffectiveTraceRecordingSettings,
   GITHUB_PAT_CREDENTIAL_KEY,
-} from "@phoenix/store/agentStore";
+} from "@tracer/store/agentStore";
 
 import {
   isServerAgentRuntimeEnabled,

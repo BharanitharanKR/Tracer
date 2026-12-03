@@ -4,8 +4,8 @@ import { Component } from "react";
 import {
   isRedirectingToLogin,
   isRedirectingToLoginError,
-} from "@phoenix/authFetch";
-import { reportClientError } from "@phoenix/utils/reportClientError";
+} from "@tracer/authFetch";
+import { reportClientError } from "@tracer/utils/reportClientError";
 
 import { BugReportErrorBoundaryFallback } from "./BugReportErrorBoundaryFallback";
 import type { ErrorBoundaryFallbackComponent } from "./types";

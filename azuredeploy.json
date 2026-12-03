@@ -2,12 +2,12 @@
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
   "contentVersion": "1.0.0.0",
   "metadata": {
-    "description": "Deploys Arize Phoenix to Azure Container Instances with authentication enabled by default and an Azure Database for PostgreSQL flexible server for persistent storage. Note: Azure Container Instances does not terminate TLS, so the endpoint serves plain HTTP; front it with an Application Gateway or another TLS proxy before production use."
+    "description": "Deploys Tracer to Azure Container Instances with authentication enabled by default and an Azure Database for PostgreSQL flexible server for persistent storage. Note: Azure Container Instances does not terminate TLS, so the endpoint serves plain HTTP; front it with an Application Gateway or another TLS proxy before production use."
   },
   "parameters": {
     "containerGroupName": {
       "type": "string",
-      "defaultValue": "phoenix",
+      "defaultValue": "tracer",
       "metadata": {
         "description": "Name of the Azure Container Instances container group."
       }
@@ -16,10 +16,10 @@
       "type": "string",
       "defaultValue": "latest",
       "metadata": {
-        "description": "Tag of the arizephoenix/phoenix image to deploy."
+        "description": "Tag of the tracer/tracer image to deploy."
       }
     },
-    "phoenixSecret": {
+    "tracerSecret": {
       "type": "securestring",
       "defaultValue": "[concat(newGuid(), 'a1')]",
       "metadata": {
@@ -43,14 +43,14 @@
       "type": "int",
       "defaultValue": 2,
       "metadata": {
-        "description": "Number of CPU cores to allocate to the Phoenix container."
+        "description": "Number of CPU cores to allocate to the Tracer container."
       }
     },
     "memoryInGb": {
       "type": "int",
       "defaultValue": 4,
       "metadata": {
-        "description": "Amount of memory (in GB) to allocate to the Phoenix container."
+        "description": "Amount of memory (in GB) to allocate to the Tracer container."
       }
     },
     "location": {
@@ -62,11 +62,11 @@
     }
   },
   "variables": {
-    "dnsNameLabel": "[concat('phoenix-', uniqueString(resourceGroup().id))]",
-    "image": "[concat('docker.io/arizephoenix/phoenix:', parameters('imageTag'))]",
-    "dbServerName": "[concat('phoenix-', uniqueString(resourceGroup().id))]",
-    "dbName": "phoenix",
-    "dbAdminLogin": "phoenix"
+    "dnsNameLabel": "[concat('tracer-', uniqueString(resourceGroup().id))]",
+    "image": "[concat('docker.io/tracer/tracer:', parameters('imageTag'))]",
+    "dbServerName": "[concat('tracer-', uniqueString(resourceGroup().id))]",
+    "dbName": "tracer",
+    "dbAdminLogin": "tracer"
   },
   "resources": [
     {
@@ -135,7 +135,7 @@
         },
         "containers": [
           {
-            "name": "phoenix",
+            "name": "tracer",
             "properties": {
               "image": "[variables('image')]",
               "ports": [
@@ -152,23 +152,23 @@
               },
               "environmentVariables": [
                 {
-                  "name": "PHOENIX_PORT",
+                  "name": "TRACER_PORT",
                   "value": "6006"
                 },
                 {
-                  "name": "PHOENIX_ENABLE_AUTH",
+                  "name": "TRACER_ENABLE_AUTH",
                   "value": "true"
                 },
                 {
-                  "name": "PHOENIX_SECRET",
-                  "secureValue": "[parameters('phoenixSecret')]"
+                  "name": "TRACER_SECRET",
+                  "secureValue": "[parameters('tracerSecret')]"
                 },
                 {
-                  "name": "PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD",
+                  "name": "TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD",
                   "secureValue": "[parameters('adminInitialPassword')]"
                 },
                 {
-                  "name": "PHOENIX_SQL_DATABASE_URL",
+                  "name": "TRACER_SQL_DATABASE_URL",
                   "secureValue": "[concat('postgresql://', variables('dbAdminLogin'), ':', parameters('databaseAdminPassword'), '@', variables('dbServerName'), '.postgres.database.azure.com:5432/', variables('dbName'), '?sslmode=require')]"
                 }
               ]
@@ -179,7 +179,7 @@
     }
   ],
   "outputs": {
-    "phoenixUrl": {
+    "tracerUrl": {
       "type": "string",
       "value": "[concat('http://', reference(resourceId('Microsoft.ContainerInstance/containerGroups', parameters('containerGroupName'))).ipAddress.fqdn, ':6006')]"
     },

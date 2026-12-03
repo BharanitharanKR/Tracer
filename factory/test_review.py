@@ -331,11 +331,11 @@ def test_token_minting_scopes_the_review_credential_and_keeps_publisher_out_of_v
     assert publisher.refresh() == "publishing-token"
 
     assert request.call_args_list[1].kwargs["body"] == {
-        "repositories": ["phoenix"],
+        "repositories": ["tracer"],
         "permissions": {"contents": "read", "issues": "read", "pull_requests": "read"},
     }
     assert request.call_args_list[3].kwargs["body"] == {
-        "repositories": ["phoenix"],
+        "repositories": ["tracer"],
         "permissions": {"pull_requests": "write"},
     }
     assert client.beta.vaults.credentials.create.call_args_list == [

@@ -1,10 +1,10 @@
 import { useCallback, useMemo, useState } from "react";
 import { graphql, useMutation } from "react-relay";
 
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
-import { DRAFT_SESSION_ID } from "@phoenix/store/agentStore";
-import type { ModelConfig } from "@phoenix/store/playground/types";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
+import { DRAFT_SESSION_ID } from "@tracer/store/agentStore";
+import type { ModelConfig } from "@tracer/store/playground/types";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { ModelMenuValue } from "../generative/ModelMenu";
 import type { useAgentChatPanelStatePatchAgentSessionMutation } from "./__generated__/useAgentChatPanelStatePatchAgentSessionMutation.graphql";

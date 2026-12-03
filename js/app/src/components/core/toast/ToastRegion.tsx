@@ -1,7 +1,7 @@
 import { UNSTABLE_ToastRegion as AriaToastRegion } from "react-aria-components";
 
-import { toastRegionCSS } from "@phoenix/components/core/toast/styles";
-import { useToastQueue } from "@phoenix/contexts/NotificationContext";
+import { toastRegionCSS } from "@tracer/components/core/toast/styles";
+import { useToastQueue } from "@tracer/contexts/NotificationContext";
 
 import { Toast } from "./Toast";
 

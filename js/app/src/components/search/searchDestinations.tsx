@@ -1,9 +1,9 @@
-import type { RouteNavigationEntry } from "@phoenix/routing/routeNavigation";
+import type { RouteNavigationEntry } from "@tracer/routing/routeNavigation";
 import {
   getRegisteredRouteNavigationCatalog,
   isRouteNavigationEntryVisible,
   routeNavigationSections,
-} from "@phoenix/routing/routeNavigation";
+} from "@tracer/routing/routeNavigation";
 
 export type SearchDestinationSection = {
   title: string;

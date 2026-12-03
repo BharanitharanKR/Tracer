@@ -386,7 +386,7 @@ def main() -> None:
     visible = build_split("visible", 60, seed=11)
     unseen = build_split("unseen", 40, seed=23)
     write_json(
-        HERE / "phoenix_seed.json",
+        HERE / "tracer_seed.json",
         {"projects": {PROJECT: [span for case in visible for span in case["spans"]]}},
     )
     production, new = failing(visible), failing(unseen)

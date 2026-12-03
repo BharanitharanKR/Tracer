@@ -15,7 +15,7 @@ from typing import Iterator
 
 import pytest
 
-from phoenix.trace.dsl.filter import SpanFilter
+from tracer.trace.dsl.filter import SpanFilter
 
 # Realistic conditions, chosen to span the grammar: names, annotations, casts,
 # collections, datetimes, nesting, and each accessor form.

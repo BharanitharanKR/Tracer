@@ -1,4 +1,4 @@
-import type { ComponentSize } from "@phoenix/components/core/types";
+import type { ComponentSize } from "@tracer/components/core/types";
 
 import { useTimeRange } from "./TimeRangeContext";
 import { TimeRangeSelector } from "./TimeRangeSelector";

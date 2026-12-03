@@ -4,20 +4,20 @@ import { type ReactNode, useState } from "react";
 import {
   getAssistantMessageMetadata,
   type AgentUIMessage,
-} from "@phoenix/agent/chat/types";
-import { authApiFetch } from "@phoenix/api/authApiFetch";
-import { MessageAction } from "@phoenix/components/ai/message/MessageAction";
-import { MessageActions } from "@phoenix/components/ai/message/MessageActions";
-import { MessageCopyAction } from "@phoenix/components/ai/message/MessageCopyAction";
-import { MessageToolbar } from "@phoenix/components/ai/message/MessageToolbar";
-import { Icon, Icons } from "@phoenix/components/core/icon";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
-import { useViewer } from "@phoenix/contexts/ViewerContext";
-import { prependBasename } from "@phoenix/utils/routingUtils";
+} from "@tracer/agent/chat/types";
+import { authApiFetch } from "@tracer/api/authApiFetch";
+import { MessageAction } from "@tracer/components/ai/message/MessageAction";
+import { MessageActions } from "@tracer/components/ai/message/MessageActions";
+import { MessageCopyAction } from "@tracer/components/ai/message/MessageCopyAction";
+import { MessageToolbar } from "@tracer/components/ai/message/MessageToolbar";
+import { Icon, Icons } from "@tracer/components/core/icon";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
+import { useViewer } from "@tracer/contexts/ViewerContext";
+import { prependBasename } from "@tracer/utils/routingUtils";
 
 /**
  * Annotation name used for both span- and trace-level user feedback on
- * assistant messages. Matches the annotation config expected by the Phoenix
+ * assistant messages. Matches the annotation config expected by the Tracer
  * backend and should stay in sync with any server-side consumers.
  */
 const FEEDBACK_ANNOTATION_NAME = "user_feedback";
@@ -25,7 +25,7 @@ const FEEDBACK_ANNOTATION_NAME = "user_feedback";
 type AssistantFeedback = "positive" | "negative";
 
 /**
- * Shared shape of the annotation payload sent to the Phoenix REST API. Fields
+ * Shared shape of the annotation payload sent to the Tracer REST API. Fields
  * use snake_case because that is what the `/v1/*_annotations` endpoints
  * expect on the wire.
  */
@@ -84,7 +84,7 @@ async function getResponseErrorMessage(response: Response) {
 }
 
 /**
- * POSTs a single annotation to the given Phoenix endpoint and waits for the
+ * POSTs a single annotation to the given Tracer endpoint and waits for the
  * write to complete (`sync=true`) so the caller knows it was persisted.
  * Throws with a descriptive message on non-2xx responses.
  */

@@ -2,11 +2,11 @@ import json
 
 import hill_climb_checks as hc
 
-from harbor_verifiers import phoenix_api, verify
+from harbor_verifiers import tracer_api, verify
 
-dataset_id, examples = phoenix_api.dataset_examples(hc.DATASET_NAME)
-evaluators = phoenix_api.dataset_evaluators(dataset_id)
-experiments = phoenix_api.dataset_experiments(dataset_id)
+dataset_id, examples = tracer_api.dataset_examples(hc.DATASET_NAME)
+evaluators = tracer_api.dataset_evaluators(dataset_id)
+experiments = tracer_api.dataset_experiments(dataset_id)
 
 one_evaluator_attached = len(evaluators) == 1
 exact_match_verdicts = {e.name: hc.is_exact_match_evaluator(e, examples) for e in evaluators}

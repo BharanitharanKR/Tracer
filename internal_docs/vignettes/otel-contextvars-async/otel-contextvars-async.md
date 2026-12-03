@@ -1,6 +1,6 @@
 # OTel Context + Async Boundaries
 
-This document is the single reference for why we avoid **contextvars in async generator cleanup** in the Phoenix playground (chat, evaluators, streaming), and how we proved and designed around it. It covers the problem, root cause (CPython/asyncio), two possible fixes, why we chose the generator-side fix, and where the design is applied in code.
+This document is the single reference for why we avoid **contextvars in async generator cleanup** in the Tracer playground (chat, evaluators, streaming), and how we proved and designed around it. It covers the problem, root cause (CPython/asyncio), two possible fixes, why we chose the generator-side fix, and where the design is applied in code.
 
 ---
 
@@ -176,7 +176,7 @@ So the stack below us is relevant not because it breaks aclosing, but because it
 
 ## 7. References
 
-- **Phoenix code:** `src/phoenix/server/api/helpers/playground_clients.py`, `src/phoenix/server/api/evaluators.py`, `src/phoenix/server/api/subscriptions.py`, `src/phoenix/server/api/mutations/chat_mutations.py`.
+- **Tracer code:** `src/tracer/server/api/helpers/playground_clients.py`, `src/tracer/server/api/evaluators.py`, `src/tracer/server/api/subscriptions.py`, `src/tracer/server/api/mutations/chat_mutations.py`.
 - **Generic demo:** `internal_docs/vignettes/otel-contextvars-async/contextvars_async_gen_demo.py` — run from repo root: `uv run python internal_docs/vignettes/otel-contextvars-async/contextvars_async_gen_demo.py`.
 - **Application tests:** `tests/unit/server/api/helpers/test_playground_clients.py`, `test_evaluators.py`, and tests that run the full chat/subscriptions flow with tracing.
 - **CPython** (paths under a local cpython clone): `Python/context.c`, `Python/compile.c`, `Python/ceval.c`, `Lib/asyncio/base_events.py`, `Lib/asyncio/tasks.py`, `Lib/asyncio/events.py`.

@@ -6,7 +6,7 @@ import type {
   EditableTableSession,
   EditableTableState,
   EditableTableStore,
-} from "@phoenix/types/table";
+} from "@tracer/types/table";
 
 export type CreateEditableTableStoreOptions<Row extends object> = {
   /**

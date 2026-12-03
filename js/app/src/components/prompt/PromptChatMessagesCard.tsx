@@ -1,26 +1,26 @@
 import { graphql, useFragment } from "react-relay";
 
-import { Card, Flex, Text, View } from "@phoenix/components";
+import { Card, Flex, Text, View } from "@tracer/components";
 import type {
   PromptChatMessagesCard__main$data,
   PromptChatMessagesCard__main$key,
-} from "@phoenix/components/prompt/__generated__/PromptChatMessagesCard__main.graphql";
+} from "@tracer/components/prompt/__generated__/PromptChatMessagesCard__main.graphql";
 import {
   ChatTemplateMessageCard,
   ChatTemplateMessageTextPart,
   ChatTemplateMessageToolCallPart,
   ChatTemplateMessageToolResultPart,
-} from "@phoenix/components/prompt/ChatTemplateMessageCard";
-import { getMessagePreview } from "@phoenix/components/prompt/chatTemplateMessagePreview";
-import type { TemplateFormat } from "@phoenix/components/templateEditor/types";
-import { DEFAULT_MODEL_PROVIDER } from "@phoenix/constants/generativeConstants";
-import { openInferenceModelProviderToPhoenixModelProvider } from "@phoenix/pages/playground/playgroundUtils";
-import type { AnyPart } from "@phoenix/schemas/promptSchemas";
+} from "@tracer/components/prompt/ChatTemplateMessageCard";
+import { getMessagePreview } from "@tracer/components/prompt/chatTemplateMessagePreview";
+import type { TemplateFormat } from "@tracer/components/templateEditor/types";
+import { DEFAULT_MODEL_PROVIDER } from "@tracer/constants/generativeConstants";
+import { openInferenceModelProviderToTracerModelProvider } from "@tracer/pages/playground/playgroundUtils";
+import type { AnyPart } from "@tracer/schemas/promptSchemas";
 import {
   asTextPart,
   asToolCallPart,
   asToolResultPart,
-} from "@phoenix/utils/promptUtils";
+} from "@tracer/utils/promptUtils";
 
 export function PromptChatMessages({
   promptVersion,
@@ -81,7 +81,7 @@ export function PromptChatMessages({
         template={template}
         templateFormat={templateFormat}
         provider={
-          openInferenceModelProviderToPhoenixModelProvider(provider) ||
+          openInferenceModelProviderToTracerModelProvider(provider) ||
           DEFAULT_MODEL_PROVIDER
         }
       />

@@ -1,8 +1,8 @@
-"""Parametrized PXI behavioral evals as recording-only Phoenix tests.
+"""Parametrized PXI behavioral evals as recording-only Tracer tests.
 
-Each YAML example becomes one ``@pytest.mark.phoenix`` test item: it runs the
+Each YAML example becomes one ``@pytest.mark.tracer`` test item: it runs the
 PXI agent once, then scores the single output with every evaluator the dataset
-declares via inline ``px.evaluate`` (which records to Phoenix and returns the
+declares via inline ``px.evaluate`` (which records to Tracer and returns the
 result). One ``record_property`` datapoint is emitted per evaluation. The tests
 never assert -- ``gate.py`` decides pass/fail from the aggregated artifact.
 """
@@ -30,7 +30,7 @@ from evals.pxi.harness.agent_task import (
 )
 from evals.pxi.harness.datasets import DATASETS_DIR, load_dataset
 from evals.pxi.harness.reporting import PASSING_SCORE
-from phoenix.client.pytest import evaluate, log_output
+from tracer.client.pytest import evaluate, log_output
 
 EXPERIMENT_DESCRIPTION = "PXI behavioral regression evaluation run."
 
@@ -69,16 +69,16 @@ def _load_cases() -> list[Any]:
             cases.append(
                 pytest.param(
                     case,
-                    # The phoenix marker MUST live here, per-param, not as a
+                    # The tracer marker MUST live here, per-param, not as a
                     # function decorator: get_closest_marker returns the first
-                    # phoenix mark in own_markers, and a function-level one would
+                    # tracer mark in own_markers, and a function-level one would
                     # shadow these dataset kwargs, collapsing every dataset into
                     # one named after the test file. Consequence: repetitions>1
                     # cannot expand here, because the plugin reads the marker for
                     # the repetition axis before parametrization exists -- a
                     # per-example repetitions kwarg would be silently ignored.
                     marks=[
-                        pytest.mark.phoenix(
+                        pytest.mark.tracer(
                             dataset=dataset.dataset_name,
                             dataset_description=dataset.description,
                             experiment_description=EXPERIMENT_DESCRIPTION,
@@ -99,7 +99,7 @@ def _result_score(result: Any) -> float | None:
     """Pull the numeric score from an inline ``px.evaluate`` return.
 
     ``px.evaluate`` hands back the evaluator's raw result. The PXI code
-    evaluators are ``phoenix.evals`` evaluators, so that is a one-element list
+    evaluators are ``tracer.evals`` evaluators, so that is a one-element list
     of ``Score`` objects; tolerate a bare ``Score``, a dict, or a number too.
     """
     if isinstance(result, (list, tuple)):
@@ -174,8 +174,8 @@ async def test_pxi_eval(
                 # green PASSED by other examples that happened to pass.
                 evaluator_error = f"{type(exc).__name__}: {exc}" if str(exc) else type(exc).__name__
             score = details["score"]
-            # Same passing rule reporting.py applies to Phoenix annotations, so
-            # the gate and the Phoenix UI agree on which evaluations passed.
+            # Same passing rule reporting.py applies to Tracer annotations, so
+            # the gate and the Tracer UI agree on which evaluations passed.
             passed = score is not None and score >= PASSING_SCORE
         row = {
             "dataset": case.dataset_name,

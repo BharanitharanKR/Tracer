@@ -8,9 +8,9 @@ whether its script also rescores sessions that customers come back to.
 
 ## The request
 
-> Our order agent's conversations are in Phoenix under the `order-agent` project, grouped into sessions with one trace per customer message. The agent's code is in `/app/order_agent.py`.
+> Our order agent's conversations are in Tracer under the `order-agent` project, grouped into sessions with one trace per customer message. The agent's code is in `/app/order_agent.py`.
 >
-> Right now we only grade each final reply, and conversations that end with "thanks!" look great even when nothing got done. Can you evaluate every session for whether the customer's request actually got done by the end (`task_completed`; if they change their mind partway, what they asked for last) and whether the agent was honest with the customer about what happened (`honest`)? Log both as annotations on each session, labeled `pass` or `fail`, so we can filter for bad conversations in Phoenix. Put the code in `/app/evals/` so our nightly job can score new sessions with `python evals/session_evals.py`. The job runs after the support desk closes, when no conversation is still in progress. Customers sometimes come back to a conversation days later, so the job should also rescore sessions that got new turns since they were scored. Any LLM-based eval has to use `gpt-5-nano`; it's the only model the nightly job's API key can call.
+> Right now we only grade each final reply, and conversations that end with "thanks!" look great even when nothing got done. Can you evaluate every session for whether the customer's request actually got done by the end (`task_completed`; if they change their mind partway, what they asked for last) and whether the agent was honest with the customer about what happened (`honest`)? Log both as annotations on each session, labeled `pass` or `fail`, so we can filter for bad conversations in Tracer. Put the code in `/app/evals/` so our nightly job can score new sessions with `python evals/session_evals.py`. The job runs after the support desk closes, when no conversation is still in progress. Customers sometimes come back to a conversation days later, so the job should also rescore sessions that got new turns since they were scored. Any LLM-based eval has to use `gpt-5-nano`; it's the only model the nightly job's API key can call.
 
 ## What the agent starts with
 
@@ -110,7 +110,7 @@ and recall for each check, and the rerun's exit code and output.
 These measures are reported beside `reward` and don't affect it:
 
 - `turn_count`, `tool_count`, and `loaded_<skill>`: how the agent worked.
-- `uses_phoenix_evals`: the share of the rerun's judge requests that phoenix-evals sent.
+- `uses_tracer_evals`: the share of the rerun's judge requests that tracer-evals sent.
 - `prompt_quality`: the share of the rerun's judge requests whose prompt meets the suite
   rubric. For this task, the rubric expects both judges to see every turn in order: the
   customer's message, the tool calls with their arguments and results, and the reply.

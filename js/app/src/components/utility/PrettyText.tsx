@@ -1,9 +1,9 @@
 import type { SerializedStyles } from "@emotion/react";
 import { css } from "@emotion/react";
 
-import { JSONBlock } from "@phoenix/components/code/JSONBlock";
-import { usePrettyText } from "@phoenix/hooks/usePrettyText";
-import { assertUnreachable } from "@phoenix/typeUtils";
+import { JSONBlock } from "@tracer/components/code/JSONBlock";
+import { usePrettyText } from "@tracer/hooks/usePrettyText";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 type PrettyTextProps = {
   children: string;

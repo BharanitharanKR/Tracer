@@ -1,4 +1,4 @@
-import type { ClassificationEvaluatorAnnotationConfig } from "@phoenix/types";
+import type { ClassificationEvaluatorAnnotationConfig } from "@tracer/types";
 
 export type LLMEvaluatorTemplate = Readonly<{
   systemPrompt: string;

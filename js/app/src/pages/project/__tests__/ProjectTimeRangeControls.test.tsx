@@ -4,7 +4,7 @@ import type * as ReactRelayModule from "react-relay";
 import { MemoryRouter, Outlet, Route, Routes } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { TimeRangeControlsProps } from "@phoenix/components/datetime";
+import type { TimeRangeControlsProps } from "@tracer/components/datetime";
 
 import type { ProjectTimeRangeControls_data$key } from "../__generated__/ProjectTimeRangeControls_data.graphql";
 import { ProjectTimeRangeControls } from "../ProjectTimeRangeControls";
@@ -21,7 +21,7 @@ vi.mock("react-relay", async (importOriginal) => ({
   ],
 }));
 
-vi.mock("@phoenix/contexts/StreamStateContext", () => ({
+vi.mock("@tracer/contexts/StreamStateContext", () => ({
   useStreamState: () => ({
     isStreaming: true,
     setIsStreaming: vi.fn(),
@@ -29,7 +29,7 @@ vi.mock("@phoenix/contexts/StreamStateContext", () => ({
   }),
 }));
 
-vi.mock("@phoenix/components/datetime", () => ({
+vi.mock("@tracer/components/datetime", () => ({
   useTimeRange: () => ({ refreshLiveTimeRange: vi.fn() }),
   ConnectedTimeRangeControls: (
     props: Omit<TimeRangeControlsProps, "value" | "onChange">

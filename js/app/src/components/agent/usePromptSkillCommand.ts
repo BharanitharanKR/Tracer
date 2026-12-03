@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 
-import type { PromptCommand } from "@phoenix/agent/slashCommands/promptCommands";
-import { findSlashTokens } from "@phoenix/agent/slashCommands/slashTokens";
+import type { PromptCommand } from "@tracer/agent/slashCommands/promptCommands";
+import { findSlashTokens } from "@tracer/agent/slashCommands/slashTokens";
 
 import type { AvailableAgentSkill } from "./useAvailableAgentSkills";
 

@@ -16,11 +16,11 @@ import {
   SearchField,
   SelectChevronUpDownIcon,
   useFilter,
-} from "@phoenix/components";
-import type { MenuButtonProps } from "@phoenix/components";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
-import { SearchIcon } from "@phoenix/components/core/field";
-import type { StylableProps } from "@phoenix/components/core/types";
+} from "@tracer/components";
+import type { MenuButtonProps } from "@tracer/components";
+import { CompactEmptyState } from "@tracer/components/core/empty";
+import { SearchIcon } from "@tracer/components/core/field";
+import type { StylableProps } from "@tracer/components/core/types";
 
 import type { ProjectMenu_projects$key } from "./__generated__/ProjectMenu_projects.graphql";
 import type { ProjectMenuProjectsQuery } from "./__generated__/ProjectMenuProjectsQuery.graphql";

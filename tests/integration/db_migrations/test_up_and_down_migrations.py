@@ -55,9 +55,9 @@ async def test_up_and_down_migrations(
         sqlalchemy.exc.SQLAlchemyError: If database operations fail
     """
     if migrate_index_concurrently:
-        monkeypatch.setenv("PHOENIX_MIGRATE_INDEX_CONCURRENTLY", "true")
+        monkeypatch.setenv("TRACER_MIGRATE_INDEX_CONCURRENTLY", "true")
     else:
-        monkeypatch.delenv("PHOENIX_MIGRATE_INDEX_CONCURRENTLY", raising=False)
+        monkeypatch.delenv("TRACER_MIGRATE_INDEX_CONCURRENTLY", raising=False)
 
     # Verify clean state and test full migration cycle
     await _verify_clean_state(_engine, _schema)

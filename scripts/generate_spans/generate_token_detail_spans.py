@@ -331,17 +331,17 @@ def _scenario_attributes(scenario: Scenario, run_id: str) -> Mapping[str, str | 
 
 def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Generate Phoenix token detail fixture spans for cache, image, and audio data."
+        description="Generate Tracer token detail fixture spans for cache, image, and audio data."
     )
     parser.add_argument(
         "--endpoint",
         default="http://localhost:6006",
-        help="Phoenix base URL or OTLP trace endpoint. Defaults to http://localhost:6006.",
+        help="Tracer base URL or OTLP trace endpoint. Defaults to http://localhost:6006.",
     )
     parser.add_argument(
         "--project-name",
         default="token-detail-fixtures",
-        help="Phoenix project name to write fixture spans into.",
+        help="Tracer project name to write fixture spans into.",
     )
     parser.add_argument(
         "--days",

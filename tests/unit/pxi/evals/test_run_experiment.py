@@ -10,7 +10,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 import pytest
-from phoenix.client.resources.experiments.types import ExperimentEvaluationRun, RanExperiment
+from tracer.client.resources.experiments.types import ExperimentEvaluationRun, RanExperiment
 
 from evals.pxi.harness.datasets import EvalDataset
 from evals.pxi.harness.reporting import (
@@ -24,7 +24,7 @@ from evals.pxi.harness.run_experiment import (
     ExperimentConfig,
     _check_evaluations_ran,
     _get_split_filtered_dataset,
-    _phoenix_examples,
+    _tracer_examples,
     _rewrite_stable_example_ids,
     main,
 )
@@ -239,14 +239,14 @@ def test_main_forwards_explicit_splits(monkeypatch: pytest.MonkeyPatch) -> None:
     assert captured[0].splits == ("dev", "val")
 
 
-def test_phoenix_examples_include_splits() -> None:
-    examples = _phoenix_examples(_dataset())
+def test_tracer_examples_include_splits() -> None:
+    examples = _tracer_examples(_dataset())
 
     assert examples[0]["id"] == "regression-example"
     assert examples[0]["splits"] == ["regression"]
 
 
-def test_phoenix_examples_include_holdout_split() -> None:
+def test_tracer_examples_include_holdout_split() -> None:
     dataset = EvalDataset.model_validate(
         {
             "dataset_name": "example_suite",
@@ -262,7 +262,7 @@ def test_phoenix_examples_include_holdout_split() -> None:
         }
     )
 
-    examples = _phoenix_examples(dataset)
+    examples = _tracer_examples(dataset)
 
     assert examples[0]["splits"] == ["holdout"]
 

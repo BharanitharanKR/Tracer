@@ -3,7 +3,7 @@ import { useCallback } from "react";
 import {
   getCategoryChartColor,
   useCategoryChartColors,
-} from "@phoenix/components/chart";
+} from "@tracer/components/chart";
 
 /**
  * A hook that maps categorical colors to experiment indexes

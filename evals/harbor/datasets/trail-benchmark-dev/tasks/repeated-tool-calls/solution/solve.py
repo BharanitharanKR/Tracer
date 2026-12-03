@@ -3,7 +3,7 @@
 
 from collections import Counter
 
-from harbor_verifiers.phoenix_api import project_spans, spans_by_trace, write_answer
+from harbor_verifiers.tracer_api import project_spans, spans_by_trace, write_answer
 
 repeats = Counter(
     (trace_id, span["name"])

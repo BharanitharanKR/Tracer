@@ -1,14 +1,14 @@
-import { createDatasetInputSchema } from "@phoenix/agent/tools/createDataset/schemas";
+import { createDatasetInputSchema } from "@tracer/agent/tools/createDataset/schemas";
 import {
   deleteDatasetInputSchema,
   patchDatasetInputSchema,
-} from "@phoenix/agent/tools/datasetEdit/schemas";
+} from "@tracer/agent/tools/datasetEdit/schemas";
 import {
   addDatasetExamplesInputSchema,
   deleteDatasetExamplesInputSchema,
   patchDatasetExamplesInputSchema,
-} from "@phoenix/agent/tools/datasetExamples/schemas";
-import { addSpansToDatasetInputSchema } from "@phoenix/agent/tools/spansToDataset/schemas";
+} from "@tracer/agent/tools/datasetExamples/schemas";
+import { addSpansToDatasetInputSchema } from "@tracer/agent/tools/spansToDataset/schemas";
 
 import type { UIOperationDescriptor } from "../types";
 import { defineUIOperation } from "../types";

@@ -7,7 +7,7 @@
  * stack) — but only for overlays it considers dismissable, and `usePopover`
  * hardcodes `isDismissable: !isNonModal`. A non-modal RAC popover therefore
  * neither dismisses on outside press nor protects what sits beneath from
- * the dismissing press. Phoenix needs "non-modal, but the dismissing press
+ * the dismissing press. Tracer needs "non-modal, but the dismissing press
  * is consumed" for menus and consult-while-working popovers (see README.md,
  * "Non-modal surfaces").
  *

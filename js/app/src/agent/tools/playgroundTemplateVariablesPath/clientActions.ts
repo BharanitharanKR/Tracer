@@ -1,6 +1,6 @@
-import { resolvePlaygroundDatasetId } from "@phoenix/pages/playground/playgroundURLSearchParamsUtils";
-import type { AgentClientActionResult } from "@phoenix/store/agentStore";
-import type { PlaygroundStore } from "@phoenix/store/playground";
+import { resolvePlaygroundDatasetId } from "@tracer/pages/playground/playgroundURLSearchParamsUtils";
+import type { AgentClientActionResult } from "@tracer/store/agentStore";
+import type { PlaygroundStore } from "@tracer/store/playground";
 
 import { parseSetTemplateVariablesPathInput } from "./parsers";
 

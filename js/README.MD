@@ -4,11 +4,11 @@
             <picture>
                 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arize-ai/phoenix-assets/refs/heads/main/logos/Phoenix/phoenix.svg">
                 <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Arize-ai/phoenix-assets/refs/heads/main/logos/Phoenix/phoenix-white.svg">
-                <img alt="Arize Phoenix logo" src="https://raw.githubusercontent.com/Arize-ai/phoenix-assets/refs/heads/main/logos/Phoenix/phoenix.svg" width="100" />
+                <img alt="Tracer logo" src="https://raw.githubusercontent.com/Arize-ai/phoenix-assets/refs/heads/main/logos/Phoenix/phoenix.svg" width="100" />
             </picture>
         </a>
         <br>
-        arize-phoenix TS
+        tracer TS
     </div>
 </h1>
 
@@ -16,10 +16,10 @@
     <img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=8e8e8b34-7900-43fa-a38f-1f070bd48c64&page=js/README.md" />
 </p>
 
-Official TypeScript libraries for interacting with a running [Arize Phoenix](https://github.com/Arize-ai/phoenix) instance.
+Official TypeScript libraries for interacting with a running [Tracer](https://github.com/Arize-ai/phoenix) instance.
 
 | Package                   | Description                                                                            | Version                                                          |
 | ------------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `@arizeai/phoenix-otel`   | lightweight wrapper around OpenTelemetry primitives with Phoenix-aware defaults.       | ![npm](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-otel)   |
-| `@arizeai/phoenix-client` | strongly-typed REST & prompt SDK for creating datasets, running experiments, and more. | ![npm](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-client) |
-| `@arizeai/phoenix-evals`  | LLM-powered evaluators and helpers for scoring model outputs.                          | ![npm](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-evals)  |
+| `tracer-otel`   | lightweight wrapper around OpenTelemetry primitives with Tracer-aware defaults.       | ![npm](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-otel)   |
+| `tracer-client` | strongly-typed REST & prompt SDK for creating datasets, running experiments, and more. | ![npm](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-client) |
+| `tracer-evals`  | LLM-powered evaluators and helpers for scoring model outputs.                          | ![npm](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-evals)  |

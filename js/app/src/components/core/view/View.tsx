@@ -2,7 +2,7 @@ import { css } from "@emotion/react";
 import { filterDOMProps } from "@react-aria/utils";
 import type { JSXElementConstructor, ReactNode, Ref } from "react";
 
-import type { DOMProps, ViewStyleProps } from "@phoenix/components/core/types";
+import type { DOMProps, ViewStyleProps } from "@tracer/components/core/types";
 
 import { useStyleProps, viewStyleProps } from "../utils";
 

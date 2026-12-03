@@ -1,7 +1,7 @@
 import {
   type DatasetEvaluatorForConfig,
   datasetEvaluatorsToAnnotationConfigs,
-} from "@phoenix/utils/datasetEvaluatorUtils";
+} from "@tracer/utils/datasetEvaluatorUtils";
 
 const experimentDatasetEvaluators: DatasetEvaluatorForConfig[] = [
   {

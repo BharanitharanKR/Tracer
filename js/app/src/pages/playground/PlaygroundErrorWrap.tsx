@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 
-import { Flex, Icon, Icons, Text } from "@phoenix/components";
+import { Flex, Icon, Icons, Text } from "@tracer/components";
 
 export function PlaygroundErrorWrap({ children }: { children: ReactNode }) {
   return (

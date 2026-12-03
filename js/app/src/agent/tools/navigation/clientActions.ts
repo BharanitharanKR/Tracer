@@ -1,11 +1,11 @@
 import { matchPath } from "react-router";
 
-import { normalizeInputPath } from "@phoenix/agent/tools/getRouteInfo/parsers";
-import { getRegisteredRouteInfoCatalog } from "@phoenix/agent/tools/getRouteInfo/routeCatalogRegistry";
-import type { RouteCatalogEntry } from "@phoenix/agent/tools/getRouteInfo/types";
-import { isOperationCallApprovalGranted } from "@phoenix/agent/uiOperations/scriptApprovalGrant";
-import type { UIOperationHandler } from "@phoenix/agent/uiOperations/types";
-import type { AgentStore } from "@phoenix/store/agentStore";
+import { normalizeInputPath } from "@tracer/agent/tools/getRouteInfo/parsers";
+import { getRegisteredRouteInfoCatalog } from "@tracer/agent/tools/getRouteInfo/routeCatalogRegistry";
+import type { RouteCatalogEntry } from "@tracer/agent/tools/getRouteInfo/types";
+import { isOperationCallApprovalGranted } from "@tracer/agent/uiOperations/scriptApprovalGrant";
+import type { UIOperationHandler } from "@tracer/agent/uiOperations/types";
+import type { AgentStore } from "@tracer/store/agentStore";
 
 import { bindPendingNavigationActions } from "./pendingNavigation";
 import type { NavigationGoToInput } from "./types";
@@ -50,7 +50,7 @@ export function createNavigationGoToClientAction({
       return Promise.resolve({
         ok: false,
         error:
-          `"${input.path}" does not match any Phoenix route. ` +
+          `"${input.path}" does not match any Tracer route. ` +
           "Use get_route_info to find a valid path first.",
       });
     }

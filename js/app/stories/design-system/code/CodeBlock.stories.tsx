@@ -7,7 +7,7 @@ import {
   Label,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   BashBlock,
   BashBlockWithCopy,
@@ -18,7 +18,7 @@ import {
   TomlBlockWithCopy,
   TypeScriptBlock,
   TypeScriptBlockWithCopy,
-} from "@phoenix/components/code";
+} from "@tracer/components/code";
 
 /**
  * Read-only, syntax-highlighted code blocks, with and without an embedded
@@ -56,7 +56,7 @@ const BASH_SAMPLE =
 const JSON_SAMPLE = JSON.stringify(
   {
     mcpServers: {
-      phoenix: {
+      tracer: {
         url: "https://phoenix.example.com/mcp",
       },
     },
@@ -66,19 +66,19 @@ const JSON_SAMPLE = JSON.stringify(
 );
 
 const TOML_SAMPLE = [
-  "[mcp_servers.phoenix]",
+  "[mcp_servers.tracer]",
   'url = "https://phoenix.example.com/mcp"',
-  'bearer_token_env_var = "PHOENIX_API_KEY"',
+  'bearer_token_env_var = "TRACER_API_KEY"',
 ].join("\n");
 
-const PYTHON_SAMPLE = `from phoenix.otel import register
+const PYTHON_SAMPLE = `from tracer.otel import register
 
 tracer_provider = register(
     project_name="my-app",
     auto_instrument=True,
 )`;
 
-const TYPESCRIPT_SAMPLE = `import { createClient } from "@arizeai/phoenix-client";
+const TYPESCRIPT_SAMPLE = `import { createClient } from "tracer-client";
 
 const client = createClient({ baseUrl: "http://localhost:6006" });`;
 
@@ -167,7 +167,7 @@ export const AlongsideCopyField: Story = {
       </CopyField>
       <BashBlockWithCopy
         value={
-          "claude mcp add --transport http phoenix https://phoenix.example.com/mcp"
+          "claude mcp add --transport http tracer https://phoenix.example.com/mcp"
         }
       />
       <JSONBlockWithCopy value={JSON_SAMPLE} />
@@ -176,7 +176,7 @@ export const AlongsideCopyField: Story = {
   ),
 };
 
-const THEME_PYTHON_SAMPLE = `from phoenix.otel import register
+const THEME_PYTHON_SAMPLE = `from tracer.otel import register
 
 # Register a tracer provider for the project
 tracer_provider = register(
@@ -197,7 +197,7 @@ class Agent:
         return {"name": self.name, "score": score}
 `;
 
-const THEME_TYPESCRIPT_SAMPLE = `import { createClient } from "@arizeai/phoenix-client";
+const THEME_TYPESCRIPT_SAMPLE = `import { createClient } from "tracer-client";
 
 type SpanStatus = "OK" | "ERROR" | "UNSET";
 
@@ -229,11 +229,11 @@ const THEME_JSON_SAMPLE = JSON.stringify(
   2
 );
 
-const THEME_BASH_SAMPLE = `# Install the Phoenix server
-pip install arize-phoenix
+const THEME_BASH_SAMPLE = `# Install the Tracer server
+pip install tracer
 
 # Launch the app
-phoenix serve --port 6006`;
+tracer serve --port 6006`;
 
 /** Python syntax highlighting under the Pierre theme. */
 export const ThemePython: Story = {

@@ -1,16 +1,16 @@
 import type {
   AnnotationOptimizationConfig,
   OptimizationDirectionResult,
-} from "@phoenix/components/annotation/optimizationUtils";
-import { getOptimizationBounds } from "@phoenix/components/annotation/optimizationUtils";
-import { assertUnreachable } from "@phoenix/typeUtils";
+} from "@tracer/components/annotation/optimizationUtils";
+import { getOptimizationBounds } from "@tracer/components/annotation/optimizationUtils";
+import { assertUnreachable } from "@tracer/typeUtils";
 import {
   costFormatter,
   errorRateFormatter,
   formatPercentShort,
   latencyMsFormatter,
   numberFormatter,
-} from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/utils/numberFormatUtils";
 
 /**
  * Whether a change moved the metric in its good direction. `neutral` covers

@@ -9,10 +9,10 @@ import {
   MenuContainer,
   MenuTrigger,
   Text,
-} from "@phoenix/components";
-import { MetricsChartSelector } from "@phoenix/components/chart";
-import type { ProjectMetricChartKey } from "@phoenix/pages/project/constants";
-import { PROJECT_METRIC_CHARTS } from "@phoenix/pages/project/metrics/chartCatalog";
+} from "@tracer/components";
+import { MetricsChartSelector } from "@tracer/components/chart";
+import type { ProjectMetricChartKey } from "@tracer/pages/project/constants";
+import { PROJECT_METRIC_CHARTS } from "@tracer/pages/project/metrics/chartCatalog";
 
 /**
  * A generic, store-agnostic chart picker. Given a catalog of chart options it

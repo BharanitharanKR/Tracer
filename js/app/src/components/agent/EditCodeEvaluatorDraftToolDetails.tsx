@@ -5,8 +5,8 @@ import {
   EDIT_CODE_EVALUATOR_DRAFT_TOOL_NAME,
   parseEditCodeEvaluatorDraftInput,
   type PendingCodeEvaluatorEdit,
-} from "@phoenix/agent/tools/codeEvaluatorDraft";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
+} from "@tracer/agent/tools/codeEvaluatorDraft";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
 
 import { LazyDiffAcceptRejectToolDetails } from "./LazyDiffAcceptRejectToolDetails";
 import type { ToolInvocationPart, ToolStatus } from "./toolPartTypes";

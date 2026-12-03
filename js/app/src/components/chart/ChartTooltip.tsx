@@ -2,8 +2,8 @@ import { css } from "@emotion/react";
 import type { PropsWithChildren, ReactNode } from "react";
 import { isValidElement } from "react";
 
-import { Text } from "@phoenix/components";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
+import { Text } from "@tracer/components";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
 
 /**
  * Component that renders a small preview of the plot item

@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
 
-import type { CardProps } from "@phoenix/components";
+import type { CardProps } from "@tracer/components";
 
 /**
  * Card props to apply across all cards in the span details view

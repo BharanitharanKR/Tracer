@@ -5,7 +5,7 @@ import type {
   SizingProps,
   StylableProps,
   Variant,
-} from "@phoenix/components/core/types";
+} from "@tracer/components/core/types";
 
 type ButtonVariant = Exclude<Variant, "info">;
 

@@ -3,7 +3,7 @@ import { z } from "zod";
 import {
   NUM_MAX_PLAYGROUND_REPETITIONS,
   NUM_MIN_PLAYGROUND_REPETITIONS,
-} from "@phoenix/pages/playground/constants";
+} from "@tracer/pages/playground/constants";
 
 export const setPlaygroundRepetitionsInputSchema = z
   .object({

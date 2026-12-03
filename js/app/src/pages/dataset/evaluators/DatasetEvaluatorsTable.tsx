@@ -4,10 +4,10 @@ import { useNavigate, useParams } from "react-router";
 import { graphql } from "relay-runtime";
 import invariant from "tiny-invariant";
 
-import type { DatasetEvaluatorsPage_builtInEvaluators$data } from "@phoenix/pages/dataset/evaluators/__generated__/DatasetEvaluatorsPage_builtInEvaluators.graphql";
-import type { DatasetEvaluatorsTable_evaluators$key } from "@phoenix/pages/dataset/evaluators/__generated__/DatasetEvaluatorsTable_evaluators.graphql";
-import { useDatasetEvaluatorsFilterContext } from "@phoenix/pages/evaluators/DatasetEvaluatorsFilterProvider";
-import { DatasetEvaluatorsTable as BaseDatasetEvaluatorsTable } from "@phoenix/pages/evaluators/DatasetEvaluatorsTable";
+import type { DatasetEvaluatorsPage_builtInEvaluators$data } from "@tracer/pages/dataset/evaluators/__generated__/DatasetEvaluatorsPage_builtInEvaluators.graphql";
+import type { DatasetEvaluatorsTable_evaluators$key } from "@tracer/pages/dataset/evaluators/__generated__/DatasetEvaluatorsTable_evaluators.graphql";
+import { useDatasetEvaluatorsFilterContext } from "@tracer/pages/evaluators/DatasetEvaluatorsFilterProvider";
+import { DatasetEvaluatorsTable as BaseDatasetEvaluatorsTable } from "@tracer/pages/evaluators/DatasetEvaluatorsTable";
 
 const PAGE_SIZE = 100;
 

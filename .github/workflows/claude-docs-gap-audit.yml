@@ -70,7 +70,7 @@ jobs:
           # Note: logs are public.
           show_full_output: 'true'
           prompt: |
-            /phoenix-docs-gap-audit
+            /tracer-docs-gap-audit
 
             Audit the last 7 days of commits on origin/main for documentation gaps across
             /docs, package READMEs, package-level built-in docs (Sphinx, TypeDoc), Python

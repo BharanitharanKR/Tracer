@@ -9,10 +9,10 @@ from typing import TYPE_CHECKING, Any, Callable
 import httpx
 import httpx2
 import pytest
-from phoenix.client import AsyncClient
-from phoenix.client import Client as SyncClient
+from tracer.client import AsyncClient
+from tracer.client import Client as SyncClient
 
-from phoenix.server.api.exceptions import Unauthorized
+from tracer.server.api.exceptions import Unauthorized
 
 from .._helpers import (
     _ADMIN,
@@ -605,7 +605,7 @@ class TestSecretsValidation:
 
 
 class TestSecretsViaPythonClient:
-    """The phoenix-client ``secrets`` resource against a live server."""
+    """The tracer-client ``secrets`` resource against a live server."""
 
     @pytest.mark.parametrize("is_async", [True, False])
     async def test_create_rotate_and_delete(

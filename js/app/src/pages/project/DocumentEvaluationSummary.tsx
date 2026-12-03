@@ -2,9 +2,9 @@ import { startTransition, Suspense, useEffect } from "react";
 import { graphql, useLazyLoadQuery, useRefetchableFragment } from "react-relay";
 import { useParams } from "react-router";
 
-import { Flex, Text } from "@phoenix/components";
-import { useTimeRange } from "@phoenix/components/datetime";
-import { useStreamState } from "@phoenix/contexts/StreamStateContext";
+import { Flex, Text } from "@tracer/components";
+import { useTimeRange } from "@tracer/components/datetime";
+import { useStreamState } from "@tracer/contexts/StreamStateContext";
 
 import type { DocumentEvaluationSummaryQuery } from "./__generated__/DocumentEvaluationSummaryQuery.graphql";
 import type { DocumentEvaluationSummaryValueFragment$key } from "./__generated__/DocumentEvaluationSummaryValueFragment.graphql";

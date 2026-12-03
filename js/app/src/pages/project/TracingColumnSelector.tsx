@@ -1,16 +1,16 @@
 import type { RowData } from "@tanstack/react-table";
 
-import { AnnotationTargetTypeToken } from "@phoenix/components/annotation/AnnotationTargetTypeToken";
-import type { AnnotationTargetType } from "@phoenix/components/annotation/types";
-import type { ColumnSelectorColumn } from "@phoenix/components/table";
+import { AnnotationTargetTypeToken } from "@tracer/components/annotation/AnnotationTargetTypeToken";
+import type { AnnotationTargetType } from "@tracer/components/annotation/types";
+import type { ColumnSelectorColumn } from "@tracer/components/table";
 import {
   applySubsetColumnOrder,
   CHECKBOX_COLUMN_ID,
   ColumnSelector,
   mergeColumnOrder,
-} from "@phoenix/components/table";
-import type { Column } from "@phoenix/components/table/tableFeatures";
-import { useTracingContext } from "@phoenix/contexts/TracingContext";
+} from "@tracer/components/table";
+import type { Column } from "@tracer/components/table/tableFeatures";
+import { useTracingContext } from "@tracer/contexts/TracingContext";
 
 import { normalizeAnnotationColumnOrder } from "./tableUtils";
 

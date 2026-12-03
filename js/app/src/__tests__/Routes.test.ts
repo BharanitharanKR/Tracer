@@ -3,7 +3,7 @@ import type { ShouldRevalidateFunctionArgs } from "react-router";
 import {
   revalidateOnDatasetChange,
   revalidateOnProjectChange,
-} from "@phoenix/Routes";
+} from "@tracer/Routes";
 
 function makeArgs({
   currentPath,

@@ -1,9 +1,9 @@
-import { getInstanceLabel } from "@phoenix/agent/tools/playgroundPrompt";
+import { getInstanceLabel } from "@tracer/agent/tools/playgroundPrompt";
 import {
   getToolDefinitionDisplay,
   getToolName,
-} from "@phoenix/pages/playground/playgroundUtils";
-import type { Tool } from "@phoenix/store/playground";
+} from "@tracer/pages/playground/playgroundUtils";
+import type { Tool } from "@tracer/store/playground";
 
 import type {
   PromptToolDisplayEntry,

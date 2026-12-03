@@ -1,4 +1,4 @@
-import type { components } from "@phoenix/api/__generated__/v1";
+import type { components } from "@tracer/api/__generated__/v1";
 
 export type AnnotatorKind =
   components["schemas"]["SpanAnnotationData"]["annotator_kind"];

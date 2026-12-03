@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import type { CardProps } from "@phoenix/components";
+import type { CardProps } from "@tracer/components";
 import {
   Card,
   ContextualHelp,
@@ -8,13 +8,13 @@ import {
   ExternalLink,
   Heading,
   Text,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   JSONViewBody,
   JSONViewProvider,
   JSONViewToolbar,
   useJSONView,
-} from "@phoenix/components/code";
+} from "@tracer/components/code";
 
 import { defaultCardProps } from "./constants";
 

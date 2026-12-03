@@ -1,4 +1,4 @@
-import { parseRequestedSkills } from "@phoenix/agent/skills/requestedSkills";
+import { parseRequestedSkills } from "@tracer/agent/skills/requestedSkills";
 
 describe("parseRequestedSkills", () => {
   const available = new Set(["debug-trace", "annotate-spans"]);

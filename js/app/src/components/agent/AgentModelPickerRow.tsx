@@ -1,10 +1,10 @@
 import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 
-import { Badge, Icon, Icons } from "@phoenix/components";
-import { GenerativeProviderIcon } from "@phoenix/components/generative/GenerativeProviderIcon";
-import type { GenerativeProviderKey } from "@phoenix/components/generative/useModelMenuData";
-import { isModelProvider } from "@phoenix/utils/generativeUtils";
+import { Badge, Icon, Icons } from "@tracer/components";
+import { GenerativeProviderIcon } from "@tracer/components/generative/GenerativeProviderIcon";
+import type { GenerativeProviderKey } from "@tracer/components/generative/useModelMenuData";
+import { isModelProvider } from "@tracer/utils/generativeUtils";
 
 import {
   type AgentModelCatalogRow,

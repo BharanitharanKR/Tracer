@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run one PXI turn against a Phoenix server and save the transcript and spans."""
+"""Run one PXI turn against a Tracer server and save the transcript and spans."""
 
 import argparse
 import asyncio
@@ -15,27 +15,27 @@ import httpx2
 from pydantic import BaseModel
 from pydantic_ai.ui.vercel_ai.response_types import BaseChunk, DataChunk
 
-from phoenix.db.types.data_stream_protocol.phoenix_types import (
-    PhoenixAssistantMessageMetadata,
-    PhoenixUIMessage,
+from tracer.db.types.data_stream_protocol.tracer_types import (
+    TracerAssistantMessageMetadata,
+    TracerUIMessage,
     TurnTraceContext,
 )
-from phoenix.db.types.data_stream_protocol.request_types import TextUIPart
-from phoenix.db.types.data_stream_protocol.ui_state_types import EditPermission
-from phoenix.server.agents.context import (
+from tracer.db.types.data_stream_protocol.request_types import TextUIPart
+from tracer.db.types.data_stream_protocol.ui_state_types import EditPermission
+from tracer.server.agents.context import (
     AppContext,
     ChatContext,
     GraphQLContext,
     SubagentsContext,
     WebAccessContext,
 )
-from phoenix.server.agents.model_selection import (
+from tracer.server.agents.model_selection import (
     AgentModelSelection,
     BuiltInProviderModelSelection,
 )
-from phoenix.server.agents.ui_message_stream import iter_chunks_with_error_parts
-from phoenix.server.agents.vercel_ui_message_stream import read_ui_message_stream
-from phoenix.server.api.routers.agents import ChatRequestBody, CreateAgentSessionRequestBody
+from tracer.server.agents.ui_message_stream import iter_chunks_with_error_parts
+from tracer.server.agents.vercel_ui_message_stream import read_ui_message_stream
+from tracer.server.api.routers.agents import ChatRequestBody, CreateAgentSessionRequestBody
 
 TurnSpan = dict[str, Any]
 
@@ -85,7 +85,7 @@ def to_wire(model: BaseModel) -> dict[str, Any]:
 
 async def accumulate_assistant_message(
     chunks: AsyncIterator[BaseChunk],
-) -> tuple[PhoenixUIMessage, list[str]]:
+) -> tuple[TracerUIMessage, list[str]]:
     errors: list[str] = []
     latest: Any = None
     async for message in read_ui_message_stream(
@@ -97,7 +97,7 @@ async def accumulate_assistant_message(
             "The chat stream ended without producing an assistant message"
             + (f": {'; '.join(errors)}" if errors else "")
         )
-    return PhoenixUIMessage.model_validate(to_wire(latest)), errors
+    return TracerUIMessage.model_validate(to_wire(latest)), errors
 
 
 def builtin_model_selection(harbor_model_name: str) -> BuiltInProviderModelSelection:
@@ -111,8 +111,8 @@ def builtin_model_selection(harbor_model_name: str) -> BuiltInProviderModelSelec
     )
 
 
-def user_message(text: str) -> PhoenixUIMessage:
-    return PhoenixUIMessage(id=str(uuid4()), role="user", parts=[TextUIPart(text=text)])
+def user_message(text: str) -> TracerUIMessage:
+    return TracerUIMessage(id=str(uuid4()), role="user", parts=[TextUIPart(text=text)])
 
 
 def chat_contexts(*, mutations_enabled: bool, now: datetime | None = None) -> list[ChatContext]:
@@ -131,9 +131,9 @@ class SessionConflict(Exception):
         self.code = code
 
 
-def _assistant_metadata(message: PhoenixUIMessage) -> PhoenixAssistantMessageMetadata | None:
-    phoenix = message.metadata.phoenix if message.metadata is not None else None
-    return phoenix if isinstance(phoenix, PhoenixAssistantMessageMetadata) else None
+def _assistant_metadata(message: TracerUIMessage) -> TracerAssistantMessageMetadata | None:
+    tracer = message.metadata.tracer if message.metadata is not None else None
+    return tracer if isinstance(tracer, TracerAssistantMessageMetadata) else None
 
 
 @dataclass
@@ -144,12 +144,12 @@ class Turn:
     tool, has no user message of its own.
     """
 
-    user_message: PhoenixUIMessage | None
-    assistant_messages: list[PhoenixUIMessage] = field(default_factory=list)
+    user_message: TracerUIMessage | None
+    assistant_messages: list[TracerUIMessage] = field(default_factory=list)
     stream_errors: list[str] = field(default_factory=list)
 
     @property
-    def messages(self) -> list[PhoenixUIMessage]:
+    def messages(self) -> list[TracerUIMessage]:
         prefix = [self.user_message] if self.user_message is not None else []
         return [*prefix, *self.assistant_messages]
 
@@ -255,8 +255,8 @@ class AgentSessionChatClient:
                     found[trace_id] = spans
         return found
 
-    async def list_messages(self, session_id: str) -> list[PhoenixUIMessage]:
-        messages: list[PhoenixUIMessage] = []
+    async def list_messages(self, session_id: str) -> list[TracerUIMessage]:
+        messages: list[TracerUIMessage] = []
         cursor: str | None = None
         while True:
             params: dict[str, str | int] = {"limit": 1000}
@@ -267,7 +267,7 @@ class AgentSessionChatClient:
             )
             _raise_for_status(response)
             payload = response.json()
-            messages.extend(PhoenixUIMessage.model_validate(m) for m in payload["data"])
+            messages.extend(TracerUIMessage.model_validate(m) for m in payload["data"])
             cursor = payload.get("next_cursor")
             if not cursor:
                 return messages
@@ -289,7 +289,7 @@ class AgentSessionChatClient:
         turn.stream_errors.extend(errors)
         return turn
 
-    async def _chat(self, body: ChatRequestBody) -> tuple[PhoenixUIMessage, list[str]]:
+    async def _chat(self, body: ChatRequestBody) -> tuple[TracerUIMessage, list[str]]:
         for attempt in range(_BUSY_RETRY_ATTEMPTS):
             try:
                 return await self._stream_chat(body)
@@ -299,7 +299,7 @@ class AgentSessionChatClient:
                 await asyncio.sleep(_BUSY_RETRY_DELAY_SECONDS)
         raise AssertionError("unreachable")
 
-    async def _stream_chat(self, body: ChatRequestBody) -> tuple[PhoenixUIMessage, list[str]]:
+    async def _stream_chat(self, body: ChatRequestBody) -> tuple[TracerUIMessage, list[str]]:
         async with self._http.stream(
             "POST",
             f"/v1/agent_sessions/{body.id}/chat",

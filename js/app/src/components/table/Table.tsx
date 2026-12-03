@@ -9,7 +9,7 @@ import {
   useTable,
 } from "@tanstack/react-table";
 
-import { Button, Icon, Icons } from "@phoenix/components";
+import { Button, Icon, Icons } from "@tracer/components";
 
 import { paginationCSS, tableCSS } from "./styles";
 import { TableEmpty } from "./TableEmpty";

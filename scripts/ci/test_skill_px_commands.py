@@ -1,6 +1,6 @@
 """Every ``px`` command in the public skills matches the CLI's real command tree.
 
-The check loads ``createProgram()`` from ``js/packages/phoenix-cli/src`` with ``tsx`` and walks
+The check loads ``createProgram()`` from ``js/packages/tracer-cli/src`` with ``tsx`` and walks
 the Commander tree, so it sees this checkout's CLI rather than a published one. It finds
 commands in two places:
 
@@ -32,7 +32,7 @@ from typing import Any
 import pytest
 from skill_examples import REPO_ROOT, location, public_skill_dirs
 
-CLI_ROOT = REPO_ROOT / "js" / "packages" / "phoenix-cli"
+CLI_ROOT = REPO_ROOT / "js" / "packages" / "tracer-cli"
 _TSX = CLI_ROOT / "node_modules" / ".bin" / "tsx"
 _DUMP_COMMAND_TREE = """
 import { createProgram } from "./src/cli";

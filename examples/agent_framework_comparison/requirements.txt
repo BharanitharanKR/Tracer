@@ -1,7 +1,7 @@
 openai==1.52.2
 gradio==6.16.0
 python-dotenv==1.2.2
-arize-phoenix>=4.29.0
+tracer>=4.29.0
 
 langchain>=1.0.0
 langchain-openai>=1.0.0

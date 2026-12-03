@@ -3,11 +3,11 @@ import { useSortable } from "@dnd-kit/react/sortable";
 import { css } from "@emotion/react";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
-import { Icon, Icons } from "@phoenix/components";
+import { Icon, Icons } from "@tracer/components";
 import {
   dndDragFeedbackCSS,
   dndHandleAppearanceCSS,
-} from "@phoenix/components/dnd";
+} from "@tracer/components/dnd";
 
 const sortableColumnHeaderCSS = css`
   position: relative;

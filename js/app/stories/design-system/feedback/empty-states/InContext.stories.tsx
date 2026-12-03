@@ -2,9 +2,9 @@ import { css } from "@emotion/react";
 import type { Meta, StoryObj } from "@storybook/react";
 import type { ReactNode } from "react";
 
-import { EmptyState, EmptyStateGraphic } from "@phoenix/components/core/empty";
-import { TableEmptyWrap } from "@phoenix/components/table/TableEmptyWrap";
-import { GlobalEvaluatorsEmptyState } from "@phoenix/pages/evaluators/GlobalEvaluatorsEmptyState";
+import { EmptyState, EmptyStateGraphic } from "@tracer/components/core/empty";
+import { TableEmptyWrap } from "@tracer/components/table/TableEmptyWrap";
+import { GlobalEvaluatorsEmptyState } from "@tracer/pages/evaluators/GlobalEvaluatorsEmptyState";
 
 /**
  * "In Context" empty states.

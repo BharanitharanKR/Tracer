@@ -14,8 +14,8 @@ from faker import Faker
 from pandas.testing import assert_frame_equal
 from pyarrow import parquet
 
-from phoenix.trace.errors import InvalidParquetMetadataError
-from phoenix.trace.schemas import (
+from tracer.trace.errors import InvalidParquetMetadataError
+from tracer.trace.schemas import (
     Span,
     SpanContext,
     SpanConversationAttributes,
@@ -23,8 +23,8 @@ from phoenix.trace.schemas import (
     SpanKind,
     SpanStatusCode,
 )
-from phoenix.trace.span_evaluations import SpanEvaluations
-from phoenix.trace.trace_dataset import (
+from tracer.trace.span_evaluations import SpanEvaluations
+from tracer.trace.trace_dataset import (
     REQUIRED_COLUMNS,
     TraceDataset,
     _parse_schema_metadata,

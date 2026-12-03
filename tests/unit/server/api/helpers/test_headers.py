@@ -1,4 +1,4 @@
-from phoenix.server.api.helpers.headers import clean_headers
+from tracer.server.api.helpers.headers import clean_headers
 
 
 class TestCleanHeaders:

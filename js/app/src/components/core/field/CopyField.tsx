@@ -3,9 +3,9 @@ import type { ReactNode, Ref } from "react";
 import type { TextFieldProps as AriaTextFieldProps } from "react-aria-components";
 import { TextField as AriaTextField } from "react-aria-components";
 
-import { SizeProvider } from "@phoenix/components/core/contexts/SizeContext";
-import { fieldBaseCSS } from "@phoenix/components/core/field/styles";
-import type { SizingProps } from "@phoenix/components/core/types";
+import { SizeProvider } from "@tracer/components/core/contexts/SizeContext";
+import { fieldBaseCSS } from "@tracer/components/core/field/styles";
+import type { SizingProps } from "@tracer/components/core/types";
 
 import { textFieldCSS } from "./styles";
 

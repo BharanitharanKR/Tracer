@@ -1,7 +1,7 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 import type { ReactNode } from "react";
 
-import type { PageHeaderProps } from "@phoenix/components";
+import type { PageHeaderProps } from "@tracer/components";
 import {
   Button,
   Flex,
@@ -11,7 +11,7 @@ import {
   Token,
   Truncate,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

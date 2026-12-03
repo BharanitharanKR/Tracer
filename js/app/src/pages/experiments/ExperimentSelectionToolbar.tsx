@@ -16,18 +16,18 @@ import {
   Text,
   Toolbar,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
-import { FloatingToolbarContainer } from "@phoenix/components/core/toolbar/FloatingToolbarContainer";
-import { useSetExperimentBaseline } from "@phoenix/components/experiment/useSetExperimentBaseline";
-import { useNotifyError, useNotifySuccess } from "@phoenix/contexts";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components/core/dialog";
+import { FloatingToolbarContainer } from "@tracer/components/core/toolbar/FloatingToolbarContainer";
+import { useSetExperimentBaseline } from "@tracer/components/experiment/useSetExperimentBaseline";
+import { useNotifyError, useNotifySuccess } from "@tracer/contexts";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 interface SelectedExperiment {
   id: string;

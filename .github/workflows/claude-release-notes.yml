@@ -74,13 +74,13 @@ jobs:
           # Note: logs are public.
           show_full_output: 'true'
           prompt: |
-            /phoenix-release-notes
+            /tracer-release-notes
 
             If there are no undocumented releases with user-facing changes, exit without making changes.
 
             When done, write a PR body to `.scratch/pr-body.md`. Do not commit,
             push, or open a PR; the workflow handles publishing.
-            The workflow will open a PR titled "docs: Add Phoenix release notes".
+            The workflow will open a PR titled "docs: Add Tracer release notes".
           claude_args: '--allowedTools Skill,Read,Write,Edit,Glob,Grep,Agent,"Bash(git fetch:*)","Bash(git log:*)","Bash(git diff:*)","Bash(git show:*)","Bash(mkdir:*)","Bash(ls:*)","Bash(date:*)"'
 
       - name: Commit and open pull request
@@ -128,7 +128,7 @@ jobs:
             exit 0
           fi
           git add -A
-          git commit -m "docs: add Phoenix release notes"
+          git commit -m "docs: add Tracer release notes"
           git push --force -u origin "$BRANCH"
           if [ -s .scratch/pr-body.md ]; then
             BODY_FILE=.scratch/pr-body.md
@@ -136,7 +136,7 @@ jobs:
             BODY_FILE=$(mktemp)
             echo "Automated weekly release notes update." > "$BODY_FILE"
           fi
-          TITLE="docs: Add Phoenix release notes — $TODAY"
+          TITLE="docs: Add Tracer release notes — $TODAY"
           if [ "$(gh pr view "$BRANCH" --json state --jq .state 2>/dev/null)" = "OPEN" ]; then
             gh pr edit "$BRANCH" --title "$TITLE" --body-file "$BODY_FILE"
           else

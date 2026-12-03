@@ -3,7 +3,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { userEvent } from "storybook/test";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ThemeProvider } from "@phoenix/contexts/ThemeContext";
+import { ThemeProvider } from "@tracer/contexts/ThemeContext";
 
 import { ChatTokenUsage, ChatTokenUsageDetails } from "../ChatTokenUsage";
 

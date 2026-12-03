@@ -1,8 +1,8 @@
 # Integration documentation harness
 
-This harness extracts examples from published Phoenix integration docs and
+This harness extracts examples from published Tracer integration docs and
 runs them in isolated environments. End-to-end entries verify their spans in
-Phoenix; `lint_only` entries install the documented dependencies and compile
+Tracer; `lint_only` entries install the documented dependencies and compile
 or syntax-check the examples without contacting a provider. `skip` entries are
 metadata-only routes for `always_skip` documents that have no runnable code example. `integrations.json`
 is the allowlist. Other integration pages are not discovered or reported as
@@ -10,22 +10,22 @@ passing.
 
 ## Run it
 
-Start a Phoenix server, then run:
+Start a Tracer server, then run:
 
 ```bash
 OPENAI_API_KEY=... make test-integration-docs
 ```
 
 The server endpoint defaults to `http://127.0.0.1:6006`. Set
-`PHOENIX_ENDPOINT` to override it and `PHOENIX_API_KEY` when the server
-requires authentication. The GitHub Actions workflow starts Phoenix with
+`TRACER_ENDPOINT` to override it and `TRACER_API_KEY` when the server
+requires authentication. The GitHub Actions workflow starts Tracer with
 authentication enabled and creates an ephemeral system API key for each shard,
-so the examples exercise authenticated trace export without a shared Phoenix
+so the examples exercise authenticated trace export without a shared Tracer
 credential. Each example runs in an isolated environment using
 the dependencies from its page's `Install` code block: Python uses a temporary
 venv created by `uv` with the version configured for that page (Python 3.11 by
 default), Node.js uses a temporary npm project, and Go uses a temporary Go
-module. Each invocation uses a distinct Phoenix project so
+module. Each invocation uses a distinct Tracer project so
 concurrent runs cannot satisfy one another's span check.
 
 The runner parses the page before checking credentials. If a required
@@ -40,7 +40,7 @@ single enabled page.
 
 Add a case to `integrations.json` only after its format is supported. Each
 case defines the doc path, language, install, setup, and run section headings,
-environment variables, setup extraction, output assertions, and Phoenix span
+environment variables, setup extraction, output assertions, and Tracer span
 verification rules. The runner supports Python setup code in imported MDX
 `<CodeBlock>` components, plus JavaScript, Go, Java, and .NET setup code in
 fenced blocks.
@@ -54,7 +54,7 @@ code is resolved from imported MDX components or language-tagged code fences.
 For referenced components, quoted JSX props are substituted into JavaScript
 template expressions. Set `project_name_prop` in the setup configuration when
 the component's project name should be replaced with the run's unique project
-name. The verifier polls Phoenix's versioned spans endpoint and checks the
+name. The verifier polls Tracer's versioned spans endpoint and checks the
 configured span kind and required attributes.
 
 The GitHub workflow starts only for pull requests that touch integration docs,

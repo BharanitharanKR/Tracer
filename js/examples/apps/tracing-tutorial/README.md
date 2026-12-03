@@ -1,8 +1,8 @@
-# Phoenix Tracing Tutorial (TypeScript)
+# Tracer Tracing Tutorial (TypeScript)
 
-Build a support agent and trace every LLM call, tool execution, and RAG retrieval with Phoenix. Evaluate response quality with annotations and LLM-as-Judge. Track multi-turn conversations as sessions.
+Build a support agent and trace every LLM call, tool execution, and RAG retrieval with Tracer. Evaluate response quality with annotations and LLM-as-Judge. Track multi-turn conversations as sessions.
 
-This tutorial accompanies the Phoenix Tracing Tutorial documentation:
+This tutorial accompanies the Tracer Tracing Tutorial documentation:
 
 - [Chapter 1: Your First Traces](https://docs.arize.com/phoenix/tracing/tutorial/your-first-traces)
 - [Chapter 2: Annotations and Evaluation](https://docs.arize.com/phoenix/tracing/tutorial/annotations-and-evaluation)
@@ -11,7 +11,7 @@ This tutorial accompanies the Phoenix Tracing Tutorial documentation:
 ## Prerequisites
 
 - **Node.js 18+** installed
-- **Phoenix** running locally (`uvx arize-phoenix serve`, or `pip install arize-phoenix && phoenix serve`)
+- **Tracer** running locally (`uvx tracer serve`, or `pip install tracer && tracer serve`)
 - **OpenAI API key**
 
 ## Setup
@@ -28,15 +28,15 @@ pnpm install
 # OpenAI API key (required)
 export OPENAI_API_KEY=your-openai-api-key
 
-# Optional: Custom Phoenix endpoint (defaults to http://localhost:6006)
-export PHOENIX_COLLECTOR_ENDPOINT=http://localhost:6006
+# Optional: Custom Tracer endpoint (defaults to http://localhost:6006)
+export TRACER_COLLECTOR_ENDPOINT=http://localhost:6006
 ```
 
-3. **Start Phoenix** (if running locally):
+3. **Start Tracer** (if running locally):
 
 ```bash
-pip install arize-phoenix
-phoenix serve
+pip install tracer
+tracer serve
 ```
 
 ## Chapter 1: Your First Traces
@@ -62,10 +62,10 @@ pnpm evaluate
 
 This runs LLM-as-Judge evaluations that:
 
-- Fetch recent spans from Phoenix
+- Fetch recent spans from Tracer
 - Run **tool_result** (success/error) checks on tool calls
 - Run **retrieval_relevance** (LLM-as-Judge) on RAG queries
-- Log evaluation results back to Phoenix as annotations
+- Log evaluation results back to Tracer as annotations
 - Print a summary of pass/fail rates
 
 ## Chapter 3: Sessions
@@ -82,7 +82,7 @@ This runs three conversation scenarios:
 - **FAQ Conversation** - Multiple FAQ questions in one session
 - **Mixed Conversation** - Switching between order and FAQ topics
 
-Each conversation gets a unique session ID. View them in Phoenix's **Sessions** tab.
+Each conversation gets a unique session ID. View them in Tracer's **Sessions** tab.
 
 Then evaluate sessions:
 
@@ -95,9 +95,9 @@ This runs session-level evaluations:
 - **Conversation Coherence** - Did the agent maintain context?
 - **Resolution Status** - Was the customer's issue resolved?
 
-## What to Look For in Phoenix
+## What to Look For in Tracer
 
-Open Phoenix at `http://localhost:6006` after running the scripts.
+Open Tracer at `http://localhost:6006` after running the scripts.
 
 ### Traces (Chapter 1)
 
@@ -134,7 +134,7 @@ Filter traces by annotation values to find patterns in failures.
 
 ### Sessions (Chapter 3)
 
-Click the **Sessions** tab in Phoenix to see:
+Click the **Sessions** tab in Tracer to see:
 
 - **Conversation threads** - All turns grouped by session ID
 - **Chat view** - Click into a session to see the full back-and-forth
@@ -148,7 +148,7 @@ Filter sessions by `conversation_coherence` or `resolution_status` to find probl
 ts-tutorial/
 ├── package.json          # Dependencies and scripts
 ├── tsconfig.json         # TypeScript configuration
-├── instrumentation.ts    # Phoenix/OpenTelemetry setup
+├── instrumentation.ts    # Tracer/OpenTelemetry setup
 ├── support-agent.ts      # Chapter 1 & 3: Support agent with sessions support
 ├── evaluate-traces.ts    # Chapter 2 & 3: LLM-as-Judge evaluation (spans + sessions)
 └── README.md             # This file

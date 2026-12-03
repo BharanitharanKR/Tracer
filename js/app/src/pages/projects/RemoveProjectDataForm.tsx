@@ -8,7 +8,7 @@ import { useCallback, useRef } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { graphql, useMutation } from "react-relay";
 
-import type { DateValue } from "@phoenix/components";
+import type { DateValue } from "@tracer/components";
 import {
   Button,
   DateField,
@@ -21,9 +21,9 @@ import {
   Label,
   Text,
   View,
-} from "@phoenix/components";
-import { ONE_MONTH_MS } from "@phoenix/constants/timeConstants";
-import { useCurrentTime, useLocalTimeFormatPattern } from "@phoenix/hooks";
+} from "@tracer/components";
+import { ONE_MONTH_MS } from "@tracer/constants/timeConstants";
+import { useCurrentTime, useLocalTimeFormatPattern } from "@tracer/hooks";
 
 import type { RemoveProjectDataFormMutation } from "./__generated__/RemoveProjectDataFormMutation.graphql";
 

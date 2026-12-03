@@ -1,8 +1,8 @@
 """Path-inserted well-known aliases for root-path deployments.
 
-Under PHOENIX_HOST_ROOT_PATH the issuer carries a path component, and RFC 8414
+Under TRACER_HOST_ROOT_PATH the issuer carries a path component, and RFC 8414
 §3 / RFC 9728 §3.1 discovery inserts the well-known segment between host and
-path — URLs at the host root, outside the root path. Phoenix registers those
+path — URLs at the host root, outside the root path. Tracer registers those
 aliases so discovery works for any reverse proxy that forwards /.well-known/*
 unmodified.
 """
@@ -18,11 +18,11 @@ from asgi_lifespan import LifespanManager
 from pydantic import SecretStr
 from starlette.types import ASGIApp
 
-from phoenix.server.app import create_app
-from phoenix.server.types import DbSessionFactory
+from tracer.server.app import create_app
+from tracer.server.types import DbSessionFactory
 from tests.unit.conftest import TestBulkInserter, patch_grpc_server
 
-_ROOT = "/phoenix"
+_ROOT = "/tracer"
 
 
 @contextlib.asynccontextmanager
@@ -32,7 +32,7 @@ async def _rooted_auth_app(
     *,
     authorization_server: bool = True,
 ) -> AsyncIterator[ASGIApp]:
-    monkeypatch.setenv("PHOENIX_HOST_ROOT_PATH", _ROOT)
+    monkeypatch.setenv("TRACER_HOST_ROOT_PATH", _ROOT)
     async with contextlib.AsyncExitStack() as stack:
         await stack.enter_async_context(patch_grpc_server())
         app = create_app(
@@ -112,7 +112,7 @@ async def test_no_aliases_without_a_root_path(
 ) -> None:
     """With no root path the path-inserted form IS the plain form; nothing extra
     is registered, so a suffixed URL stays a 404."""
-    monkeypatch.delenv("PHOENIX_HOST_ROOT_PATH", raising=False)
+    monkeypatch.delenv("TRACER_HOST_ROOT_PATH", raising=False)
     async with contextlib.AsyncExitStack() as stack:
         await stack.enter_async_context(patch_grpc_server())
         app = create_app(
@@ -131,7 +131,7 @@ async def test_path_inserted_mcp_prm_describes_the_mcp_resource(
     db: DbSessionFactory,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setattr("phoenix.server.app.get_env_enable_mcp_server", lambda: True)
+    monkeypatch.setattr("tracer.server.app.get_env_enable_mcp_server", lambda: True)
     async with _rooted_auth_app(db, monkeypatch) as app:
         resp = await _client(app).get(f"/.well-known/oauth-protected-resource{_ROOT}/mcp")
     assert resp.status_code == 200
@@ -144,7 +144,7 @@ async def test_path_inserted_mcp_prm_is_404_when_the_mount_is_disabled(
     db: DbSessionFactory,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setattr("phoenix.server.app.get_env_enable_mcp_server", lambda: False)
+    monkeypatch.setattr("tracer.server.app.get_env_enable_mcp_server", lambda: False)
     async with _rooted_auth_app(db, monkeypatch) as app:
         resp = await _client(app).get(f"/.well-known/oauth-protected-resource{_ROOT}/mcp")
     assert resp.status_code == 404

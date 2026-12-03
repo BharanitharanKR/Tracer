@@ -1,7 +1,7 @@
 import { graphql, loadQuery } from "react-relay";
 import type { LoaderFunctionArgs } from "react-router";
 
-import RelayEnvironment from "@phoenix/RelayEnvironment";
+import RelayEnvironment from "@tracer/RelayEnvironment";
 
 import type { examplesLoaderQuery } from "./__generated__/examplesLoaderQuery.graphql";
 

@@ -17,8 +17,8 @@ from urllib.parse import parse_qs, urlparse
 import httpx2
 import pytest
 
-from phoenix.auth import sanitize_email
-from phoenix.server.api.input_types.UserRoleInput import UserRoleInput
+from tracer.auth import sanitize_email
+from tracer.server.api.input_types.UserRoleInput import UserRoleInput
 
 from .._helpers import (
     _admin_auth,
@@ -98,8 +98,8 @@ async def _exchange_code_for_tokens(
     response = _httpx_client(app, cookies=cookies).get(callback_url)
     return (
         response.status_code,
-        response.cookies.get("phoenix-access-token"),
-        response.cookies.get("phoenix-refresh-token"),
+        response.cookies.get("tracer-access-token"),
+        response.cookies.get("tracer-refresh-token"),
     )
 
 
@@ -126,17 +126,17 @@ def _verify_access_denied(
 
 
 def _verify_sensitive_cookies_cleaned(set_cookie_headers: list[str]) -> None:
-    assert any("phoenix-oauth2-state=" in h and "Max-Age=0" in h for h in set_cookie_headers)
+    assert any("tracer-oauth2-state=" in h and "Max-Age=0" in h for h in set_cookie_headers)
     assert any(
-        "phoenix-oauth2-login-context=" in h and "Max-Age=0" in h for h in set_cookie_headers
+        "tracer-oauth2-login-context=" in h and "Max-Age=0" in h for h in set_cookie_headers
     )
-    assert any("phoenix-oauth2-nonce=" in h and "Max-Age=0" in h for h in set_cookie_headers)
+    assert any("tracer-oauth2-nonce=" in h and "Max-Age=0" in h for h in set_cookie_headers)
 
 
 def _verify_pkce_cookie_cleaned(set_cookie_headers: list[str]) -> None:
     """Verify PKCE code_verifier cookie is cleaned up."""
     assert any(
-        "phoenix-oauth2-code-verifier=" in h and "Max-Age=0" in h for h in set_cookie_headers
+        "tracer-oauth2-code-verifier=" in h and "Max-Age=0" in h for h in set_cookie_headers
     )
 
 
@@ -190,7 +190,7 @@ async def _verify_user_denied(
     response = _httpx_client(app, cookies=cookies).get(callback_url)
     _verify_access_denied(
         response.status_code,
-        response.cookies.get("phoenix-access-token"),
+        response.cookies.get("tracer-access-token"),
         response.headers["location"],
     )
     await _verify_user_does_not_exist(app, email)
@@ -292,7 +292,7 @@ class TestBasicFlow:
         response = _httpx_client(_app, cookies=cookies).get(callback_url)
         _verify_access_denied(
             response.status_code,
-            response.cookies.get("phoenix-access-token"),
+            response.cookies.get("tracer-access-token"),
             response.headers["location"],
         )
         # User SHOULD exist (we just created them), but OIDC sign-in should be rejected
@@ -306,7 +306,7 @@ class TestBasicFlow:
         """Test that user role is preserved across logins when role mapping is not configured.
 
         When OIDC role mapping is disabled (no role claims configured), users should retain
-        their Phoenix-assigned role across multiple login sessions. This ensures that manual
+        their Tracer-assigned role across multiple login sessions. This ensures that manual
         role changes by admins are not overwritten.
         """
         # Setup: Create persistent user for 2 logins (no role mapping on this server)
@@ -353,7 +353,7 @@ class TestBasicFlow:
         auth_url, cookies = await _start_flow(_app, _oidc_server)
 
         # Tamper with state cookie
-        cookies["phoenix-oauth2-state"] = "tampered_state_value"
+        cookies["tracer-oauth2-state"] = "tampered_state_value"
 
         callback_url = await _get_callback_url(_app, auth_url)
 
@@ -397,7 +397,7 @@ class TestBasicFlow:
         auth_url, cookies = await _start_flow(_app, _oidc_server)
 
         # Tamper with nonce cookie
-        cookies["phoenix-oauth2-nonce"] = "tampered_nonce_value"
+        cookies["tracer-oauth2-nonce"] = "tampered_nonce_value"
 
         callback_url = await _get_callback_url(_app, auth_url)
 
@@ -460,8 +460,8 @@ class TestBasicFlow:
         response = _httpx_client(_app, cookies=dict(login_res.cookies)).get(callback_url)
         assert response.status_code == 200
         assert response.headers["cache-control"] == "no-store"
-        assert response.cookies.get("phoenix-access-token") is not None
-        assert response.cookies.get("phoenix-refresh-token") is not None
+        assert response.cookies.get("tracer-access-token") is not None
+        assert response.cookies.get("tracer-refresh-token") is not None
         _verify_sensitive_cookies_cleaned(response.headers.get_list("set-cookie"))
         assert f'window.location.replace("{return_url}");' in response.text
         await _verify_user_exists_with_role(_app, email, UserRoleInput.VIEWER, cleanup=True)
@@ -486,20 +486,20 @@ class TestBasicFlow:
         set_cookie_headers = response.headers.get_list("set-cookie")
 
         # Verify security attributes on state cookie
-        state_cookie = [h for h in set_cookie_headers if "phoenix-oauth2-state=" in h][0]
+        state_cookie = [h for h in set_cookie_headers if "tracer-oauth2-state=" in h][0]
         assert "HttpOnly" in state_cookie
         assert "SameSite=lax" in state_cookie or "SameSite=Lax" in state_cookie
         assert "Path=/" in state_cookie
 
         login_context_cookie = [
-            h for h in set_cookie_headers if "phoenix-oauth2-login-context=" in h
+            h for h in set_cookie_headers if "tracer-oauth2-login-context=" in h
         ][0]
         assert "HttpOnly" in login_context_cookie
         assert "SameSite=lax" in login_context_cookie or "SameSite=Lax" in login_context_cookie
         assert "Path=/" in login_context_cookie
 
         # Verify security attributes on nonce cookie
-        nonce_cookie = [h for h in set_cookie_headers if "phoenix-oauth2-nonce=" in h][0]
+        nonce_cookie = [h for h in set_cookie_headers if "tracer-oauth2-nonce=" in h][0]
         assert "HttpOnly" in nonce_cookie
         assert "SameSite=lax" in nonce_cookie or "SameSite=Lax" in nonce_cookie
         assert "Path=/" in nonce_cookie
@@ -513,7 +513,7 @@ class TestBasicFlow:
     ) -> None:
         """Test OIDC with group-based access control.
 
-        When group-based access control is configured, Phoenix can restrict access
+        When group-based access control is configured, Tracer can restrict access
         to users who are members of specific IDP groups. This test verifies both
         successful authentication (user in allowed group) and denial (user not in
         allowed group).
@@ -548,10 +548,10 @@ class TestPKCE:
         cookies = dict(response.cookies)
 
         # Verify PKCE cookies set
-        assert "phoenix-oauth2-state" in cookies
-        assert "phoenix-oauth2-login-context" in cookies
-        assert "phoenix-oauth2-nonce" in cookies
-        assert "phoenix-oauth2-code-verifier" in cookies
+        assert "tracer-oauth2-state" in cookies
+        assert "tracer-oauth2-login-context" in cookies
+        assert "tracer-oauth2-nonce" in cookies
+        assert "tracer-oauth2-code-verifier" in cookies
 
         # Get callback URL
         auth_url = response.headers["location"]
@@ -565,8 +565,8 @@ class TestPKCE:
         response = _httpx_client(_app, cookies=cookies).get(callback_url)
         _verify_tokens_issued(
             response.status_code,
-            response.cookies.get("phoenix-access-token"),
-            response.cookies.get("phoenix-refresh-token"),
+            response.cookies.get("tracer-access-token"),
+            response.cookies.get("tracer-refresh-token"),
         )
 
         # Verify sensitive cookies cleaned
@@ -585,14 +585,14 @@ class TestPKCE:
         email, cookies, callback_url = await _complete_flow(_app, _oidc_server_pkce_confidential)
 
         # Verify PKCE cookie set
-        assert "phoenix-oauth2-code-verifier" in cookies
+        assert "tracer-oauth2-code-verifier" in cookies
 
         # Exchange code
         response = _httpx_client(_app, cookies=cookies).get(callback_url)
         _verify_tokens_issued(
             response.status_code,
-            response.cookies.get("phoenix-access-token"),
-            response.cookies.get("phoenix-refresh-token"),
+            response.cookies.get("tracer-access-token"),
+            response.cookies.get("tracer-refresh-token"),
         )
 
         # Verify cookies cleaned
@@ -611,7 +611,7 @@ class TestPKCE:
 
         PKCE (Proof Key for Code Exchange) protects against authorization code
         interception attacks. The code_verifier cookie must match the code_challenge
-        sent during authorization, or Phoenix will reject the token exchange.
+        sent during authorization, or Tracer will reject the token exchange.
         """
         client = _httpx_client(_app)
 
@@ -620,7 +620,7 @@ class TestPKCE:
         cookies = dict(response.cookies)
 
         # Tamper with code_verifier cookie
-        cookies["phoenix-oauth2-code-verifier"] = "tampered_verifier_value"
+        cookies["tracer-oauth2-code-verifier"] = "tampered_verifier_value"
 
         # Get callback URL
         auth_url = response.headers["location"]
@@ -658,8 +658,8 @@ class TestPKCE:
 class TestRoleMapping:
     """Tests for OAuth2/OIDC role mapping functionality.
 
-    Role mapping allows Phoenix to extract role information from the IDP's claims
-    and map them to Phoenix roles (ADMIN, MEMBER, VIEWER). This enables centralized
+    Role mapping allows Tracer to extract role information from the IDP's claims
+    and map them to Tracer roles (ADMIN, MEMBER, VIEWER). This enables centralized
     role management in the identity provider.
     """
 
@@ -679,10 +679,10 @@ class TestRoleMapping:
         _app: _AppInfo,
         request: pytest.FixtureRequest,
     ) -> None:
-        """Test role mapping from IDP role claims to Phoenix roles.
+        """Test role mapping from IDP role claims to Tracer roles.
 
         Verifies that when the IDP provides a role claim (e.g., "Owner", "Developer"),
-        Phoenix correctly maps it to the corresponding internal role (ADMIN, MEMBER, VIEWER).
+        Tracer correctly maps it to the corresponding internal role (ADMIN, MEMBER, VIEWER).
         """
         oidc_server = request.getfixturevalue(fixture_name)
         email, cookies, callback_url = await _complete_flow(_app, oidc_server, path_suffix)
@@ -694,8 +694,8 @@ class TestRoleMapping:
         """Test invalid role defaults to VIEWER in non-strict mode.
 
         When the IDP provides an unrecognized role and strict mode is disabled,
-        Phoenix should default to VIEWER (least privilege) rather than denying access.
-        This allows graceful degradation when IDP roles don't match Phoenix's configuration.
+        Tracer should default to VIEWER (least privilege) rather than denying access.
+        This allows graceful degradation when IDP roles don't match Tracer's configuration.
         """
         email, cookies, callback_url = await _complete_flow(
             _app, _oidc_server_with_invalid_role, "_invalid"
@@ -710,7 +710,7 @@ class TestRoleMapping:
         """Test invalid role denies access in strict mode.
 
         When the IDP provides an unrecognized role and strict mode is enabled,
-        Phoenix should deny access entirely. This enforces explicit role mapping
+        Tracer should deny access entirely. This enforces explicit role mapping
         and prevents users with unmapped roles from accessing the system.
         """
         email, cookies, callback_url = await _complete_flow(
@@ -740,7 +740,7 @@ class TestRoleMapping:
         """Test SYSTEM role from IDP defaults to VIEWER.
 
         The SYSTEM role is reserved for internal use and should never be assigned
-        via OIDC. If an IDP attempts to assign the SYSTEM role, Phoenix should
+        via OIDC. If an IDP attempts to assign the SYSTEM role, Tracer should
         default to VIEWER to prevent privilege escalation.
         """
         email, cookies, callback_url = await _complete_flow(
@@ -759,11 +759,11 @@ class TestRoleMapping:
 
         Simulates a user logging in multiple times as their IDP profile changes:
         1. Initial login with Developer role (mapped to MEMBER) and default picture
-        2. User changes email in IDP → Phoenix updates the email
-        3. User updates profile picture in IDP → Phoenix updates the picture
-        4. User promoted to Owner in IDP → Phoenix updates role to ADMIN
+        2. User changes email in IDP → Tracer updates the email
+        3. User updates profile picture in IDP → Tracer updates the picture
+        4. User promoted to Owner in IDP → Tracer updates role to ADMIN
 
-        This ensures Phoenix always reflects the current state of the IDP, not
+        This ensures Tracer always reflects the current state of the IDP, not
         stale information from previous logins.
         """
         # Setup: Create persistent user for 4 logins
@@ -831,7 +831,7 @@ class TestRoleMapping:
 
 
 class TestMockOIDCServer:
-    """Tests for mock _OIDCServer behavior (not Phoenix).
+    """Tests for mock _OIDCServer behavior (not Tracer).
 
     These tests verify the mock OIDC server's implementation correctness,
     ensuring it properly simulates real IDP behavior for testing purposes.

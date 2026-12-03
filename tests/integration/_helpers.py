@@ -73,28 +73,28 @@ from starlette.routing import BaseRoute
 from strawberry.relay import GlobalID
 from typing_extensions import Self, TypeAlias, assert_never, override
 
-from phoenix.auth import (
+from tracer.auth import (
     DEFAULT_ADMIN_EMAIL,
     DEFAULT_ADMIN_USERNAME,
-    PHOENIX_ACCESS_TOKEN_COOKIE_NAME,
-    PHOENIX_OAUTH2_LOGIN_CONTEXT_COOKIE_NAME,
-    PHOENIX_OAUTH2_NONCE_COOKIE_NAME,
-    PHOENIX_OAUTH2_STATE_COOKIE_NAME,
-    PHOENIX_REFRESH_TOKEN_COOKIE_NAME,
+    TRACER_ACCESS_TOKEN_COOKIE_NAME,
+    TRACER_OAUTH2_LOGIN_CONTEXT_COOKIE_NAME,
+    TRACER_OAUTH2_NONCE_COOKIE_NAME,
+    TRACER_OAUTH2_STATE_COOKIE_NAME,
+    TRACER_REFRESH_TOKEN_COOKIE_NAME,
     sanitize_email,
 )
-from phoenix.config import (
-    ENV_PHOENIX_DISABLE_MODEL_COST_AUTO_UPDATE,
-    ENV_PHOENIX_SQL_DATABASE_SCHEMA,
-    ENV_PHOENIX_SQL_DATABASE_URL,
+from tracer.config import (
+    ENV_TRACER_DISABLE_MODEL_COST_AUTO_UPDATE,
+    ENV_TRACER_SQL_DATABASE_SCHEMA,
+    ENV_TRACER_SQL_DATABASE_URL,
 )
-from phoenix.db.engines import get_async_db_url
-from phoenix.server.api.auth import IsAdmin
-from phoenix.server.api.exceptions import Unauthorized
-from phoenix.server.api.input_types.UserRoleInput import UserRoleInput
-from phoenix.server.api.routers.v1 import create_v1_router
-from phoenix.server.thread_server import ThreadServer
-from phoenix.trace.attributes import AttributeValue
+from tracer.db.engines import get_async_db_url
+from tracer.server.api.auth import IsAdmin
+from tracer.server.api.exceptions import Unauthorized
+from tracer.server.api.input_types.UserRoleInput import UserRoleInput
+from tracer.server.api.routers.v1 import create_v1_router
+from tracer.server.thread_server import ThreadServer
+from tracer.trace.attributes import AttributeValue
 
 _DB_BACKEND: TypeAlias = Literal["sqlite", "postgresql"]
 
@@ -287,12 +287,12 @@ _DEFAULT_ADMIN = _DefaultAdminMarker()
 
 def _auth_env(*, secret_configuration: str = "configured") -> dict[str, str]:
     env = {
-        "PHOENIX_ENABLE_AUTH": "true",
-        "PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD": _DEFAULT_ADMIN_INITIAL_PASSWORD,
+        "TRACER_ENABLE_AUTH": "true",
+        "TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD": _DEFAULT_ADMIN_INITIAL_PASSWORD,
     }
     if secret_configuration != "absent":
-        env["PHOENIX_SECRET"] = token_hex(16)
-        env["PHOENIX_ADMIN_SECRET"] = token_hex(16)
+        env["TRACER_SECRET"] = token_hex(16)
+        env["TRACER_ADMIN_SECRET"] = token_hex(16)
     return env
 
 
@@ -330,7 +330,7 @@ class _AdminSecret(str): ...
 
 
 def _admin_auth(app: _AppInfo) -> Union[_AdminSecret, _User]:
-    if app.env.get("PHOENIX_ADMIN_SECRET"):
+    if app.env.get("TRACER_ADMIN_SECRET"):
         return app.admin_secret
     return app.default_admin
 
@@ -372,8 +372,8 @@ class _LoggedInTokens(_CanLogOut[None]):
     def refresh(self, app: _AppInfo) -> _LoggedInTokens:
         resp = _httpx_client(app, self).post("auth/refresh")
         resp.raise_for_status()
-        access_token = _AccessToken(resp.cookies.get(PHOENIX_ACCESS_TOKEN_COOKIE_NAME))
-        refresh_token = _RefreshToken(resp.cookies.get(PHOENIX_REFRESH_TOKEN_COOKIE_NAME))
+        access_token = _AccessToken(resp.cookies.get(TRACER_ACCESS_TOKEN_COOKIE_NAME))
+        refresh_token = _RefreshToken(resp.cookies.get(TRACER_REFRESH_TOKEN_COOKIE_NAME))
         return _LoggedInTokens(access_token, refresh_token)
 
 
@@ -482,7 +482,7 @@ class _AppInfo:
             _ADMIN,
             _Profile(
                 email=DEFAULT_ADMIN_EMAIL,
-                password=self.env["PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD"],
+                password=self.env["TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD"],
                 username=DEFAULT_ADMIN_USERNAME,
             ),
             profile_picture_url=None,
@@ -493,15 +493,15 @@ class _AppInfo:
         scheme = (
             "https"
             if self.env.get(
-                "PHOENIX_TLS_ENABLED_FOR_HTTP",
-                self.env.get("PHOENIX_TLS_ENABLED", "false"),
+                "TRACER_TLS_ENABLED_FOR_HTTP",
+                self.env.get("TRACER_TLS_ENABLED", "false"),
             ).lower()
             == "true"
             else "http"
         )
-        hostname = self.env.get("PHOENIX_HOSTNAME", "127.0.0.1")
-        port = self.env.get("PHOENIX_PORT", "6006")
-        path = self.env.get("PHOENIX_ROOT_PATH", "")
+        hostname = self.env.get("TRACER_HOSTNAME", "127.0.0.1")
+        port = self.env.get("TRACER_PORT", "6006")
+        path = self.env.get("TRACER_ROOT_PATH", "")
         return str(urljoin(f"{scheme}://{hostname}:{port}", path))
 
     @cached_property
@@ -509,31 +509,31 @@ class _AppInfo:
         scheme = (
             "https"
             if self.env.get(
-                "PHOENIX_TLS_ENABLED_FOR_GRPC",
-                self.env.get("PHOENIX_TLS_ENABLED", "false"),
+                "TRACER_TLS_ENABLED_FOR_GRPC",
+                self.env.get("TRACER_TLS_ENABLED", "false"),
             ).lower()
             == "true"
             else "http"
         )
-        hostname = self.env.get("PHOENIX_HOSTNAME", "127.0.0.1")
-        port = self.env.get("PHOENIX_GRPC_PORT", "4317")
+        hostname = self.env.get("TRACER_HOSTNAME", "127.0.0.1")
+        port = self.env.get("TRACER_GRPC_PORT", "4317")
         return f"{scheme}://{hostname}:{port}"
 
     @cached_property
     def admin_secret(self) -> _AdminSecret:
-        return _AdminSecret(self.env.get("PHOENIX_ADMIN_SECRET", ""))
+        return _AdminSecret(self.env.get("TRACER_ADMIN_SECRET", ""))
 
     @cached_property
     def certificate_file(self) -> Optional[str]:
-        return self.env.get("PHOENIX_TLS_CERT_FILE")
+        return self.env.get("TRACER_TLS_CERT_FILE")
 
     @cached_property
     def client_certificate_file(self) -> Optional[str]:
-        return self.env.get("PHOENIX_TLS_CA_FILE")
+        return self.env.get("TRACER_TLS_CA_FILE")
 
     @cached_property
     def client_key_file(self) -> Optional[str]:
-        return self.env.get("PHOENIX_TLS_CA_FILE")
+        return self.env.get("TRACER_TLS_CA_FILE")
 
 
 def _is_memory_sqlite(database_url: str) -> bool:
@@ -542,11 +542,11 @@ def _is_memory_sqlite(database_url: str) -> bool:
 
 
 if TYPE_CHECKING:
-    from phoenix.server.redaction import Redactor
+    from tracer.server.redaction import Redactor
 
 
 def _load_deployment_seed(database_url: str, schema: str) -> bytes:
-    from phoenix.db import models
+    from tracer.db import models
 
     url = get_async_db_url(database_url)
     connect_args: dict[str, Any] = {}
@@ -574,8 +574,8 @@ def _load_deployment_seed(database_url: str, schema: str) -> bytes:
 def _redactor_for_app_key(database_url: str, schema: str, secret: str) -> Redactor:
     from pydantic import SecretStr
 
-    from phoenix.server.deployment_secret import REDACTION_KEY_PURPOSE, derive_deployment_key
-    from phoenix.server.redaction import Redactor
+    from tracer.server.deployment_secret import REDACTION_KEY_PURPOSE, derive_deployment_key
+    from tracer.server.redaction import Redactor
 
     return Redactor(
         derive_deployment_key(
@@ -588,16 +588,16 @@ def _redactor_for_app_key(database_url: str, schema: str, secret: str) -> Redact
 
 def _redactor_for_app(app: _AppInfo) -> Redactor:
     return _redactor_for_app_key(
-        app.env[ENV_PHOENIX_SQL_DATABASE_URL],
-        app.env.get(ENV_PHOENIX_SQL_DATABASE_SCHEMA, ""),
-        app.env.get("PHOENIX_SECRET", ""),
+        app.env[ENV_TRACER_SQL_DATABASE_URL],
+        app.env.get(ENV_TRACER_SQL_DATABASE_SCHEMA, ""),
+        app.env.get("TRACER_SECRET", ""),
     )
 
 
 def _deployment_seed_for_app(app: _AppInfo) -> bytes:
     return _load_deployment_seed(
-        app.env[ENV_PHOENIX_SQL_DATABASE_URL],
-        app.env.get(ENV_PHOENIX_SQL_DATABASE_SCHEMA, ""),
+        app.env[ENV_TRACER_SQL_DATABASE_URL],
+        app.env.get(ENV_TRACER_SQL_DATABASE_SCHEMA, ""),
     )
 
 
@@ -763,20 +763,20 @@ def _httpx_client(
     transport: Optional[httpx2.BaseTransport] = None,
 ) -> httpx2.Client:
     if isinstance(auth, _AccessToken):
-        cookies = {**(cookies or {}), PHOENIX_ACCESS_TOKEN_COOKIE_NAME: auth}
+        cookies = {**(cookies or {}), TRACER_ACCESS_TOKEN_COOKIE_NAME: auth}
     elif isinstance(auth, _RefreshToken):
-        cookies = {**(cookies or {}), PHOENIX_REFRESH_TOKEN_COOKIE_NAME: auth}
+        cookies = {**(cookies or {}), TRACER_REFRESH_TOKEN_COOKIE_NAME: auth}
     elif isinstance(auth, _LoggedInTokens):
         cookies = {
             **(cookies or {}),
-            PHOENIX_ACCESS_TOKEN_COOKIE_NAME: auth.access_token,
-            PHOENIX_REFRESH_TOKEN_COOKIE_NAME: auth.refresh_token,
+            TRACER_ACCESS_TOKEN_COOKIE_NAME: auth.access_token,
+            TRACER_REFRESH_TOKEN_COOKIE_NAME: auth.refresh_token,
         }
     elif isinstance(auth, _LoggedInUser):
         cookies = {
             **(cookies or {}),
-            PHOENIX_ACCESS_TOKEN_COOKIE_NAME: auth.tokens.access_token,
-            PHOENIX_REFRESH_TOKEN_COOKIE_NAME: auth.tokens.refresh_token,
+            TRACER_ACCESS_TOKEN_COOKIE_NAME: auth.tokens.access_token,
+            TRACER_REFRESH_TOKEN_COOKIE_NAME: auth.tokens.refresh_token,
         }
     elif isinstance(auth, _User):
         logged_in_user = auth.log_in(app)
@@ -802,34 +802,34 @@ def _httpx_client(
 
 def _get_ssl_context(env: Mapping[str, str]) -> Optional[ssl.SSLContext]:
     if (
-        env.get("PHOENIX_TLS_ENABLED_FOR_HTTP", env.get("PHOENIX_TLS_ENABLED", "false")).lower()
+        env.get("TRACER_TLS_ENABLED_FOR_HTTP", env.get("TRACER_TLS_ENABLED", "false")).lower()
         != "true"
     ):
         return None
     context = ssl.create_default_context()
-    ca_file = env.get("PHOENIX_TLS_CERT_FILE")
+    ca_file = env.get("TRACER_TLS_CERT_FILE")
     context.load_verify_locations(cafile=ca_file)
-    if env.get("PHOENIX_TLS_VERIFY_CLIENT", "false").lower() != "true":
+    if env.get("TRACER_TLS_VERIFY_CLIENT", "false").lower() != "true":
         return context
-    assert (cert_file := env.get("PHOENIX_TLS_CA_FILE"))
+    assert (cert_file := env.get("TRACER_TLS_CA_FILE"))
     context.load_cert_chain(certfile=cert_file)
     return context
 
 
 _SCHEMA_PREFIX = f"_{token_hex(3)}"
 
-_SECRET_ENV = ("PHOENIX_SECRET", "PHOENIX_ADMIN_SECRET")
+_SECRET_ENV = ("TRACER_SECRET", "TRACER_ADMIN_SECRET")
 
 
 @contextmanager
 def _server(app: _AppInfo) -> Iterator[_AppInfo]:
-    if not (sql_database_url := app.env.get(ENV_PHOENIX_SQL_DATABASE_URL)):
-        raise ValueError(f"{ENV_PHOENIX_SQL_DATABASE_URL} is required.")
+    if not (sql_database_url := app.env.get(ENV_TRACER_SQL_DATABASE_URL)):
+        raise ValueError(f"{ENV_TRACER_SQL_DATABASE_URL} is required.")
     if sql_database_url.startswith("postgresql") and not str(
-        app.env.get(ENV_PHOENIX_SQL_DATABASE_SCHEMA, "")
+        app.env.get(ENV_TRACER_SQL_DATABASE_SCHEMA, "")
     ).startswith(_SCHEMA_PREFIX):
-        raise ValueError(f"{ENV_PHOENIX_SQL_DATABASE_SCHEMA} should start with {_SCHEMA_PREFIX}")
-    command = f"{sys.executable} -m phoenix.server.main serve --debug"
+        raise ValueError(f"{ENV_TRACER_SQL_DATABASE_SCHEMA} should start with {_SCHEMA_PREFIX}")
+    command = f"{sys.executable} -m tracer.server.main serve --debug"
     if sys.platform == "win32":
         # Windows needs the parent's environment to start Python. Leave out inherited
         # secrets so app.env alone decides whether the server has them.
@@ -845,7 +845,7 @@ def _server(app: _AppInfo) -> Iterator[_AppInfo]:
     # decode the box-drawing glyphs Rich puts around a logged traceback.
     env["PYTHONIOENCODING"] = "utf-8"
     # Keep the built-in prices the bundled manifest's, and the tests off the network.
-    env[ENV_PHOENIX_DISABLE_MODEL_COST_AUTO_UPDATE] = "true"
+    env[ENV_TRACER_DISABLE_MODEL_COST_AUTO_UPDATE] = "true"
     process = Popen(
         command.split(),
         stdout=PIPE,
@@ -1225,8 +1225,8 @@ def _log_in(
     json_ = dict(email=email, password=password)
     resp = _httpx_client(app).post("auth/login", json=json_)
     resp.raise_for_status()
-    assert (access_token := resp.cookies.get(PHOENIX_ACCESS_TOKEN_COOKIE_NAME))
-    assert (refresh_token := resp.cookies.get(PHOENIX_REFRESH_TOKEN_COOKIE_NAME))
+    assert (access_token := resp.cookies.get(TRACER_ACCESS_TOKEN_COOKIE_NAME))
+    assert (refresh_token := resp.cookies.get(TRACER_REFRESH_TOKEN_COOKIE_NAME))
     return _LoggedInTokens(_AccessToken(access_token), _RefreshToken(refresh_token))
 
 
@@ -1365,11 +1365,11 @@ def _extract_html(msg: Message) -> Optional[bs4.BeautifulSoup]:
 
 
 _COOKIE_NAMES = (
-    PHOENIX_ACCESS_TOKEN_COOKIE_NAME,
-    PHOENIX_REFRESH_TOKEN_COOKIE_NAME,
-    PHOENIX_OAUTH2_STATE_COOKIE_NAME,
-    PHOENIX_OAUTH2_LOGIN_CONTEXT_COOKIE_NAME,
-    PHOENIX_OAUTH2_NONCE_COOKIE_NAME,
+    TRACER_ACCESS_TOKEN_COOKIE_NAME,
+    TRACER_REFRESH_TOKEN_COOKIE_NAME,
+    TRACER_OAUTH2_STATE_COOKIE_NAME,
+    TRACER_OAUTH2_LOGIN_CONTEXT_COOKIE_NAME,
+    TRACER_OAUTH2_NONCE_COOKIE_NAME,
 )
 
 
@@ -2461,7 +2461,7 @@ _SESSION_ONLY_CREDENTIAL_ISSUANCE_OPERATIONS = frozenset(
 
 # Endpoints that refuse to act when authentication is disabled, returning 403.
 #
-# These issue credentials. Without authentication Phoenix has no notion of identity, so
+# These issue credentials. Without authentication Tracer has no notion of identity, so
 # minting an API key would hand a durable bearer token to an anonymous caller. They still
 # appear in the registries above, so that the role matrix covers them when authentication
 # IS enabled, but a no-auth app must reject them regardless of the status code recorded

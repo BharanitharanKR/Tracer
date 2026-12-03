@@ -1,7 +1,7 @@
 import type { z } from "zod";
 
-import type { ApprovalSource } from "@phoenix/agent/tools/approval";
-import type { UIOperationResultEmitter } from "@phoenix/agent/uiOperations/types";
+import type { ApprovalSource } from "@tracer/agent/tools/approval";
+import type { UIOperationResultEmitter } from "@tracer/agent/uiOperations/types";
 
 import type { loadDatasetInputSchema } from "./schemas";
 

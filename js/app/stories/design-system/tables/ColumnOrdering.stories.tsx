@@ -3,8 +3,8 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { flexRender, useTable } from "@tanstack/react-table";
 import { useState } from "react";
 
-import { Checkbox, Flex, Text, View } from "@phoenix/components";
-import { AnnotationTargetTypeToken } from "@phoenix/components/annotation/AnnotationTargetTypeToken";
+import { Checkbox, Flex, Text, View } from "@tracer/components";
+import { AnnotationTargetTypeToken } from "@tracer/components/annotation/AnnotationTargetTypeToken";
 import {
   ColumnHeaderCell,
   ColumnOrderingProvider,
@@ -13,10 +13,10 @@ import {
   getColumnDefId,
   getTopLevelColumnIds,
   useColumnOrder,
-} from "@phoenix/components/table";
-import { tableCSS } from "@phoenix/components/table/styles";
-import type { ColumnDef } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
+} from "@tracer/components/table";
+import { tableCSS } from "@tracer/components/table/styles";
+import type { ColumnDef } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
 
 type Person = {
   id: string;

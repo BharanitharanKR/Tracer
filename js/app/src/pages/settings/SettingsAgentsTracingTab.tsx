@@ -1,14 +1,14 @@
 import { css } from "@emotion/react";
 import { graphql } from "react-relay";
 
-import { Flex, Text } from "@phoenix/components";
+import { Flex, Text } from "@tracer/components";
 import {
   AgentTraceAttributionSettingRow,
   AgentTraceExportSettingRow,
   AgentTraceSavingSettingRow,
-} from "@phoenix/components/agent";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
-import { useIsAdminOrAuthDisabled } from "@phoenix/contexts/ViewerContext";
+} from "@tracer/components/agent";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
+import { useIsAdminOrAuthDisabled } from "@tracer/contexts/ViewerContext";
 
 import type { SettingsAgentsTracingTabSetAgentTraceRecordingMutation } from "./__generated__/SettingsAgentsTracingTabSetAgentTraceRecordingMutation.graphql";
 import {
@@ -81,7 +81,7 @@ export function SettingsAgentsTracingTab() {
     <Flex direction="column" gap="size-300">
       <Text color="text-500" size="XS">
         Session traces are unredacted and include prompts, replies, tool calls,
-        tool results, and any Phoenix data the assistant read.
+        tool results, and any Tracer data the assistant read.
         {isAdmin ? (
           <>
             {" "}
@@ -92,7 +92,7 @@ export function SettingsAgentsTracingTab() {
       </Text>
       <SettingsAgentsSection
         title="Trace saving"
-        description="Traces stored inside this Phoenix instance."
+        description="Traces stored inside this Tracer instance."
       >
         <ul css={isAdmin ? groupedSettingsRowsCSS : settingsRowsCSS}>
           {isAdmin ? (
@@ -100,7 +100,7 @@ export function SettingsAgentsTracingTab() {
               <SettingsSwitchRow
                 title="Allow saving traces"
                 titleExtra={<SystemBadge />}
-                description="Allows users to store assistant session traces in this Phoenix instance."
+                description="Allows users to store assistant session traces in this Tracer instance."
                 isSelected={allowLocalTraces}
                 onChange={(nextAllowLocalTraces) =>
                   handleTraceRecordingChange({
@@ -152,12 +152,12 @@ export function SettingsAgentsTracingTab() {
         <Text color="text-500" size="XS">
           {isAdmin ? (
             <>
-              <code css={codeCSS}>PHOENIX_AGENTS_FORCE_TRACING</code> is set on
+              <code css={codeCSS}>TRACER_AGENTS_FORCE_TRACING</code> is set on
               this deployment, so tracing, remote export, and user attribution
               are enabled for all users and these switches are disabled.
             </>
           ) : (
-            "Tracing, remote export, and user attribution are enabled for all users by this Phoenix deployment."
+            "Tracing, remote export, and user attribution are enabled for all users by this Tracer deployment."
           )}
         </Text>
       ) : null}

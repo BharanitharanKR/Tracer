@@ -2,15 +2,15 @@ import {
   Dialog,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
-import { EditDatasetForm } from "@phoenix/components/dataset";
+} from "@tracer/components/core/dialog";
+import { EditDatasetForm } from "@tracer/components/dataset";
 
 export type EditDatasetDialogProps = {
   datasetName: string;

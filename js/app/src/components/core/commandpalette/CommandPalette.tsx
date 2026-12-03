@@ -11,14 +11,14 @@ import {
   MenuSection,
 } from "react-aria-components";
 
-import { Text } from "@phoenix/components/core/content";
-import { Dialog } from "@phoenix/components/core/dialog";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
-import { SearchField, SearchIcon } from "@phoenix/components/core/field";
-import { Icon, Icons } from "@phoenix/components/core/icon";
-import { KeyboardToken } from "@phoenix/components/core/KeyboardToken";
-import { Menu } from "@phoenix/components/core/menu";
-import { Modal, ModalOverlay } from "@phoenix/components/core/overlay";
+import { Text } from "@tracer/components/core/content";
+import { Dialog } from "@tracer/components/core/dialog";
+import { CompactEmptyState } from "@tracer/components/core/empty";
+import { SearchField, SearchIcon } from "@tracer/components/core/field";
+import { Icon, Icons } from "@tracer/components/core/icon";
+import { KeyboardToken } from "@tracer/components/core/KeyboardToken";
+import { Menu } from "@tracer/components/core/menu";
+import { Modal, ModalOverlay } from "@tracer/components/core/overlay";
 
 const commandPaletteModalCSS = css`
   /* Pin the palette near the top of the viewport instead of centering it so

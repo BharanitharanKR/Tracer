@@ -6,7 +6,7 @@ import {
   AgentChatWidgetButton,
   type AgentChatWidgetButtonProps,
   type PxiGlyphAnimation,
-} from "@phoenix/components/agent/AgentChatWidget";
+} from "@tracer/components/agent/AgentChatWidget";
 
 const frameCSS = css`
   display: flex;

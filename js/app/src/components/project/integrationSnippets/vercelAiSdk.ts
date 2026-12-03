@@ -3,7 +3,7 @@ export function getVercelAiSdkCodeTypescript({
 }: {
   projectName: string;
 }): string {
-  return `import { register } from "@arizeai/phoenix-otel";
+  return `import { register } from "tracer-otel";
 import { generateText, registerTelemetry } from "ai";
 import { OpenTelemetry } from "@ai-sdk/otel";
 import { openai } from "@ai-sdk/openai";
@@ -16,7 +16,7 @@ const provider = register({
 // Header capture is disabled because headers can contain credentials.
 registerTelemetry(
   new OpenTelemetry({
-    tracer: provider.getTracer("@arizeai/phoenix-otel/ai-sdk"),
+    tracer: provider.getTracer("tracer-otel/ai-sdk"),
     headers: false,
   })
 );

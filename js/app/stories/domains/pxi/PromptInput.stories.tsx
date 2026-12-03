@@ -12,7 +12,7 @@ import {
   MenuItem,
   MenuTrigger,
   Text,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   PromptInput,
   PromptInputActions,
@@ -22,9 +22,9 @@ import {
   PromptInputSubmit,
   PromptInputTextarea,
   PromptInputTools,
-} from "@phoenix/components/ai/prompt-input";
-import type { PromptInputStatus } from "@phoenix/components/ai/prompt-input";
-import { GenerativeProviderIcon } from "@phoenix/components/generative/GenerativeProviderIcon";
+} from "@tracer/components/ai/prompt-input";
+import type { PromptInputStatus } from "@tracer/components/ai/prompt-input";
+import { GenerativeProviderIcon } from "@tracer/components/generative/GenerativeProviderIcon";
 
 const containerCSS = css`
   width: 600px;

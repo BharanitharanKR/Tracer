@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from strawberry.types.base import StrawberryObjectDefinition
 
-from phoenix.server.api.auth import IsNotViewer
-from phoenix.server.api.mutations import Mutation
+from tracer.server.api.auth import IsNotViewer
+from tracer.server.api.mutations import Mutation
 
 _ALLOWLIST = {
     # A user can manage their own user-scoped API keys; role-specific write access

@@ -1,6 +1,6 @@
 import type { LanguageModel } from "ai";
 
-import { createBrowserModel } from "@phoenix/components/generative/browserAI";
+import { createBrowserModel } from "@tracer/components/generative/browserAI";
 
 import { createServerModel } from "./serverModel";
 import type { AIQueryModelConfig } from "./types";

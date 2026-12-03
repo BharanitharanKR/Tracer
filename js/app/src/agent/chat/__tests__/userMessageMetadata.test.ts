@@ -4,14 +4,14 @@ import { buildUserMessageMetadata } from "../userMessageMetadata";
 
 describe("buildUserMessageMetadata", () => {
   it("stamps the browser clock with an offset datetime and IANA timezone", () => {
-    const { phoenix } = buildUserMessageMetadata();
+    const { tracer } = buildUserMessageMetadata();
 
-    if (phoenix?.type !== "user") {
-      throw new Error("expected user metadata under the phoenix namespace");
+    if (tracer?.type !== "user") {
+      throw new Error("expected user metadata under the tracer namespace");
     }
-    expect(phoenix.currentDateTime).toMatch(
+    expect(tracer.currentDateTime).toMatch(
       /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:?\d{2})$/
     );
-    expect(phoenix.timeZone).toBeTruthy();
+    expect(tracer.timeZone).toBeTruthy();
   });
 });

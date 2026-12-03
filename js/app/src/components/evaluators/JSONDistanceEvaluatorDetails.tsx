@@ -1,5 +1,5 @@
-import { Flex, Text } from "@phoenix/components";
-import type { EvaluatorInputMapping } from "@phoenix/types";
+import { Flex, Text } from "@tracer/components";
+import type { EvaluatorInputMapping } from "@tracer/types";
 
 export function JSONDistanceEvaluatorDetails({
   inputMapping,

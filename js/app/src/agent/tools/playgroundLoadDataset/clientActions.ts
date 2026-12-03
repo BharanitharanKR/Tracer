@@ -1,9 +1,9 @@
 import type { SetURLSearchParams } from "react-router";
 
-import { isOperationCallApprovalGranted } from "@phoenix/agent/uiOperations/scriptApprovalGrant";
-import { parseUIOperationCallContext } from "@phoenix/agent/uiOperations/types";
-import type { AgentClientActionResult } from "@phoenix/store/agentStore";
-import type { PlaygroundStore } from "@phoenix/store/playground";
+import { isOperationCallApprovalGranted } from "@tracer/agent/uiOperations/scriptApprovalGrant";
+import { parseUIOperationCallContext } from "@tracer/agent/uiOperations/types";
+import type { AgentClientActionResult } from "@tracer/store/agentStore";
+import type { PlaygroundStore } from "@tracer/store/playground";
 
 import {
   buildDatasetSelectionSnapshot,

@@ -1,16 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
-import { Flex, Label, Switch, Text } from "@phoenix/components";
-import { BuiltInEvaluatorOutputConfig } from "@phoenix/components/evaluators/BuiltInEvaluatorOutputConfig";
-import { useFlattenedEvaluatorInputKeys } from "@phoenix/components/evaluators/EvaluatorInputMapping";
-import { RegexEvaluatorCodeBlock } from "@phoenix/components/evaluators/RegexEvaluatorCodeBlock";
-import { SwitchableEvaluatorInput } from "@phoenix/components/evaluators/SwitchableEvaluatorInput";
-import { RegexField } from "@phoenix/components/RegexField";
+import { Flex, Label, Switch, Text } from "@tracer/components";
+import { BuiltInEvaluatorOutputConfig } from "@tracer/components/evaluators/BuiltInEvaluatorOutputConfig";
+import { useFlattenedEvaluatorInputKeys } from "@tracer/components/evaluators/EvaluatorInputMapping";
+import { RegexEvaluatorCodeBlock } from "@tracer/components/evaluators/RegexEvaluatorCodeBlock";
+import { SwitchableEvaluatorInput } from "@tracer/components/evaluators/SwitchableEvaluatorInput";
+import { RegexField } from "@tracer/components/RegexField";
 import {
   useEvaluatorStore,
   useEvaluatorStoreInstance,
-} from "@phoenix/contexts/EvaluatorContext/useEvaluatorStore";
+} from "@tracer/contexts/EvaluatorContext/useEvaluatorStore";
 
 const useRegexEvaluatorForm = () => {
   const store = useEvaluatorStoreInstance();

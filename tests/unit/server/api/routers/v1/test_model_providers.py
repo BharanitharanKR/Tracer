@@ -3,7 +3,7 @@ from __future__ import annotations
 import httpx2
 from fastapi import FastAPI
 
-from phoenix.server.api.helpers.playground_registry import PLAYGROUND_CLIENT_REGISTRY
+from tracer.server.api.helpers.playground_registry import PLAYGROUND_CLIENT_REGISTRY
 
 
 class TestModelProviders:
@@ -20,7 +20,7 @@ class TestModelProviders:
         2. Every allowed built-in provider family is present, keyed by its
            `provider` (the expectation is computed from the same allow-list
            snapshot the app serves from, so the test is robust to a
-           PHOENIX_ALLOWED_PROVIDERS value in the ambient environment)
+           TRACER_ALLOWED_PROVIDERS value in the ambient environment)
         3. The response is not paginated, since built-in families are a fixed enum
            rather than stored records
         """
@@ -59,7 +59,7 @@ class TestModelProviders:
         """
         Test that the endpoint narrows the list to the configured allow-list.
 
-        The allow-list (PHOENIX_ALLOWED_PROVIDERS) is snapshotted onto
+        The allow-list (TRACER_ALLOWED_PROVIDERS) is snapshotted onto
         `app.state.allowed_provider_names` at app creation; overriding it here
         must hide every family outside the allow-list.
         """

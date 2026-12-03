@@ -13,8 +13,8 @@ graph TB
     end
     
     subgraph "Applications Under Test"
-        PhoenixSTARTTLS[Phoenix STARTTLS<br/>:6007]
-        PhoenixLDAPS[Phoenix LDAPS<br/>:6008]
+        TracerSTARTTLS[Tracer STARTTLS<br/>:6007]
+        TracerLDAPS[Tracer LDAPS<br/>:6008]
         Grafana[Grafana LDAP<br/>:3000]
     end
     
@@ -26,14 +26,14 @@ graph TB
         LDAP[OpenLDAP Server<br/>:389 STARTTLS<br/>:636 LDAPS]
     end
     
-    TestRunner -->|Test Auth| PhoenixSTARTTLS
-    TestRunner -->|Test Auth| PhoenixLDAPS
+    TestRunner -->|Test Auth| TracerSTARTTLS
+    TestRunner -->|Test Auth| TracerLDAPS
     TestRunner -->|Test Auth| Grafana
     TestRunner -->|Parse Logs| MITM
     
-    PhoenixSTARTTLS -->|via Proxy| MITM
+    TracerSTARTTLS -->|via Proxy| MITM
     Grafana -->|via Proxy| MITM
-    PhoenixLDAPS -->|Direct| LDAP
+    TracerLDAPS -->|Direct| LDAP
     
     MITM -->|Forward + Inspect| LDAP
 ```
@@ -83,8 +83,8 @@ COMPOSE_PROFILES=ldap-test docker compose \
 |---------|---------|------|
 | `ldap` | OpenLDAP server with TLS | 389, 636 |
 | `ldap-mitm-proxy` | Adversarial credential extractor + HTTP API | 3389 (proxy), 8080 (API) |
-| `phoenix-starttls` | Phoenix with STARTTLS mode | 6007 |
-| `phoenix` | Phoenix with LDAPS mode | 6006 |
+| `tracer-starttls` | Tracer with STARTTLS mode | 6007 |
+| `tracer` | Tracer with LDAPS mode | 6006 |
 | `grafana-ldap` | Grafana for comparison | 3000 |
 | `ldap-test` | Test runner (executes test_ldap_tls.py) | - |
 
@@ -93,7 +93,7 @@ COMPOSE_PROFILES=ldap-test docker compose \
 ```mermaid
 sequenceDiagram
     participant T as Test Runner
-    participant P as Phoenix/Grafana
+    participant P as Tracer/Grafana
     participant M as MITM Proxy
     participant L as LDAP Server
     
@@ -109,7 +109,7 @@ sequenceDiagram
     T->>P: POST /auth/ldap/login
     P->>M: LDAP Bind Request
     
-    alt TLS Working (Phoenix)
+    alt TLS Working (Tracer)
         M->>M: Try to extract credentials
         Note over M: Gets encrypted data ✅
         M->>L: Forward encrypted request
@@ -144,8 +144,8 @@ graph LR
     end
     
     subgraph "Phase 2: Applications"
-        A1[Phoenix STARTTLS]
-        A2[Phoenix LDAPS]
+        A1[Tracer STARTTLS]
+        A2[Tracer LDAPS]
         A3[Grafana STARTTLS]
     end
     
@@ -167,9 +167,9 @@ Verify LDAP server works with different TLS modes:
 - **LDAPS** (port 636, TLS from start) - Direct TLS
 
 ### Phase 2: Application Security Tests
-Test Phoenix and Grafana via MITM proxy:
-- **Phoenix STARTTLS** → Routes through proxy → Should be SECURE
-- **Phoenix LDAPS** → Direct connection → Should be SECURE  
+Test Tracer and Grafana via MITM proxy:
+- **Tracer STARTTLS** → Routes through proxy → Should be SECURE
+- **Tracer LDAPS** → Direct connection → Should be SECURE  
 - **Grafana STARTTLS** → Routes through proxy → Currently VULNERABLE
 
 ### Phase 3: Adversarial Analysis
@@ -181,7 +181,7 @@ Test Phoenix and Grafana via MITM proxy:
 
 ```mermaid
 sequenceDiagram
-    participant Client as Application<br/>(Phoenix/Grafana)
+    participant Client as Application<br/>(Tracer/Grafana)
     participant MITM as MITM Proxy<br/>(Adversary)
     participant LDAP as LDAP Server
     
@@ -232,9 +232,9 @@ flowchart TD
 
 ## Expected Results
 
-### Phoenix (SECURE)
+### Tracer (SECURE)
 ```
-Application: phoenix-starttls
+Application: tracer-starttls
 StartTLS requested: True
 TLS handshake detected: True
 Credentials extracted: 0
@@ -275,7 +275,7 @@ All security events are logged as JSON for programmatic analysis:
 The proxy now exposes a lightweight read-only API that streams the same structured events without requiring Docker access:
 
 ```bash
-# Fetch all recorded events (Phoenix STARTTLS, Grafana, etc.)
+# Fetch all recorded events (Tracer STARTTLS, Grafana, etc.)
 curl -s http://localhost:8080/events | jq
 
 # Fetch only events newer than a UNIX timestamp
@@ -344,13 +344,13 @@ COMPOSE_PROFILES=ldap-test docker compose \
 ### MITM proxy shows no connections
 ```bash
 # Check if apps are configured to use proxy
-docker exec devops-phoenix-starttls env | grep LDAP_HOST
-# Should show: PHOENIX_LDAP_HOST=ldap-mitm-proxy
+docker exec devops-tracer-starttls env | grep LDAP_HOST
+# Should show: TRACER_LDAP_HOST=ldap-mitm-proxy
 ```
 
 ### Want to test manually
 ```bash
-# Test Phoenix STARTTLS
+# Test Tracer STARTTLS
 curl -X POST http://localhost:6007/auth/ldap/login \
   -H "Content-Type: application/json" \
   -d '{"username":"admin","password":"password123"}'
@@ -397,7 +397,7 @@ def test_new_feature(self) -> TestResult:
     """Test description here."""
     return self._test_http_login(
         name="New Feature Test",
-        url=f"{self.config.phoenix_url}/auth/new",
+        url=f"{self.config.tracer_url}/auth/new",
         payload={"user": "test"},
         expected_status=200,
         description="New feature works",

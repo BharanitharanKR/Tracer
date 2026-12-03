@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any, cast
 
 import pytest
-from phoenix.client.__generated__ import v1
+from tracer.client.__generated__ import v1
 
 from evals.pxi.online_evals.evaluators.suggestion_accepted import SUGGESTION_ACCEPTED
 from evals.pxi.online_evals.run import run_evaluators

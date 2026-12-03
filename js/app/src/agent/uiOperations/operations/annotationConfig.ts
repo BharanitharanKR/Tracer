@@ -1,7 +1,7 @@
 import {
   createAnnotationConfigInputSchema,
   updateAnnotationConfigInputSchema,
-} from "@phoenix/agent/tools/annotationConfig/schemas";
+} from "@tracer/agent/tools/annotationConfig/schemas";
 
 import type { UIOperationDescriptor } from "../types";
 import { defineUIOperation } from "../types";

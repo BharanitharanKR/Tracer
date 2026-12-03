@@ -3,7 +3,7 @@ import { snippetCompletion } from "@codemirror/autocomplete";
 import { Suspense, useCallback, useMemo } from "react";
 import { graphql, useLazyLoadQuery } from "react-relay";
 
-import { useTimeRange } from "@phoenix/components/datetime";
+import { useTimeRange } from "@tracer/components/datetime";
 import {
   AIQueryDSLFilterField,
   type DSLFilterAIQueryProps,
@@ -16,8 +16,8 @@ import {
   detectDSLFilterForClauseTarget,
   findDSLFilterComprehensionRange,
   useDSLFilterConditionHistory,
-} from "@phoenix/components/filter";
-import { useTracingContext } from "@phoenix/contexts/TracingContext";
+} from "@tracer/components/filter";
+import { useTracingContext } from "@tracer/contexts/TracingContext";
 
 import type { TraceFilterConditionFieldVocabularyQuery } from "./__generated__/TraceFilterConditionFieldVocabularyQuery.graphql";
 import {

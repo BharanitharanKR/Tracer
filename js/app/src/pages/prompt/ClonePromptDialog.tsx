@@ -15,26 +15,26 @@ import {
   TextArea,
   TextField,
   View,
-} from "@phoenix/components";
-import { CodeEditorFieldWrapper, JSONEditor } from "@phoenix/components/code";
+} from "@tracer/components";
+import { CodeEditorFieldWrapper, JSONEditor } from "@tracer/components/code";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
-import { IDENTIFIER_DESCRIPTION } from "@phoenix/constants";
-import { useNotifySuccess } from "@phoenix/contexts/NotificationContext";
-import { TransformingInputController } from "@phoenix/hooks/useTransformingInput";
-import type { ClonePromptDialogMutation } from "@phoenix/pages/prompt/__generated__/ClonePromptDialogMutation.graphql";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components/core/dialog";
+import { IDENTIFIER_DESCRIPTION } from "@tracer/constants";
+import { useNotifySuccess } from "@tracer/contexts/NotificationContext";
+import { TransformingInputController } from "@tracer/hooks/useTransformingInput";
+import type { ClonePromptDialogMutation } from "@tracer/pages/prompt/__generated__/ClonePromptDialogMutation.graphql";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 import {
   transformIdentifierInput,
   trimIdentifierSeparators,
   validateIdentifier,
-} from "@phoenix/utils/identifierUtils";
-import { isJSONObjectString } from "@phoenix/utils/jsonUtils";
+} from "@tracer/utils/identifierUtils";
+import { isJSONObjectString } from "@tracer/utils/jsonUtils";
 
 export const ClonePromptDialog = ({
   promptId,

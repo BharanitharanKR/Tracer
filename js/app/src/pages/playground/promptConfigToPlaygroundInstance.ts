@@ -2,21 +2,21 @@ import {
   deriveToolsAndOpenAIApiType,
   getChatRole,
   type GraphQLPromptTool,
-} from "@phoenix/pages/playground/playgroundUtils";
-import { readPromptInvocationParametersData } from "@phoenix/pages/playground/PromptInvocationParametersReadableFragment";
-import { promptInvocationDataToInvocationConfig } from "@phoenix/pages/playground/providerAdapters";
-import { fromPromptToolCallPart } from "@phoenix/schemas/toolCallSchemas";
-import { generateMessageId } from "@phoenix/store/playground";
+} from "@tracer/pages/playground/playgroundUtils";
+import { readPromptInvocationParametersData } from "@tracer/pages/playground/PromptInvocationParametersReadableFragment";
+import { promptInvocationDataToInvocationConfig } from "@tracer/pages/playground/providerAdapters";
+import { fromPromptToolCallPart } from "@tracer/schemas/toolCallSchemas";
+import { generateMessageId } from "@tracer/store/playground";
 import type {
   ModelConfig,
   PlaygroundInstance,
-} from "@phoenix/store/playground";
-import { safelyStringifyJSON } from "@phoenix/utils/jsonUtils";
+} from "@tracer/store/playground";
+import { safelyStringifyJSON } from "@tracer/utils/jsonUtils";
 import {
   asTextPart,
   asToolCallPart,
   asToolResultPart,
-} from "@phoenix/utils/promptUtils";
+} from "@tracer/utils/promptUtils";
 
 type PromptTemplateMessageLike = {
   role: string;

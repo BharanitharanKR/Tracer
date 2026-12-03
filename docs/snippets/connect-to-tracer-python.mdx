@@ -1,0 +1,10 @@
+Point your code at the Tracer instance you started. The endpoint below is the default for a local `tracer serve`; for a deployment running elsewhere, use its hostname instead.
+
+```python
+import os
+
+os.environ["TRACER_COLLECTOR_ENDPOINT"] = "http://localhost:6006"
+
+# Only if the deployment has authentication enabled
+# os.environ["TRACER_API_KEY"] = "your-api-key"
+```

@@ -16,10 +16,10 @@ import {
   Text,
   TextField,
   View,
-} from "@phoenix/components";
-import { UserPicture } from "@phoenix/components/user/UserPicture";
-import { useNotifySuccess } from "@phoenix/contexts";
-import { useViewer } from "@phoenix/contexts/ViewerContext";
+} from "@tracer/components";
+import { UserPicture } from "@tracer/components/user/UserPicture";
+import { useNotifySuccess } from "@tracer/contexts";
+import { useViewer } from "@tracer/contexts/ViewerContext";
 
 import type { ViewerProfileCardMutation } from "./__generated__/ViewerProfileCardMutation.graphql";
 

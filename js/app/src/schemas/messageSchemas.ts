@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-import type { ModelProviders } from "@phoenix/constants/generativeConstants";
-import { assertUnreachable } from "@phoenix/typeUtils";
-import { formatContentAsString } from "@phoenix/utils/jsonUtils";
+import type { ModelProviders } from "@tracer/constants/generativeConstants";
+import { assertUnreachable } from "@tracer/typeUtils";
+import { formatContentAsString } from "@tracer/utils/jsonUtils";
 import {
   asTextPart,
   asToolCallPart,
@@ -10,7 +10,7 @@ import {
   makeTextPart,
   makeToolCallPart,
   makeToolResultPart,
-} from "@phoenix/utils/promptUtils";
+} from "@tracer/utils/promptUtils";
 
 import type { JSONLiteral } from "./jsonLiteralSchema";
 import { jsonLiteralSchema } from "./jsonLiteralSchema";

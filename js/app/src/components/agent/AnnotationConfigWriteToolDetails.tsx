@@ -1,8 +1,8 @@
 import {
   parseCreateAnnotationConfigInput,
   parseUpdateAnnotationConfigInput,
-} from "@phoenix/agent/tools/annotationConfig";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
+} from "@tracer/agent/tools/annotationConfig";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
 
 import { AnnotationConfigWriteApprovalCard } from "./AnnotationConfigWriteApprovalCard";
 import { ToolPartCodeBlock, ToolPartLabel } from "./ToolPartPrimitives";

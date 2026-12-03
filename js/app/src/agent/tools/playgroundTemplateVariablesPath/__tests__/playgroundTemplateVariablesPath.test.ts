@@ -1,6 +1,6 @@
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
-import { createSetTemplateVariablesPathClientAction } from "@phoenix/agent/tools/playgroundTemplateVariablesPath";
-import { createPlaygroundStore } from "@phoenix/store/playground";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
+import { createSetTemplateVariablesPathClientAction } from "@tracer/agent/tools/playgroundTemplateVariablesPath";
+import { createPlaygroundStore } from "@tracer/store/playground";
 
 installTestStorage();
 

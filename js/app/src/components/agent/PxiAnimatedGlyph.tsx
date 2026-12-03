@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 
-import { aiConicGradientCSS, aiConicSpin } from "@phoenix/components/ai/glow";
-import { classNames } from "@phoenix/utils/classNames";
+import { aiConicGradientCSS, aiConicSpin } from "@tracer/components/ai/glow";
+import { classNames } from "@tracer/utils/classNames";
 
 import { getPxiGlyphSVGDataUrl, svgSize } from "./PxiGlyph";
 

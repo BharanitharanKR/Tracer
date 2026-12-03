@@ -1,8 +1,8 @@
 import { Time } from "@internationalized/date";
 import type { Meta, StoryFn } from "@storybook/react";
 
-import type { TimeFieldProps, TimeValue } from "@phoenix/components";
-import { DateInput, DateSegment, Label, TimeField } from "@phoenix/components";
+import type { TimeFieldProps, TimeValue } from "@tracer/components";
+import { DateInput, DateSegment, Label, TimeField } from "@tracer/components";
 
 const meta: Meta = {
   title: "Design System/Dates and times/Time Field",

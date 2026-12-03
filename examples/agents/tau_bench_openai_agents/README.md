@@ -10,7 +10,7 @@ Runs a retail customer service agent through 10 selected tau-bench tasks. The ag
 - Cancels, modifies, returns, and exchanges orders
 - Follows a detailed retail policy (wiki.md)
 
-All agent activity (LLM calls, tool executions) is automatically traced via OpenInference and exported to Phoenix.
+All agent activity (LLM calls, tool executions) is automatically traced via OpenInference and exported to Tracer.
 
 ## Architecture
 
@@ -25,7 +25,7 @@ Simulated User (not traced)          Agent Framework (traced)
                                            | OTel/OTLP
                                            v
                                   +------------------+
-                                  | Phoenix (local)   |
+                                  | Tracer (local)   |
                                   | http://localhost:  |
                                   | 6006               |
                                   +------------------+
@@ -50,12 +50,12 @@ conversation.turn (manual, AGENT)       <- wraps the full turn
 
 - Python 3.11+
 - `OPENAI_API_KEY` environment variable set
-- Phoenix running locally (`python -m phoenix.server.main serve`)
+- Tracer running locally (`python -m tracer.server.main serve`)
 
 ### Install Dependencies
 
 ```bash
-pip install openai-agents openinference-instrumentation-openai-agents arize-phoenix litellm openai
+pip install openai-agents openinference-instrumentation-openai-agents tracer litellm openai
 ```
 
 ## Usage
@@ -69,8 +69,8 @@ python -m tau_bench_openai_agents.run
 # Run specific tasks by label (split:index format)
 python -m tau_bench_openai_agents.run --tasks dev:0 dev:12 train:35
 
-# Run without Phoenix (no trace export)
-python -m tau_bench_openai_agents.run --no-phoenix
+# Run without Tracer (no trace export)
+python -m tau_bench_openai_agents.run --no-tracer
 
 # Save results to a specific path
 python -m tau_bench_openai_agents.run --output results.json
@@ -103,7 +103,7 @@ Tasks are drawn from the **dev** and **train** splits (not test, which is held o
 | `tools.py` | 16 retail tools as `@function_tool` functions; each delegates to tau-bench `Tool.invoke()` via a shared module-level `_data` dict |
 | `db.py` | In-memory DB loader; deep-copies tau-bench JSON data per task so mutations are isolated |
 | `user_sim.py` | Wrapper around tau-bench's `LLMUserSimulationEnv` with deferred init (avoids the eager LLM call in `__init__`) |
-| `phoenix_setup.py` | OpenInference instrumentation + Phoenix OTLP connection |
+| `tracer_setup.py` | OpenInference instrumentation + Tracer OTLP connection |
 | `tasks.py` | Task selection from dev/train splits |
 | `run.py` | CLI entry point |
 
@@ -127,17 +127,17 @@ The conversation loop in `agent.py` is the outer orchestrator:
    - Build next input via `run_result.to_input_list()` + new user message
 4. Terminate on `###STOP###` (user satisfied), terminal tool call, or max turns
 
-### Phoenix Instrumentation
+### Tracer Instrumentation
 
-`phoenix_setup.py` configures:
+`tracer_setup.py` configures:
 - A `TracerProvider` with `Resource` tagged with project name (`tau-bench-openai`)
-- OTLP exporter pointing at local Phoenix
+- OTLP exporter pointing at local Tracer
 - Sets the global tracer provider so both auto-instrumented and manual spans share it
 - `OpenAIAgentsInstrumentor` for automatic LLM/TOOL span capture
 
 `agent.py` adds manual instrumentation on top:
 - `using_attributes()` context manager propagates `session_id`, `user_id`, `metadata`, and `tags` to all child spans within a turn
-- A `conversation.turn` span wraps each turn with `input.value` (user message) and `output.value` (agent response), giving Phoenix Sessions readable HUMAN/AI timelines
+- A `conversation.turn` span wraps each turn with `input.value` (user message) and `output.value` (agent response), giving Tracer Sessions readable HUMAN/AI timelines
 
 ### Simulated User
 

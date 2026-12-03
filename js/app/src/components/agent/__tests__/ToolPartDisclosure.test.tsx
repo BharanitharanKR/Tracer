@@ -2,20 +2,20 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { READ_PROMPT_TOOL_NAME } from "@phoenix/agent/tools/playgroundPrompt";
-import { AgentProvider } from "@phoenix/contexts/AgentContext";
+import { READ_PROMPT_TOOL_NAME } from "@tracer/agent/tools/playgroundPrompt";
+import { AgentProvider } from "@tracer/contexts/AgentContext";
 
-vi.mock("@phoenix/components/code", () => ({
+vi.mock("@tracer/components/code", () => ({
   CodeBlock: ({ children }: { children?: React.ReactNode }) => <>{children}</>,
   CodeWrap: ({ children }: { children?: React.ReactNode }) => <>{children}</>,
   JSONEditor: () => null,
 }));
 
-vi.mock("@phoenix/components/code/JSONEditor", () => ({
+vi.mock("@tracer/components/code/JSONEditor", () => ({
   JSONEditor: () => null,
 }));
 
-vi.mock("@phoenix/components/markdown", () => ({
+vi.mock("@tracer/components/markdown", () => ({
   MarkdownBlock: ({ children }: { children?: React.ReactNode }) => (
     <div>{children}</div>
   ),
@@ -80,10 +80,10 @@ describe("tool disclosure controls", () => {
         createToolPart({
           type: "dynamic-tool",
           toolName: "web_search",
-          input: { query: "phoenix pxi web search" },
+          input: { query: "tracer pxi web search" },
         } as Partial<ToolInvocationPart>)
       )
-    ).toBe("phoenix pxi web search");
+    ).toBe("tracer pxi web search");
 
     expect(
       getToolPartPreview(
@@ -126,7 +126,7 @@ describe("tool disclosure controls", () => {
       createToolPart({
         type: "tool-call_subagent",
         toolCallId: "tool-call-subagent",
-        input: { name: "Phoenix data", task: "Summarize latency" },
+        input: { name: "Tracer data", task: "Summarize latency" },
         output: {
           summary: "Done",
           message: {

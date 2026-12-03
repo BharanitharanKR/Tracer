@@ -5,7 +5,7 @@ import { isRouteErrorResponse, useRouteError } from "react-router";
 import {
   isRedirectingToLogin,
   isRedirectingToLoginError,
-} from "@phoenix/authFetch";
+} from "@tracer/authFetch";
 import {
   Button,
   classifyServerConnectionError,
@@ -13,7 +13,7 @@ import {
   Flex,
   Loading,
   ServerConnectionErrorContent,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 import { NotFoundContent, ProjectOnboardingNotFound } from "./NotFound";
 import type { NotFoundErrorData } from "./redirects/notFound";
@@ -114,7 +114,7 @@ function ServerDisconnectedContent() {
         <h1>Server disconnected</h1>
       </Flex>
       <p>
-        We are unable to reach the Phoenix server. Please ensure that Phoenix is
+        We are unable to reach the Tracer server. Please ensure that Tracer is
         running and try again.
       </p>
     </>
@@ -141,7 +141,7 @@ function ErrorContent({ error }: { error: unknown }) {
           gap: var(--global-dimension-size-100);
         `}
       >
-        <span>💙 the phoenix team</span>
+        <span>💙 the tracer team</span>
       </p>
       <div
         css={css`

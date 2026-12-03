@@ -1,12 +1,12 @@
 import { css } from "@emotion/react";
 import { graphql, usePaginationFragment } from "react-relay";
 
-import { Button, Card, Flex, Truncate, View } from "@phoenix/components";
-import { EmptyState, EmptyStateGraphic } from "@phoenix/components/core/empty";
-import { tableCSS } from "@phoenix/components/table/styles";
-import { UserDisplay } from "@phoenix/components/user/UserDisplay";
-import { useViewerCanModify } from "@phoenix/contexts/ViewerContext";
-import { useTimeFormatters } from "@phoenix/hooks";
+import { Button, Card, Flex, Truncate, View } from "@tracer/components";
+import { EmptyState, EmptyStateGraphic } from "@tracer/components/core/empty";
+import { tableCSS } from "@tracer/components/table/styles";
+import { UserDisplay } from "@tracer/components/user/UserDisplay";
+import { useViewerCanModify } from "@tracer/contexts/ViewerContext";
+import { useTimeFormatters } from "@tracer/hooks";
 
 import type { SettingsAgentSessionsCard_sessions$key } from "./__generated__/SettingsAgentSessionsCard_sessions.graphql";
 import type { SettingsAgentSessionsCardPaginationQuery } from "./__generated__/SettingsAgentSessionsCardPaginationQuery.graphql";

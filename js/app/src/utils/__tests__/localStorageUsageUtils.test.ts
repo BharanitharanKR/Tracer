@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
 import {
   CREDENTIALS_STORAGE_KEY,
   DATASET_STORAGE_KEY_PREFIX,
@@ -13,7 +13,7 @@ import {
   PROJECT_STORAGE_KEY_PREFIX,
   THEME_STORAGE_KEY,
   TRACING_TABLE_STORAGE_KEY_PREFIX,
-} from "@phoenix/constants/storageConstants";
+} from "@tracer/constants/storageConstants";
 
 import {
   clearAllLocalStorageStores,
@@ -67,7 +67,7 @@ describe("getLocalStorageStoreIdForKey", () => {
     expect(
       getLocalStorageStoreIdForKey(`${DATASET_STORAGE_KEY_PREFIX}RGF0YXNldDox`)
     ).toBe("tables");
-    // Predates the arize-phoenix- convention but is still Phoenix's
+    // Predates the tracer- convention but is still Tracer's
     expect(
       getLocalStorageStoreIdForKey(
         `${EXPERIMENTS_TABLE_STORAGE_KEY_PREFIX}visibility-RGF0YXNldDox`
@@ -88,8 +88,8 @@ describe("getLocalStorageStoreIdForKey", () => {
     ).toBe("filterHistory");
   });
 
-  it("buckets unknown Phoenix keys as other and ignores foreign keys", () => {
-    expect(getLocalStorageStoreIdForKey("arize-phoenix-legacy-thing")).toBe(
+  it("buckets unknown Tracer keys as other and ignores foreign keys", () => {
+    expect(getLocalStorageStoreIdForKey("tracer-legacy-thing")).toBe(
       "other"
     );
     expect(getLocalStorageStoreIdForKey("some-other-app")).toBeNull();
@@ -102,27 +102,27 @@ describe("getLocalStorageStoreIdForKey", () => {
 
   it("resolves scoped keys for the current root path only", () => {
     window.Config.basename = "/";
-    expect(getLocalStorageStoreIdForKey("arize-phoenix-assistant")).toBe(
+    expect(getLocalStorageStoreIdForKey("tracer-assistant")).toBe(
       "assistant"
     );
     // Another workspace's entry on the same origin is not ours to manage
     expect(
-      getLocalStorageStoreIdForKey("arize-phoenix-assistant:/s/other")
+      getLocalStorageStoreIdForKey("tracer-assistant:/s/other")
     ).toBeNull();
 
-    window.Config.basename = "/s/phoenix-devs";
+    window.Config.basename = "/s/tracer-devs";
     expect(
-      getLocalStorageStoreIdForKey("arize-phoenix-assistant:/s/phoenix-devs")
+      getLocalStorageStoreIdForKey("tracer-assistant:/s/tracer-devs")
     ).toBe("assistant");
     expect(
-      getLocalStorageStoreIdForKey("arize-phoenix-chat-model:/s/phoenix-devs")
+      getLocalStorageStoreIdForKey("tracer-chat-model:/s/tracer-devs")
     ).toBe("chat");
     expect(
-      getLocalStorageStoreIdForKey("arize-phoenix-assistant:/s/other")
+      getLocalStorageStoreIdForKey("tracer-assistant:/s/other")
     ).toBeNull();
     // The unscoped key belongs to the single-tenant layout, not this
     // workspace, so it is not reported under a root path
-    expect(getLocalStorageStoreIdForKey("arize-phoenix-assistant")).toBe(
+    expect(getLocalStorageStoreIdForKey("tracer-assistant")).toBe(
       "other"
     );
   });
@@ -191,8 +191,8 @@ describe("clearLocalStorageStore", () => {
 });
 
 describe("clearAllLocalStorageStores", () => {
-  it("removes every Phoenix entry and nothing else", () => {
-    window.Config.basename = "/s/phoenix-devs";
+  it("removes every Tracer entry and nothing else", () => {
+    window.Config.basename = "/s/tracer-devs";
     localStorage.setItem(FEATURE_FLAGS_STORAGE_KEY, '{"x":true}');
     localStorage.setItem(PREFERENCES_STORAGE_KEY, "{}");
     localStorage.setItem(`${PANEL_LAYOUT_STORAGE_KEY_PREFIX}layout`, "[]");
@@ -200,16 +200,16 @@ describe("clearAllLocalStorageStores", () => {
       `${EXPERIMENTS_TABLE_STORAGE_KEY_PREFIX}order-x`,
       "[]"
     );
-    localStorage.setItem("arize-phoenix-assistant:/s/phoenix-devs", "{}");
-    localStorage.setItem("arize-phoenix-legacy", "{}");
-    localStorage.setItem("arize-phoenix-assistant:/s/other", "{}");
+    localStorage.setItem("tracer-assistant:/s/tracer-devs", "{}");
+    localStorage.setItem("tracer-legacy", "{}");
+    localStorage.setItem("tracer-assistant:/s/other", "{}");
     localStorage.setItem("unrelated", "keep");
 
     expect(clearAllLocalStorageStores()).toBe(5);
 
     expect(localStorage.length).toBe(3);
     expect(localStorage.getItem(FEATURE_FLAGS_STORAGE_KEY)).toBe('{"x":true}');
-    expect(localStorage.getItem("arize-phoenix-assistant:/s/other")).toBe("{}");
+    expect(localStorage.getItem("tracer-assistant:/s/other")).toBe("{}");
     expect(localStorage.getItem("unrelated")).toBe("keep");
     expect(readLocalStorageUsage().totalEntryCount).toBe(0);
   });

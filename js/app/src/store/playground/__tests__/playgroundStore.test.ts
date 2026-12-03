@@ -1,9 +1,9 @@
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
 import {
   DEFAULT_MODEL_NAME,
   DEFAULT_MODEL_PROVIDER,
-} from "@phoenix/constants/generativeConstants";
-import { getDefaultInvocationConfig } from "@phoenix/pages/playground/providerAdapters";
+} from "@tracer/constants/generativeConstants";
+import { getDefaultInvocationConfig } from "@tracer/pages/playground/providerAdapters";
 
 import {
   _resetInstanceId,

@@ -7,38 +7,38 @@ import {
 } from "react-relay";
 import invariant from "tiny-invariant";
 
-import type { EvaluatorSubmitResult } from "@phoenix/agent/tools/llmEvaluatorDraft";
-import { Dialog } from "@phoenix/components/core/dialog";
-import { Loading } from "@phoenix/components/core/loading";
-import type { ViewportModalOverlayProps } from "@phoenix/components/core/overlay";
+import type { EvaluatorSubmitResult } from "@tracer/agent/tools/llmEvaluatorDraft";
+import { Dialog } from "@tracer/components/core/dialog";
+import { Loading } from "@tracer/components/core/loading";
+import type { ViewportModalOverlayProps } from "@tracer/components/core/overlay";
 import {
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components/core/overlay";
-import type { EditLLMDatasetEvaluatorSlideover_evaluator$key } from "@phoenix/components/dataset/__generated__/EditLLMDatasetEvaluatorSlideover_evaluator.graphql";
-import type { EditLLMDatasetEvaluatorSlideover_evaluatorQuery } from "@phoenix/components/dataset/__generated__/EditLLMDatasetEvaluatorSlideover_evaluatorQuery.graphql";
-import type { EditLLMDatasetEvaluatorSlideover_updateLLMEvaluatorMutation } from "@phoenix/components/dataset/__generated__/EditLLMDatasetEvaluatorSlideover_updateLLMEvaluatorMutation.graphql";
-import { EditLLMEvaluatorDialogContent } from "@phoenix/components/evaluators/EditLLMEvaluatorDialogContent";
-import { EvaluatorPlaygroundProvider } from "@phoenix/components/evaluators/EvaluatorPlaygroundProvider";
+} from "@tracer/components/core/overlay";
+import type { EditLLMDatasetEvaluatorSlideover_evaluator$key } from "@tracer/components/dataset/__generated__/EditLLMDatasetEvaluatorSlideover_evaluator.graphql";
+import type { EditLLMDatasetEvaluatorSlideover_evaluatorQuery } from "@tracer/components/dataset/__generated__/EditLLMDatasetEvaluatorSlideover_evaluatorQuery.graphql";
+import type { EditLLMDatasetEvaluatorSlideover_updateLLMEvaluatorMutation } from "@tracer/components/dataset/__generated__/EditLLMDatasetEvaluatorSlideover_updateLLMEvaluatorMutation.graphql";
+import { EditLLMEvaluatorDialogContent } from "@tracer/components/evaluators/EditLLMEvaluatorDialogContent";
+import { EvaluatorPlaygroundProvider } from "@tracer/components/evaluators/EvaluatorPlaygroundProvider";
 import {
   getOutputConfigValidationErrors,
   inferIncludeExplanationFromPrompt,
   updateLLMEvaluatorPayload,
-} from "@phoenix/components/evaluators/utils";
-import { EvaluatorStoreProvider } from "@phoenix/contexts/EvaluatorContext";
-import { useNotifySuccess } from "@phoenix/contexts/NotificationContext";
+} from "@tracer/components/evaluators/utils";
+import { EvaluatorStoreProvider } from "@tracer/contexts/EvaluatorContext";
+import { useNotifySuccess } from "@tracer/contexts/NotificationContext";
 import {
   usePlaygroundContext,
   usePlaygroundStore,
-} from "@phoenix/contexts/PlaygroundContext";
+} from "@tracer/contexts/PlaygroundContext";
 import {
   DEFAULT_LLM_EVALUATOR_STORE_VALUES,
   type EvaluatorStoreInstance,
   type EvaluatorStoreProps,
-} from "@phoenix/store/evaluatorStore";
-import type { ClassificationEvaluatorAnnotationConfig } from "@phoenix/types";
-import type { Mutable } from "@phoenix/typeUtils";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/store/evaluatorStore";
+import type { ClassificationEvaluatorAnnotationConfig } from "@tracer/types";
+import type { Mutable } from "@tracer/typeUtils";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 type EditLLMDatasetEvaluatorSlideoverProps = {
   datasetEvaluatorId?: string;

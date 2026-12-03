@@ -1,6 +1,6 @@
 import { createContext, useContext, type ReactNode } from "react";
 
-import type { ElicitationDraftState } from "@phoenix/components/ai/elicitation";
+import type { ElicitationDraftState } from "@tracer/components/ai/elicitation";
 
 export type PendingElicitationDraft = ElicitationDraftState & {
   toolCallId: string;

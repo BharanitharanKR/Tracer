@@ -1,11 +1,11 @@
 # Run every agent on every task with `make harbor-run`. Pass options such as
 # `-e docker -k 1` through HARBOR_ARGS, or create a reduced job file for a subset.
-# The plugin records all results in the regression Phoenix dataset.
+# The plugin records all results in the regression Tracer dataset.
 datasets:
   - path: evals/harbor/datasets/regression/tasks
 agents:
-  - name: phoenix-chat-agent
-    import_path: evals.harbor.agents.phoenix_chat_agent:PhoenixChatAgent
+  - name: tracer-chat-agent
+    import_path: evals.harbor.agents.tracer_chat_agent:TracerChatAgent
     model_name: anthropic/claude-fable-5-1
     # PXI supports both provider APIs, so this condition allows both hosts.
     extra_allowed_hosts: [api.anthropic.com, api.openai.com]
@@ -20,10 +20,10 @@ agents:
     extra_allowed_hosts: [api.anthropic.com]
     resume_trajectory: true
     skills:
-      - skills/phoenix-cli
-      - skills/phoenix-error-analysis
-      - skills/phoenix-evals
-      - skills/phoenix-tracing
+      - skills/tracer-cli
+      - skills/tracer-error-analysis
+      - skills/tracer-evals
+      - skills/tracer-tracing
 environment:
   type: daytona
   extra_allowed_hosts: [arizeai-433a7140.mintlify.app, arize.com]

@@ -1,6 +1,6 @@
-import { SegmentedControl, SegmentedControlItem } from "@phoenix/components";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
-import type { GenAIOperationType } from "@phoenix/store";
+import { SegmentedControl, SegmentedControlItem } from "@tracer/components";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
+import type { GenAIOperationType } from "@tracer/store";
 
 function isGenAIOperationType(v: string): v is GenAIOperationType {
   return v === "chat" || v === "text_completion";

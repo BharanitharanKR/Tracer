@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 
-import { Badge } from "@phoenix/components";
-import type { ComponentSize } from "@phoenix/components/core/types";
+import { Badge } from "@tracer/components";
+import type { ComponentSize } from "@tracer/components/core/types";
 
 type BaselineExperimentBadgeProps = {
   size?: ComponentSize;

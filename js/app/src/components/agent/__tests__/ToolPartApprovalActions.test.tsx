@@ -2,9 +2,9 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
-import { AgentContext } from "@phoenix/contexts/AgentContext";
-import { createAgentStore, type AgentStore } from "@phoenix/store/agentStore";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
+import { AgentContext } from "@tracer/contexts/AgentContext";
+import { createAgentStore, type AgentStore } from "@tracer/store/agentStore";
 
 import { ChatScrollContext } from "../ChatScrollContext";
 import { ToolPartApprovalActions } from "../ToolPartPrimitives";
@@ -19,7 +19,7 @@ describe("ToolPartApprovalActions", () => {
   let store: AgentStore;
 
   beforeEach(() => {
-    localStorage.removeItem("arize-phoenix-assistant");
+    localStorage.removeItem("tracer-assistant");
     container = document.createElement("div");
     document.body.appendChild(container);
     root = createRoot(container);

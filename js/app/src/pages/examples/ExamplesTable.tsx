@@ -32,45 +32,45 @@ import {
   TooltipTrigger,
   Truncate,
   VisuallyHidden,
-} from "@phoenix/components";
-import { EmptyState, EmptyStateGraphic } from "@phoenix/components/core/empty";
-import { Link } from "@phoenix/components/core/Link";
+} from "@tracer/components";
+import { EmptyState, EmptyStateGraphic } from "@tracer/components/core/empty";
+import { Link } from "@tracer/components/core/Link";
 import {
   CellWithControlsWrap,
   CompactJSONCell,
   createRowSelectionColumn,
   EditableJSONCell,
-} from "@phoenix/components/table";
+} from "@tracer/components/table";
 import {
   ACTIONS_COLUMN_ID,
   ACTIONS_COLUMN_PINNING,
   CHECKBOX_COLUMN_ID,
   CHECKBOX_COLUMN_PINNING,
-} from "@phoenix/components/table/constants";
+} from "@tracer/components/table/constants";
 import {
   editableTableCSS,
   fixedRowHeightTableCSS,
   getCommonPinningStyles,
   selectableTableCSS,
   TABLE_DATA_CELL_CLASS,
-} from "@phoenix/components/table/styles";
-import { TableEmptyWrap } from "@phoenix/components/table/TableEmptyWrap";
+} from "@tracer/components/table/styles";
+import { TableEmptyWrap } from "@tracer/components/table/TableEmptyWrap";
 import type {
   CellContext,
   ColumnDef,
-} from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { useShiftClickRowSelection } from "@phoenix/components/table/useShiftClickRowSelection";
-import { useDatasetContext } from "@phoenix/contexts/DatasetContext";
-import type { ExamplesCache } from "@phoenix/pages/examples/ExamplesFilterContext";
-import { useExamplesFilterContext } from "@phoenix/pages/examples/ExamplesFilterContext";
+} from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { useShiftClickRowSelection } from "@tracer/components/table/useShiftClickRowSelection";
+import { useDatasetContext } from "@tracer/contexts/DatasetContext";
+import type { ExamplesCache } from "@tracer/pages/examples/ExamplesFilterContext";
+import { useExamplesFilterContext } from "@tracer/pages/examples/ExamplesFilterContext";
 import {
   getEditableTableCellValue,
   getEditableTableHiddenChangeCount,
-} from "@phoenix/store/editableTableStore";
-import type { EditableTableStore } from "@phoenix/types/table";
-import type { Mutable } from "@phoenix/typeUtils";
-import { makeSafeColumnId } from "@phoenix/utils/tableUtils";
+} from "@tracer/store/editableTableStore";
+import type { EditableTableStore } from "@tracer/types/table";
+import type { Mutable } from "@tracer/typeUtils";
+import { makeSafeColumnId } from "@tracer/utils/tableUtils";
 
 import type { examplesLoaderQuery$data } from "./__generated__/examplesLoaderQuery.graphql";
 import type { ExamplesTableFragment$key } from "./__generated__/ExamplesTableFragment.graphql";

@@ -19,9 +19,9 @@ if __package__ in {None, ""}:
 
 from urllib.parse import urljoin
 
-from phoenix.client import AsyncClient
-from phoenix.client.resources.experiments.types import RanExperiment
-from phoenix.client.utils.config import get_base_url, get_env_phoenix_api_key
+from tracer.client import AsyncClient
+from tracer.client.resources.experiments.types import RanExperiment
+from tracer.client.utils.config import get_base_url, get_env_tracer_api_key
 
 from evals.pxi.evaluators import EVALUATORS_BY_NAME
 from evals.pxi.harness.agent_task import (
@@ -87,11 +87,11 @@ _HEALTHZ_RETRIES = 3
 _HEALTHZ_RETRY_DELAY = 10  # seconds between attempts
 
 
-def _check_phoenix_healthz(base_url: str) -> None:
-    """Verify the configured Phoenix is reachable before uploading anything.
+def _check_tracer_healthz(base_url: str) -> None:
+    """Verify the configured Tracer is reachable before uploading anything.
 
     Retries up to ``_HEALTHZ_RETRIES`` times with a fixed delay so transient
-    blips (e.g. a 30-second Phoenix Cloud hiccup) don't permanently fail a
+    blips (e.g. a 30-second Tracer Cloud hiccup) don't permanently fail a
     dataset run. Each attempt uses a short per-request timeout; the total wait
     is at most ``_HEALTHZ_RETRIES * _HEALTHZ_RETRY_DELAY`` seconds.
     """
@@ -101,22 +101,22 @@ def _check_phoenix_healthz(base_url: str) -> None:
             with urllib.request.urlopen(urljoin(base_url + "/", "healthz"), timeout=5) as response:
                 if response.status >= 400:
                     raise RuntimeError(
-                        f"Phoenix health check failed with HTTP {response.status}: {base_url}"
+                        f"Tracer health check failed with HTTP {response.status}: {base_url}"
                     )
                 return  # success
         except (OSError, urllib.error.URLError) as exc:
             last_exc = exc
             if attempt < _HEALTHZ_RETRIES:
                 print(
-                    f"Phoenix not reachable at {base_url} "
+                    f"Tracer not reachable at {base_url} "
                     f"(attempt {attempt}/{_HEALTHZ_RETRIES}), "
                     f"retrying in {_HEALTHZ_RETRY_DELAY}s...",
                     file=sys.stderr,
                 )
                 time.sleep(_HEALTHZ_RETRY_DELAY)
     raise RuntimeError(
-        f"Phoenix is unavailable at {base_url} after {_HEALTHZ_RETRIES} attempts. "
-        "Start Phoenix or fix PHOENIX_COLLECTOR_ENDPOINT."
+        f"Tracer is unavailable at {base_url} after {_HEALTHZ_RETRIES} attempts. "
+        "Start Tracer or fix TRACER_COLLECTOR_ENDPOINT."
     ) from last_exc
 
 
@@ -137,11 +137,11 @@ def _experiment_name(dataset: EvalDataset, config: ExperimentConfig) -> str:
     return "-".join(parts)
 
 
-def _empty_experiment(phoenix_dataset: Any) -> RanExperiment:
+def _empty_experiment(tracer_dataset: Any) -> RanExperiment:
     return {
         "experiment_id": "",
-        "dataset_id": str(getattr(phoenix_dataset, "id", "")),
-        "dataset_version_id": str(getattr(phoenix_dataset, "version_id", "")),
+        "dataset_id": str(getattr(tracer_dataset, "id", "")),
+        "dataset_version_id": str(getattr(tracer_dataset, "version_id", "")),
         "task_runs": [],
         "evaluation_runs": [],
         "experiment_metadata": {},
@@ -149,7 +149,7 @@ def _empty_experiment(phoenix_dataset: Any) -> RanExperiment:
     }
 
 
-def _phoenix_examples(dataset: EvalDataset) -> list[dict[str, Any]]:
+def _tracer_examples(dataset: EvalDataset) -> list[dict[str, Any]]:
     return [
         {
             "id": example["id"],
@@ -162,8 +162,8 @@ def _phoenix_examples(dataset: EvalDataset) -> list[dict[str, Any]]:
     ]
 
 
-def _warn_if_split_smoke_check_fails(phoenix_dataset: Any, expected_splits: set[str]) -> None:
-    observed = set(getattr(phoenix_dataset, "_filtered_split_names", []))
+def _warn_if_split_smoke_check_fails(tracer_dataset: Any, expected_splits: set[str]) -> None:
+    observed = set(getattr(tracer_dataset, "_filtered_split_names", []))
     if observed != expected_splits:
         print(
             "warning: dataset split smoke check mismatch: "
@@ -173,10 +173,10 @@ def _warn_if_split_smoke_check_fails(phoenix_dataset: Any, expected_splits: set[
 
 
 async def _get_split_filtered_dataset(
-    client: AsyncClient, phoenix_dataset: Any, splits: Sequence[str]
+    client: AsyncClient, tracer_dataset: Any, splits: Sequence[str]
 ) -> Any:
     return await client.datasets.get_dataset(
-        dataset=phoenix_dataset,
+        dataset=tracer_dataset,
         splits=list(splits),
     )
 
@@ -199,11 +199,11 @@ def _check_evaluations_ran(experiment: RanExperiment) -> None:
 
 
 def _rewrite_stable_example_ids(experiment: RanExperiment, experiment_dataset: Any) -> None:
-    """Replace Phoenix's relay dataset example GlobalIDs with stable YAML ids.
+    """Replace Tracer's relay dataset example GlobalIDs with stable YAML ids.
 
     Resolves via the uploaded dataset's GlobalID->stable-id mapping first --
     which also covers task runs whose ``output`` is ``None`` (e.g. the
-    phoenix-client's own timeout fired before the task could return its error
+    tracer-client's own timeout fired before the task could return its error
     payload) -- falling back to ``output.stable_example_id``.
     """
     stable_by_global_id: dict[str, str] = {}
@@ -224,7 +224,7 @@ def _rewrite_stable_example_ids(experiment: RanExperiment, experiment_dataset: A
 
 
 async def _run_async(config: ExperimentConfig) -> int:
-    _check_phoenix_healthz(config.base_url)
+    _check_tracer_healthz(config.base_url)
     dataset = load_dataset(config.dataset)
     evaluators = _resolve_evaluators(dataset, config.evaluator_override)
     print(
@@ -239,9 +239,9 @@ async def _run_async(config: ExperimentConfig) -> int:
         if docs_mcp_server is not None:
             await stack.enter_async_context(docs_mcp_server)
         try:
-            phoenix_dataset = await client.datasets.create_dataset(
+            tracer_dataset = await client.datasets.create_dataset(
                 name=dataset.dataset_name,
-                examples=_phoenix_examples(dataset),
+                examples=_tracer_examples(dataset),
                 dataset_description=dataset.description,
             )
             uploaded_splits = {
@@ -249,12 +249,12 @@ async def _run_async(config: ExperimentConfig) -> int:
             }
             _warn_if_split_smoke_check_fails(
                 await client.datasets.get_dataset(
-                    dataset=phoenix_dataset,
+                    dataset=tracer_dataset,
                     splits=sorted(uploaded_splits),
                 ),
                 uploaded_splits,
             )
-            # Phoenix's ``get_dataset(splits=[...])`` returns 404 for any split
+            # Tracer's ``get_dataset(splits=[...])`` returns 404 for any split
             # name that has no examples on this dataset, which crashes the run.
             # Pre-filter the requested splits to ones actually present on the
             # uploaded dataset so empty splits are skipped, not fatal.
@@ -268,11 +268,11 @@ async def _run_async(config: ExperimentConfig) -> int:
                 )
             if not requested:
                 print(f"No examples matched requested splits: {', '.join(config.splits)}")
-                experiment = _empty_experiment(phoenix_dataset)
+                experiment = _empty_experiment(tracer_dataset)
                 return 0
             experiment_dataset = await _get_split_filtered_dataset(
                 client,
-                phoenix_dataset,
+                tracer_dataset,
                 requested,
             )
             if not experiment_dataset.examples:
@@ -311,7 +311,7 @@ async def _run_async(config: ExperimentConfig) -> int:
                 retries=0,
             )
             _check_evaluations_ran(experiment)
-            # Replace Phoenix's relay dataset example ID with the stable YAML
+            # Replace Tracer's relay dataset example ID with the stable YAML
             # example ID for summary/report rendering. This MUST happen after
             # ``evaluate_experiment``: the client pairs evaluators with
             # examples via the example node GlobalID, so rewriting first makes
@@ -362,7 +362,7 @@ def run(config: ExperimentConfig) -> int:
 def build_parser() -> argparse.ArgumentParser:
     """Construct the CLI argument parser for the eval runner."""
     parser = argparse.ArgumentParser(
-        description="Run PXI server-side evals as Phoenix experiments."
+        description="Run PXI server-side evals as Tracer experiments."
     )
     parser.add_argument(
         "--dataset",
@@ -434,7 +434,7 @@ def main(argv: list[str] | None = None) -> int:
     config = ExperimentConfig(
         dataset=args.dataset,
         base_url=base_url,
-        bearer_token=get_env_phoenix_api_key(),
+        bearer_token=get_env_tracer_api_key(),
         experiment_name=args.experiment_name,
         experiment_name_suffix=args.experiment_name_suffix,
         fail_on_regression=args.fail_on_regression,

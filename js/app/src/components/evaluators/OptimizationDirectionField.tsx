@@ -12,9 +12,9 @@ import {
   SelectItem,
   SelectValue,
   Text,
-} from "@phoenix/components";
-import { useEvaluatorStore } from "@phoenix/contexts/EvaluatorContext";
-import type { EvaluatorOptimizationDirection } from "@phoenix/types";
+} from "@tracer/components";
+import { useEvaluatorStore } from "@tracer/contexts/EvaluatorContext";
+import type { EvaluatorOptimizationDirection } from "@tracer/types";
 
 export const DEFAULT_OPTIMIZATION_DIRECTION: EvaluatorOptimizationDirection =
   "MAXIMIZE";

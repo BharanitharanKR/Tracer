@@ -1,17 +1,17 @@
-# Phoenix Helm Chart Values
-# This file contains configuration values for deploying Phoenix via Helm.
+# Tracer Helm Chart Values
+# This file contains configuration values for deploying Tracer via Helm.
 # Each value corresponds to an environment variable described in https://arize.com/docs/phoenix/self-hosting/configuration.
 
 # Replica count
-# -- Number of Phoenix pod replicas
+# -- Number of Tracer pod replicas
 replicaCount: 1
 
 # Deployment strategy
 deployment:
-  # -- Seconds Kubernetes allows Phoenix to drain in-flight work during shutdown
+  # -- Seconds Kubernetes allows Tracer to drain in-flight work during shutdown
   terminationGracePeriodSeconds: 90
 
-  # -- Extra labels for the Phoenix pods
+  # -- Extra labels for the Tracer pods
   # Required by admission webhooks that select on pod labels, e.g.
   # `azure.workload.identity/use: "true"` for OAuth2 workload identity.
   podLabels: {}
@@ -49,7 +49,7 @@ ingress:
   # -- Annotations to add to the ingress resource
   annotations: {}
 
-  # -- Path prefix for the Phoenix API
+  # -- Path prefix for the Tracer API
   apiPath: "/"
 
   # -- Enable ingress controller for external access
@@ -110,11 +110,11 @@ postgresql:
   # -- User database configuration
   userDatabase:
     name:
-      value: "phoenix"
+      value: "tracer"
     user:
-      value: "phoenix"
+      value: "tracer"
     password:
-      value: "phoenix"
+      value: "tracer"
 
   # -- Storage configuration
   storage:
@@ -137,88 +137,88 @@ postgresql:
       memory: 256Mi
 
 server:
-  # -- Annotations to add to the Phoenix service
+  # -- Annotations to add to the Tracer service
   annotations: {}
 
   # -- Enable Prometheus metrics endpoint on port 9090
   enablePrometheus: false
 
-  # -- Port for OpenTelemetry gRPC collector (PHOENIX_GRPC_PORT)
+  # -- Port for OpenTelemetry gRPC collector (TRACER_GRPC_PORT)
   grpcPort: 4317
 
-  # -- Host IP to bind Phoenix server (PHOENIX_HOST)
+  # -- Host IP to bind Tracer server (TRACER_HOST)
   host: "::"
 
-  # -- Root path prefix for Phoenix UI and API (PHOENIX_HOST_ROOT_PATH)
+  # -- Root path prefix for Tracer UI and API (TRACER_HOST_ROOT_PATH)
   hostRootPath: ""
 
-  # -- Labels to add to the Phoenix service
+  # -- Labels to add to the Tracer service
   labels: {}
 
-  # -- Port for Phoenix web UI and HTTP API (PHOENIX_PORT)
+  # -- Port for Tracer web UI and HTTP API (TRACER_PORT)
   port: 6006
 
-  # -- External root URL for Phoenix (PHOENIX_ROOT_URL)
+  # -- External root URL for Tracer (TRACER_ROOT_URL)
   rootUrl: ""
 
-  # -- The working directory for saving, loading, and exporting data (PHOENIX_WORKING_DIR)
+  # -- The working directory for saving, loading, and exporting data (TRACER_WORKING_DIR)
   # Set to empty string to use container's $HOME directory (not recommended for persistence)
   # Use `/data` as a default for volume mount - enables proper permissions in both strict and normal security contexts
-  # IMPORTANT: When persistence.enabled=true, this directory must be writable by the Phoenix container (UID 65532)
+  # IMPORTANT: When persistence.enabled=true, this directory must be writable by the Tracer container (UID 65532)
   # The fsGroup setting in securityContext.pod ensures proper permissions when enabled
   workingDir: "/data"
 
-  # -- Allows calls to external resources, like Google Fonts in the web interface (PHOENIX_ALLOW_EXTERNAL_RESOURCES)
+  # -- Allows calls to external resources, like Google Fonts in the web interface (TRACER_ALLOW_EXTERNAL_RESOURCES)
   # Set to false in air-gapped environments to prevent external requests that can cause UI loading delays
   allowExternalResources: true
 
-  # -- Enable telemetry for analytics tracking (PHOENIX_TELEMETRY_ENABLED)
-  # When set to false, disables all analytics tracking in the Phoenix
+  # -- Enable telemetry for analytics tracking (TRACER_TELEMETRY_ENABLED)
+  # When set to false, disables all analytics tracking in the Tracer
   telemetryEnabled: true
 
-  # -- Maximum number of spans to hold in the processing queue before rejecting new requests (PHOENIX_MAX_SPANS_QUEUE_SIZE)
+  # -- Maximum number of spans to hold in the processing queue before rejecting new requests (TRACER_MAX_SPANS_QUEUE_SIZE)
   # This is a heuristic to prevent memory issues when spans accumulate faster than they can be written to the database.
   # Memory usage: ~50KiB per span means 20,000 spans = ~1GiB. Adjust based on available memory and database throughput.
   maxSpansQueueSize: 20000
 
-  # -- Comma-separated list of model provider names to display in the playground UI (PHOENIX_ALLOWED_PROVIDERS)
+  # -- Comma-separated list of model provider names to display in the playground UI (TRACER_ALLOWED_PROVIDERS)
   # When unset, all providers are shown. Set to "NONE" to hide all providers.
   # Supported values: OPENAI, ANTHROPIC, AZURE_OPENAI, GOOGLE, DEEPSEEK, XAI, OLLAMA, AWS, CEREBRAS, FIREWORKS, GROQ, MOONSHOT, MINIMAX, PERPLEXITY, TOGETHER, ZAI, META
   # Example: "OPENAI,ANTHROPIC"
   allowedProviders: ""
 
-  # -- Serve the built-in MCP server (PHOENIX_ENABLE_MCP_SERVER)
+  # -- Serve the built-in MCP server (TRACER_ENABLE_MCP_SERVER)
   enableMcpServer: true
 
-  # -- Enable code mode for the built-in MCP server, which exposes tools through a code-execution interface (PHOENIX_ENABLE_MCP_CODE_MODE)
+  # -- Enable code mode for the built-in MCP server, which exposes tools through a code-execution interface (TRACER_ENABLE_MCP_CODE_MODE)
   # Only applies when the MCP server is enabled
   enableMcpCodeMode: true
 
 # Service configuration
 service:
-  # -- Service type for Phoenix service (ClusterIP, NodePort, LoadBalancer, or ExternalName)
+  # -- Service type for Tracer service (ClusterIP, NodePort, LoadBalancer, or ExternalName)
   # Use ClusterIP for service mesh deployments (Istio, Linkerd, etc.)
   # Use NodePort for direct external access without ingress
   type: "NodePort"
 
-  # -- Annotations to add to the Phoenix service (useful for service mesh configurations)
+  # -- Annotations to add to the Tracer service (useful for service mesh configurations)
   annotations:
     {}
     # For Istio service mesh, you might want:
-    # service.istio.io/canonical-name: phoenix
+    # service.istio.io/canonical-name: tracer
     # service.istio.io/canonical-revision: stable
 
-  # -- Labels to add to the Phoenix service
+  # -- Labels to add to the Tracer service
   labels:
     {}
     # For service mesh deployments, you might want:
-    # app: phoenix
+    # app: tracer
     # version: stable
 
-# Persistence configuration for Phoenix home directory
+# Persistence configuration for Tracer home directory
 persistence:
-  # -- Enable persistent storage for Phoenix home directory
-  # When enabled, Phoenix uses SQLite for local storage stored in the persistent volume
+  # -- Enable persistent storage for Tracer home directory
+  # When enabled, Tracer uses SQLite for local storage stored in the persistent volume
   # IMPORTANT: Cannot be enabled simultaneously with postgresql.enabled=true
   # NOTE: This setting is ignored when database.url="sqlite:///:memory:" (in-memory database)
   # Choose one persistence strategy:
@@ -231,14 +231,14 @@ persistence:
   # -- Enable in-memory configuration of sqlite strategy
   inMemory: false
 
-  # -- Kubernetes storage class for Phoenix home volume
+  # -- Kubernetes storage class for Tracer home volume
   storageClass: ""
 
   # -- Access modes for the persistent volume
   accessModes:
     - ReadWriteOnce
 
-  # -- Size of the persistent volume for Phoenix home directory
+  # -- Size of the persistent volume for Tracer home directory
   size: "20Gi"
 
   # -- Annotations to add to the PVC
@@ -253,8 +253,8 @@ persistence:
 # Strategy 1 - SQLite with persistent storage (for development/single-node):
 # 1. Set persistence.enabled=true to enable persistent storage
 # 2. Set postgresql.enabled=false to disable PostgreSQL
-# 3. Leave database.url empty (Phoenix will automatically use SQLite in the persistent volume)
-# NOTE: SQLite database will be created at: ${PHOENIX_WORKING_DIR}/phoenix.db
+# 3. Leave database.url empty (Tracer will automatically use SQLite in the persistent volume)
+# NOTE: SQLite database will be created at: ${TRACER_WORKING_DIR}/tracer.db
 #
 # Strategy 2 - groundhog2k PostgreSQL (for production with managed state):
 # 1. Set persistence.enabled=false
@@ -274,49 +274,49 @@ database:
   # -- Storage allocation in GiB for the database persistent volume
   allocatedStorageGiB: 20
 
-  # -- Default retention policy for traces in days (PHOENIX_DEFAULT_RETENTION_POLICY_DAYS)
+  # -- Default retention policy for traces in days (TRACER_DEFAULT_RETENTION_POLICY_DAYS)
   # Set to 0 to disable automatic trace cleanup. When set to a positive value,
   # traces older than this many days will be automatically removed from the database.
   defaultRetentionPolicyDays: 0
 
   postgres:
-    # -- Name of the PostgreSQL database (PHOENIX_POSTGRES_DB)
-    db: "phoenix"
+    # -- Name of the PostgreSQL database (TRACER_POSTGRES_DB)
+    db: "tracer"
 
-    # -- Postgres Host (PHOENIX_POSTGRES_HOST)
+    # -- Postgres Host (TRACER_POSTGRES_HOST)
     # Default points to the groundhog2k PostgreSQL service when postgresql.enabled=true
     # IMPORTANT: Only change this when using external PostgreSQL (postgresql.enabled=false, database.url empty)
     # Examples: "localhost", "postgres.example.com", "your-rds-endpoint.region.rds.amazonaws.com"
     host: ""
 
-    # -- PostgreSQL password (should match auth.secret."PHOENIX_POSTGRES_PASSWORD", PHOENIX_POSTGRES_PASSWORD)
+    # -- PostgreSQL password (should match auth.secret."TRACER_POSTGRES_PASSWORD", TRACER_POSTGRES_PASSWORD)
     password: "postgres"
 
-    # -- Port number for PostgreSQL connections (PHOENIX_POSTGRES_PORT)
+    # -- Port number for PostgreSQL connections (TRACER_POSTGRES_PORT)
     port: 5432
 
-    # -- PostgreSQL schema to use (PHOENIX_SQL_DATABASE_SCHEMA). When empty, the chart
-    # omits the env var and Phoenix uses the default schema (typically public).
+    # -- PostgreSQL schema to use (TRACER_SQL_DATABASE_SCHEMA). When empty, the chart
+    # omits the env var and Tracer uses the default schema (typically public).
     schema: ""
 
-    # -- PostgreSQL username (PHOENIX_POSTGRES_USER)
+    # -- PostgreSQL username (TRACER_POSTGRES_USER)
     user: "postgres"
 
-    # -- Enable AWS RDS IAM authentication for PostgreSQL (PHOENIX_POSTGRES_USE_AWS_IAM_AUTH)
-    # When enabled, Phoenix will use AWS IAM credentials to generate short-lived authentication tokens
-    # instead of using a static password. Requires aioboto3 to be installed: pip install 'arize-phoenix[aws]'
+    # -- Enable AWS RDS IAM authentication for PostgreSQL (TRACER_POSTGRES_USE_AWS_IAM_AUTH)
+    # When enabled, Tracer will use AWS IAM credentials to generate short-lived authentication tokens
+    # instead of using a static password. Requires aioboto3 to be installed: pip install 'tracer[aws]'
     # IMPORTANT: When enabled, do not set database.postgres.password
     useAwsIamAuth: false
 
-    # -- Enable Azure managed identity authentication for PostgreSQL (PHOENIX_POSTGRES_USE_AZURE_MANAGED_IDENTITY)
-    # When enabled, Phoenix will use Azure DefaultAzureCredential to obtain short-lived authentication
+    # -- Enable Azure managed identity authentication for PostgreSQL (TRACER_POSTGRES_USE_AZURE_MANAGED_IDENTITY)
+    # When enabled, Tracer will use Azure DefaultAzureCredential to obtain short-lived authentication
     # tokens instead of using a static password. Requires azure-identity to be installed:
-    # pip install 'arize-phoenix[azure]'. Cannot be used with useAwsIamAuth.
+    # pip install 'tracer[azure]'. Cannot be used with useAwsIamAuth.
     # IMPORTANT: When enabled, do not set database.postgres.password
     useAzureManagedIdentity: false
 
-    # -- Azure scope URL for PostgreSQL access token requests (PHOENIX_POSTGRES_AZURE_SCOPE)
-    # When empty, Phoenix uses the default Azure Database for PostgreSQL - Flexible Server scope
+    # -- Azure scope URL for PostgreSQL access token requests (TRACER_POSTGRES_AZURE_SCOPE)
+    # When empty, Tracer uses the default Azure Database for PostgreSQL - Flexible Server scope
     # (https://ossrdbms-aad.database.windows.net/.default). Override for sovereign clouds such as
     # Azure Government (https://ossrdbms-aad.database.usgovcloudapi.net/.default).
     # Only used when useAzureManagedIdentity is true.
@@ -329,98 +329,98 @@ database:
   # - When using external database (Strategy 3): MUST be configured with full connection string
   #
   # Examples for external databases:
-  # PostgreSQL: "postgresql://username:password@your-rds-endpoint.region.rds.amazonaws.com:5432/phoenix"
+  # PostgreSQL: "postgresql://username:password@your-rds-endpoint.region.rds.amazonaws.com:5432/tracer"
   # SQLite: "sqlite:///path/to/database.db" (only for external SQLite files, not recommended)
   #
   # WARNING: Setting this will override all database.postgres.* settings and disable built-in PostgreSQL validation
   url: ""
 
-  # -- Optional PostgreSQL read replica URL for read-only query routing (PHOENIX_SQL_DATABASE_READ_REPLICA_URL)
-  # When set, Phoenix routes read-only queries to this replica while keeping writes on the primary.
+  # -- Optional PostgreSQL read replica URL for read-only query routing (TRACER_SQL_DATABASE_READ_REPLICA_URL)
+  # When set, Tracer routes read-only queries to this replica while keeping writes on the primary.
   # Ignored for SQLite deployments.
   readReplicaUrl: ""
 
 # Authentication and security
 auth:
-  # -- Duration in minutes before access tokens expire and require renewal (PHOENIX_ACCESS_TOKEN_EXPIRY_MINUTES)
+  # -- Duration in minutes before access tokens expire and require renewal (TRACER_ACCESS_TOKEN_EXPIRY_MINUTES)
   accessTokenExpiryMinutes: 60
 
-  # -- List of allowed CORS origins for cross-origin requests to the Phoenix API (PHOENIX_ALLOWED_ORIGINS)
+  # -- List of allowed CORS origins for cross-origin requests to the Tracer API (TRACER_ALLOWED_ORIGINS)
   allowedOrigins: []
 
-  # -- List of trusted origins for CSRF protection to prevent cross-site request forgery attacks (PHOENIX_CSRF_TRUSTED_ORIGINS)
+  # -- List of trusted origins for CSRF protection to prevent cross-site request forgery attacks (TRACER_CSRF_TRUSTED_ORIGINS)
   csrfTrustedOrigins: []
 
-  # -- Default password for the admin user on initial setup (PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD)
+  # -- Default password for the admin user on initial setup (TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD)
   defaultAdminPassword: "admin"
 
-  # -- Enable authentication and authorization for Phoenix (PHOENIX_ENABLE_AUTH)
+  # -- Enable authentication and authorization for Tracer (TRACER_ENABLE_AUTH)
   enableAuth: true
 
-  # -- Disable password-based authentication (PHOENIX_DISABLE_BASIC_AUTH)
+  # -- Disable password-based authentication (TRACER_DISABLE_BASIC_AUTH)
   # When true, users can only authenticate via OAuth2/OIDC. Useful for SSO-only deployments.
   disableBasicAuth: false
 
-  # -- Enable strong password policy requiring 12+ characters with uppercase, lowercase, digit, and special character (PHOENIX_ENABLE_STRONG_PASSWORD_POLICY)
+  # -- Enable strong password policy requiring 12+ characters with uppercase, lowercase, digit, and special character (TRACER_ENABLE_STRONG_PASSWORD_POLICY)
   enableStrongPasswordPolicy: false
 
-  # -- Disable brute force login protection (PHOENIX_DISABLE_BRUTE_FORCE_LOGIN_PROTECTION)
+  # -- Disable brute force login protection (TRACER_DISABLE_BRUTE_FORCE_LOGIN_PROTECTION)
   # When false (default), repeated failed logins will temporarily lock the account
   disableBruteForceLoginProtection: false
 
-  # -- Maximum failed login attempts before temporary lockout (PHOENIX_BRUTE_FORCE_LOGIN_PROTECTION_MAX_ATTEMPTS)
+  # -- Maximum failed login attempts before temporary lockout (TRACER_BRUTE_FORCE_LOGIN_PROTECTION_MAX_ATTEMPTS)
   # Only applies when brute force protection is enabled. Lockout duration is 5 minutes.
   bruteForceLoginProtectionMaxAttempts: 5
 
-  # -- Cookie path for authentication cookies (PHOENIX_COOKIES_PATH)
-  # Set this when Phoenix is hosted under a sub-path
+  # -- Cookie path for authentication cookies (TRACER_COOKIES_PATH)
+  # Set this when Tracer is hosted under a sub-path
   cookiesPath: "/"
 
-  # -- Semicolon-separated list of username and email pairs to create as admin users on startup (PHOENIX_ADMINS)
+  # -- Semicolon-separated list of username and email pairs to create as admin users on startup (TRACER_ADMINS)
   # Format: "username=email;username2=email2" (e.g., "John Doe=john@example.com;Jane Doe=jane@example.com")
   # These users will be created with random passwords that must be reset on first login
   admins: ""
 
   # -- Name of the Kubernetes secret containing authentication credentials
-  name: "phoenix-secret"
+  name: "tracer-secret"
 
-  # -- Duration in minutes before password reset tokens expire (PHOENIX_PASSWORD_RESET_TOKEN_EXPIRY_MINUTES)
+  # -- Duration in minutes before password reset tokens expire (TRACER_PASSWORD_RESET_TOKEN_EXPIRY_MINUTES)
   passwordResetTokenExpiryMinutes: 60
 
-  # -- Duration in minutes before refresh tokens expire (PHOENIX_REFRESH_TOKEN_EXPIRY_MINUTES)
+  # -- Duration in minutes before refresh tokens expire (TRACER_REFRESH_TOKEN_EXPIRY_MINUTES)
   refreshTokenExpiryMinutes: 43200
 
   # -- Create Secret Boolean - Should the secret be created. If False and auth is enabled, this must preexist
   createSecret: true
 
   secret:
-    # -- Environment variable name for the main Phoenix secret key used for encryption
-    - key: "PHOENIX_SECRET"
+    # -- Environment variable name for the main Tracer secret key used for encryption
+    - key: "TRACER_SECRET"
       # -- Autogenerated if empty
       value: ""
       # -- Use this for existing Secrets / Configmaps, takes precedence over auth.secret[].value
       # valueFrom:
       #   secretKeyRef:
       #     name: my-secret
-      #     key: phoenix-secret-key
+      #     key: tracer-secret-key
 
     # -- Environment variable name for the admin secret key
-    - key: "PHOENIX_ADMIN_SECRET"
+    - key: "TRACER_ADMIN_SECRET"
       # -- Autogenerated if empty
       value: ""
 
     # -- Environment variable name for the PostgreSQL password
-    - key: "PHOENIX_POSTGRES_PASSWORD"
+    - key: "TRACER_POSTGRES_PASSWORD"
       # -- If using postgres in this chart, password must match with database.postgres.password
       value: "postgres"
 
     # -- Environment variable name for the SMTP password
-    - key: "PHOENIX_SMTP_PASSWORD"
+    - key: "TRACER_SMTP_PASSWORD"
       # -- Autogenerated if empty
       value: ""
 
     # -- Environment variable name for the default admin password
-    - key: "PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD"
+    - key: "TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD"
       # -- Default password for the admin user on initial setup, uses defaultAdminPassword if empty
       value: ""
 
@@ -465,11 +465,11 @@ auth:
 
     # Bind credentials
     # -- Service account DN for binding to LDAP server.
-    # Example: "CN=svc-phoenix,OU=Service Accounts,DC=corp,DC=com"
+    # Example: "CN=svc-tracer,OU=Service Accounts,DC=corp,DC=com"
     bindDn: ""
 
     # -- Service account password for binding to LDAP server.
-    # Can be set directly here or via auth.secret with key PHOENIX_LDAP_BIND_PASSWORD
+    # Can be set directly here or via auth.secret with key TRACER_LDAP_BIND_PASSWORD
     bindPassword: ""
 
     # User search settings
@@ -532,8 +532,8 @@ auth:
     groupSearchFilterUserAttr: ""
 
     # Role mappings
-    # -- JSON array mapping LDAP groups to Phoenix roles.
-    # Format: [{"group_dn": "CN=Phoenix Admins,OU=Groups,DC=corp,DC=com", "role": "ADMIN"}]
+    # -- JSON array mapping LDAP groups to Tracer roles.
+    # Format: [{"group_dn": "CN=Tracer Admins,OU=Groups,DC=corp,DC=com", "role": "ADMIN"}]
     # Supported roles: "ADMIN", "MEMBER", "VIEWER" (case-insensitive)
     # Special group_dn value "*" matches all users (wildcard for default role)
     groupRoleMappings: "[]"
@@ -552,7 +552,7 @@ auth:
     # -- List of OAuth2 identity providers to configure
     # Each provider requires client_id, client_secret (unless token_endpoint_auth_method="none" or "client_assertion_jwt"), and oidc_config_url
     # You can also define corresponding ENVs via auth.secrets[].valueFrom to use existing secrets
-    # ENVs: PHOENIX_OAUTH2_{{ $provider_upper }}_{{ setting }}, e.g. PHOENIX_OAUTH2_GOOGLE_CLIENT_SECRET
+    # ENVs: TRACER_OAUTH2_{{ $provider_upper }}_{{ setting }}, e.g. TRACER_OAUTH2_GOOGLE_CLIENT_SECRET
     providers:
       # Example Google configuration with basic settings:
       # google:
@@ -620,18 +620,18 @@ auth:
 
       # Example Keycloak with nested group path:
       # keycloak:
-      #   client_id: "phoenix"
+      #   client_id: "tracer"
       #   client_secret: "your-keycloak-client-secret"
       #   oidc_config_url: "https://your-keycloak-server/realms/your-realm/.well-known/openid-configuration"
       #   display_name: "Keycloak"
       #   allow_sign_up: true
       #   auto_login: false
       #   # Advanced: Extract roles from nested Keycloak structure
-      #   groups_attribute_path: "resource_access.phoenix.roles"
+      #   groups_attribute_path: "resource_access.tracer.roles"
       #   allowed_groups: ["admin", "developer", "viewer"]
-      #   # Advanced: Role mapping - map IDP roles to Phoenix roles (ADMIN, MEMBER, VIEWER)
-      #   role_attribute_path: "resource_access.phoenix.role"  # JMESPath to extract role
-      #   role_mapping: "admin:ADMIN,user:MEMBER"  # Map IDP roles to Phoenix roles
+      #   # Advanced: Role mapping - map IDP roles to Tracer roles (ADMIN, MEMBER, VIEWER)
+      #   role_attribute_path: "resource_access.tracer.role"  # JMESPath to extract role
+      #   role_mapping: "admin:ADMIN,user:MEMBER"  # Map IDP roles to Tracer roles
       #   role_attribute_strict: false  # If true, deny access when role cannot be determined
 
       # Example public client with PKCE (no client secret):
@@ -655,110 +655,110 @@ auth:
       #   token_endpoint_auth_method: "client_secret_post"
 
   # OAuth2 Authorization Server Configuration
-  # Phoenix acts as an OAuth2 authorization server (with PKCE) so clients such as the
-  # Phoenix CLI (`px auth login`) can obtain tokens through a browser-based consent flow.
+  # Tracer acts as an OAuth2 authorization server (with PKCE) so clients such as the
+  # Tracer CLI (`px auth login`) can obtain tokens through a browser-based consent flow.
   # This is distinct from auth.oauth2 above, which configures external identity providers
-  # that Phoenix authenticates against as a client.
+  # that Tracer authenticates against as a client.
   oauth2AuthorizationServer:
-    # -- Serve the built-in OAuth2 authorization server (PHOENIX_ENABLE_OAUTH2_AUTHORIZATION_SERVER)
+    # -- Serve the built-in OAuth2 authorization server (TRACER_ENABLE_OAUTH2_AUTHORIZATION_SERVER)
     enabled: true
 
-    # -- Expiry ceiling in days applied to newly minted OAuth2 grants (PHOENIX_OAUTH2_GRANT_EXPIRY_DAYS)
+    # -- Expiry ceiling in days applied to newly minted OAuth2 grants (TRACER_OAUTH2_GRANT_EXPIRY_DAYS)
     grantExpiryDays: 90
 
-    # -- Origin-header enforcement mode for the OAuth2 consent endpoint (PHOENIX_OAUTH2_CONSENT_ORIGIN_CHECK)
+    # -- Origin-header enforcement mode for the OAuth2 consent endpoint (TRACER_OAUTH2_CONSENT_ORIGIN_CHECK)
     # Valid values: "strict" (reject consent decisions from untrusted origins) or "off"
     consentOriginCheck: "strict"
 
-    # -- Dynamic client registration mode (PHOENIX_OAUTH2_DYNAMIC_CLIENT_REGISTRATION)
+    # -- Dynamic client registration mode (TRACER_OAUTH2_DYNAMIC_CLIENT_REGISTRATION)
     # Valid values: "disabled", "local_only" (loopback redirect URIs only), or "enabled"
     dynamicClientRegistration: "enabled"
 
-    # -- List of HTTPS redirect hosts allowed for dynamically registered OAuth2 clients (PHOENIX_OAUTH2_ALLOWED_REDIRECT_HOSTS)
+    # -- List of HTTPS redirect hosts allowed for dynamically registered OAuth2 clients (TRACER_OAUTH2_ALLOWED_REDIRECT_HOSTS)
     # When empty, all HTTPS redirect hosts are accepted while dynamicClientRegistration is "enabled";
     # set this to restrict HTTPS deliveries to specific hosts. Loopback redirect URIs are always allowed.
     # Example: ["app.example.com"]
     allowedRedirectHosts: []
 
-    # -- Per-IP hourly rate limit for dynamic OAuth2 client registration (PHOENIX_OAUTH2_DCR_RATE_LIMIT_PER_HOUR)
+    # -- Per-IP hourly rate limit for dynamic OAuth2 client registration (TRACER_OAUTH2_DCR_RATE_LIMIT_PER_HOUR)
     dcrRateLimitPerHour: 10
 
 # SMTP (email) settings
 smtp:
-  # -- SMTP server hostname for sending emails (PHOENIX_SMTP_HOSTNAME)
+  # -- SMTP server hostname for sending emails (TRACER_SMTP_HOSTNAME)
   hostname: ""
 
-  # -- Email address to use as sender for system emails (PHOENIX_SMTP_MAIL_FROM)
+  # -- Email address to use as sender for system emails (TRACER_SMTP_MAIL_FROM)
   mailFrom: "noreply@arize.com"
 
-  # -- SMTP authentication password (PHOENIX_SMTP_PASSWORD)
+  # -- SMTP authentication password (TRACER_SMTP_PASSWORD)
   password: ""
 
-  # -- SMTP server port (typically 587 for TLS, PHOENIX_SMTP_PORT)
+  # -- SMTP server port (typically 587 for TLS, TRACER_SMTP_PORT)
   port: 587
 
-  # -- SMTP authentication username (PHOENIX_SMTP_USERNAME)
+  # -- SMTP authentication username (TRACER_SMTP_USERNAME)
   username: ""
 
-  # -- Validate SMTP server TLS certificates (PHOENIX_SMTP_VALIDATE_CERTS)
+  # -- Validate SMTP server TLS certificates (TRACER_SMTP_VALIDATE_CERTS)
   validateCerts: true
 
 # TLS/SSL settings
 # To enable TLS, set enabled to true and provide cert/key files
 # For mTLS, also provide caFile and set verifyClient to true
 tls:
-  # -- Path to CA certificate file for TLS (PHOENIX_TLS_CA_FILE)
+  # -- Path to CA certificate file for TLS (TRACER_TLS_CA_FILE)
   caFile: ""
 
-  # -- Path to TLS certificate file (PHOENIX_TLS_CERT_FILE)
+  # -- Path to TLS certificate file (TRACER_TLS_CERT_FILE)
   certFile: ""
 
-  # -- Enable TLS for Phoenix server (PHOENIX_TLS_ENABLED)
+  # -- Enable TLS for Tracer server (TRACER_TLS_ENABLED)
   enabled: false
 
-  # -- Enable TLS for gRPC endpoints (PHOENIX_TLS_ENABLED_FOR_GRPC)
+  # -- Enable TLS for gRPC endpoints (TRACER_TLS_ENABLED_FOR_GRPC)
   enabledForGrpc: false
 
-  # -- Enable TLS for HTTP endpoints (PHOENIX_TLS_ENABLED_FOR_HTTP)
+  # -- Enable TLS for HTTP endpoints (TRACER_TLS_ENABLED_FOR_HTTP)
   enabledForHttp: false
 
-  # -- Path to TLS private key file (PHOENIX_TLS_KEY_FILE)
+  # -- Path to TLS private key file (TRACER_TLS_KEY_FILE)
   keyFile: ""
 
-  # -- Password for encrypted TLS private key (PHOENIX_TLS_KEY_FILE_PASSWORD)
+  # -- Password for encrypted TLS private key (TRACER_TLS_KEY_FILE_PASSWORD)
   keyFilePassword: ""
 
-  # -- Enable client certificate verification for mutual TLS (PHOENIX_TLS_VERIFY_CLIENT)
+  # -- Enable client certificate verification for mutual TLS (TRACER_TLS_VERIFY_CLIENT)
   verifyClient: false
 
 # Logging
 logging:
-  # -- Database logging level (debug, info, warning, error) PHOENIX_DB_LOGGING_LEVEL
+  # -- Database logging level (debug, info, warning, error) TRACER_DB_LOGGING_LEVEL
   dbLevel: "warning"
 
-  # -- Application logging level (debug, info, warning, error) PHOENIX_LOGGING_LEVEL
+  # -- Application logging level (debug, info, warning, error) TRACER_LOGGING_LEVEL
   level: "info"
 
-  # -- Enable logging of database migration operations (PHOENIX_LOG_MIGRATIONS)
+  # -- Enable logging of database migration operations (TRACER_LOG_MIGRATIONS)
   logMigrations: true
 
-  # -- Log all SQL statements to stdout for debugging (PHOENIX_LOG_SQL)
+  # -- Log all SQL statements to stdout for debugging (TRACER_LOG_SQL)
   logSql: false
 
-  # -- Logging mode configuration - PHOENIX_LOGGING_MODE (default|structured)
+  # -- Logging mode configuration - TRACER_LOGGING_MODE (default|structured)
   mode: "default"
 
 # Instrumentation
 instrumentation:
-  # -- OpenTelemetry collector gRPC endpoint for sending traces (PHOENIX_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_GRPC_ENDPOINT)
+  # -- OpenTelemetry collector gRPC endpoint for sending traces (TRACER_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_GRPC_ENDPOINT)
   otlpTraceCollectorGrpcEndpoint: ""
 
-  # -- OpenTelemetry collector HTTP endpoint for sending traces (PHOENIX_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_HTTP_ENDPOINT)
+  # -- OpenTelemetry collector HTTP endpoint for sending traces (TRACER_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_HTTP_ENDPOINT)
   otlpTraceCollectorHttpEndpoint: ""
 
 # Code evaluator sandboxing
 sandbox:
-  # -- Comma-separated allowlist of sandbox providers (PHOENIX_ALLOWED_SANDBOX_PROVIDERS)
+  # -- Comma-separated allowlist of sandbox providers (TRACER_ALLOWED_SANDBOX_PROVIDERS)
   # Accepted values: WASM, E2B, DAYTONA, VERCEL, DENO, MODAL, MONTY, DOCKER (case-insensitive)
   # When empty, the chart omits the env var and all providers are allowed.
   # Set to "NONE" to disable all sandbox providers.
@@ -766,14 +766,14 @@ sandbox:
   allowedProviders: ""
 
 image:
-  # -- Image pull policy for Phoenix container (Always, IfNotPresent, or Never)
+  # -- Image pull policy for Tracer container (Always, IfNotPresent, or Never)
   pullPolicy: "IfNotPresent"
 
-  # -- Docker image registry for Phoenix
+  # -- Docker image registry for Tracer
   registry: "docker.io"
 
-  # -- Docker image repository for Phoenix
-  repository: "arizephoenix/phoenix"
+  # -- Docker image repository for Tracer
+  repository: "tracer/tracer"
 
   # -- Docker image tag/version to deploy
   tag: version-22.1.0-nonroot
@@ -843,7 +843,7 @@ extraVolumeMounts: []
 
 # -- ServiceAccount configuration
 serviceAccount:
-  # -- Create a ServiceAccount for Phoenix
+  # -- Create a ServiceAccount for Tracer
   create: false
   # -- Name of the ServiceAccount to use. If not set and create is true, a name is generated using the release name. If not set and create is false, uses default ServiceAccount
   name: ""

@@ -178,7 +178,7 @@ module.exports = async ({ github, context, core }) => {
 
   const issues = [];
   // Retrieve issues created within the specified lookback period
-  for (const repo of ["phoenix"]) {
+  for (const repo of ["tracer"]) {
     const repoIssues = await github.paginate(github.rest.issues.listForRepo, {
       owner: context.repo.owner,
       repo: repo,

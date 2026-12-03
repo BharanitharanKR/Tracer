@@ -1,4 +1,4 @@
-"""Verify generated canonical DDL remains consumable by Phoenix's loader."""
+"""Verify generated canonical DDL remains consumable by Tracer's loader."""
 
 from __future__ import annotations
 
@@ -6,11 +6,11 @@ import argparse
 import shlex
 from pathlib import Path
 
-from phoenix.db.ddl import parse_schema_asset
-from phoenix.db.helpers import SupportedSQLDialectName
+from tracer.db.ddl import parse_schema_asset
+from tracer.db.helpers import SupportedSQLDialectName
 
 ROOT = Path(__file__).resolve().parents[2]
-DDL_DIRECTORY = ROOT / "src/phoenix/db/ddl"
+DDL_DIRECTORY = ROOT / "src/tracer/db/ddl"
 SCHEMA_ASSETS: tuple[tuple[SupportedSQLDialectName, str], ...] = (
     ("postgresql", "postgresql_schema.sql"),
     ("sqlite", "sqlite_schema.sql"),

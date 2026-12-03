@@ -1,11 +1,11 @@
 import { getToolName, isToolUIPart, type UIMessage } from "ai";
 
-import { ASK_USER_TOOL_NAME } from "@phoenix/agent/tools/elicit";
+import { ASK_USER_TOOL_NAME } from "@tracer/agent/tools/elicit";
 import {
   abortActiveJSSandboxRun,
   EXECUTE_BROWSER_ACTION_TOOL_NAME,
-} from "@phoenix/agent/uiOperations/executeBrowserActionTool";
-import type { AgentState } from "@phoenix/store/agentStore";
+} from "@tracer/agent/uiOperations/executeBrowserActionTool";
+import type { AgentState } from "@tracer/store/agentStore";
 
 type PendingToolStateCleanup = (state: AgentState, toolCallId: string) => void;
 

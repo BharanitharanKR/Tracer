@@ -2,8 +2,8 @@ import { css } from "@emotion/react";
 import { memo } from "react";
 import { useParams } from "react-router";
 
-import { Flex, useTimeRange } from "@phoenix/components";
-import type { ProjectMetricChartKey } from "@phoenix/pages/project/constants";
+import { Flex, useTimeRange } from "@tracer/components";
+import type { ProjectMetricChartKey } from "@tracer/pages/project/constants";
 
 import {
   DeferredProjectMetricPanel,

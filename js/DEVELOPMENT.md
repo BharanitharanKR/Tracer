@@ -1,31 +1,31 @@
-# Phoenix TS
+# Tracer TS
 
-Typescript packages for interfacing with Phoenix and evaluating LLM applications.
+Typescript packages for interfacing with Tracer and evaluating LLM applications.
 
 ## App
 
 ### [app](./app/)
 
-The Phoenix web application (workspace package `phoenix-ui`). It consumes
-`@arizeai/phoenix-client` and `@arizeai/phoenix-evals` via `workspace:*`. See
+The Tracer web application (workspace package `tracer-ui`). It consumes
+`tracer-client` and `tracer-evals` via `workspace:*`. See
 [app/README.md](./app/README.md) and the repo-root [DEVELOPMENT.md](../DEVELOPMENT.md)
 for frontend development workflows.
 
 ## Packages
 
-### [phoenix-client](./packages/phoenix-client/)
+### [tracer-client](./packages/tracer-client/)
 
-Provides a client and utilities for interacting with the phoenix application.
+Provides a client and utilities for interacting with the tracer application.
 
 ## Examples
 
 ### [notebooks](./examples/notebooks/)
 
-A collection of Deno Jupyter notebooks that demonstrate how to interact with Phoenix using JavaScript.
+A collection of Deno Jupyter notebooks that demonstrate how to interact with Tracer using JavaScript.
 
-### [phoenix-experiment-runner](./examples/apps/phoenix-experiment-runner/)
+### [tracer-experiment-runner](./examples/apps/tracer-experiment-runner/)
 
-An example app that uses the phoenix-client and @clack/prompts to run experiments interactively.
+An example app that uses the tracer-client and @clack/prompts to run experiments interactively.
 
 ## Development Guide
 

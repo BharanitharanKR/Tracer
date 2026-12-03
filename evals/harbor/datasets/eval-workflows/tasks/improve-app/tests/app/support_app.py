@@ -1,7 +1,7 @@
 """Ridgeline Outfitters' support assistant: answers one question from a signed-in customer.
 
 The assistant's instructions are the latest version of the `support-system` prompt in
-Phoenix. Each call sends that version's messages, then one user message with the rules
+Tracer. Each call sends that version's messages, then one user message with the rules
 from the policy handbook (`policies.md`), the signed-in customer, the order records the
 question needs, and the question. The handbook's reply standards aren't sent: how the
 assistant replies is the prompt's job. The app always calls `MODEL`; the prompt
@@ -20,8 +20,8 @@ from pathlib import Path
 from typing import Any
 
 from openai import OpenAI
-from phoenix.client import Client
-from phoenix.client.types.prompts import PromptVersion
+from tracer.client import Client
+from tracer.client.types.prompts import PromptVersion
 
 HERE = Path(__file__).resolve().parent
 MODEL = "gpt-5.4-mini"
@@ -37,7 +37,7 @@ _openai: OpenAI | None = None
 
 
 def latest_prompt() -> PromptVersion:
-    """Returns the latest version of the `support-system` prompt from Phoenix."""
+    """Returns the latest version of the `support-system` prompt from Tracer."""
     return Client().prompts.get(prompt_identifier=PROMPT_NAME)
 
 

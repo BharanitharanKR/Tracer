@@ -5,7 +5,7 @@
 #     "PyJWT[crypto]==2.15.1",
 # ]
 # ///
-"""Run one Phoenix pull request through the factory's review lane.
+"""Run one Tracer pull request through the factory's review lane.
 
 `start` screens the pinned head of an open PR, then creates a
 Managed Agents session with the pr-reviewer agent, kicked off with the PR number and the
@@ -171,7 +171,7 @@ def read_factory_login() -> str:
     if not factory_login:
         raise SystemExit(
             "Set the FACTORY_GITHUB_LOGIN repository variable, not a secret, to the factory "
-            "app's bot login, such as arize-phoenix-factory[bot]."
+            "app's bot login, such as tracer-factory[bot]."
         )
     return factory_login
 

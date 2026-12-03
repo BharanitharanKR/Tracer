@@ -15,15 +15,15 @@ test.use({ storageState: { cookies: [], origins: [] } });
  */
 async function trackErrorBoundaryFlash(page: Page) {
   const state = { seen: false };
-  await page.exposeFunction("__phoenixReportErrorBoundary__", () => {
+  await page.exposeFunction("__tracerReportErrorBoundary__", () => {
     state.seen = true;
   });
   await page.addInitScript(() => {
     const report = () => {
       if (document.body?.textContent?.includes("Something went wrong")) {
         (
-          window as Window & { __phoenixReportErrorBoundary__?: () => void }
-        ).__phoenixReportErrorBoundary__?.();
+          window as Window & { __tracerReportErrorBoundary__?: () => void }
+        ).__tracerReportErrorBoundary__?.();
       }
     };
     const observe = () => {
@@ -162,7 +162,7 @@ test("redirects to login when session refresh times out", async ({ page }) => {
   const refreshTimeoutMs = 200;
 
   await page.addInitScript((timeoutMs) => {
-    window.__PHOENIX_AUTH_REFRESH_TIMEOUT_MS__ = timeoutMs;
+    window.__TRACER_AUTH_REFRESH_TIMEOUT_MS__ = timeoutMs;
   }, refreshTimeoutMs);
 
   await openProjectsPage(page);

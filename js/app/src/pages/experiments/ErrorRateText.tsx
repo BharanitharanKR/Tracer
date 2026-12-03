@@ -1,5 +1,5 @@
-import { Text } from "@phoenix/components";
-import { errorRateFormatter } from "@phoenix/utils/numberFormatUtils";
+import { Text } from "@tracer/components";
+import { errorRateFormatter } from "@tracer/utils/numberFormatUtils";
 
 /**
  * An error rate as a percentage, colored by how high it is: green at zero,

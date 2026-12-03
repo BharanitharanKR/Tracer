@@ -2,9 +2,9 @@ import { css } from "@emotion/react";
 import type { JSONSchema7 } from "json-schema";
 import { useEffect, useRef, useState } from "react";
 
-import { Label, Text } from "@phoenix/components";
-import { CodeWrap, JSONEditor } from "@phoenix/components/code";
-import { fieldBaseCSS } from "@phoenix/components/core/field/styles";
+import { Label, Text } from "@tracer/components";
+import { CodeWrap, JSONEditor } from "@tracer/components/code";
+import { fieldBaseCSS } from "@tracer/components/core/field/styles";
 
 const fieldContainerCSS = css`
   & .view {

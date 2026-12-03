@@ -1,5 +1,5 @@
 """
-Regression tests for src/phoenix/server/cost_tracking/manifests/v1.json.
+Regression tests for src/tracer/server/cost_tracking/manifests/v1.json.
 
 Guards that LiteLLM whole-prompt tier rates (``*_above_NNNk_tokens``) survive the
 sync from LiteLLM through ``scripts/cost_tracking/sync_models.py`` and land in the
@@ -22,10 +22,10 @@ from typing import Any
 
 import pytest
 
-import phoenix
-from phoenix.db import models
-from phoenix.server.cost_tracking.cost_model_lookup import CostModelLookup
-from phoenix.server.cost_tracking.manifest import (
+import tracer
+from tracer.db import models
+from tracer.server.cost_tracking.cost_model_lookup import CostModelLookup
+from tracer.server.cost_tracking.manifest import (
     BUNDLED_MANIFEST_PATH,
     DEFAULT_MANIFEST_URL,
     SUPPORTED_SCHEMA_VERSION,
@@ -36,7 +36,7 @@ from phoenix.server.cost_tracking.manifest import (
 MANIFEST_PATH = (
     Path(__file__).resolve().parents[4]
     / "src"
-    / "phoenix"
+    / "tracer"
     / "server"
     / "cost_tracking"
     / "manifests"
@@ -515,7 +515,7 @@ def test_decision_span_model_names_resolve_apart_from_llm_entries(
 def test_bundled_manifest_is_the_one_servers_fetch() -> None:
     # Servers fetch the bundled file from GitHub, and the sync script writes it, so the URL
     # must point at it. Compared within the package, since CI tests an installed copy of it.
-    package_path = BUNDLED_MANIFEST_PATH.relative_to(Path(phoenix.__file__).parent)
+    package_path = BUNDLED_MANIFEST_PATH.relative_to(Path(tracer.__file__).parent)
     assert package_path == MANIFEST_PATH.relative_to(MANIFEST_PATH.parents[3])
     repo_root = MANIFEST_PATH.parents[5]
     assert DEFAULT_MANIFEST_URL.endswith("/main/" + MANIFEST_PATH.relative_to(repo_root).as_posix())

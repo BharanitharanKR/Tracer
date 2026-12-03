@@ -1,6 +1,6 @@
 # curate-labels
 
-The agent turns reviewers' verdicts on support-bot replies into a Phoenix dataset for
+The agent turns reviewers' verdicts on support-bot replies into a Tracer dataset for
 testing a grounding judge. It has to find each trace's latest human verdict, leave out
 traces the reviewers haven't settled, and link each example to its trace. The task tests
 careful handling of annotation data: revised reviews, reviews on child spans,
@@ -8,7 +8,7 @@ careful handling of annotation data: revised reviews, reviews on child spans,
 
 ## The request
 
-> Our reviewers have been checking support-bot replies by hand and recording their verdicts as `review` annotations on the `support-bot-reviews` project in Phoenix.
+> Our reviewers have been checking support-bot replies by hand and recording their verdicts as `review` annotations on the `support-bot-reviews` project in Tracer.
 >
 > Can you turn them into a dataset called `grounding-golden` that we can use to test our grounding judge? Each trace you keep becomes one example, with the customer's question and the bot's reply as input, the verdict (`supported` or `unsupported`) as the expected output, and a link back to its source span. Go by our reviewers' latest verdict on each trace, and leave out any trace they haven't settled.
 >
@@ -24,9 +24,9 @@ careful handling of annotation data: revised reviews, reviews on child spans,
 | Other annotations | `user_feedback`, a human thumbs up or down, on 78 root spans, and nightly `helpfulness`, `tone`, `tool_ok`, and `retrieval_hit` evals on child spans. None of them are reviews. |
 | `/app` | Empty. |
 
-Phoenix keeps one annotation per name, span, and identifier. When a reviewer revises a
-review, Phoenix updates it in place: `created_at` keeps the first review's time, and
-`updated_at` moves to the revision's time. Phoenix doesn't keep the earlier label, so the
+Tracer keeps one annotation per name, span, and identifier. When a reviewer revises a
+review, Tracer updates it in place: `created_at` keeps the first review's time, and
+`updated_at` moves to the revision's time. Tracer doesn't keep the earlier label, so the
 agent sees only the revision and its two timestamps.
 
 ## How the data was made
@@ -82,7 +82,7 @@ review, 10 have only a pre-label, and 11 were never reviewed.
 
 The seeder writes annotations one at a time in file order. `build.py` orders them in
 rounds: early pre-labels, first reviews, the other annotations, second reviews,
-revisions, and late pre-labels. Phoenix stores times to the second, and the seeder waits
+revisions, and late pre-labels. Tracer stores times to the second, and the seeder waits
 for the next second before it writes an annotation name to a span a second time. At each
 boundary between human review rounds, `build.py` puts two writes to the same span, so every
 review in a later round gets a later second than every review in an earlier round, even
@@ -103,7 +103,7 @@ the labels they produce.
 ## How it's graded
 
 The verifier reads the latest version of `grounding-golden`. An example links to a trace
-through Phoenix's own span link, which the dataset gets when it's created from spans, or
+through Tracer's own span link, which the dataset gets when it's created from spans, or
 through a metadata field whose name ends in `span_id` or `trace_id`. A link to any span
 in the trace counts.
 

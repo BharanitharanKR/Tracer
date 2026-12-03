@@ -1,0 +1,11 @@
+Point your code at the Tracer instance you started. The endpoint below is the default for a local `tracer serve`; for a deployment running elsewhere, use its hostname instead.
+
+```bash
+# .env.tracer, or your shell environment
+TRACER_ENDPOINT="http://localhost:6006"
+
+# Only if the deployment has authentication enabled
+# TRACER_API_KEY="your-api-key"
+```
+
+`TRACER_ENDPOINT` is the canonical setting for the clients and the `px` CLI. If your app also exports traces, set `TRACER_COLLECTOR_ENDPOINT` for the OTel SDK, usually to the same value. See [Environment Variables](/docs/tracer/sdk-api-reference#environment-variables).

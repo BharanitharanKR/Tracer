@@ -8,11 +8,11 @@
  * `precision`, `recall`, `f1`), which the suite gates via `acceptanceCriteria`.
  *
  * Tracked upstream: native confusion-matrix acceptance criteria in the
- * phoenix-client harness would remove the synthetic trailing test —
+ * tracer-client harness would remove the synthetic trailing test —
  * https://github.com/Arize-ai/phoenix/issues/14020
  */
-import * as px from "@arizeai/phoenix-client/vitest";
-import { createPrecisionRecallFScoreEvaluators } from "@arizeai/phoenix-evals";
+import * as px from "tracer-client/vitest";
+import { createPrecisionRecallFScoreEvaluators } from "tracer-evals";
 
 export interface LabelAccumulator {
   /** Ground-truth labels, one per completed case. */

@@ -3,16 +3,16 @@ import { Suspense } from "react";
 import { RelayEnvironmentProvider } from "react-relay";
 import { Environment, Network, RecordSource, Store } from "relay-runtime";
 
-import type { ExperimentMetricChartKey } from "@phoenix/pages/dataset/constants";
+import type { ExperimentMetricChartKey } from "@tracer/pages/dataset/constants";
 import {
   EXPERIMENT_METRIC_CHARTS,
   getExperimentMetricChart,
-} from "@phoenix/pages/dataset/metrics/chartCatalog";
+} from "@tracer/pages/dataset/metrics/chartCatalog";
 import {
   type ComparedExperimentSelection,
   RECENT_EXPERIMENT_SELECTION,
-} from "@phoenix/pages/dataset/metrics/types";
-import { ExperimentCompareGridCharts } from "@phoenix/pages/experiment/ExperimentCompareMetricsCharts";
+} from "@tracer/pages/dataset/metrics/types";
+import { ExperimentCompareGridCharts } from "@tracer/pages/experiment/ExperimentCompareMetricsCharts";
 
 const STORY_DATASET_ID = "dataset:experiment-metrics-story";
 const LONG_EXPERIMENT_NAME =

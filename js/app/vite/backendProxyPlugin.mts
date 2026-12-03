@@ -5,9 +5,9 @@ import type { Plugin, ProxyOptions, ViteDevServer } from "vite";
 
 /**
  * Vite serves every UI module, static file, and HMR endpoint under this path.
- * Every other path belongs to the Phoenix backend.
+ * Every other path belongs to the Tracer backend.
  */
-const UI_BASE = "/@phoenix-ui/";
+const UI_BASE = "/@tracer-ui/";
 const UI_ENTRY = `${UI_BASE}index.tsx`;
 
 const BACKEND_ENTRY_TAG_RES = [
@@ -38,7 +38,7 @@ const DECOMPRESSORS: Partial<Record<string, () => NodeJS.ReadWriteStream>> = {
 
 /**
  * Parse and validate the backend URL.
- * @param backendUrl - base URL of the Phoenix backend
+ * @param backendUrl - base URL of the Tracer backend
  */
 function parseBackendUrl(backendUrl: string): URL {
   let url: URL | undefined;
@@ -50,7 +50,7 @@ function parseBackendUrl(backendUrl: string): URL {
   const isHttpUrl = url?.protocol === "http:" || url?.protocol === "https:";
   if (!url || !isHttpUrl) {
     throw new Error(
-      `PHOENIX_BACKEND_URL must be an http(s) URL such as https://phoenix.example.com, got "${backendUrl}"`
+      `TRACER_BACKEND_URL must be an http(s) URL such as https://phoenix.example.com, got "${backendUrl}"`
     );
   }
   return url;
@@ -177,13 +177,13 @@ async function readBody(
 }
 
 /**
- * Runs the UI from the local Vite dev server against a separately running Phoenix backend.
+ * Runs the UI from the local Vite dev server against a separately running Tracer backend.
  *
  * Vite serves the UI under UI_BASE. Every other request goes to the backend
  * through the proxy. Page loads return the backend's index.html
  * (so window.Config reflects the backend) with its UI entry
  * swapped for the local hot-reloading one.
- * @param params.backendUrl - base URL of the Phoenix backend
+ * @param params.backendUrl - base URL of the Tracer backend
  */
 export function backendProxyPlugin({
   backendUrl,
@@ -270,7 +270,7 @@ export function backendProxyPlugin({
           res.end(html);
         } catch (error) {
           devServer.config.logger.error(
-            `Failed to load the Phoenix UI shell from ${target.origin}: ${String(error)}`
+            `Failed to load the Tracer UI shell from ${target.origin}: ${String(error)}`
           );
           if (!res.headersSent) {
             res.writeHead(502);
@@ -282,13 +282,13 @@ export function backendProxyPlugin({
   };
 
   return {
-    name: "phoenix:backend-proxy",
+    name: "tracer:backend-proxy",
     apply: "serve",
     config: () => ({
       appType: "custom",
       base: UI_BASE,
       server: {
-        // No Phoenix server is told the Vite port in this mode, so take the next free one.
+        // No Tracer server is told the Vite port in this mode, so take the next free one.
         strictPort: false,
         proxy: { [`^/(?!${UI_BASE.slice(1)})`]: proxyOptions },
       },

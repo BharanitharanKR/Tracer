@@ -10,7 +10,7 @@ tasks:
       [
         "sh",
         "-c",
-        "pnpm run dev:server 2>&1 | tee /tmp/phoenix-${PHOENIX_PORT:-6006}.log",
+        "pnpm run dev:server 2>&1 | tee /tmp/tracer-${TRACER_PORT:-6006}.log",
       ]
     stop: { keys: ["<C-c>"] }
     autostart: true

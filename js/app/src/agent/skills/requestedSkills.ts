@@ -7,7 +7,7 @@
  * text — they remain part of what the user sent.
  */
 
-import { findSlashTokens } from "@phoenix/agent/slashCommands/slashTokens";
+import { findSlashTokens } from "@tracer/agent/slashCommands/slashTokens";
 
 /**
  * Return the unique skill names in `text` that exist in `availableSkillNames`,

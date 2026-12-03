@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 
-import { ListBox, ListBoxItem } from "@phoenix/components";
-import type { Annotation } from "@phoenix/components/annotation";
-import { useExperimentRunFilterCondition } from "@phoenix/pages/experiment/ExperimentRunFilterConditionContext";
-import { formatFloat } from "@phoenix/utils/numberFormatUtils";
+import { ListBox, ListBoxItem } from "@tracer/components";
+import type { Annotation } from "@tracer/components/annotation";
+import { useExperimentRunFilterCondition } from "@tracer/pages/experiment/ExperimentRunFilterConditionContext";
+import { formatFloat } from "@tracer/utils/numberFormatUtils";
 
 type AnnotationFilter = {
   text: string;

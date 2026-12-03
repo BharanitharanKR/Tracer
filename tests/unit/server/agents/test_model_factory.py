@@ -5,27 +5,27 @@ from typing import Any, cast
 
 import pytest
 
-from phoenix.db.types.model_provider import (
+from tracer.db.types.model_provider import (
     AnthropicCustomProviderConfig,
     AzureOpenAICustomProviderConfig,
     ModelProvider,
     OpenAICustomProviderConfig,
 )
-from phoenix.server.agents.exceptions import (
+from tracer.server.agents.exceptions import (
     ProviderConfigError,
     ProviderCredentialsError,
     ProviderNotFoundError,
 )
-from phoenix.server.agents.model_factory import (
+from tracer.server.agents.model_factory import (
     _get_pydantic_ai_model_from_generative_model_custom_provider,
     azure_endpoint_to_base_url,
     build_model,
 )
-from phoenix.server.agents.model_selection import (
+from tracer.server.agents.model_selection import (
     BuiltInProviderModelSelection,
     CustomProviderModelSelection,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 
 
 @dataclass
@@ -197,8 +197,8 @@ class TestSecretResolutionErrorTranslation:
         self,
         db: DbSessionFactory,
     ) -> None:
-        from phoenix.db import models as db_models
-        from phoenix.server.encryption import EncryptionService
+        from tracer.db import models as db_models
+        from tracer.server.encryption import EncryptionService
 
         encryption = EncryptionService()
         async with db() as session:

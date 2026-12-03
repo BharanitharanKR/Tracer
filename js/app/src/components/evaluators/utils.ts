@@ -1,23 +1,23 @@
 import { graphql, readInlineData } from "relay-runtime";
 
-import { getOptimizationValue } from "@phoenix/components/annotation/optimizationUtils";
+import { getOptimizationValue } from "@tracer/components/annotation/optimizationUtils";
 import type {
   AnnotationConfigInput,
   CreateDatasetLLMEvaluatorInput,
-} from "@phoenix/components/dataset/__generated__/CreateLLMDatasetEvaluatorSlideover_createLLMEvaluatorMutation.graphql";
-import type { UpdateDatasetLLMEvaluatorInput } from "@phoenix/components/dataset/__generated__/EditLLMDatasetEvaluatorSlideover_updateLLMEvaluatorMutation.graphql";
-import type { utils_datasetExampleToEvaluatorInput_example$key } from "@phoenix/components/evaluators/__generated__/utils_datasetExampleToEvaluatorInput_example.graphql";
-import type { usePlaygroundStore } from "@phoenix/contexts/PlaygroundContext";
-import { getInstancePromptParamsFromStore } from "@phoenix/pages/playground/playgroundPromptUtils";
-import type { AnnotationConfig } from "@phoenix/store/evaluatorStore";
+} from "@tracer/components/dataset/__generated__/CreateLLMDatasetEvaluatorSlideover_createLLMEvaluatorMutation.graphql";
+import type { UpdateDatasetLLMEvaluatorInput } from "@tracer/components/dataset/__generated__/EditLLMDatasetEvaluatorSlideover_updateLLMEvaluatorMutation.graphql";
+import type { utils_datasetExampleToEvaluatorInput_example$key } from "@tracer/components/evaluators/__generated__/utils_datasetExampleToEvaluatorInput_example.graphql";
+import type { usePlaygroundStore } from "@tracer/contexts/PlaygroundContext";
+import { getInstancePromptParamsFromStore } from "@tracer/pages/playground/playgroundPromptUtils";
+import type { AnnotationConfig } from "@tracer/store/evaluatorStore";
 import type {
   ClassificationEvaluatorAnnotationConfig,
   ContinuousEvaluatorAnnotationConfig,
   EvaluatorInputMapping,
   EvaluatorMappingSource,
   FreeformEvaluatorAnnotationConfig,
-} from "@phoenix/types";
-import { isObject } from "@phoenix/typeUtils";
+} from "@tracer/types";
+import { isObject } from "@tracer/typeUtils";
 
 /** Returns whether a mapping value survives persistence. */
 export function hasMappingValue(value: unknown): boolean {

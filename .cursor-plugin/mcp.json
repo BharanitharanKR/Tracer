@@ -1,10 +1,10 @@
 {
   "mcpServers": {
-    "phoenix": {
+    "tracer": {
       "type": "http",
-      "url": "${PHOENIX_ENDPOINT}/mcp"
+      "url": "${TRACER_ENDPOINT}/mcp"
     },
-    "phoenix-docs": {
+    "tracer-docs": {
       "type": "http",
       "url": "https://arizeai-433a7140.mintlify.app/mcp"
     }

@@ -5,8 +5,8 @@ import {
   DisclosurePanel,
   DisclosureTrigger,
   Text,
-} from "@phoenix/components";
-import type { AttributePromptTemplate } from "@phoenix/openInference/tracing/types";
+} from "@tracer/components";
+import type { AttributePromptTemplate } from "@tracer/openInference/tracing/types";
 
 import { PreBlock, ReadonlyJSONBlock } from "../ReadonlyJSONBlock";
 

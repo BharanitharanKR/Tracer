@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { createEvaluatorHostSubmit } from "@phoenix/agent/tools/approval";
-import { fromOutputConfigDraft } from "@phoenix/agent/tools/codeEvaluatorDraft";
+import { createEvaluatorHostSubmit } from "@tracer/agent/tools/approval";
+import { fromOutputConfigDraft } from "@tracer/agent/tools/codeEvaluatorDraft";
 import {
   applyDraftOperations,
   createReadLlmEvaluatorDraftClientAction,
@@ -10,9 +10,9 @@ import {
   type LLMEvaluatorDraftSnapshot,
   parseEditLlmEvaluatorDraftInput,
   reconcileJudgeOperations,
-} from "@phoenix/agent/tools/llmEvaluatorDraft";
-import { buildJudgeToolFunctions } from "@phoenix/components/evaluators/utils";
-import type { PlaygroundStore } from "@phoenix/store/playground";
+} from "@tracer/agent/tools/llmEvaluatorDraft";
+import { buildJudgeToolFunctions } from "@tracer/components/evaluators/utils";
+import type { PlaygroundStore } from "@tracer/store/playground";
 
 function makeSnapshot(
   overrides: Partial<LLMEvaluatorDraftSnapshot> = {}

@@ -1,4 +1,4 @@
-import { SearchButton } from "@phoenix/components/core/field";
+import { SearchButton } from "@tracer/components/core/field";
 
 import { useJSONView } from "./JSONViewContext";
 

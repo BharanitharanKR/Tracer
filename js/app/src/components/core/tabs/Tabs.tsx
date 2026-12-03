@@ -13,8 +13,8 @@ import {
   type TabsProps as AriaTabsProps,
 } from "react-aria-components";
 
-import type { StylableProps } from "@phoenix/components/core/types";
-import { classNames } from "@phoenix/utils/classNames";
+import type { StylableProps } from "@tracer/components/core/types";
+import { classNames } from "@tracer/utils/classNames";
 
 import { useHorizontalOverflow } from "./useHorizontalOverflow";
 

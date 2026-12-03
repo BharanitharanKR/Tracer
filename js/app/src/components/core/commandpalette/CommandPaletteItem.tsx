@@ -2,7 +2,7 @@ import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 import type { MenuItemProps as AriaMenuItemProps } from "react-aria-components";
 
-import { MenuItem } from "@phoenix/components/core/menu";
+import { MenuItem } from "@tracer/components/core/menu";
 
 const commandPaletteItemCSS = css`
   .command-palette-item__layout {

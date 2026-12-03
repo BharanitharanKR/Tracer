@@ -3,12 +3,12 @@ import type { Ref } from "react";
 import type { SelectProps as AriaSelectProps } from "react-aria-components";
 import { Select as AriaSelect } from "react-aria-components";
 
-import { SizeProvider } from "@phoenix/components/core/contexts/SizeContext";
-import { selectCSS } from "@phoenix/components/core/select/styles";
+import { SizeProvider } from "@tracer/components/core/contexts/SizeContext";
+import { selectCSS } from "@tracer/components/core/select/styles";
 import type {
   SizingProps,
   StylableProps,
-} from "@phoenix/components/core/types";
+} from "@tracer/components/core/types";
 
 import { fieldBaseCSS } from "../field/styles";
 

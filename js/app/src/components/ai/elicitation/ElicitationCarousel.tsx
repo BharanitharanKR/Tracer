@@ -5,8 +5,8 @@ import { FocusScope } from "react-aria";
 import type {
   ElicitationAnswers,
   ElicitationFreeformTexts,
-} from "@phoenix/agent/tools/elicit";
-import { Button } from "@phoenix/components/core/button";
+} from "@tracer/agent/tools/elicit";
+import { Button } from "@tracer/components/core/button";
 
 import { ElicitationOptionButton } from "./ElicitationOptionButton";
 import { elicitationCarouselCSS } from "./styles";

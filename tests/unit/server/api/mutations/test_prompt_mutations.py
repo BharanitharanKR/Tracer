@@ -4,10 +4,10 @@ import pytest
 from sqlalchemy import select
 from strawberry.relay.types import GlobalID
 
-from phoenix.config import ENV_PHOENIX_MASK_INTERNAL_SERVER_ERRORS
-from phoenix.db import models
-from phoenix.db.types.identifier import Identifier
-from phoenix.server.types import DbSessionFactory
+from tracer.config import ENV_TRACER_MASK_INTERNAL_SERVER_ERRORS
+from tracer.db import models
+from tracer.db.types.identifier import Identifier
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 
@@ -2071,7 +2071,7 @@ class TestPromptMutations:
         evaluator_names: list[str],
         expected_message: str,
     ) -> None:
-        monkeypatch.setenv(ENV_PHOENIX_MASK_INTERNAL_SERVER_ERRORS, "true")
+        monkeypatch.setenv(ENV_TRACER_MASK_INTERNAL_SERVER_ERRORS, "true")
         async with db() as session:
             prompt = models.Prompt(name=Identifier("evaluator-prompt"))
             session.add(prompt)
@@ -2107,11 +2107,11 @@ class TestPromptMutations:
         gql_client: AsyncGraphQLClient,
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
-        from phoenix.server.api.helpers.prompts.delete_helpers import (
+        from tracer.server.api.helpers.prompts.delete_helpers import (
             get_prompt_referencing_llm_evaluator_names,
         )
 
-        monkeypatch.setenv(ENV_PHOENIX_MASK_INTERNAL_SERVER_ERRORS, "true")
+        monkeypatch.setenv(ENV_TRACER_MASK_INTERNAL_SERVER_ERRORS, "true")
         async with db() as session:
             prompt = models.Prompt(name=Identifier("race-prompt"))
             session.add(prompt)
@@ -2137,7 +2137,7 @@ class TestPromptMutations:
             )
 
         monkeypatch.setattr(
-            "phoenix.server.api.mutations.prompt_mutations.get_prompt_referencing_llm_evaluator_names",
+            "tracer.server.api.mutations.prompt_mutations.get_prompt_referencing_llm_evaluator_names",
             _simulate_race,
         )
         result = await gql_client.execute(

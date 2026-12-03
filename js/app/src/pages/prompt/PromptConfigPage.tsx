@@ -1,10 +1,10 @@
 import { useLoaderData } from "react-router";
 import invariant from "tiny-invariant";
 
-import { Flex, View } from "@phoenix/components";
-import { useOwnedPreloadedQuery } from "@phoenix/hooks";
-import type { PromptConfigLoaderData } from "@phoenix/pages/prompt/promptConfigLoader";
-import { promptConfigLoaderQuery } from "@phoenix/pages/prompt/promptConfigLoader";
+import { Flex, View } from "@tracer/components";
+import { useOwnedPreloadedQuery } from "@tracer/hooks";
+import type { PromptConfigLoaderData } from "@tracer/pages/prompt/promptConfigLoader";
+import { promptConfigLoaderQuery } from "@tracer/pages/prompt/promptConfigLoader";
 
 import type { promptConfigLoaderQuery as PromptConfigLoaderQuery } from "./__generated__/promptConfigLoaderQuery.graphql";
 import { PromptVersionTagsConfigCard } from "./PromptVersionTagsConfigCard";

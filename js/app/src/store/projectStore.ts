@@ -2,17 +2,17 @@ import type { StoreApi } from "zustand";
 import { create } from "zustand";
 import { devtools, persist } from "zustand/middleware";
 
-import { PROJECT_STORAGE_KEY_PREFIX } from "@phoenix/constants/storageConstants";
+import { PROJECT_STORAGE_KEY_PREFIX } from "@tracer/constants/storageConstants";
 import type {
   MetricChartTableView,
   ProjectMetricChartKey,
   ProjectTab,
-} from "@phoenix/pages/project/constants";
+} from "@tracer/pages/project/constants";
 import {
   DEFAULT_METRIC_CHART_KEYS,
   isProjectMetricChartKey,
   METRIC_CHART_TABLE_VIEWS,
-} from "@phoenix/pages/project/constants";
+} from "@tracer/pages/project/constants";
 
 export interface ProjectState {
   defaultTab: ProjectTab;

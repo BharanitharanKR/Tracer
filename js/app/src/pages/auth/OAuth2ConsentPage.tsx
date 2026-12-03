@@ -2,14 +2,14 @@ import { useState } from "react";
 import { graphql, useLazyLoadQuery } from "react-relay";
 import { useSearchParams } from "react-router";
 
-import { Alert, Flex, LinkButton, View } from "@phoenix/components";
-import { useFunctionality } from "@phoenix/contexts/FunctionalityContext";
-import { prependBasename } from "@phoenix/utils/routingUtils";
+import { Alert, Flex, LinkButton, View } from "@tracer/components";
+import { useFunctionality } from "@tracer/contexts/FunctionalityContext";
+import { prependBasename } from "@tracer/utils/routingUtils";
 
 import type { OAuth2ConsentPageQuery } from "./__generated__/OAuth2ConsentPageQuery.graphql";
 import { AuthLayout } from "./AuthLayout";
 import { OAuth2ConsentCard } from "./OAuth2ConsentCard";
-import { PhoenixLogo } from "./PhoenixLogo";
+import { TracerLogo } from "./TracerLogo";
 
 type AuthorizationDecisionResponse = {
   redirect_to?: string;
@@ -37,10 +37,10 @@ function AuthenticationDisabled() {
   return (
     <Flex direction="column" gap="size-200" alignItems="center">
       <View paddingBottom="size-200">
-        <PhoenixLogo />
+        <TracerLogo />
       </View>
       <Alert variant="warning" title="Authentication is not enabled">
-        This Phoenix server is running without authentication, so it cannot
+        This Tracer server is running without authentication, so it cannot
         authorize applications. Enable authentication on the server to sign in
         from other applications.
       </Alert>
@@ -119,12 +119,12 @@ function OAuth2Consent() {
       );
       const payload = (await response.json()) as AuthorizationDecisionResponse;
       if (!response.ok || !payload.redirect_to) {
-        setError("Phoenix could not complete this authorization request.");
+        setError("Tracer could not complete this authorization request.");
         return;
       }
       window.location.assign(payload.redirect_to);
     } catch {
-      setError("Phoenix could not complete this authorization request.");
+      setError("Tracer could not complete this authorization request.");
     } finally {
       setIsSubmitting(false);
     }

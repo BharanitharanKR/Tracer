@@ -1,5 +1,5 @@
-import { ComboBox, ComboBoxItem, Flex } from "@phoenix/components";
-import type { GenerativeModelType } from "@phoenix/constants/generativeConstants";
+import { ComboBox, ComboBoxItem, Flex } from "@tracer/components";
+import type { GenerativeModelType } from "@tracer/constants/generativeConstants";
 
 export type ModelTokenKind = "PROMPT" | "COMPLETION";
 

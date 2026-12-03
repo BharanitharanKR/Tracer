@@ -1,5 +1,5 @@
-import { Card, CopyToClipboardButton } from "@phoenix/components";
-import type { AttributeDocument } from "@phoenix/openInference/tracing/types";
+import { Card, CopyToClipboardButton } from "@tracer/components";
+import type { AttributeDocument } from "@tracer/openInference/tracing/types";
 
 import { DocumentItem } from "../DocumentItem";
 import { useSpanInfoCardProps } from "../SpanInfoCardsContext";

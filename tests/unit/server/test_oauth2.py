@@ -12,9 +12,9 @@ import pytest
 from authlib.integrations.base_client import OAuthError
 from authlib.oauth2.auth import ClientAuth
 
-from phoenix.config import CLIENT_ASSERTION_JWT_AUTH_METHOD, OAuth2ClientConfig
-from phoenix.server.api.routers.oauth2 import MissingEmailScope, _parse_user_info
-from phoenix.server.oauth2 import (
+from tracer.config import CLIENT_ASSERTION_JWT_AUTH_METHOD, OAuth2ClientConfig
+from tracer.server.api.routers.oauth2 import MissingEmailScope, _parse_user_info
+from tracer.server.oauth2 import (
     AssertionFile,
     ClientAssertionJWT,
     OAuth2Client,
@@ -55,7 +55,7 @@ class TestOAuth2ClientJMESPathValidation:
         "groups_attribute_path",
         [
             pytest.param("groups", id="simple_path"),
-            pytest.param("resource_access.phoenix.roles", id="nested_path"),
+            pytest.param("resource_access.tracer.roles", id="nested_path"),
             pytest.param('"cognito:groups"', id="quoted_identifier_colon"),
             pytest.param('"https://myapp.com/groups"', id="quoted_identifier_url"),
             pytest.param("teams[*].name", id="array_projection"),
@@ -284,14 +284,14 @@ class TestHasSufficientClaims:
         """Test that claims are sufficient with nested group paths."""
         client = OAuth2Client(
             **_OAUTH2_CLIENT_DEFAULTS,
-            groups_attribute_path="resource_access.phoenix.roles",
+            groups_attribute_path="resource_access.tracer.roles",
             allowed_groups=["admin"],
         )
 
         claims = {
             "sub": "user123",
             "email": "user@example.com",
-            "resource_access": {"phoenix": {"roles": ["admin", "developer"]}},
+            "resource_access": {"tracer": {"roles": ["admin", "developer"]}},
         }
 
         assert client.has_sufficient_claims(claims) is True
@@ -300,14 +300,14 @@ class TestHasSufficientClaims:
         """Test that claims are insufficient when nested groups are missing."""
         client = OAuth2Client(
             **_OAUTH2_CLIENT_DEFAULTS,
-            groups_attribute_path="resource_access.phoenix.roles",
+            groups_attribute_path="resource_access.tracer.roles",
             allowed_groups=["admin"],
         )
 
         claims = {
             "sub": "user123",
             "email": "user@example.com",
-            "resource_access": {},  # Missing phoenix key
+            "resource_access": {},  # Missing tracer key
         }
 
         assert client.has_sufficient_claims(claims) is False
@@ -571,12 +571,12 @@ class TestOAuth2ClientAccessValidation:
         ("groups_attribute_path", "allowed_groups", "user_claims"),
         [
             pytest.param(
-                "resource_access.phoenix.roles",
+                "resource_access.tracer.roles",
                 ["admin", "user"],
                 {
                     "sub": "user123",
                     "email": "user@example.com",
-                    "resource_access": {"phoenix": {"roles": ["admin", "developer"]}},
+                    "resource_access": {"tracer": {"roles": ["admin", "developer"]}},
                 },
                 id="keycloak_nested_structure",
             ),
@@ -866,7 +866,7 @@ class TestOAuth2ClientRoleMapping:
         assert role == "ADMIN"
 
     def test_role_mapping_case_sensitive(self) -> None:
-        """Test that IDP role keys are case-sensitive but Phoenix roles are normalized."""
+        """Test that IDP role keys are case-sensitive but Tracer roles are normalized."""
         client = OAuth2Client(
             **_OAUTH2_CLIENT_DEFAULTS,
             role_attribute_path="role",
@@ -972,7 +972,7 @@ class TestOAuth2ClientRoleMapping:
                 "contains(groups[*], 'admin') && 'ADMIN' || "
                 "contains(groups[*], 'editor') && 'MEMBER' || 'VIEWER'"
             ),
-            role_mapping={},  # No mapping needed - JMESPath returns Phoenix role directly
+            role_mapping={},  # No mapping needed - JMESPath returns Tracer role directly
         )
 
         # User in admin group gets ADMIN role
@@ -1031,7 +1031,7 @@ class TestOAuth2ClientRoleMapping:
         with pytest.raises(
             PermissionError,
             match=(
-                "Access denied: Role claim value is not a valid Phoenix role.*Strict mode is enabled"
+                "Access denied: Role claim value is not a valid Tracer role.*Strict mode is enabled"
             ),
         ):
             client_strict.extract_and_map_role(claims_system)
@@ -1330,7 +1330,7 @@ class TestRuntimeJMESPathErrorHandling:
         # evaluation) and raises UnknownFunctionError on search. This is config-shaped, not
         # claim-shaped, but it must degrade to None with a warning rather than 500 the login.
         compiled = jmespath.compile("contians(groups[*], 'admin')")
-        with caplog.at_level(logging.WARNING, logger="phoenix.server.oauth2"):
+        with caplog.at_level(logging.WARNING, logger="tracer.server.oauth2"):
             result = search_claim_path(compiled, {"groups": ["admin"]}, "ROLE_ATTRIBUTE_PATH")
         assert result is None
         assert "ROLE_ATTRIBUTE_PATH" in caplog.text
@@ -1340,7 +1340,7 @@ class TestRuntimeJMESPathErrorHandling:
         # Arity errors also surface only at evaluation; like other config-shaped failures they
         # now degrade to None with a warning instead of propagating and failing login.
         compiled = jmespath.compile("contains(groups[*])")
-        with caplog.at_level(logging.WARNING, logger="phoenix.server.oauth2"):
+        with caplog.at_level(logging.WARNING, logger="tracer.server.oauth2"):
             result = search_claim_path(compiled, {"groups": ["admin"]}, "GROUPS_ATTRIBUTE_PATH")
         assert result is None
         assert "GROUPS_ATTRIBUTE_PATH" in caplog.text
@@ -1369,7 +1369,7 @@ class TestRuntimeJMESPathErrorHandling:
 
     def test_has_sufficient_claims_false_when_conditional_role_claim_absent(self) -> None:
         """Regression: with a contains()-based role expression and the referenced claim
-        absent from the ID token, has_sufficient_claims must report False (so Phoenix
+        absent from the ID token, has_sufficient_claims must report False (so Tracer
         fetches UserInfo) instead of raising JMESPathTypeError and failing login.
         """
         client = OAuth2Client(

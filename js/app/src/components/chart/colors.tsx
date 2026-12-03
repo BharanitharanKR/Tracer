@@ -1,8 +1,8 @@
 import { parseToRgb } from "polished";
 import { useMemo } from "react";
 
-import { useTheme } from "@phoenix/contexts";
-import { clampNumber } from "@phoenix/utils/numberUtils";
+import { useTheme } from "@tracer/contexts";
+import { clampNumber } from "@tracer/utils/numberUtils";
 
 export type SequentialChartColors = {
   readonly blue100: string;

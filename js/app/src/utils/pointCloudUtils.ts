@@ -1,4 +1,4 @@
-import { InferencesRole } from "@phoenix/types";
+import { InferencesRole } from "@tracer/types";
 
 export function getInferencesRoleFromEventId(eventId: string): InferencesRole {
   if (eventId.includes("PRIMARY")) {

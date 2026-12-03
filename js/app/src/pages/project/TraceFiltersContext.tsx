@@ -8,8 +8,8 @@ import {
 } from "react";
 import { useSearchParams } from "react-router";
 
-import { TRACE_FILTER_CONDITION_PARAM } from "@phoenix/constants/searchParams";
-import { joinFilterConditions } from "@phoenix/utils/filterConditionUtils";
+import { TRACE_FILTER_CONDITION_PARAM } from "@tracer/constants/searchParams";
+import { joinFilterConditions } from "@tracer/utils/filterConditionUtils";
 
 import { readFilterConditionParam } from "./filterConditionParam";
 

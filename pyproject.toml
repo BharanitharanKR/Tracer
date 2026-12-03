@@ -1,5 +1,5 @@
 [project]
-name = "arize-phoenix"
+name = "tracer"
 description = "AI Observability and Evaluation"
 readme = "README.md"
 requires-python = ">=3.11, <3.16"
@@ -56,8 +56,8 @@ dependencies = [
   "arize-phoenix-sqlean>=0.2.1",
   "cachetools",
   "python-multipart",  # see https://www.starlette.io/#dependencies
-  "arize-phoenix-evals>=3.9.5",
-  "arize-phoenix-otel>=0.17.3",
+  "tracer-evals>=3.9.5",
+  "tracer-otel>=0.17.3",
   "fastapi>=0.142.0",  # 0.142 adds native OpenTelemetry support
   "fastmcp-slim[client,server]>=4,<5",  # client: pydantic-ai's MCPToolset, used by the agent assistant. server: the in-process MCP server mounted at /mcp.
   # Code-mode sandbox. Direct, not via fastmcp's `code-mode` extra, whose exact `pydantic-monty` pin conflicts and would ship in wheel metadata.
@@ -70,7 +70,7 @@ dependencies = [
   "bashkit>=0.10.0,!=0.14.2",  # 0.14.2 shipped no sdist and only cp310/cp311 wheels, breaking installs on 3.14; see https://pypi.org/project/bashkit/0.14.2/
   "authlib>=1.8.0",
   "joserfc",
-  "arize-phoenix-client>=3.8.0",
+  "tracer-client>=3.8.0",
   "email-validator",
   "python-dateutil",
   "prometheus_client",
@@ -82,8 +82,7 @@ dependencies = [
 dynamic = ["version"]
 
 [project.scripts]
-arize-phoenix = "phoenix.server.main:main"
-phoenix = "phoenix.server.main:main"
+tracer = "tracer.server.main:main"
 
 [dependency-groups]
 dev = [
@@ -242,28 +241,28 @@ Issues = "https://github.com/Arize-ai/phoenix/issues"
 Source = "https://github.com/Arize-ai/phoenix"
 
 [tool.hatch.version]
-path = "src/phoenix/version.py"
+path = "src/tracer/version.py"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/phoenix"]
+packages = ["src/tracer"]
 exclude = [
-  "src/phoenix/client/",
-  "src/phoenix/evals/",
-  "src/phoenix/otel/",
+  "src/tracer/client/",
+  "src/tracer/evals/",
+  "src/tracer/otel/",
 ]
 artifacts = [
-  "src/phoenix/server/static",
-  "src/phoenix/server/generative_ui",
-  "src/phoenix/server/agents/prompts",
-  "src/phoenix/server/mcp/skills",
-  "src/phoenix/db/migrations",
-  "src/phoenix/db/ddl",
-  "src/phoenix/server/cost_tracking/manifests",
-  "src/phoenix/server/api/helpers/substitutions/server.yaml",
+  "src/tracer/server/static",
+  "src/tracer/server/generative_ui",
+  "src/tracer/server/agents/prompts",
+  "src/tracer/server/mcp/skills",
+  "src/tracer/db/migrations",
+  "src/tracer/db/ddl",
+  "src/tracer/server/cost_tracking/manifests",
+  "src/tracer/server/api/helpers/substitutions/server.yaml",
 ]
 
 [tool.hatch.build]
@@ -272,23 +271,23 @@ only-packages = true
 [tool.hatch.build.targets.sdist]
 exclude = [
   "packages/",
-  "src/phoenix/client/",
-  "src/phoenix/evals/",
-  "src/phoenix/otel/",
+  "src/tracer/client/",
+  "src/tracer/evals/",
+  "src/tracer/otel/",
   "tests/",
   "scripts/",
   "examples/",
   "js/",
 ]
 artifacts = [
-  "src/phoenix/server/static",
-  "src/phoenix/server/generative_ui",
-  "src/phoenix/server/agents/prompts",
-  "src/phoenix/server/mcp/skills",
-  "src/phoenix/db/migrations",
-  "src/phoenix/db/ddl",
-  "src/phoenix/server/cost_tracking/manifests",
-  "src/phoenix/server/api/helpers/substitutions/server.yaml",
+  "src/tracer/server/static",
+  "src/tracer/server/generative_ui",
+  "src/tracer/server/agents/prompts",
+  "src/tracer/server/mcp/skills",
+  "src/tracer/db/migrations",
+  "src/tracer/db/ddl",
+  "src/tracer/server/cost_tracking/manifests",
+  "src/tracer/server/api/helpers/substitutions/server.yaml",
 ]
 
 # check-wheel-contents runs every check except W002 (duplicate files). Each skill
@@ -313,14 +312,14 @@ addopts = [
   "--doctest-modules",
   # Alembic's env.py runs migration context at import time and isn't importable
   # standalone, which breaks --doctest-modules collection.
-  "--ignore=src/phoenix/db/migrations/env.py",
+  "--ignore=src/tracer/db/migrations/env.py",
   "--new-first",
   "--showlocals",
-  # arize-phoenix-client's pytest plugin records marked tests as Phoenix experiments
+  # tracer-client's pytest plugin records marked tests as Tracer experiments
   # and, under xdist, collects the whole suite on the controller to find them. No
   # test here carries its marker.
   "-p",
-  "no:phoenix",
+  "no:tracer",
 ]
 doctest_optionflags = ["NORMALIZE_WHITESPACE"]
 testpaths = [
@@ -353,7 +352,7 @@ exclude = [
   "packages/",
   "scripts/",
   "sdist/",
-  "src/phoenix/vendor/json_canonicalization_scheme/",
+  "src/tracer/vendor/json_canonicalization_scheme/",
   "tutorials/",
   "js/",
 ]
@@ -388,14 +387,14 @@ ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 # The Harbor CLI loads this adapter in its own environment; Harbor is not a
-# dependency of the Phoenix development environment used by the root mypy run.
+# dependency of the Tracer development environment used by the root mypy run.
 module = "evals.harbor.agents.*"
 disallow_subclassing_any = false
 
 [[tool.mypy.overrides]]
 # e2b_code_interpreter and its e2b base ship without a top-level py.typed marker,
 # so opt mypy into following the untyped sources directly — preserves real
-# type-checking of SDK call sites in src/phoenix/server/sandbox/e2b_backend.py.
+# type-checking of SDK call sites in src/tracer/server/sandbox/e2b_backend.py.
 module = [
   "e2b_code_interpreter.*",
   "e2b.*",
@@ -427,15 +426,15 @@ exclude = [
   "*_pb2.py*",
   "*.pyi",
   "docs/",
-  "src/phoenix/trace/v1/evaluation_pb2.py*",
-  "src/phoenix/vendor/json_canonicalization_scheme",
+  "src/tracer/trace/v1/evaluation_pb2.py*",
+  "src/tracer/vendor/json_canonicalization_scheme",
   ".agents/**/*.md",
   # Public skills and their generated copies; `make skills-check` keeps the copies identical.
   "skills/**/*.md",
-  "src/phoenix/server/mcp/skills/**/*.md",
-  "src/phoenix/server/agents/prompts/public_skills/**/*.md",
-  "src/phoenix/server/agents/prompts/skills/phoenix-graphql/references/filter-expressions.md",
-  "plugins/codex/arize-phoenix/skills/**/*.md",
+  "src/tracer/server/mcp/skills/**/*.md",
+  "src/tracer/server/agents/prompts/public_skills/**/*.md",
+  "src/tracer/server/agents/prompts/skills/tracer-graphql/references/filter-expressions.md",
+  "plugins/codex/tracer/skills/**/*.md",
   ".claude/**/*.md",
   ".cursor/**/*.md",
   ".github/**/*.md",
@@ -452,7 +451,7 @@ target-version = "py311"
 # Agent tool definitions are prose prompts, not code. Hard-wrapping their
 # descriptions to 100 columns splits sentences and JSON examples mid-token and
 # makes them unreadable, so let those lines run long.
-"src/phoenix/server/agents/capabilities/tools/**/*.py" = ["E501"]
+"src/tracer/server/agents/capabilities/tools/**/*.py" = ["E501"]
 "examples/**/*.py" = ["E501"]
 # The quickstarts are split into docs:start/docs:end regions that the docs embed as
 # separate steps, so each region keeps its own imports.
@@ -471,7 +470,7 @@ known-first-party = ["harbor_verifiers"]
 line-ending = "native"
 
 [tool.alembic]
-script_location = "src/phoenix/db/migrations"  # enables `uv run alembic <command>`
+script_location = "src/tracer/db/migrations"  # enables `uv run alembic <command>`
 
 [tool.uv]
 # The lower bound is the exact uv that writes uv.lock: CI installs it with
@@ -483,13 +482,13 @@ exclude-newer = "3 days"
 # versions are immediately resolvable. arize-phoenix-sqlean is not a workspace
 # member — it is a setup.py C extension — so it resolves from PyPI and needs
 # this to be installable at all on the day it publishes. The openinference
-# packages are ours too (Arize-ai/openinference), and phoenix regularly needs a
+# packages are ours too (Arize-ai/openinference), and tracer regularly needs a
 # semantic convention or instrumentation helper the day it is released.
-exclude-newer-package = { arize-phoenix-client = "2099-12-31T00:00:00Z", arize-phoenix-evals = "2099-12-31T00:00:00Z", arize-phoenix-otel = "2099-12-31T00:00:00Z", arize-phoenix-sqlean = "2099-12-31T00:00:00Z", openinference-instrumentation = "2099-12-31T00:00:00Z", openinference-semantic-conventions = "2099-12-31T00:00:00Z" }
+exclude-newer-package = { tracer-client = "2099-12-31T00:00:00Z", tracer-evals = "2099-12-31T00:00:00Z", tracer-otel = "2099-12-31T00:00:00Z", arize-phoenix-sqlean = "2099-12-31T00:00:00Z", openinference-instrumentation = "2099-12-31T00:00:00Z", openinference-semantic-conventions = "2099-12-31T00:00:00Z" }
 # litellm bounds shared dependencies below what the rest of the tree needs: it
-# caps `openai<3` while phoenix and pydantic-ai require openai 3, and it has
+# caps `openai<3` while tracer and pydantic-ai require openai 3, and it has
 # capped `python-dotenv` below the `>=1.1.0` fastmcp requires. Overriding is safe
-# because phoenix uses litellm purely as a client library and never reaches the
+# because tracer uses litellm purely as a client library and never reaches the
 # code paths those bounds guard.
 override-dependencies = [
   "openai>=3.1.0,<4",
@@ -503,9 +502,9 @@ members = ["packages/*", "evals/harbor/verifiers"]
 exclude = ["packages/phoenix-sqlean"]
 
 [tool.uv.sources]
-arize-phoenix-client = { workspace = true }
-arize-phoenix-evals = { workspace = true }
-arize-phoenix-otel = { workspace = true }
+tracer-client = { workspace = true }
+tracer-evals = { workspace = true }
+tracer-otel = { workspace = true }
 
 [tool.ariadne-codegen]
 # `make codegen-harbor-graphql` compiles the queries into typed models for the verifiers.

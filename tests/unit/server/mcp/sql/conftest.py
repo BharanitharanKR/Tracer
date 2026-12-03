@@ -10,11 +10,11 @@ import pytest
 from sqlalchemy import URL, Table, text
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine, AsyncSession
 
-from phoenix.db import models
-from phoenix.db.engines import aio_sqlite_engine
-from phoenix.server.app import _db
-from phoenix.server.mcp.sql.catalog import resolve_pg_schema
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.db.engines import aio_sqlite_engine
+from tracer.server.app import _db
+from tracer.server.mcp.sql.catalog import resolve_pg_schema
+from tracer.server.types import DbSessionFactory
 
 
 async def _seed_analytics_rows(conn: AsyncConnection) -> None:

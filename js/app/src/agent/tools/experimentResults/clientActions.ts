@@ -1,4 +1,4 @@
-import type { AgentClientActionResult } from "@phoenix/store/agentStore";
+import type { AgentClientActionResult } from "@tracer/store/agentStore";
 
 import { readExperimentResults } from "./readExperimentResults";
 import type { ReadExperimentResultsInput } from "./schemas";

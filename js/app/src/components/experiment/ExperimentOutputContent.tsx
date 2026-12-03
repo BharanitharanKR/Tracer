@@ -1,6 +1,6 @@
-import { DynamicContent } from "@phoenix/components/DynamicContent";
-import { MarkdownBlock } from "@phoenix/components/markdown";
-import { useExtractedOutputContent } from "@phoenix/hooks/useExtractedOutputContent";
+import { DynamicContent } from "@tracer/components/DynamicContent";
+import { MarkdownBlock } from "@tracer/components/markdown";
+import { useExtractedOutputContent } from "@tracer/hooks/useExtractedOutputContent";
 
 export interface ExperimentOutputContentProps {
   /**

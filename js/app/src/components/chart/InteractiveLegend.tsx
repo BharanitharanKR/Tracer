@@ -10,7 +10,7 @@ import type {
 } from "recharts";
 import { Legend, Surface, Symbols } from "recharts";
 
-import { Truncate } from "@phoenix/components/core";
+import { Truncate } from "@tracer/components/core";
 
 /**
  * InteractiveLegend is intentionally larger than a thin `<Legend />` wrapper.
@@ -22,7 +22,7 @@ import { Truncate } from "@phoenix/components/core";
  * buttons that can toggle chart series.
  *
  * The default renderer below mirrors the parts of Recharts' DefaultLegendContent
- * that Phoenix charts rely on: formatter handling, icon rendering, inactive
+ * that Tracer charts rely on: formatter handling, icon rendering, inactive
  * color, label styles, Recharts class names, and item event callbacks.
  */
 
@@ -300,7 +300,7 @@ function LegendIcon({
 
 /**
  * Marks the Recharts payload as inactive without changing the rest of the
- * payload shape. This lets both Phoenix's default renderer and user-supplied
+ * payload shape. This lets both Tracer's default renderer and user-supplied
  * custom legend content receive the normal Recharts payload plus hide state.
  */
 function getEnhancedPayload({
@@ -322,7 +322,7 @@ function getEnhancedPayload({
 /**
  * Compose custom legend content the same way Recharts does:
  * clone elements, create function content as a React component, or fall back to
- * default content. The fallback is Phoenix-specific only because it renders
+ * default content. The fallback is Tracer-specific only because it renders
  * toggle buttons.
  */
 function renderBaseLegendContent({
@@ -344,10 +344,10 @@ function renderBaseLegendContent({
 }
 
 /**
- * Phoenix's button-based equivalent of Recharts' DefaultLegendContent.
+ * Tracer's button-based equivalent of Recharts' DefaultLegendContent.
  *
  * This remains local instead of importing DefaultLegendContent because Recharts
- * renders each legend item as an inert `<li>`, while Phoenix needs each
+ * renders each legend item as an inert `<li>`, while Tracer needs each
  * toggleable item to be a real `<button>` for keyboard and screen-reader
  * support.
  */
@@ -544,7 +544,7 @@ export function useInteractiveLegend({
 }
 
 /**
- * Recharts Legend with Phoenix interactive hide/show behavior.
+ * Recharts Legend with Tracer interactive hide/show behavior.
  *
  * Pass the returned state from `useInteractiveLegend` into this component and
  * wire `isDataKeyHidden(dataKey)` to each chart item's `hide` prop.

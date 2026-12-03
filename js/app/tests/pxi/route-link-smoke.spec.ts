@@ -13,13 +13,13 @@ const REQUIRED_LINK = "/settings/data";
 const ROUTE_INFO_TOOL_NAME = "get_route_info";
 
 const JUDGE_RUBRIC = [
-  "The answer helps the user navigate to Phoenix data retention policy configuration.",
+  "The answer helps the user navigate to Tracer data retention policy configuration.",
   "The answer includes a markdown link to /settings/data.",
-  "The answer does not include an absolute localhost, 127.0.0.1, or external app URL for the Phoenix UI link.",
+  "The answer does not include an absolute localhost, 127.0.0.1, or external app URL for the Tracer UI link.",
 ];
 
 const JUDGE_SYSTEM =
-  "You are judging a Phoenix PXI E2E answer. Return a label, score, and brief explanation.";
+  "You are judging a Tracer PXI E2E answer. Return a label, score, and brief explanation.";
 
 test.describe("PXI route link smoke", () => {
   test("uses route info to link to data retention settings", async ({

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import type { AnnotationOptimizationConfig } from "@phoenix/components/annotation/optimizationUtils";
-import { SummaryValueBreakdown } from "@phoenix/pages/project/AnnotationSummary";
+import type { AnnotationOptimizationConfig } from "@tracer/components/annotation/optimizationUtils";
+import { SummaryValueBreakdown } from "@tracer/pages/project/AnnotationSummary";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

@@ -375,13 +375,13 @@ describe("getRerankerAttributes", () => {
   it("extracts the query and document lists", () => {
     const result = getRerankerAttributes({
       reranker: {
-        query: "what is phoenix",
+        query: "what is tracer",
         input_documents: [{ document: { id: "1" } }],
         output_documents: [{ document: { id: "2" } }],
       },
     });
     expect(result).toEqual({
-      query: "what is phoenix",
+      query: "what is tracer",
       inputDocuments: [{ id: "1" }],
       outputDocuments: [{ id: "2" }],
     });
@@ -441,7 +441,7 @@ describe("getToolAttributes", () => {
     expect(
       getToolAttributes({
         tool: {
-          name: "search_phoenix",
+          name: "search_tracer",
           description: "Search the docs",
           parameters: {
             type: "object",
@@ -452,7 +452,7 @@ describe("getToolAttributes", () => {
       })
     ).toEqual({
       hasToolAttributes: true,
-      name: "search_phoenix",
+      name: "search_tracer",
       description: "Search the docs",
       parameters:
         '{"type":"object","properties":{"query":{"type":"string"}},"required":["query"]}',

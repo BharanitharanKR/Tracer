@@ -4,8 +4,8 @@ from random import randint, random, seed
 import pytest
 from sqlalchemy import insert
 
-from phoenix.db import models
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.types import DbSessionFactory
 
 
 @pytest.fixture

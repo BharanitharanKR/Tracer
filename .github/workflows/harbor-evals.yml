@@ -19,13 +19,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     # The run itself (agents, attempts, Daytona) is defined by
-    # evals/harbor/jobs/regression.yaml; the Phoenix plugin records it under
-    # PHOENIX_COLLECTOR_ENDPOINT.
+    # evals/harbor/jobs/regression.yaml; the Tracer plugin records it under
+    # TRACER_COLLECTOR_ENDPOINT.
     env:
       DAYTONA_API_KEY: ${{ secrets.DAYTONA_API_KEY }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      PHOENIX_COLLECTOR_ENDPOINT: ${{ secrets.PHOENIX_COLLECTOR_ENDPOINT }}
-      PHOENIX_API_KEY: ${{ secrets.PHOENIX_API_KEY }}
+      TRACER_COLLECTOR_ENDPOINT: ${{ secrets.TRACER_COLLECTOR_ENDPOINT }}
+      TRACER_API_KEY: ${{ secrets.TRACER_API_KEY }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -52,7 +52,7 @@ jobs:
         working-directory: js
         run: pnpm install --frozen-lockfile
 
-      - name: Build the Phoenix wheel, stage the Harbor task environments, and build the px CLI archive
+      - name: Build the Tracer wheel, stage the Harbor task environments, and build the px CLI archive
         run: make harbor-stage
 
       # The oracle validates the environment build, fixture download, and

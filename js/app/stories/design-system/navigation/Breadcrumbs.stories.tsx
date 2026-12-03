@@ -1,8 +1,8 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 import { Link } from "react-router";
 
-import { Breadcrumb, Breadcrumbs } from "@phoenix/components";
-import type { BreadcrumbProps } from "@phoenix/components/core/breadcrumbs";
+import { Breadcrumb, Breadcrumbs } from "@tracer/components";
+import type { BreadcrumbProps } from "@tracer/components/core/breadcrumbs";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

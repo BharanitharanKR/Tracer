@@ -7,15 +7,15 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 from pydantic import BaseModel, ConfigDict, SecretStr
 
-from phoenix.db import models
-from phoenix.db.models import LanguageName, SandboxBackendType
-from phoenix.server.sandbox import (
+from tracer.db import models
+from tracer.db.models import LanguageName, SandboxBackendType
+from tracer.server.sandbox import (
     _SANDBOX_ADAPTERS,
     SecretsContext,
     build_sandbox_backend,
 )
-from phoenix.server.sandbox.daytona_backend import DaytonaAdapter
-from phoenix.server.sandbox.types import (
+from tracer.server.sandbox.daytona_backend import DaytonaAdapter
+from tracer.server.sandbox.types import (
     NoDeployment,
     SandboxAdapter,
     SandboxBackend,
@@ -167,7 +167,7 @@ class TestBuildSandboxBackendAdapterLookup:
     ) -> None:
         received: dict[str, Any] = {}
         adapter = _make_adapter(received)
-        monkeypatch.setenv("PHOENIX_ALLOWED_SANDBOX_PROVIDERS", "NONE")
+        monkeypatch.setenv("TRACER_ALLOWED_SANDBOX_PROVIDERS", "NONE")
 
         with patch.dict(_SANDBOX_ADAPTERS, {"WASM": adapter}):
             result = await build_sandbox_backend(_row(), secrets=_empty_secrets())

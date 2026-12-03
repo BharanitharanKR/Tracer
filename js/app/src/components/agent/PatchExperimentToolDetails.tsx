@@ -3,9 +3,9 @@ import { css } from "@emotion/react";
 import type {
   PatchExperimentFieldDiff,
   PendingPatchExperiment,
-} from "@phoenix/agent/tools/patchExperiment";
-import { Flex, Text } from "@phoenix/components";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
+} from "@tracer/agent/tools/patchExperiment";
+import { Flex, Text } from "@tracer/components";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
 
 import {
   ToolPartApprovalActions,

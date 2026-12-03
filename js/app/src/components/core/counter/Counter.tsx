@@ -1,11 +1,11 @@
 import { css } from "@emotion/react";
 
-import { VisuallyHidden } from "@phoenix/components/core/content";
-import { useTheme } from "@phoenix/contexts/ThemeContext";
+import { VisuallyHidden } from "@tracer/components/core/content";
+import { useTheme } from "@tracer/contexts/ThemeContext";
 import {
   formatIntCompact,
   formatIntGrouped,
-} from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/utils/numberFormatUtils";
 
 import { derivedColorCSS, inheritedStateCSS } from "../styles";
 

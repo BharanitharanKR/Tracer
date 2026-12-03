@@ -1,5 +1,5 @@
 """
-Tests to ensure that importing phoenix does not have unwanted side effects.
+Tests to ensure that importing tracer does not have unwanted side effects.
 """
 
 import sys
@@ -9,16 +9,16 @@ import sys
 DEFAULT_RECURSION_LIMIT = 1000
 
 
-def test_recursion_limit_is_1000_after_importing_phoenix() -> None:
+def test_recursion_limit_is_1000_after_importing_tracer() -> None:
     """
-    Test that after importing phoenix, the recursion limit is still the default.
+    Test that after importing tracer, the recursion limit is still the default.
 
-    Importing phoenix must not pull in IPython/jedi, which would set it to 3000.
+    Importing tracer must not pull in IPython/jedi, which would set it to 3000.
     See: https://github.com/Arize-ai/phoenix/issues/11281
     """
-    import phoenix  # noqa: F401
+    import tracer  # noqa: F401
 
     assert sys.getrecursionlimit() == DEFAULT_RECURSION_LIMIT, (
-        f"Expected recursion limit {DEFAULT_RECURSION_LIMIT} after importing phoenix, "
+        f"Expected recursion limit {DEFAULT_RECURSION_LIMIT} after importing tracer, "
         f"got {sys.getrecursionlimit()}. "
     )

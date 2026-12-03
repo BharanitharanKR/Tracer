@@ -11,16 +11,16 @@ import {
   SectionNav,
   SectionNavSection,
   Text,
-} from "@phoenix/components";
+} from "@tracer/components";
 import type {
   SectionNavItem,
   SectionNavOrientation,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@phoenix/components/core/dialog";
+} from "@tracer/components/core/dialog";
 
 /**
  * Navigation for one scrolling pane: a bar of links above the sections, or a

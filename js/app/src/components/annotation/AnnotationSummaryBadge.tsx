@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 
-import { outlinedPillCSS } from "@phoenix/components/core/styles";
-import { truncateSingleCSS } from "@phoenix/components/core/utility/Truncate";
+import { outlinedPillCSS } from "@tracer/components/core/styles";
+import { truncateSingleCSS } from "@tracer/components/core/utility/Truncate";
 
 import { AnnotationColorSwatch } from "./AnnotationColorSwatch";
 import { AnnotationLabelConsensusText } from "./AnnotationLabelConsensusText";

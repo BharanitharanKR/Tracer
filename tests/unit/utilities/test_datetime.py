@@ -2,7 +2,7 @@ from datetime import datetime
 
 import pytest
 
-from phoenix.utilities import hour_of_week
+from tracer.utilities import hour_of_week
 
 
 @pytest.mark.parametrize(

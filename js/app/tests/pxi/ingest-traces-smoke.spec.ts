@@ -14,7 +14,7 @@ const USER_PROMPT = EXPERIMENT_EXAMPLE.prompt;
 const JUDGE_RUBRIC = ["The assistant produced a non-empty response."];
 
 const JUDGE_SYSTEM =
-  "You are judging a Phoenix PXI E2E answer. Return a label, score, and brief explanation.";
+  "You are judging a Tracer PXI E2E answer. Return a label, score, and brief explanation.";
 
 // Empirical lower bounds. The chat turn produces an AGENT root span + at least
 // one LLM child. The summary turn calls model.request() directly (no agent),

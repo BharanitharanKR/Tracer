@@ -4,13 +4,13 @@ import {
   CopyToClipboardButton,
   SegmentedControl,
   SegmentedControlItem,
-} from "@phoenix/components";
-import { embeddedCopyButtonCSS } from "@phoenix/components/core/copy/styles";
-import { usePreferencesContext } from "@phoenix/contexts";
-import { packageManagersByLanguage } from "@phoenix/store/preferencesStore";
-import type { PackageManager, ProgrammingLanguage } from "@phoenix/types/code";
-import { isPackageManager } from "@phoenix/types/code";
-import { classNames } from "@phoenix/utils/classNames";
+} from "@tracer/components";
+import { embeddedCopyButtonCSS } from "@tracer/components/core/copy/styles";
+import { usePreferencesContext } from "@tracer/contexts";
+import { packageManagersByLanguage } from "@tracer/store/preferencesStore";
+import type { PackageManager, ProgrammingLanguage } from "@tracer/types/code";
+import { isPackageManager } from "@tracer/types/code";
+import { classNames } from "@tracer/utils/classNames";
 
 import { BashBlock } from "./BashBlock";
 import { codeBlockWithCopyCSS, copyableSurfaceCSS } from "./styles";

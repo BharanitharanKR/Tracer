@@ -2,7 +2,7 @@
 Generate synthetic spans with events that have attributes using OpenTelemetry.
 
 This script creates spans with various event types (info, exception) that include
-custom attributes, useful for testing the Phoenix UI's display of span event attributes.
+custom attributes, useful for testing the Tracer UI's display of span event attributes.
 """
 
 from datetime import datetime
@@ -18,7 +18,7 @@ from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 
 fake = Faker()
 
-# Phoenix server endpoint
+# Tracer server endpoint
 endpoint = "http://localhost:6006/v1/traces"
 
 # Set up the tracer
@@ -274,7 +274,7 @@ def main() -> None:
     tracer_provider.force_flush()
     print()
     print("✓ Successfully generated spans with event attributes!")
-    print("Check Phoenix UI at http://localhost:6006 to view the traces.")
+    print("Check Tracer UI at http://localhost:6006 to view the traces.")
 
 
 if __name__ == "__main__":

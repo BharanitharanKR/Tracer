@@ -12,9 +12,9 @@ import {
   TooltipArrow,
   TooltipTrigger,
   View,
-} from "@phoenix/components";
-import { tableCSS } from "@phoenix/components/table/styles";
-import { formatNumber } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/components";
+import { tableCSS } from "@tracer/components/table/styles";
+import { formatNumber } from "@tracer/utils/numberFormatUtils";
 
 const NOTE_TOOLTIP_MAX_WIDTH = "720px";
 const NOTE_TOOLTIP_VIEWPORT_GUTTER = "32px";

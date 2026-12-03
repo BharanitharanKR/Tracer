@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useLocale } from "react-aria-components";
 
-import { getLocaleDateFormatPattern } from "@phoenix/utils/timeFormatUtils";
+import { getLocaleDateFormatPattern } from "@tracer/utils/timeFormatUtils";
 
 /**
  * Returns the date format pattern for the current locale

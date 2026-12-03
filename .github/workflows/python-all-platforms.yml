@@ -77,7 +77,7 @@ jobs:
             py: "3.11"
             db: postgresql
     env:
-      PHOENIX_MASK_INTERNAL_SERVER_ERRORS: "false"
+      TRACER_MASK_INTERNAL_SERVER_ERRORS: "false"
       # uv installs without bytecode by default, which leaves every xdist worker to
       # compile each module it imports on first use.
       UV_COMPILE_BYTECODE: "1"
@@ -91,7 +91,7 @@ jobs:
           ref: ${{ matrix.branch }}
           persist-credentials: false
           sparse-checkout: |
-            src/phoenix/
+            src/tracer/
             packages/
             evals/
             tests/unit/
@@ -153,13 +153,13 @@ jobs:
             db: postgresql
     env:
       CI_TEST_DB_BACKEND: ${{ matrix.db }}
-      PHOENIX_MASK_INTERNAL_SERVER_ERRORS: "false"
+      TRACER_MASK_INTERNAL_SERVER_ERRORS: "false"
     services:
       postgres:
         # Applying this workaround: https://github.com/actions/runner/issues/822
         image: ${{ (matrix.db == 'postgresql') && 'postgres:14' || '' }}
         env:
-          POSTGRES_PASSWORD: phoenix
+          POSTGRES_PASSWORD: tracer
         options: >-
           --health-cmd pg_isready
           --health-interval 10s
@@ -174,7 +174,7 @@ jobs:
           ref: ${{ matrix.branch }}
           persist-credentials: false
           sparse-checkout: |
-            src/phoenix/
+            src/tracer/
             packages/
             evals/harbor/verifiers/
             tests/integration/
@@ -189,14 +189,14 @@ jobs:
       - name: Sync dependencies
         run: uv sync --frozen
       # Return the next major version in response headers so all client methods
-      # work; otherwise, some may be version-gated. Avoids importing phoenix
+      # work; otherwise, some may be version-gated. Avoids importing tracer
       # (which triggers heavy deps like pandas/numpy).
       - name: Report the next major server version
         shell: bash
         run: |
           uv run --no-sync python - <<'PY'
           import re, pathlib
-          vf = pathlib.Path("src/phoenix/version.py")
+          vf = pathlib.Path("src/tracer/version.py")
           major = int(re.search(r'"(\d+)\.', vf.read_text()).group(1))
           vf.write_text(f'__version__ = "{major + 1}.0.0"\n')
           PY
@@ -205,8 +205,8 @@ jobs:
         working-directory: tests/integration
         run: uv run --no-sync pytest -ra --durations=20 --reruns 5 --timeout 360 -n 4 .
 
-  phoenix-client-non-linux:
-    name: Phoenix Client (${{ matrix.branch }}, ${{ matrix.os }}, ${{ matrix.py }})
+  tracer-client-non-linux:
+    name: Tracer Client (${{ matrix.branch }}, ${{ matrix.os }}, ${{ matrix.py }})
     runs-on: ${{ matrix.os }}
     needs: discover-branches
     strategy:
@@ -228,16 +228,16 @@ jobs:
           version-file: "pyproject.toml"
           resolution-strategy: "lowest"
           python-version: ${{ matrix.py }}
-      - run: uv sync --frozen --no-editable --package arize-phoenix-client --all-extras
+      - run: uv sync --frozen --no-editable --package tracer-client --all-extras
       - run: uv run --no-sync pyright .
-        working-directory: packages/phoenix-client
+        working-directory: packages/tracer-client
       - run: uv run --no-sync mypy --strict .
-        working-directory: packages/phoenix-client
+        working-directory: packages/tracer-client
       - run: uv run --no-sync pytest -ra -x tests/client
-        working-directory: packages/phoenix-client
+        working-directory: packages/tracer-client
 
-  phoenix-evals-non-linux:
-    name: Phoenix Evals (${{ matrix.branch }}, ${{ matrix.os }}, ${{ matrix.py }})
+  tracer-evals-non-linux:
+    name: Tracer Evals (${{ matrix.branch }}, ${{ matrix.os }}, ${{ matrix.py }})
     runs-on: ${{ matrix.os }}
     needs: discover-branches
     strategy:
@@ -259,14 +259,14 @@ jobs:
           version-file: "pyproject.toml"
           resolution-strategy: "lowest"
           python-version: ${{ matrix.py }}
-      - run: uv sync --frozen --no-editable --package arize-phoenix-evals --all-extras
+      - run: uv sync --frozen --no-editable --package tracer-evals --all-extras
       - run: uv run --no-sync mypy .
-        working-directory: packages/phoenix-evals
+        working-directory: packages/tracer-evals
       - run: uv run --no-sync pytest -ra -x .
-        working-directory: packages/phoenix-evals
+        working-directory: packages/tracer-evals
 
-  phoenix-otel-non-linux:
-    name: Phoenix OTel (${{ matrix.branch }}, ${{ matrix.os }}, ${{ matrix.py }})
+  tracer-otel-non-linux:
+    name: Tracer OTel (${{ matrix.branch }}, ${{ matrix.os }}, ${{ matrix.py }})
     runs-on: ${{ matrix.os }}
     needs: discover-branches
     strategy:
@@ -288,16 +288,16 @@ jobs:
           version-file: "pyproject.toml"
           resolution-strategy: "lowest"
           python-version: ${{ matrix.py }}
-      - run: uv sync --frozen --no-editable --package arize-phoenix-otel --all-extras
+      - run: uv sync --frozen --no-editable --package tracer-otel --all-extras
       - run: uv run --no-sync mypy .
-        working-directory: packages/phoenix-otel
+        working-directory: packages/tracer-otel
       - run: uv run --no-sync pytest -ra -x .
-        working-directory: packages/phoenix-otel
+        working-directory: packages/tracer-otel
 
   slack-notification:
     name: Slack Notification
     runs-on: ubuntu-latest
-    needs: [discover-branches, unit-tests, integration-tests, phoenix-client-non-linux, phoenix-evals-non-linux, phoenix-otel-non-linux]
+    needs: [discover-branches, unit-tests, integration-tests, tracer-client-non-linux, tracer-evals-non-linux, tracer-otel-non-linux]
     if: always()
     steps:
       - name: Notify failure

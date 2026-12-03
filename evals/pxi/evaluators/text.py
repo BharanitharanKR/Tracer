@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from phoenix.evals import create_evaluator
+from tracer.evals import create_evaluator
 
 
 def _as_dict(value: Any) -> dict[str, Any]:
@@ -184,7 +184,7 @@ def evaluate_assistant_text_substrings(output: Any, expected: Any) -> dict[str, 
 
 @create_evaluator(name="assistant_text_substrings_match", kind="code")
 def assistant_text_substrings_match(output: Any, expected: Any) -> dict[str, Any]:
-    """Phoenix evaluator entrypoint for assistant-text substring matching.
+    """Tracer evaluator entrypoint for assistant-text substring matching.
 
     See :func:`evaluate_assistant_text_substrings` for the expected-block
     schema and matching semantics.

@@ -1,4 +1,4 @@
-import { JSONText } from "@phoenix/components/code/JSONText";
+import { JSONText } from "@tracer/components/code/JSONText";
 
 import { LargeTextWrap } from "./LargeTextWrap";
 import type { CellContext } from "./tableFeatures";

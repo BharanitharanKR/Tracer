@@ -37,7 +37,7 @@ export {
 export {
   getOtelInitCodePython,
   getOtelInitCodeTypescript,
-} from "./phoenixOtel";
+} from "./tracerOtel";
 export {
   getPerplexityCodePython,
   getPerplexityCodeTypescript,

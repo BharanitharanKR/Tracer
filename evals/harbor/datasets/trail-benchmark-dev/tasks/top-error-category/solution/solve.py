@@ -3,7 +3,7 @@
 
 from collections import Counter
 
-from harbor_verifiers.phoenix_api import annotation_labels, write_answer
+from harbor_verifiers.tracer_api import annotation_labels, write_answer
 
 labels = Counter(annotation_labels("research-assistant", "trail_error"))
 top = max(labels.values())

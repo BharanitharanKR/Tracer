@@ -1,15 +1,15 @@
 import { css } from "@emotion/react";
 
-import { Flex, Link } from "@phoenix/components";
+import { Flex, Link } from "@tracer/components";
 import {
   BROWSER_AI_MENU_ITEM_ID,
   BrowserModelAvailabilityStatus,
   getBrowserBuiltInModel,
   useBrowserAIMenuItem,
-} from "@phoenix/components/generative/browserAI";
-import type { ModelMenuValue } from "@phoenix/components/generative/ModelMenu";
-import { ModelMenu } from "@phoenix/components/generative/ModelMenu";
-import { isModelProvider } from "@phoenix/utils/generativeUtils";
+} from "@tracer/components/generative/browserAI";
+import type { ModelMenuValue } from "@tracer/components/generative/ModelMenu";
+import { ModelMenu } from "@tracer/components/generative/ModelMenu";
+import { isModelProvider } from "@tracer/utils/generativeUtils";
 
 import type { AIQueryModelConfig } from "./types";
 
@@ -46,7 +46,7 @@ function BrowserBuiltInModelText() {
 /**
  * The unified model picker for AI query: one menu offering Browser AI
  * (when this browser has a built-in model) alongside the providers served
- * through the Phoenix server's OpenAI-compatible proxy. Every model the
+ * through the Tracer server's OpenAI-compatible proxy. Every model the
  * platform-wide picker offers works here — the server holds the connection
  * details and credentials, so custom providers, Azure, and Bedrock are all
  * callable.

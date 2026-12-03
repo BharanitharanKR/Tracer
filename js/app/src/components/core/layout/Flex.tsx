@@ -2,14 +2,14 @@ import { css } from "@emotion/react";
 import { filterDOMProps } from "@react-aria/utils";
 import type { ElementType, ReactNode, Ref } from "react";
 
-import type { DOMProps, FlexStyleProps } from "@phoenix/components/core/types";
-import type { StyleHandlers } from "@phoenix/components/core/utils";
+import type { DOMProps, FlexStyleProps } from "@tracer/components/core/types";
+import type { StyleHandlers } from "@tracer/components/core/utils";
 import {
   passthroughStyle,
   responsiveDimensionValue,
   useStyleProps,
-} from "@phoenix/components/core/utils";
-import { classNames } from "@phoenix/utils/classNames";
+} from "@tracer/components/core/utils";
+import { classNames } from "@tracer/utils/classNames";
 
 export interface FlexProps extends DOMProps, FlexStyleProps {
   /** Children of the flex container. */

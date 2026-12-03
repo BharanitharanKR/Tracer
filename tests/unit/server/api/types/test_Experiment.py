@@ -7,10 +7,10 @@ import sqlalchemy
 from sqlalchemy import select
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.server.api.types.Experiment import Experiment
-from phoenix.server.api.types.pagination import Cursor, CursorSortColumn, CursorSortColumnDataType
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.api.types.Experiment import Experiment
+from tracer.server.api.types.pagination import Cursor, CursorSortColumn, CursorSortColumnDataType
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 

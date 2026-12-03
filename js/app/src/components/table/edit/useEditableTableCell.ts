@@ -1,6 +1,6 @@
 import { useStore } from "zustand";
 
-import { getEditableTableCellValue } from "@phoenix/store/editableTableStore";
+import { getEditableTableCellValue } from "@tracer/store/editableTableStore";
 
 import type { CellContext } from "../tableFeatures";
 

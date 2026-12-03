@@ -2,10 +2,10 @@ import { css, keyframes } from "@emotion/react";
 import type { ReactNode } from "react";
 import { useCallback, useRef, useState } from "react";
 
-import { Button, CopyToClipboardButton, Flex } from "@phoenix/components";
-import { ExpandableContent } from "@phoenix/components/core/content/ExpandableContent";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
-import { selectIsSessionOccupied } from "@phoenix/store/agentStore";
+import { Button, CopyToClipboardButton, Flex } from "@tracer/components";
+import { ExpandableContent } from "@tracer/components/core/content/ExpandableContent";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
+import { selectIsSessionOccupied } from "@tracer/store/agentStore";
 
 import { useChatScrollContext } from "./ChatScrollContext";
 

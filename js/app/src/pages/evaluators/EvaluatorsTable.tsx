@@ -17,25 +17,25 @@ import {
 import { graphql, readInlineData } from "react-relay";
 import { Link, useNavigate } from "react-router";
 
-import { Flex, Icon, Icons, Text } from "@phoenix/components";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { EvaluatorKindToken } from "@phoenix/components/evaluators/EvaluatorKindToken";
-import { GenerativeProviderIcon } from "@phoenix/components/generative";
-import { selectableTableCSS } from "@phoenix/components/table/styles";
-import { TableExpandButton } from "@phoenix/components/table/TableExpandButton";
-import type { ColumnDef } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { TimestampCell } from "@phoenix/components/table/TimestampCell";
-import { UserPicture } from "@phoenix/components/user/UserPicture";
-import type { EvaluatorsTable_row$key } from "@phoenix/pages/evaluators/__generated__/EvaluatorsTable_row.graphql";
+import { Flex, Icon, Icons, Text } from "@tracer/components";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { EvaluatorKindToken } from "@tracer/components/evaluators/EvaluatorKindToken";
+import { GenerativeProviderIcon } from "@tracer/components/generative";
+import { selectableTableCSS } from "@tracer/components/table/styles";
+import { TableExpandButton } from "@tracer/components/table/TableExpandButton";
+import type { ColumnDef } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { TimestampCell } from "@tracer/components/table/TimestampCell";
+import { UserPicture } from "@tracer/components/user/UserPicture";
+import type { EvaluatorsTable_row$key } from "@tracer/pages/evaluators/__generated__/EvaluatorsTable_row.graphql";
 import type {
   EvaluatorFilter,
   EvaluatorSort,
-} from "@phoenix/pages/evaluators/__generated__/GlobalEvaluatorsTableEvaluatorsQuery.graphql";
-import { useEvaluatorsFilterContext } from "@phoenix/pages/evaluators/EvaluatorsFilterProvider";
-import { GlobalEvaluatorsEmptyState } from "@phoenix/pages/evaluators/GlobalEvaluatorsEmptyState";
-import { PromptCell } from "@phoenix/pages/evaluators/PromptCell";
-import { isModelProvider } from "@phoenix/utils/generativeUtils";
+} from "@tracer/pages/evaluators/__generated__/GlobalEvaluatorsTableEvaluatorsQuery.graphql";
+import { useEvaluatorsFilterContext } from "@tracer/pages/evaluators/EvaluatorsFilterProvider";
+import { GlobalEvaluatorsEmptyState } from "@tracer/pages/evaluators/GlobalEvaluatorsEmptyState";
+import { PromptCell } from "@tracer/pages/evaluators/PromptCell";
+import { isModelProvider } from "@tracer/utils/generativeUtils";
 
 export const convertEvaluatorSortToTanstackSort = (
   sort: EvaluatorSort | null | undefined

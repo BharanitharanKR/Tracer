@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { graphql, useLazyLoadQuery } from "react-relay";
 
-import { Alert } from "@phoenix/components";
+import { Alert } from "@tracer/components";
 
 import type { StorageAlertQuery } from "./__generated__/StorageAlertQuery.graphql";
 

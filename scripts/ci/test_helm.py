@@ -354,12 +354,12 @@ class DeploymentValidators:
 
     @staticmethod
     def working_dir(expected_dir: str) -> Validator:
-        """Validate PHOENIX_WORKING_DIR environment variable."""
+        """Validate TRACER_WORKING_DIR environment variable."""
 
         def validator(resources: list[dict[str, Any]]) -> bool:
             # First check direct env vars in containers
             containers = get_deployment_containers(resources)
-            env = find_env_in_containers(containers, "PHOENIX_WORKING_DIR")
+            env = find_env_in_containers(containers, "TRACER_WORKING_DIR")
             if env is not None and env.get("value") == expected_dir:
                 return True
 
@@ -373,7 +373,7 @@ class DeploymentValidators:
                         config_map = find_resource(resources, "ConfigMap", config_map_name)
                         if config_map:
                             data = config_map.get("data", {})
-                            if data.get("PHOENIX_WORKING_DIR") == expected_dir:
+                            if data.get("TRACER_WORKING_DIR") == expected_dir:
                                 return True
 
             return False
@@ -566,10 +566,10 @@ class PostgreSQLValidators:
 
             data = config_map.get("data", {})
             return (
-                data.get("PHOENIX_POSTGRES_HOST") == host
-                and data.get("PHOENIX_POSTGRES_PORT") == port
-                and data.get("PHOENIX_POSTGRES_USER") == user
-                and data.get("PHOENIX_POSTGRES_DB") == db
+                data.get("TRACER_POSTGRES_HOST") == host
+                and data.get("TRACER_POSTGRES_PORT") == port
+                and data.get("TRACER_POSTGRES_USER") == user
+                and data.get("TRACER_POSTGRES_DB") == db
             )
 
         return validator
@@ -626,19 +626,19 @@ class OAuth2Validators:
             provider_upper = provider.upper()
 
             if display_name is not None:
-                if data.get(f"PHOENIX_OAUTH2_{provider_upper}_DISPLAY_NAME") != display_name:
+                if data.get(f"TRACER_OAUTH2_{provider_upper}_DISPLAY_NAME") != display_name:
                     return False
 
             if allow_sign_up is not None:
                 if (
-                    data.get(f"PHOENIX_OAUTH2_{provider_upper}_ALLOW_SIGN_UP")
+                    data.get(f"TRACER_OAUTH2_{provider_upper}_ALLOW_SIGN_UP")
                     != str(allow_sign_up).lower()
                 ):
                     return False
 
             if auto_login is not None:
                 if (
-                    data.get(f"PHOENIX_OAUTH2_{provider_upper}_AUTO_LOGIN")
+                    data.get(f"TRACER_OAUTH2_{provider_upper}_AUTO_LOGIN")
                     != str(auto_login).lower()
                 ):
                     return False
@@ -664,8 +664,8 @@ class OAuth2Validators:
             data = config_map.get("data", {})
             provider_upper = provider.upper()
 
-            path_key = f"PHOENIX_OAUTH2_{provider_upper}_ROLE_ATTRIBUTE_PATH"
-            mapping_key = f"PHOENIX_OAUTH2_{provider_upper}_ROLE_MAPPING"
+            path_key = f"TRACER_OAUTH2_{provider_upper}_ROLE_ATTRIBUTE_PATH"
+            mapping_key = f"TRACER_OAUTH2_{provider_upper}_ROLE_MAPPING"
 
             if data.get(path_key) != role_attribute_path:
                 return False
@@ -673,7 +673,7 @@ class OAuth2Validators:
                 return False
 
             if role_attribute_strict is not None:
-                strict_key = f"PHOENIX_OAUTH2_{provider_upper}_ROLE_ATTRIBUTE_STRICT"
+                strict_key = f"TRACER_OAUTH2_{provider_upper}_ROLE_ATTRIBUTE_STRICT"
                 if data.get(strict_key) != str(role_attribute_strict).lower():
                     return False
 
@@ -692,7 +692,7 @@ class OAuth2Validators:
 
             data = config_map.get("data", {})
             provider_upper = provider.upper()
-            env_key = f"PHOENIX_OAUTH2_{provider_upper}_USE_PKCE"
+            env_key = f"TRACER_OAUTH2_{provider_upper}_USE_PKCE"
 
             return data.get(env_key) == str(use_pkce).lower()
 
@@ -709,7 +709,7 @@ class OAuth2Validators:
 
             data = config_map.get("data", {})
             provider_upper = provider.upper()
-            env_key = f"PHOENIX_OAUTH2_{provider_upper}_TOKEN_ENDPOINT_AUTH_METHOD"
+            env_key = f"TRACER_OAUTH2_{provider_upper}_TOKEN_ENDPOINT_AUTH_METHOD"
 
             return data.get(env_key) == method
 
@@ -726,7 +726,7 @@ class OAuth2Validators:
 
             data = config_map.get("data", {})
             provider_upper = provider.upper()
-            env_key = f"PHOENIX_OAUTH2_{provider_upper}_SCOPES"
+            env_key = f"TRACER_OAUTH2_{provider_upper}_SCOPES"
 
             return data.get(env_key) == scopes
 
@@ -746,8 +746,8 @@ class OAuth2Validators:
             data = config_map.get("data", {})
             provider_upper = provider.upper()
 
-            path_key = f"PHOENIX_OAUTH2_{provider_upper}_GROUPS_ATTRIBUTE_PATH"
-            groups_key = f"PHOENIX_OAUTH2_{provider_upper}_ALLOWED_GROUPS"
+            path_key = f"TRACER_OAUTH2_{provider_upper}_GROUPS_ATTRIBUTE_PATH"
+            groups_key = f"TRACER_OAUTH2_{provider_upper}_ALLOWED_GROUPS"
 
             path_match = data.get(path_key) == groups_attribute_path
             groups_match = data.get(groups_key) == ",".join(allowed_groups)
@@ -786,81 +786,81 @@ class OAuth2Validators:
             provider_upper = provider.upper()
 
             # Required fields in ConfigMap
-            if data.get(f"PHOENIX_OAUTH2_{provider_upper}_CLIENT_ID") != client_id:
+            if data.get(f"TRACER_OAUTH2_{provider_upper}_CLIENT_ID") != client_id:
                 return False
-            if data.get(f"PHOENIX_OAUTH2_{provider_upper}_OIDC_CONFIG_URL") != oidc_config_url:
+            if data.get(f"TRACER_OAUTH2_{provider_upper}_OIDC_CONFIG_URL") != oidc_config_url:
                 return False
 
-            # Check client secret in Secret (must be phoenix-secret, not postgresql secret)
+            # Check client secret in Secret (must be tracer-secret, not postgresql secret)
             if has_client_secret:
-                secret = find_resource(resources, "Secret", "phoenix-secret")
+                secret = find_resource(resources, "Secret", "tracer-secret")
                 if not secret:
                     return False
-                secret_key = f"PHOENIX_OAUTH2_{provider_upper}_CLIENT_SECRET"
+                secret_key = f"TRACER_OAUTH2_{provider_upper}_CLIENT_SECRET"
                 if secret_key not in secret.get("data", {}):
                     return False
 
             # Optional fields - only check if explicitly set
             if display_name is not None:
-                actual_display_name = data.get(f"PHOENIX_OAUTH2_{provider_upper}_DISPLAY_NAME")
+                actual_display_name = data.get(f"TRACER_OAUTH2_{provider_upper}_DISPLAY_NAME")
                 if actual_display_name != display_name:
                     return False
 
             if allow_sign_up is not None:
-                actual_allow = data.get(f"PHOENIX_OAUTH2_{provider_upper}_ALLOW_SIGN_UP")
+                actual_allow = data.get(f"TRACER_OAUTH2_{provider_upper}_ALLOW_SIGN_UP")
                 if actual_allow != str(allow_sign_up).lower():
                     return False
 
             if auto_login is not None:
-                actual_auto = data.get(f"PHOENIX_OAUTH2_{provider_upper}_AUTO_LOGIN")
+                actual_auto = data.get(f"TRACER_OAUTH2_{provider_upper}_AUTO_LOGIN")
                 if actual_auto != str(auto_login).lower():
                     return False
 
             if use_pkce is not None:
-                actual_pkce = data.get(f"PHOENIX_OAUTH2_{provider_upper}_USE_PKCE")
+                actual_pkce = data.get(f"TRACER_OAUTH2_{provider_upper}_USE_PKCE")
                 if actual_pkce != str(use_pkce).lower():
                     return False
 
             if token_endpoint_auth_method is not None:
                 actual_method = data.get(
-                    f"PHOENIX_OAUTH2_{provider_upper}_TOKEN_ENDPOINT_AUTH_METHOD"
+                    f"TRACER_OAUTH2_{provider_upper}_TOKEN_ENDPOINT_AUTH_METHOD"
                 )
                 if actual_method != token_endpoint_auth_method:
                     return False
 
             if scopes is not None:
-                actual_scopes = data.get(f"PHOENIX_OAUTH2_{provider_upper}_SCOPES")
+                actual_scopes = data.get(f"TRACER_OAUTH2_{provider_upper}_SCOPES")
                 if actual_scopes != scopes:
                     return False
 
             if groups_attribute_path is not None:
-                actual_path = data.get(f"PHOENIX_OAUTH2_{provider_upper}_GROUPS_ATTRIBUTE_PATH")
+                actual_path = data.get(f"TRACER_OAUTH2_{provider_upper}_GROUPS_ATTRIBUTE_PATH")
                 if actual_path != groups_attribute_path:
                     return False
 
             if allowed_groups is not None:
-                actual_groups = data.get(f"PHOENIX_OAUTH2_{provider_upper}_ALLOWED_GROUPS")
+                actual_groups = data.get(f"TRACER_OAUTH2_{provider_upper}_ALLOWED_GROUPS")
                 if actual_groups != ",".join(allowed_groups):
                     return False
 
             if role_attribute_path is not None:
-                actual_role_path = data.get(f"PHOENIX_OAUTH2_{provider_upper}_ROLE_ATTRIBUTE_PATH")
+                actual_role_path = data.get(f"TRACER_OAUTH2_{provider_upper}_ROLE_ATTRIBUTE_PATH")
                 if actual_role_path != role_attribute_path:
                     return False
 
             if role_mapping is not None:
-                actual_role_mapping = data.get(f"PHOENIX_OAUTH2_{provider_upper}_ROLE_MAPPING")
+                actual_role_mapping = data.get(f"TRACER_OAUTH2_{provider_upper}_ROLE_MAPPING")
                 if actual_role_mapping != role_mapping:
                     return False
 
             if role_attribute_strict is not None:
-                actual_strict = data.get(f"PHOENIX_OAUTH2_{provider_upper}_ROLE_ATTRIBUTE_STRICT")
+                actual_strict = data.get(f"TRACER_OAUTH2_{provider_upper}_ROLE_ATTRIBUTE_STRICT")
                 if actual_strict != str(role_attribute_strict).lower():
                     return False
 
             if email_attribute_path is not None:
                 actual_email_path = data.get(
-                    f"PHOENIX_OAUTH2_{provider_upper}_EMAIL_ATTRIBUTE_PATH"
+                    f"TRACER_OAUTH2_{provider_upper}_EMAIL_ATTRIBUTE_PATH"
                 )
                 if actual_email_path != email_attribute_path:
                     return False
@@ -883,7 +883,7 @@ class LDAPValidators:
                 return False
 
             data = config_map.get("data", {})
-            return "PHOENIX_LDAP_HOST" in data and data["PHOENIX_LDAP_HOST"] != ""
+            return "TRACER_LDAP_HOST" in data and data["TRACER_LDAP_HOST"] != ""
 
         return validator
 
@@ -897,7 +897,7 @@ class LDAPValidators:
                 return False
 
             data = config_map.get("data", {})
-            return "PHOENIX_LDAP_HOST" not in data
+            return "TRACER_LDAP_HOST" not in data
 
         return validator
 
@@ -917,13 +917,13 @@ class LDAPValidators:
 
             data = config_map.get("data", {})
 
-            if data.get("PHOENIX_LDAP_HOST") != host:
+            if data.get("TRACER_LDAP_HOST") != host:
                 return False
-            if port is not None and data.get("PHOENIX_LDAP_PORT") != port:
+            if port is not None and data.get("TRACER_LDAP_PORT") != port:
                 return False
-            if data.get("PHOENIX_LDAP_TLS_MODE") != tls_mode:
+            if data.get("TRACER_LDAP_TLS_MODE") != tls_mode:
                 return False
-            if data.get("PHOENIX_LDAP_TLS_VERIFY") != str(tls_verify).lower():
+            if data.get("TRACER_LDAP_TLS_VERIFY") != str(tls_verify).lower():
                 return False
 
             return True
@@ -940,7 +940,7 @@ class LDAPValidators:
                 return False
 
             data = config_map.get("data", {})
-            return data.get("PHOENIX_LDAP_BIND_DN") == bind_dn
+            return data.get("TRACER_LDAP_BIND_DN") == bind_dn
 
         return validator
 
@@ -949,11 +949,11 @@ class LDAPValidators:
         """Validate LDAP bind password is stored in Secret."""
 
         def validator(resources: list[dict[str, Any]]) -> bool:
-            secret = find_resource(resources, "Secret", "phoenix-secret")
+            secret = find_resource(resources, "Secret", "tracer-secret")
             if not secret:
                 return False
 
-            return "PHOENIX_LDAP_BIND_PASSWORD" in secret.get("data", {})
+            return "TRACER_LDAP_BIND_PASSWORD" in secret.get("data", {})
 
         return validator
 
@@ -969,8 +969,8 @@ class LDAPValidators:
 
             data = config_map.get("data", {})
             return (
-                data.get("PHOENIX_LDAP_USER_SEARCH_BASE_DNS") == json.dumps(search_base_dns)
-                and data.get("PHOENIX_LDAP_USER_SEARCH_FILTER") == search_filter
+                data.get("TRACER_LDAP_USER_SEARCH_BASE_DNS") == json.dumps(search_base_dns)
+                and data.get("TRACER_LDAP_USER_SEARCH_FILTER") == search_filter
             )
 
         return validator
@@ -991,15 +991,15 @@ class LDAPValidators:
 
             data = config_map.get("data", {})
 
-            if data.get("PHOENIX_LDAP_ATTR_EMAIL") != attr_email:
+            if data.get("TRACER_LDAP_ATTR_EMAIL") != attr_email:
                 return False
-            if data.get("PHOENIX_LDAP_ATTR_DISPLAY_NAME") != attr_display_name:
+            if data.get("TRACER_LDAP_ATTR_DISPLAY_NAME") != attr_display_name:
                 return False
             if attr_member_of is not None:
-                if data.get("PHOENIX_LDAP_ATTR_MEMBER_OF") != attr_member_of:
+                if data.get("TRACER_LDAP_ATTR_MEMBER_OF") != attr_member_of:
                     return False
             if attr_unique_id is not None:
-                if data.get("PHOENIX_LDAP_ATTR_UNIQUE_ID") != attr_unique_id:
+                if data.get("TRACER_LDAP_ATTR_UNIQUE_ID") != attr_unique_id:
                     return False
 
             return True
@@ -1018,8 +1018,8 @@ class LDAPValidators:
 
             data = config_map.get("data", {})
             return (
-                data.get("PHOENIX_LDAP_GROUP_SEARCH_BASE_DNS") == json.dumps(search_base_dns)
-                and data.get("PHOENIX_LDAP_GROUP_SEARCH_FILTER") == search_filter
+                data.get("TRACER_LDAP_GROUP_SEARCH_BASE_DNS") == json.dumps(search_base_dns)
+                and data.get("TRACER_LDAP_GROUP_SEARCH_FILTER") == search_filter
             )
 
         return validator
@@ -1034,7 +1034,7 @@ class LDAPValidators:
                 return False
 
             data = config_map.get("data", {})
-            return data.get("PHOENIX_LDAP_GROUP_ROLE_MAPPINGS") == mappings
+            return data.get("TRACER_LDAP_GROUP_ROLE_MAPPINGS") == mappings
 
         return validator
 
@@ -1048,7 +1048,7 @@ class LDAPValidators:
                 return False
 
             data = config_map.get("data", {})
-            return data.get("PHOENIX_LDAP_ALLOW_SIGN_UP") == str(allow).lower()
+            return data.get("TRACER_LDAP_ALLOW_SIGN_UP") == str(allow).lower()
 
         return validator
 
@@ -1068,13 +1068,13 @@ class LDAPValidators:
             data = config_map.get("data", {})
 
             if ca_cert_file is not None:
-                if data.get("PHOENIX_LDAP_TLS_CA_CERT_FILE") != ca_cert_file:
+                if data.get("TRACER_LDAP_TLS_CA_CERT_FILE") != ca_cert_file:
                     return False
             if client_cert_file is not None:
-                if data.get("PHOENIX_LDAP_TLS_CLIENT_CERT_FILE") != client_cert_file:
+                if data.get("TRACER_LDAP_TLS_CLIENT_CERT_FILE") != client_cert_file:
                     return False
             if client_key_file is not None:
-                if data.get("PHOENIX_LDAP_TLS_CLIENT_KEY_FILE") != client_key_file:
+                if data.get("TRACER_LDAP_TLS_CLIENT_KEY_FILE") != client_key_file:
                     return False
 
             return True
@@ -1095,13 +1095,13 @@ class LDAPValidators:
 
             data = configmap.get("data", {})
             # attrEmail should be "null" (sentinel value for no-email mode)
-            if data.get("PHOENIX_LDAP_ATTR_EMAIL") != "null":
+            if data.get("TRACER_LDAP_ATTR_EMAIL") != "null":
                 return False
             # attrUniqueId should be set
-            if data.get("PHOENIX_LDAP_ATTR_UNIQUE_ID") != attr_unique_id:
+            if data.get("TRACER_LDAP_ATTR_UNIQUE_ID") != attr_unique_id:
                 return False
             # allowSignUp should match
-            if data.get("PHOENIX_LDAP_ALLOW_SIGN_UP") != str(allow_sign_up).lower():
+            if data.get("TRACER_LDAP_ALLOW_SIGN_UP") != str(allow_sign_up).lower():
                 return False
             return True
 
@@ -1132,31 +1132,31 @@ class LDAPValidators:
             data = config_map.get("data", {})
 
             # Required fields
-            if data.get("PHOENIX_LDAP_HOST") != host:
+            if data.get("TRACER_LDAP_HOST") != host:
                 return False
-            if data.get("PHOENIX_LDAP_USER_SEARCH_BASE_DNS") != json.dumps(user_search_base_dns):
+            if data.get("TRACER_LDAP_USER_SEARCH_BASE_DNS") != json.dumps(user_search_base_dns):
                 return False
-            if data.get("PHOENIX_LDAP_USER_SEARCH_FILTER") != user_search_filter:
+            if data.get("TRACER_LDAP_USER_SEARCH_FILTER") != user_search_filter:
                 return False
 
             # Optional fields
-            if port is not None and data.get("PHOENIX_LDAP_PORT") != port:
+            if port is not None and data.get("TRACER_LDAP_PORT") != port:
                 return False
-            if data.get("PHOENIX_LDAP_TLS_MODE") != tls_mode:
+            if data.get("TRACER_LDAP_TLS_MODE") != tls_mode:
                 return False
-            if bind_dn is not None and data.get("PHOENIX_LDAP_BIND_DN") != bind_dn:
+            if bind_dn is not None and data.get("TRACER_LDAP_BIND_DN") != bind_dn:
                 return False
-            if data.get("PHOENIX_LDAP_ATTR_EMAIL") != attr_email:
+            if data.get("TRACER_LDAP_ATTR_EMAIL") != attr_email:
                 return False
-            if data.get("PHOENIX_LDAP_ATTR_DISPLAY_NAME") != attr_display_name:
+            if data.get("TRACER_LDAP_ATTR_DISPLAY_NAME") != attr_display_name:
                 return False
-            if data.get("PHOENIX_LDAP_ALLOW_SIGN_UP") != str(allow_sign_up).lower():
+            if data.get("TRACER_LDAP_ALLOW_SIGN_UP") != str(allow_sign_up).lower():
                 return False
 
             # Check bind password in secret if expected
             if has_bind_password:
-                secret = find_resource(resources, "Secret", "phoenix-secret")
-                if not secret or "PHOENIX_LDAP_BIND_PASSWORD" not in secret.get("data", {}):
+                secret = find_resource(resources, "Secret", "tracer-secret")
+                if not secret or "TRACER_LDAP_BIND_PASSWORD" not in secret.get("data", {}):
                     return False
 
             return True
@@ -1178,9 +1178,9 @@ class SMTPValidators:
 
             data = config_map.get("data", {})
             return (
-                data.get("PHOENIX_SMTP_HOSTNAME") == hostname
-                and data.get("PHOENIX_SMTP_PORT") == port
-                and data.get("PHOENIX_SMTP_USERNAME") == username
+                data.get("TRACER_SMTP_HOSTNAME") == hostname
+                and data.get("TRACER_SMTP_PORT") == port
+                and data.get("TRACER_SMTP_USERNAME") == username
             )
 
         return validator
@@ -1195,7 +1195,7 @@ class SMTPValidators:
                 return False
 
             data = config_map.get("data", {})
-            return data.get("PHOENIX_SMTP_MAIL_FROM") == mail_from
+            return data.get("TRACER_SMTP_MAIL_FROM") == mail_from
 
         return validator
 
@@ -1213,8 +1213,8 @@ class TLSValidators:
                 return False
 
             data = config_map.get("data", {})
-            http_match = data.get("PHOENIX_TLS_ENABLED_FOR_HTTP") == str(http).lower()
-            grpc_match = data.get("PHOENIX_TLS_ENABLED_FOR_GRPC") == str(grpc).lower()
+            http_match = data.get("TRACER_TLS_ENABLED_FOR_HTTP") == str(http).lower()
+            grpc_match = data.get("TRACER_TLS_ENABLED_FOR_GRPC") == str(grpc).lower()
             return http_match and grpc_match
 
         return validator
@@ -1230,10 +1230,10 @@ class TLSValidators:
 
             data = config_map.get("data", {})
             return (
-                "PHOENIX_TLS_CERT_FILE" in data
-                and "PHOENIX_TLS_KEY_FILE" in data
-                and data["PHOENIX_TLS_CERT_FILE"] != ""
-                and data["PHOENIX_TLS_KEY_FILE"] != ""
+                "TRACER_TLS_CERT_FILE" in data
+                and "TRACER_TLS_KEY_FILE" in data
+                and data["TRACER_TLS_CERT_FILE"] != ""
+                and data["TRACER_TLS_KEY_FILE"] != ""
             )
 
         return validator
@@ -1253,9 +1253,9 @@ class LoggingValidators:
 
             data = config_map.get("data", {})
             return (
-                data.get("PHOENIX_LOGGING_MODE") == mode
-                and data.get("PHOENIX_LOGGING_LEVEL") == level
-                and data.get("PHOENIX_DB_LOGGING_LEVEL") == db_level
+                data.get("TRACER_LOGGING_MODE") == mode
+                and data.get("TRACER_LOGGING_LEVEL") == level
+                and data.get("TRACER_DB_LOGGING_LEVEL") == db_level
             )
 
         return validator
@@ -1270,7 +1270,7 @@ class LoggingValidators:
                 return False
 
             data = config_map.get("data", {})
-            return data.get("PHOENIX_LOG_MIGRATIONS") == str(enabled).lower()
+            return data.get("TRACER_LOG_MIGRATIONS") == str(enabled).lower()
 
         return validator
 
@@ -1293,13 +1293,13 @@ class InstrumentationValidators:
 
             if grpc_endpoint:
                 grpc_match = (
-                    data.get("PHOENIX_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_GRPC_ENDPOINT")
+                    data.get("TRACER_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_GRPC_ENDPOINT")
                     == grpc_endpoint
                 )
 
             if http_endpoint:
                 http_match = (
-                    data.get("PHOENIX_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_HTTP_ENDPOINT")
+                    data.get("TRACER_SERVER_INSTRUMENTATION_OTLP_TRACE_COLLECTOR_HTTP_ENDPOINT")
                     == http_endpoint
                 )
 
@@ -1453,8 +1453,8 @@ class ServerConfigValidators:
 
             data = config_map.get("data", {})
             return (
-                data.get("PHOENIX_HOST_ROOT_PATH") == host_root_path
-                and data.get("PHOENIX_ROOT_URL") == root_url
+                data.get("TRACER_HOST_ROOT_PATH") == host_root_path
+                and data.get("TRACER_ROOT_URL") == root_url
             )
 
         return validator
@@ -1469,7 +1469,7 @@ class ServerConfigValidators:
                 return False
 
             data = config_map.get("data", {})
-            return data.get("PHOENIX_ALLOW_EXTERNAL_RESOURCES") == str(allowed).lower()
+            return data.get("TRACER_ALLOW_EXTERNAL_RESOURCES") == str(allowed).lower()
 
         return validator
 
@@ -1483,7 +1483,7 @@ class ServerConfigValidators:
                 return False
 
             data = config_map.get("data", {})
-            return data.get("PHOENIX_MAX_SPANS_QUEUE_SIZE") == str(size)
+            return data.get("TRACER_MAX_SPANS_QUEUE_SIZE") == str(size)
 
         return validator
 
@@ -1557,7 +1557,7 @@ class SecretValidators:
         """Validate that Secret contains a specific key in data."""
 
         def validator(resources: list[dict[str, Any]]) -> bool:
-            secret = find_resource(resources, "Secret", "phoenix-secret")
+            secret = find_resource(resources, "Secret", "tracer-secret")
             if not secret:
                 return False
 
@@ -1571,7 +1571,7 @@ class SecretValidators:
         """Validate that Secret does NOT contain a specific key in data."""
 
         def validator(resources: list[dict[str, Any]]) -> bool:
-            secret = find_resource(resources, "Secret", "phoenix-secret")
+            secret = find_resource(resources, "Secret", "tracer-secret")
             if not secret:
                 return False
 
@@ -1633,7 +1633,7 @@ class ConfigMapValidators:
 
     @staticmethod
     def configmap_lacks_key(key: str) -> Validator:
-        """Validate that the Phoenix ConfigMap does not contain a specific key."""
+        """Validate that the Tracer ConfigMap does not contain a specific key."""
 
         def validator(resources: list[dict[str, Any]]) -> bool:
             config_map = find_resource(resources, "ConfigMap", "configmap")
@@ -1670,7 +1670,7 @@ class AuthValidators:
 
     @staticmethod
     def disable_basic_auth(disabled: bool) -> Validator:
-        """Validate PHOENIX_DISABLE_BASIC_AUTH setting."""
+        """Validate TRACER_DISABLE_BASIC_AUTH setting."""
 
         def validator(resources: list[dict[str, Any]]) -> bool:
             config_map = find_resource(resources, "ConfigMap", "configmap")
@@ -1678,13 +1678,13 @@ class AuthValidators:
                 return False
 
             data = config_map.get("data", {})
-            return data.get("PHOENIX_DISABLE_BASIC_AUTH") == str(disabled).lower()
+            return data.get("TRACER_DISABLE_BASIC_AUTH") == str(disabled).lower()
 
         return validator
 
     @staticmethod
     def cookies_path(path: str) -> Validator:
-        """Validate PHOENIX_COOKIES_PATH setting."""
+        """Validate TRACER_COOKIES_PATH setting."""
 
         def validator(resources: list[dict[str, Any]]) -> bool:
             config_map = find_resource(resources, "ConfigMap", "configmap")
@@ -1692,13 +1692,13 @@ class AuthValidators:
                 return False
 
             data = config_map.get("data", {})
-            return data.get("PHOENIX_COOKIES_PATH") == path
+            return data.get("TRACER_COOKIES_PATH") == path
 
         return validator
 
     @staticmethod
     def admins_configured(admins: str) -> Validator:
-        """Validate PHOENIX_ADMINS configuration."""
+        """Validate TRACER_ADMINS configuration."""
 
         def validator(resources: list[dict[str, Any]]) -> bool:
             config_map = find_resource(resources, "ConfigMap", "configmap")
@@ -1706,7 +1706,7 @@ class AuthValidators:
                 return False
 
             data = config_map.get("data", {})
-            return data.get("PHOENIX_ADMINS") == admins
+            return data.get("TRACER_ADMINS") == admins
 
         return validator
 
@@ -1725,7 +1725,7 @@ class DatabaseValidators:
 
             data = config_map.get("data", {})
 
-            if data.get("PHOENIX_POSTGRES_USE_AWS_IAM_AUTH") != str(enabled).lower():
+            if data.get("TRACER_POSTGRES_USE_AWS_IAM_AUTH") != str(enabled).lower():
                 return False
 
             return True
@@ -1744,15 +1744,15 @@ class DatabaseValidators:
             data = config_map.get("data", {})
 
             if enabled:
-                if data.get("PHOENIX_POSTGRES_USE_AZURE_MANAGED_IDENTITY") != "true":
+                if data.get("TRACER_POSTGRES_USE_AZURE_MANAGED_IDENTITY") != "true":
                     return False
-            elif "PHOENIX_POSTGRES_USE_AZURE_MANAGED_IDENTITY" in data:
+            elif "TRACER_POSTGRES_USE_AZURE_MANAGED_IDENTITY" in data:
                 return False
 
             if scope is not None:
-                if data.get("PHOENIX_POSTGRES_AZURE_SCOPE") != scope:
+                if data.get("TRACER_POSTGRES_AZURE_SCOPE") != scope:
                     return False
-            elif "PHOENIX_POSTGRES_AZURE_SCOPE" in data:
+            elif "TRACER_POSTGRES_AZURE_SCOPE" in data:
                 return False
 
             return True
@@ -1761,7 +1761,7 @@ class DatabaseValidators:
 
     @staticmethod
     def sqlite_in_memory_url() -> Validator:
-        """Validate that PHOENIX_SQL_DATABASE_URL is set to sqlite:///:memory:"""
+        """Validate that TRACER_SQL_DATABASE_URL is set to sqlite:///:memory:"""
 
         def validator(resources: list[dict[str, Any]]) -> bool:
             config_map = find_resource(resources, "ConfigMap", "configmap")
@@ -1769,7 +1769,7 @@ class DatabaseValidators:
                 return False
 
             data = config_map.get("data", {})
-            return data.get("PHOENIX_SQL_DATABASE_URL") == "sqlite:///:memory:"
+            return data.get("TRACER_SQL_DATABASE_URL") == "sqlite:///:memory:"
 
         return validator
 
@@ -1785,11 +1785,11 @@ class DatabaseValidators:
             data = config_map.get("data", {})
             # Should have POSTGRES_HOST, POSTGRES_PORT, POSTGRES_USER, POSTGRES_DB
             # Should NOT have SQL_DATABASE_URL
-            has_host = "PHOENIX_POSTGRES_HOST" in data
-            has_port = "PHOENIX_POSTGRES_PORT" in data
-            has_user = "PHOENIX_POSTGRES_USER" in data
-            has_db = "PHOENIX_POSTGRES_DB" in data
-            no_url = "PHOENIX_SQL_DATABASE_URL" not in data
+            has_host = "TRACER_POSTGRES_HOST" in data
+            has_port = "TRACER_POSTGRES_PORT" in data
+            has_user = "TRACER_POSTGRES_USER" in data
+            has_db = "TRACER_POSTGRES_DB" in data
+            no_url = "TRACER_SQL_DATABASE_URL" not in data
 
             return has_host and has_port and has_user and has_db and no_url
 
@@ -1797,7 +1797,7 @@ class DatabaseValidators:
 
     @staticmethod
     def no_database_url_set() -> Validator:
-        """Validate that PHOENIX_SQL_DATABASE_URL is NOT set (for SQLite persistent mode)."""
+        """Validate that TRACER_SQL_DATABASE_URL is NOT set (for SQLite persistent mode)."""
 
         def validator(resources: list[dict[str, Any]]) -> bool:
             config_map = find_resource(resources, "ConfigMap", "configmap")
@@ -1805,11 +1805,11 @@ class DatabaseValidators:
                 return False
 
             data = config_map.get("data", {})
-            # Should NOT have SQL_DATABASE_URL (Phoenix auto-configures SQLite)
+            # Should NOT have SQL_DATABASE_URL (Tracer auto-configures SQLite)
             # Should also NOT have POSTGRES credentials
-            no_url = "PHOENIX_SQL_DATABASE_URL" not in data
+            no_url = "TRACER_SQL_DATABASE_URL" not in data
             no_pg_host = (
-                "PHOENIX_POSTGRES_HOST" not in data or data.get("PHOENIX_POSTGRES_HOST") == ""
+                "TRACER_POSTGRES_HOST" not in data or data.get("TRACER_POSTGRES_HOST") == ""
             )
 
             return no_url and no_pg_host
@@ -1826,7 +1826,7 @@ class DatabaseValidators:
                 return False
 
             data = config_map.get("data", {})
-            return data.get("PHOENIX_SQL_DATABASE_URL") == expected_url
+            return data.get("TRACER_SQL_DATABASE_URL") == expected_url
 
         return validator
 
@@ -1835,10 +1835,10 @@ class NamingValidators:
     """Validators for resource naming with nameOverride and fullnameOverride."""
 
     @staticmethod
-    def _find_phoenix_resource(
+    def _find_tracer_resource(
         resources: list[dict[str, Any]], kind: str
     ) -> Optional[dict[str, Any]]:
-        """Find Phoenix resource (excluding PostgreSQL subchart resources)."""
+        """Find Tracer resource (excluding PostgreSQL subchart resources)."""
         for resource in iter_resources_by_kind(resources, kind):
             name = resource.get("metadata", {}).get("name", "")
             # Exclude PostgreSQL subchart resources
@@ -1848,10 +1848,10 @@ class NamingValidators:
 
     @staticmethod
     def deployment_name(expected_name: str) -> Validator:
-        """Validate Deployment resource name (Phoenix deployment, not PostgreSQL)."""
+        """Validate Deployment resource name (Tracer deployment, not PostgreSQL)."""
 
         def validator(resources: list[dict[str, Any]]) -> bool:
-            deployment = NamingValidators._find_phoenix_resource(resources, "Deployment")
+            deployment = NamingValidators._find_tracer_resource(resources, "Deployment")
             if not deployment:
                 return False
             actual_name = deployment.get("metadata", {}).get("name", "")
@@ -1861,10 +1861,10 @@ class NamingValidators:
 
     @staticmethod
     def service_name(expected_name: str) -> Validator:
-        """Validate Service resource name (Phoenix service, not PostgreSQL)."""
+        """Validate Service resource name (Tracer service, not PostgreSQL)."""
 
         def validator(resources: list[dict[str, Any]]) -> bool:
-            service = NamingValidators._find_phoenix_resource(resources, "Service")
+            service = NamingValidators._find_tracer_resource(resources, "Service")
             if not service:
                 return False
             actual_name = service.get("metadata", {}).get("name", "")
@@ -1874,7 +1874,7 @@ class NamingValidators:
 
     @staticmethod
     def configmap_name(expected_name: str) -> Validator:
-        """Validate ConfigMap resource name (Phoenix configmap, not PostgreSQL)."""
+        """Validate ConfigMap resource name (Tracer configmap, not PostgreSQL)."""
 
         def validator(resources: list[dict[str, Any]]) -> bool:
             # Use the existing find_resource with "configmap" filter which already excludes PostgreSQL
@@ -1901,16 +1901,16 @@ class NamingValidators:
 
     @staticmethod
     def all_resources_with_fullname(expected_fullname: str) -> Validator:
-        """Validate that all main Phoenix resources use the expected fullname."""
+        """Validate that all main Tracer resources use the expected fullname."""
 
         def validator(resources: list[dict[str, Any]]) -> bool:
-            # Check Deployment name (Phoenix deployment only, not PostgreSQL)
-            deployment = NamingValidators._find_phoenix_resource(resources, "Deployment")
+            # Check Deployment name (Tracer deployment only, not PostgreSQL)
+            deployment = NamingValidators._find_tracer_resource(resources, "Deployment")
             if deployment and deployment.get("metadata", {}).get("name", "") != expected_fullname:
                 return False
 
-            # Check Service name (Phoenix service only, not PostgreSQL)
-            service = NamingValidators._find_phoenix_resource(resources, "Service")
+            # Check Service name (Tracer service only, not PostgreSQL)
+            service = NamingValidators._find_tracer_resource(resources, "Service")
             if (
                 service
                 and service.get("metadata", {}).get("name", "") != f"{expected_fullname}-svc"
@@ -2196,7 +2196,7 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         ),
         TestCase(
             "External database (connection URL)",
-            "--set postgresql.enabled=false --set database.url=postgresql://user:pass@external:5432/phoenix --set database.postgres.host=phoenix-postgresql",
+            "--set postgresql.enabled=false --set database.url=postgresql://user:pass@external:5432/tracer --set database.postgres.host=tracer-postgresql",
             all_of(no_postgresql, minimum_resources),
         ),
         TestCase(
@@ -2216,27 +2216,27 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         ),
         TestCase(
             "PostgreSQL with AWS RDS IAM authentication",
-            "--set postgresql.enabled=false --set database.postgres.host=mydb.us-east-1.rds.amazonaws.com --set database.postgres.port=5432 --set database.postgres.user=phoenix --set database.postgres.db=phoenix --set database.postgres.useAwsIamAuth=true",
+            "--set postgresql.enabled=false --set database.postgres.host=mydb.us-east-1.rds.amazonaws.com --set database.postgres.port=5432 --set database.postgres.user=tracer --set database.postgres.db=tracer --set database.postgres.useAwsIamAuth=true",
             all_of(
                 no_postgresql,
-                ConfigMapValidators.configmap_has_key("PHOENIX_POSTGRES_USE_AWS_IAM_AUTH", "true"),
+                ConfigMapValidators.configmap_has_key("TRACER_POSTGRES_USE_AWS_IAM_AUTH", "true"),
                 DatabaseValidators.aws_iam_auth(True),
             ),
         ),
         TestCase(
             "PostgreSQL with Azure managed identity authentication",
-            "--set postgresql.enabled=false --set database.postgres.host=mydb.postgres.database.azure.com --set database.postgres.port=5432 --set database.postgres.user=mi-user --set database.postgres.db=phoenix --set database.postgres.useAzureManagedIdentity=true",
+            "--set postgresql.enabled=false --set database.postgres.host=mydb.postgres.database.azure.com --set database.postgres.port=5432 --set database.postgres.user=mi-user --set database.postgres.db=tracer --set database.postgres.useAzureManagedIdentity=true",
             all_of(
                 no_postgresql,
                 ConfigMapValidators.configmap_has_key(
-                    "PHOENIX_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "true"
+                    "TRACER_POSTGRES_USE_AZURE_MANAGED_IDENTITY", "true"
                 ),
                 DatabaseValidators.azure_managed_identity(True),
             ),
         ),
         TestCase(
             "PostgreSQL with Azure managed identity and custom scope",
-            "--set postgresql.enabled=false --set database.postgres.host=mydb.postgres.database.usgovcloudapi.net --set database.postgres.port=5432 --set database.postgres.user=mi-user --set database.postgres.db=phoenix --set database.postgres.useAzureManagedIdentity=true --set database.postgres.azureScope=https://ossrdbms-aad.database.usgovcloudapi.net/.default",
+            "--set postgresql.enabled=false --set database.postgres.host=mydb.postgres.database.usgovcloudapi.net --set database.postgres.port=5432 --set database.postgres.user=mi-user --set database.postgres.db=tracer --set database.postgres.useAzureManagedIdentity=true --set database.postgres.azureScope=https://ossrdbms-aad.database.usgovcloudapi.net/.default",
             all_of(
                 no_postgresql,
                 DatabaseValidators.azure_managed_identity(
@@ -2246,16 +2246,16 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         ),
         TestCase(
             "PostgreSQL with custom schema",
-            "--set postgresql.enabled=true --set database.postgres.dbName=custom_phoenix --set database.postgres.user=custom_user",
+            "--set postgresql.enabled=true --set database.postgres.dbName=custom_tracer --set database.postgres.user=custom_user",
             PostgreSQLValidators.is_enabled(),
         ),
         TestCase(
             "External PostgreSQL with explicit settings",
-            "--set postgresql.enabled=false --set persistence.enabled=false --set database.postgres.host=external-pg.example.com --set database.postgres.port=5432 --set database.postgres.user=phoenix_user --set database.postgres.db=phoenix_db",
+            "--set postgresql.enabled=false --set persistence.enabled=false --set database.postgres.host=external-pg.example.com --set database.postgres.port=5432 --set database.postgres.user=tracer_user --set database.postgres.db=tracer_db",
             all_of(
                 no_postgresql,
                 PostgreSQLValidators.external_config(
-                    "external-pg.example.com", "5432", "phoenix_user", "phoenix_db"
+                    "external-pg.example.com", "5432", "tracer_user", "tracer_db"
                 ),
             ),
         ),
@@ -2266,16 +2266,16 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
             all_of(
                 PostgreSQLValidators.is_enabled(),
                 DatabaseValidators.postgresql_credentials_set(),
-                ConfigMapValidators.configmap_lacks_key("PHOENIX_SQL_DATABASE_SCHEMA"),
+                ConfigMapValidators.configmap_lacks_key("TRACER_SQL_DATABASE_SCHEMA"),
             ),
         ),
         TestCase(
-            "DB Config: non-empty database.postgres.schema sets PHOENIX_SQL_DATABASE_SCHEMA",
-            "--set postgresql.enabled=true --set persistence.enabled=false --set database.postgres.schema=phoenix_app",
+            "DB Config: non-empty database.postgres.schema sets TRACER_SQL_DATABASE_SCHEMA",
+            "--set postgresql.enabled=true --set persistence.enabled=false --set database.postgres.schema=tracer_app",
             all_of(
                 PostgreSQLValidators.is_enabled(),
                 DatabaseValidators.postgresql_credentials_set(),
-                ConfigMapValidators.configmap_has_key("PHOENIX_SQL_DATABASE_SCHEMA", "phoenix_app"),
+                ConfigMapValidators.configmap_has_key("TRACER_SQL_DATABASE_SCHEMA", "tracer_app"),
             ),
         ),
         TestCase(
@@ -2297,25 +2297,25 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         ),
         TestCase(
             "DB Config: External PostgreSQL URL sets custom database.url",
-            "--set postgresql.enabled=false --set persistence.enabled=false --set database.url='postgresql://myuser:mypass@external.db:5432/phoenix' --set database.postgres.host=phoenix-postgresql --set database.postgres.user=postgres --set database.postgres.password=postgres --set database.postgres.db=phoenix --set database.postgres.port=5432",
+            "--set postgresql.enabled=false --set persistence.enabled=false --set database.url='postgresql://myuser:mypass@external.db:5432/tracer' --set database.postgres.host=tracer-postgresql --set database.postgres.user=postgres --set database.postgres.password=postgres --set database.postgres.db=tracer --set database.postgres.port=5432",
             all_of(
                 no_postgresql,
                 DatabaseValidators.custom_database_url(
-                    "postgresql://myuser:mypass@external.db:5432/phoenix"
+                    "postgresql://myuser:mypass@external.db:5432/tracer"
                 ),
             ),
         ),
         TestCase(
-            "DB Config: Read replica URL sets PHOENIX_SQL_DATABASE_READ_REPLICA_URL",
-            "--set postgresql.enabled=false --set persistence.enabled=false --set database.url='postgresql://myuser:mypass@primary.db:5432/phoenix' --set database.readReplicaUrl='postgresql://myuser:mypass@replica.db:5432/phoenix' --set database.postgres.host=phoenix-postgresql --set database.postgres.user=postgres --set database.postgres.password=postgres --set database.postgres.db=phoenix --set database.postgres.port=5432",
+            "DB Config: Read replica URL sets TRACER_SQL_DATABASE_READ_REPLICA_URL",
+            "--set postgresql.enabled=false --set persistence.enabled=false --set database.url='postgresql://myuser:mypass@primary.db:5432/tracer' --set database.readReplicaUrl='postgresql://myuser:mypass@replica.db:5432/tracer' --set database.postgres.host=tracer-postgresql --set database.postgres.user=postgres --set database.postgres.password=postgres --set database.postgres.db=tracer --set database.postgres.port=5432",
             all_of(
                 no_postgresql,
                 DatabaseValidators.custom_database_url(
-                    "postgresql://myuser:mypass@primary.db:5432/phoenix"
+                    "postgresql://myuser:mypass@primary.db:5432/tracer"
                 ),
                 ConfigMapValidators.configmap_has_key(
-                    "PHOENIX_SQL_DATABASE_READ_REPLICA_URL",
-                    "postgresql://myuser:mypass@replica.db:5432/phoenix",
+                    "TRACER_SQL_DATABASE_READ_REPLICA_URL",
+                    "postgresql://myuser:mypass@replica.db:5432/tracer",
                 ),
             ),
         ),
@@ -2342,7 +2342,7 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
             "--set auth.oauth2.enabled=true --set auth.oauth2.providers.google.client_id=test-id --set auth.oauth2.providers.google.client_secret=test-secret --set auth.oauth2.providers.google.oidc_config_url=https://accounts.google.com/.well-known/openid-configuration --set auth.oauth2.providers.google.display_name='Sign in with Google' --set auth.oauth2.providers.google.allow_sign_up=false --set auth.oauth2.providers.google.auto_login=true",
             all_of(
                 ConfigMapValidators.configmap_has_key(
-                    "PHOENIX_OAUTH2_GOOGLE_DISPLAY_NAME", "Sign in with Google"
+                    "TRACER_OAUTH2_GOOGLE_DISPLAY_NAME", "Sign in with Google"
                 ),
                 OAuth2Validators.provider_optional_fields(
                     "google",
@@ -2356,7 +2356,7 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
             "OAuth2 with PKCE enabled",
             "--set auth.oauth2.enabled=true --set auth.oauth2.providers.google.client_id=test-id --set auth.oauth2.providers.google.client_secret=test-secret --set auth.oauth2.providers.google.oidc_config_url=https://accounts.google.com/.well-known/openid-configuration --set auth.oauth2.providers.google.use_pkce=true",
             all_of(
-                ConfigMapValidators.configmap_has_key("PHOENIX_OAUTH2_GOOGLE_USE_PKCE", "true"),
+                ConfigMapValidators.configmap_has_key("TRACER_OAUTH2_GOOGLE_USE_PKCE", "true"),
                 OAuth2Validators.provider_pkce("google", use_pkce=True),
             ),
         ),
@@ -2365,7 +2365,7 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
             "--set auth.oauth2.enabled=true --set auth.oauth2.providers.mobile.client_id=mobile-client-id --set auth.oauth2.providers.mobile.oidc_config_url=https://auth.example.com/.well-known/openid-configuration --set auth.oauth2.providers.mobile.token_endpoint_auth_method=none --set auth.oauth2.providers.mobile.use_pkce=true",
             all_of(
                 ConfigMapValidators.configmap_has_key(
-                    "PHOENIX_OAUTH2_MOBILE_CLIENT_ID", "mobile-client-id"
+                    "TRACER_OAUTH2_MOBILE_CLIENT_ID", "mobile-client-id"
                 ),
                 OAuth2Validators.provider_token_endpoint_auth_method("mobile", "none"),
                 OAuth2Validators.provider_pkce("mobile", use_pkce=True),
@@ -2376,7 +2376,7 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
             "--set auth.oauth2.enabled=true --set auth.oauth2.providers.okta.client_id=okta-id --set auth.oauth2.providers.okta.client_secret=okta-secret --set auth.oauth2.providers.okta.oidc_config_url=https://okta.example.com/.well-known/openid-configuration --set auth.oauth2.providers.okta.token_endpoint_auth_method=client_secret_post",
             all_of(
                 ConfigMapValidators.configmap_has_key(
-                    "PHOENIX_OAUTH2_OKTA_TOKEN_ENDPOINT_AUTH_METHOD", "client_secret_post"
+                    "TRACER_OAUTH2_OKTA_TOKEN_ENDPOINT_AUTH_METHOD", "client_secret_post"
                 ),
                 OAuth2Validators.provider_token_endpoint_auth_method("okta", "client_secret_post"),
             ),
@@ -2386,7 +2386,7 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
             "--set auth.oauth2.enabled=true --set auth.oauth2.providers.microsoft.client_id=ms-id --set auth.oauth2.providers.microsoft.client_secret=ms-secret --set auth.oauth2.providers.microsoft.oidc_config_url=https://login.microsoftonline.com/tenant/.well-known/openid-configuration --set auth.oauth2.providers.microsoft.scopes='offline_access User.Read'",
             all_of(
                 ConfigMapValidators.configmap_has_key(
-                    "PHOENIX_OAUTH2_MICROSOFT_SCOPES", "offline_access User.Read"
+                    "TRACER_OAUTH2_MICROSOFT_SCOPES", "offline_access User.Read"
                 ),
                 OAuth2Validators.provider_scopes("microsoft", "offline_access User.Read"),
             ),
@@ -2396,10 +2396,10 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
             "--set auth.oauth2.enabled=true --set auth.oauth2.providers.cognito.client_id=cognito-id --set auth.oauth2.providers.cognito.client_secret=cognito-secret --set auth.oauth2.providers.cognito.oidc_config_url=https://cognito-idp.us-east-1.amazonaws.com/.well-known/openid-configuration --set auth.oauth2.providers.cognito.groups_attribute_path='cognito:groups' --set auth.oauth2.providers.cognito.allowed_groups={Admins,PowerUsers}",
             all_of(
                 ConfigMapValidators.configmap_has_key(
-                    "PHOENIX_OAUTH2_COGNITO_GROUPS_ATTRIBUTE_PATH", "cognito:groups"
+                    "TRACER_OAUTH2_COGNITO_GROUPS_ATTRIBUTE_PATH", "cognito:groups"
                 ),
                 ConfigMapValidators.configmap_has_key(
-                    "PHOENIX_OAUTH2_COGNITO_ALLOWED_GROUPS", "Admins,PowerUsers"
+                    "TRACER_OAUTH2_COGNITO_ALLOWED_GROUPS", "Admins,PowerUsers"
                 ),
                 OAuth2Validators.provider_groups_config(
                     "cognito", "cognito:groups", ["Admins", "PowerUsers"]
@@ -2408,16 +2408,16 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         ),
         TestCase(
             "OAuth2 with nested group path (Keycloak)",
-            "--set auth.oauth2.enabled=true --set auth.oauth2.providers.keycloak.client_id=keycloak-id --set auth.oauth2.providers.keycloak.client_secret=keycloak-secret --set auth.oauth2.providers.keycloak.oidc_config_url=https://keycloak.example.com/realms/phoenix/.well-known/openid-configuration --set auth.oauth2.providers.keycloak.groups_attribute_path='resource_access.phoenix.roles' --set auth.oauth2.providers.keycloak.allowed_groups={admin,developer,viewer}",
+            "--set auth.oauth2.enabled=true --set auth.oauth2.providers.keycloak.client_id=keycloak-id --set auth.oauth2.providers.keycloak.client_secret=keycloak-secret --set auth.oauth2.providers.keycloak.oidc_config_url=https://keycloak.example.com/realms/phoenix/.well-known/openid-configuration --set auth.oauth2.providers.keycloak.groups_attribute_path='resource_access.tracer.roles' --set auth.oauth2.providers.keycloak.allowed_groups={admin,developer,viewer}",
             all_of(
                 ConfigMapValidators.configmap_has_key(
-                    "PHOENIX_OAUTH2_KEYCLOAK_GROUPS_ATTRIBUTE_PATH", "resource_access.phoenix.roles"
+                    "TRACER_OAUTH2_KEYCLOAK_GROUPS_ATTRIBUTE_PATH", "resource_access.tracer.roles"
                 ),
                 ConfigMapValidators.configmap_has_key(
-                    "PHOENIX_OAUTH2_KEYCLOAK_ALLOWED_GROUPS", "admin,developer,viewer"
+                    "TRACER_OAUTH2_KEYCLOAK_ALLOWED_GROUPS", "admin,developer,viewer"
                 ),
                 OAuth2Validators.provider_groups_config(
-                    "keycloak", "resource_access.phoenix.roles", ["admin", "developer", "viewer"]
+                    "keycloak", "resource_access.tracer.roles", ["admin", "developer", "viewer"]
                 ),
             ),
         ),
@@ -2441,22 +2441,22 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         ),
         TestCase(
             "Auth secrets with valueFrom (secretKeyRef)",
-            "--set auth.secret[0].key=PHOENIX_SECRET --set auth.secret[0].valueFrom.secretKeyRef.name=ext-secret --set auth.secret[0].valueFrom.secretKeyRef.key=secret-key",
-            DeploymentValidators.env_from_secret("PHOENIX_SECRET", "ext-secret"),
+            "--set auth.secret[0].key=TRACER_SECRET --set auth.secret[0].valueFrom.secretKeyRef.name=ext-secret --set auth.secret[0].valueFrom.secretKeyRef.key=secret-key",
+            DeploymentValidators.env_from_secret("TRACER_SECRET", "ext-secret"),
         ),
         TestCase(
             "Auth secrets with valueFrom (configMapKeyRef)",
-            "--set auth.secret[0].key=PHOENIX_CONFIG --set auth.secret[0].valueFrom.configMapKeyRef.name=ext-config --set auth.secret[0].valueFrom.configMapKeyRef.key=config-key",
-            DeploymentValidators.env_from_configmap("PHOENIX_CONFIG", "ext-config"),
+            "--set auth.secret[0].key=TRACER_CONFIG --set auth.secret[0].valueFrom.configMapKeyRef.name=ext-config --set auth.secret[0].valueFrom.configMapKeyRef.key=config-key",
+            DeploymentValidators.env_from_configmap("TRACER_CONFIG", "ext-config"),
         ),
         TestCase(
             "Multiple secrets with valueFrom",
-            "--set auth.secret[0].key=PHOENIX_SECRET --set auth.secret[0].valueFrom.secretKeyRef.name=ext-secret --set auth.secret[0].valueFrom.secretKeyRef.key=secret-key --set auth.secret[1].key=PHOENIX_ADMIN_SECRET --set auth.secret[1].valueFrom.secretKeyRef.name=ext-secret --set auth.secret[1].valueFrom.secretKeyRef.key=admin-key",
+            "--set auth.secret[0].key=TRACER_SECRET --set auth.secret[0].valueFrom.secretKeyRef.name=ext-secret --set auth.secret[0].valueFrom.secretKeyRef.key=secret-key --set auth.secret[1].key=TRACER_ADMIN_SECRET --set auth.secret[1].valueFrom.secretKeyRef.name=ext-secret --set auth.secret[1].valueFrom.secretKeyRef.key=admin-key",
             minimum_resources,
         ),
         TestCase(
             "Mix of direct value and valueFrom secrets",
-            "--set auth.secret[0].key=PHOENIX_SECRET --set auth.secret[0].value=direct-secret-value --set auth.secret[1].key=PHOENIX_ADMIN_SECRET --set auth.secret[1].valueFrom.secretKeyRef.name=ext-secret --set auth.secret[1].valueFrom.secretKeyRef.key=admin-key",
+            "--set auth.secret[0].key=TRACER_SECRET --set auth.secret[0].value=direct-secret-value --set auth.secret[1].key=TRACER_ADMIN_SECRET --set auth.secret[1].valueFrom.secretKeyRef.name=ext-secret --set auth.secret[1].valueFrom.secretKeyRef.key=admin-key",
             minimum_resources,
         ),
         TestCase(
@@ -2472,13 +2472,13 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         ),
         TestCase(
             "Admin password with valueFrom (external reference)",
-            "--set auth.secret[0].key=PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD --set auth.secret[0].valueFrom.secretKeyRef.name=admin-secret --set auth.secret[0].valueFrom.secretKeyRef.key=admin-pass",
+            "--set auth.secret[0].key=TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD --set auth.secret[0].valueFrom.secretKeyRef.name=admin-secret --set auth.secret[0].valueFrom.secretKeyRef.key=admin-pass",
             all_of(
                 # Secret.data should NOT have admin password (uses external reference)
-                SecretValidators.not_has_key("PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD"),
+                SecretValidators.not_has_key("TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD"),
                 # Deployment should reference external admin-secret
                 DeploymentValidators.env_from_secret(
-                    "PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD", "admin-secret"
+                    "TRACER_DEFAULT_ADMIN_INITIAL_PASSWORD", "admin-secret"
                 ),
             ),
         ),
@@ -2491,7 +2491,7 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
             "Auth with basic auth disabled (SSO-only)",
             "--set auth.enableAuth=true --set auth.disableBasicAuth=true --set auth.oauth2.enabled=true --set auth.oauth2.providers.google.client_id=google-id --set auth.oauth2.providers.google.client_secret=google-secret --set auth.oauth2.providers.google.oidc_config_url=https://accounts.google.com/.well-known/openid-configuration",
             all_of(
-                ConfigMapValidators.configmap_has_key("PHOENIX_DISABLE_BASIC_AUTH", "true"),
+                ConfigMapValidators.configmap_has_key("TRACER_DISABLE_BASIC_AUTH", "true"),
                 AuthValidators.disable_basic_auth(True),
             ),
         ),
@@ -2499,7 +2499,7 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
             "Auth with custom cookies path",
             "--set auth.enableAuth=true --set auth.cookiesPath=/custom-path",
             all_of(
-                ConfigMapValidators.configmap_has_key("PHOENIX_COOKIES_PATH", "/custom-path"),
+                ConfigMapValidators.configmap_has_key("TRACER_COOKIES_PATH", "/custom-path"),
                 AuthValidators.cookies_path("/custom-path"),
             ),
         ),
@@ -2508,7 +2508,7 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
             "--set auth.enableAuth=true --set auth.admins='John Doe=john@example.com;Jane Smith=jane@example.com'",
             all_of(
                 ConfigMapValidators.configmap_has_key(
-                    "PHOENIX_ADMINS", "John Doe=john@example.com;Jane Smith=jane@example.com"
+                    "TRACER_ADMINS", "John Doe=john@example.com;Jane Smith=jane@example.com"
                 ),
                 AuthValidators.admins_configured(
                     "John Doe=john@example.com;Jane Smith=jane@example.com"
@@ -2517,16 +2517,16 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         ),
         TestCase(
             "OAuth2 with role mapping configuration",
-            "--set auth.oauth2.enabled=true --set auth.oauth2.providers.keycloak.client_id=keycloak-id --set auth.oauth2.providers.keycloak.client_secret=keycloak-secret --set auth.oauth2.providers.keycloak.oidc_config_url=https://keycloak.example.com/.well-known/openid-configuration --set auth.oauth2.providers.keycloak.role_attribute_path='resource_access.phoenix.role' --set-string auth.oauth2.providers.keycloak.role_mapping=admin:ADMIN",
+            "--set auth.oauth2.enabled=true --set auth.oauth2.providers.keycloak.client_id=keycloak-id --set auth.oauth2.providers.keycloak.client_secret=keycloak-secret --set auth.oauth2.providers.keycloak.oidc_config_url=https://keycloak.example.com/.well-known/openid-configuration --set auth.oauth2.providers.keycloak.role_attribute_path='resource_access.tracer.role' --set-string auth.oauth2.providers.keycloak.role_mapping=admin:ADMIN",
             all_of(
                 ConfigMapValidators.configmap_has_key(
-                    "PHOENIX_OAUTH2_KEYCLOAK_ROLE_ATTRIBUTE_PATH", "resource_access.phoenix.role"
+                    "TRACER_OAUTH2_KEYCLOAK_ROLE_ATTRIBUTE_PATH", "resource_access.tracer.role"
                 ),
                 ConfigMapValidators.configmap_has_key(
-                    "PHOENIX_OAUTH2_KEYCLOAK_ROLE_MAPPING", "admin:ADMIN"
+                    "TRACER_OAUTH2_KEYCLOAK_ROLE_MAPPING", "admin:ADMIN"
                 ),
                 OAuth2Validators.provider_role_mapping(
-                    "keycloak", "resource_access.phoenix.role", "admin:ADMIN"
+                    "keycloak", "resource_access.tracer.role", "admin:ADMIN"
                 ),
             ),
         ),
@@ -2535,7 +2535,7 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
             "--set auth.oauth2.enabled=true --set auth.oauth2.providers.okta.client_id=okta-id --set auth.oauth2.providers.okta.client_secret=okta-secret --set auth.oauth2.providers.okta.oidc_config_url=https://okta.example.com/.well-known/openid-configuration --set auth.oauth2.providers.okta.role_attribute_path='role' --set-string auth.oauth2.providers.okta.role_mapping=Owner:ADMIN --set auth.oauth2.providers.okta.role_attribute_strict=true",
             all_of(
                 ConfigMapValidators.configmap_has_key(
-                    "PHOENIX_OAUTH2_OKTA_ROLE_ATTRIBUTE_STRICT", "true"
+                    "TRACER_OAUTH2_OKTA_ROLE_ATTRIBUTE_STRICT", "true"
                 ),
                 OAuth2Validators.provider_role_mapping(
                     "okta", "role", "Owner:ADMIN", role_attribute_strict=True
@@ -2547,7 +2547,7 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
             "--set auth.oauth2.enabled=true --set auth.oauth2.providers.azure_ad.client_id=azure-id --set auth.oauth2.providers.azure_ad.client_secret=azure-secret --set auth.oauth2.providers.azure_ad.oidc_config_url=https://login.microsoftonline.com/tenant-id/v2.0/.well-known/openid-configuration --set auth.oauth2.providers.azure_ad.email_attribute_path=preferred_username",
             all_of(
                 ConfigMapValidators.configmap_has_key(
-                    "PHOENIX_OAUTH2_AZURE_AD_EMAIL_ATTRIBUTE_PATH", "preferred_username"
+                    "TRACER_OAUTH2_AZURE_AD_EMAIL_ATTRIBUTE_PATH", "preferred_username"
                 ),
                 OAuth2Validators.provider_comprehensive(
                     provider="azure_ad",
@@ -2568,9 +2568,9 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
             """--set auth.ldap.enabled=true --set auth.ldap.host=ldap.corp.com --set-json 'auth.ldap.userSearchBaseDns=["OU=Users,DC=corp,DC=com"]'""",
             all_of(
                 LDAPValidators.ldap_enabled(),
-                ConfigMapValidators.configmap_has_key("PHOENIX_LDAP_HOST", "ldap.corp.com"),
+                ConfigMapValidators.configmap_has_key("TRACER_LDAP_HOST", "ldap.corp.com"),
                 ConfigMapValidators.configmap_has_key(
-                    "PHOENIX_LDAP_USER_SEARCH_BASE_DNS", '["OU=Users,DC=corp,DC=com"]'
+                    "TRACER_LDAP_USER_SEARCH_BASE_DNS", '["OU=Users,DC=corp,DC=com"]'
                 ),
             ),
         ),
@@ -2588,11 +2588,11 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         ),
         TestCase(
             "LDAP with bind credentials",
-            """--set auth.ldap.enabled=true --set auth.ldap.host=ldap.corp.com --set-json 'auth.ldap.userSearchBaseDns=["OU=Users,DC=corp,DC=com"]' --set-string "auth.ldap.bindDn=CN=svc-phoenix\\,OU=Service Accounts\\,DC=corp\\,DC=com" --set auth.ldap.bindPassword=secret123""",
+            """--set auth.ldap.enabled=true --set auth.ldap.host=ldap.corp.com --set-json 'auth.ldap.userSearchBaseDns=["OU=Users,DC=corp,DC=com"]' --set-string "auth.ldap.bindDn=CN=svc-tracer\\,OU=Service Accounts\\,DC=corp\\,DC=com" --set auth.ldap.bindPassword=secret123""",
             all_of(
                 LDAPValidators.ldap_enabled(),
                 LDAPValidators.ldap_bind_config(
-                    "CN=svc-phoenix,OU=Service Accounts,DC=corp,DC=com"
+                    "CN=svc-tracer,OU=Service Accounts,DC=corp,DC=com"
                 ),
                 LDAPValidators.ldap_bind_password_in_secret(),
             ),
@@ -2670,13 +2670,13 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         ),
         TestCase(
             "LDAP comprehensive configuration",
-            """--set auth.ldap.enabled=true --set auth.ldap.host=ldap.corp.com --set auth.ldap.port=636 --set auth.ldap.tlsMode=ldaps --set-string "auth.ldap.bindDn=CN=svc-phoenix\\,OU=Service Accounts\\,DC=corp\\,DC=com" --set auth.ldap.bindPassword=secret --set-json 'auth.ldap.userSearchBaseDns=["OU=Users,DC=corp,DC=com"]' --set auth.ldap.attrEmail=mail --set auth.ldap.attrDisplayName=displayName --set auth.ldap.allowSignUp=false""",
+            """--set auth.ldap.enabled=true --set auth.ldap.host=ldap.corp.com --set auth.ldap.port=636 --set auth.ldap.tlsMode=ldaps --set-string "auth.ldap.bindDn=CN=svc-tracer\\,OU=Service Accounts\\,DC=corp\\,DC=com" --set auth.ldap.bindPassword=secret --set-json 'auth.ldap.userSearchBaseDns=["OU=Users,DC=corp,DC=com"]' --set auth.ldap.attrEmail=mail --set auth.ldap.attrDisplayName=displayName --set auth.ldap.allowSignUp=false""",
             LDAPValidators.ldap_comprehensive(
                 host="ldap.corp.com",
                 user_search_base_dns=["OU=Users,DC=corp,DC=com"],
                 port="636",
                 tls_mode="ldaps",
-                bind_dn="CN=svc-phoenix,OU=Service Accounts,DC=corp,DC=com",
+                bind_dn="CN=svc-tracer,OU=Service Accounts,DC=corp,DC=com",
                 has_bind_password=True,
                 attr_email="mail",
                 attr_display_name="displayName",
@@ -2687,7 +2687,7 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
             "LDAP with basic auth disabled (LDAP-only)",
             """--set auth.enableAuth=true --set auth.disableBasicAuth=true --set auth.ldap.enabled=true --set auth.ldap.host=ldap.corp.com --set-json 'auth.ldap.userSearchBaseDns=["OU=Users,DC=corp,DC=com"]'""",
             all_of(
-                ConfigMapValidators.configmap_has_key("PHOENIX_DISABLE_BASIC_AUTH", "true"),
+                ConfigMapValidators.configmap_has_key("TRACER_DISABLE_BASIC_AUTH", "true"),
                 LDAPValidators.ldap_enabled(),
             ),
         ),
@@ -2697,7 +2697,7 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
             all_of(
                 LDAPValidators.ldap_enabled(),
                 ConfigMapValidators.configmap_has_key(
-                    "PHOENIX_LDAP_HOST", "dc1.corp.com,dc2.corp.com,dc3.corp.com"
+                    "TRACER_LDAP_HOST", "dc1.corp.com,dc2.corp.com,dc3.corp.com"
                 ),
             ),
         ),
@@ -2736,7 +2736,7 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
             "LDAP no-email mode cannot use auth.admins",
         ),
         # Edge cases: empty string and case-insensitive null variants also trigger no-email mode
-        # (must match Python config behavior in src/phoenix/config.py)
+        # (must match Python config behavior in src/tracer/config.py)
         ErrorTestCase(
             "LDAP no-email mode with empty string attrEmail",
             """--set auth.ldap.enabled=true --set auth.ldap.host=ldap.example.com --set-json 'auth.ldap.userSearchBaseDns=["ou=users,dc=example,dc=com"]' --set auth.ldap.attrEmail="" --set auth.ldap.allowSignUp=true""",
@@ -2755,33 +2755,33 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         # Ingress
         TestCase(
             "Ingress enabled (default)",
-            "--set ingress.enabled=true --set ingress.host=phoenix.example.com",
-            all_of(has_ingress, IngressValidators.host("phoenix.example.com")),
+            "--set ingress.enabled=true --set ingress.host=tracer.example.com",
+            all_of(has_ingress, IngressValidators.host("tracer.example.com")),
         ),
         TestCase("Ingress disabled", "--set ingress.enabled=false", no_ingress),
         TestCase(
             "Ingress with TLS enabled",
-            "--set ingress.enabled=true --set ingress.host=phoenix.example.com --set ingress.tls.enabled=true --set ingress.tls.secretName=phoenix-tls",
+            "--set ingress.enabled=true --set ingress.host=tracer.example.com --set ingress.tls.enabled=true --set ingress.tls.secretName=tracer-tls",
             all_of(has_ingress, IngressValidators.has_tls()),
         ),
         TestCase(
             "Ingress with custom API path",
-            "--set ingress.enabled=true --set ingress.host=phoenix.example.com --set ingress.apiPath=/custom-api",
+            "--set ingress.enabled=true --set ingress.host=tracer.example.com --set ingress.apiPath=/custom-api",
             has_ingress,
         ),
         TestCase(
             "Ingress with custom annotations",
-            "--set ingress.enabled=true --set ingress.host=phoenix.example.com --set 'ingress.annotations.nginx\\.ingress\\.kubernetes\\.io/ssl-redirect=\"true\"'",
+            "--set ingress.enabled=true --set ingress.host=tracer.example.com --set 'ingress.annotations.nginx\\.ingress\\.kubernetes\\.io/ssl-redirect=\"true\"'",
             has_ingress,
         ),
         TestCase(
             "Ingress with exact path type",
-            "--set ingress.enabled=true --set ingress.host=phoenix.example.com --set ingress.pathType=Exact",
+            "--set ingress.enabled=true --set ingress.host=tracer.example.com --set ingress.pathType=Exact",
             has_ingress,
         ),
         TestCase(
             "Ingress with custom className",
-            "--set ingress.enabled=true --set ingress.host=phoenix.example.com --set ingress.className=nginx",
+            "--set ingress.enabled=true --set ingress.host=tracer.example.com --set ingress.className=nginx",
             all_of(has_ingress, IngressValidators.ingress_class_name("nginx")),
         ),
         # Resources
@@ -2816,7 +2816,7 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         ),
         TestCase(
             "Tolerations configuration",
-            "--set tolerations[0].key=dedicated --set tolerations[0].operator=Equal --set tolerations[0].value=phoenix --set tolerations[0].effect=NoSchedule",
+            "--set tolerations[0].key=dedicated --set tolerations[0].operator=Equal --set tolerations[0].value=tracer --set tolerations[0].effect=NoSchedule",
             minimum_resources,
         ),
         TestCase(
@@ -2878,14 +2878,14 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         ),
         TestCase(
             "Custom service account",
-            "--set serviceAccount.create=true --set serviceAccount.name=phoenix-sa",
-            ServiceAccountValidators.name("phoenix-sa"),
+            "--set serviceAccount.create=true --set serviceAccount.name=tracer-sa",
+            ServiceAccountValidators.name("tracer-sa"),
         ),
         TestCase(
             "ServiceAccount with imagePullSecrets",
-            "--set serviceAccount.create=true --set serviceAccount.name=phoenix-sa --set 'serviceAccount.imagePullSecrets[0]=regcred'",
+            "--set serviceAccount.create=true --set serviceAccount.name=tracer-sa --set 'serviceAccount.imagePullSecrets[0]=regcred'",
             all_of(
-                ServiceAccountValidators.name("phoenix-sa"),
+                ServiceAccountValidators.name("tracer-sa"),
                 ServiceAccountValidators.has_image_pull_secret("regcred"),
             ),
         ),
@@ -2903,42 +2903,42 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
             "ConfigMap contains required auth keys",
             "--set auth.enabled=true",
             all_of(
-                ConfigMapValidators.configmap_has_key("PHOENIX_ENABLE_AUTH", "true"),
-                ConfigMapValidators.configmap_has_key("PHOENIX_ALLOWED_ORIGINS"),
+                ConfigMapValidators.configmap_has_key("TRACER_ENABLE_AUTH", "true"),
+                ConfigMapValidators.configmap_has_key("TRACER_ALLOWED_ORIGINS"),
             ),
         ),
         TestCase(
             "ConfigMap contains required server keys",
             "--set server.port=8080 --set server.grpcPort=4318",
             all_of(
-                ConfigMapValidators.configmap_has_key("PHOENIX_PORT", "8080"),
-                ConfigMapValidators.configmap_has_key("PHOENIX_GRPC_PORT", "4318"),
-                ConfigMapValidators.configmap_has_key("PHOENIX_WORKING_DIR"),
+                ConfigMapValidators.configmap_has_key("TRACER_PORT", "8080"),
+                ConfigMapValidators.configmap_has_key("TRACER_GRPC_PORT", "4318"),
+                ConfigMapValidators.configmap_has_key("TRACER_WORKING_DIR"),
             ),
         ),
         TestCase(
             "ConfigMap with OAuth2 provider configuration",
             "--set auth.oauth2.enabled=true --set auth.oauth2.providers.google.client_id=test-client --set auth.oauth2.providers.google.client_secret=test-secret --set auth.oauth2.providers.google.oidc_config_url=https://accounts.google.com/.well-known/openid-configuration",
-            ConfigMapValidators.configmap_has_key("PHOENIX_OAUTH2_GOOGLE_CLIENT_ID", "test-client"),
+            ConfigMapValidators.configmap_has_key("TRACER_OAUTH2_GOOGLE_CLIENT_ID", "test-client"),
         ),
         TestCase(
             "ConfigMap with database retention policy",
             "--set database.defaultRetentionPolicyDays=90",
-            ConfigMapValidators.configmap_has_key("PHOENIX_DEFAULT_RETENTION_POLICY_DAYS", "90"),
+            ConfigMapValidators.configmap_has_key("TRACER_DEFAULT_RETENTION_POLICY_DAYS", "90"),
         ),
         # SMTP Configuration
         TestCase(
             "SMTP with full configuration",
-            "--set smtp.hostname=smtp.example.com --set smtp.port=587 --set smtp.username=phoenix --set smtp.mailFrom=noreply@example.com",
+            "--set smtp.hostname=smtp.example.com --set smtp.port=587 --set smtp.username=tracer --set smtp.mailFrom=noreply@example.com",
             all_of(
-                SMTPValidators.smtp_config("smtp.example.com", "587", "phoenix"),
+                SMTPValidators.smtp_config("smtp.example.com", "587", "tracer"),
                 SMTPValidators.smtp_mail_from("noreply@example.com"),
             ),
         ),
         TestCase(
             "SMTP with TLS validation disabled",
             "--set smtp.hostname=smtp.internal.local --set smtp.validateCerts=false",
-            ConfigMapValidators.configmap_has_key("PHOENIX_SMTP_VALIDATE_CERTS", "false"),
+            ConfigMapValidators.configmap_has_key("TRACER_SMTP_VALIDATE_CERTS", "false"),
         ),
         # TLS Configuration
         TestCase(
@@ -2959,7 +2959,7 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
             "--set tls.enabled=true --set tls.enabledForHttp=true --set tls.certFile=/certs/tls.crt --set tls.keyFile=/certs/tls.key --set tls.caFile=/certs/ca.crt --set tls.verifyClient=true",
             all_of(
                 TLSValidators.tls_enabled(http=True, grpc=False),
-                ConfigMapValidators.configmap_has_key("PHOENIX_TLS_VERIFY_CLIENT", "true"),
+                ConfigMapValidators.configmap_has_key("TRACER_TLS_VERIFY_CLIENT", "true"),
             ),
         ),
         # Logging Configuration
@@ -3000,8 +3000,8 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         # Image Configuration
         TestCase(
             "Custom image registry and tag",
-            "--set image.registry=gcr.io --set image.repository=myproject/phoenix --set image.tag=v1.2.3",
-            ImageValidators.image_config("gcr.io", "myproject/phoenix", "v1.2.3"),
+            "--set image.registry=gcr.io --set image.repository=myproject/tracer --set image.tag=v1.2.3",
+            ImageValidators.image_config("gcr.io", "myproject/tracer", "v1.2.3"),
         ),
         TestCase(
             "Image pull policy Always",
@@ -3010,9 +3010,9 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         ),
         TestCase(
             "Private registry configuration",
-            "--set image.registry=registry.example.com --set image.repository=phoenix/phoenix --set image.tag=latest --set image.pullPolicy=IfNotPresent",
+            "--set image.registry=registry.example.com --set image.repository=tracer/tracer --set image.tag=latest --set image.pullPolicy=IfNotPresent",
             all_of(
-                ImageValidators.image_config("registry.example.com", "phoenix/phoenix", "latest"),
+                ImageValidators.image_config("registry.example.com", "tracer/tracer", "latest"),
                 ImageValidators.pull_policy("IfNotPresent"),
             ),
         ),
@@ -3056,8 +3056,8 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         # Server Configuration
         TestCase(
             "Server with reverse proxy paths",
-            "--set server.hostRootPath=/phoenix --set server.rootUrl=https://example.com/phoenix",
-            ServerConfigValidators.server_paths("/phoenix", "https://example.com/phoenix"),
+            "--set server.hostRootPath=/tracer --set server.rootUrl=https://example.com/phoenix",
+            ServerConfigValidators.server_paths("/tracer", "https://example.com/phoenix"),
         ),
         TestCase(
             "Air-gapped deployment (no external resources)",
@@ -3067,13 +3067,13 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         TestCase(
             "Server with custom host binding",
             "--set server.host=0.0.0.0",
-            ConfigMapValidators.configmap_has_key("PHOENIX_HOST", "0.0.0.0"),
+            ConfigMapValidators.configmap_has_key("TRACER_HOST", "0.0.0.0"),
         ),
         TestCase(
             "Server with custom max spans queue size",
             "--set server.maxSpansQueueSize=50000",
             all_of(
-                ConfigMapValidators.configmap_has_key("PHOENIX_MAX_SPANS_QUEUE_SIZE", "50000"),
+                ConfigMapValidators.configmap_has_key("TRACER_MAX_SPANS_QUEUE_SIZE", "50000"),
                 ServerConfigValidators.max_spans_queue_size(50000),
             ),
         ),
@@ -3081,19 +3081,19 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
             "Server with default max spans queue size",
             "",
             all_of(
-                ConfigMapValidators.configmap_has_key("PHOENIX_MAX_SPANS_QUEUE_SIZE", "20000"),
+                ConfigMapValidators.configmap_has_key("TRACER_MAX_SPANS_QUEUE_SIZE", "20000"),
                 ServerConfigValidators.max_spans_queue_size(20000),
             ),
         ),
         TestCase(
-            "Sandbox provider allowlist sets PHOENIX_ALLOWED_SANDBOX_PROVIDERS",
+            "Sandbox provider allowlist sets TRACER_ALLOWED_SANDBOX_PROVIDERS",
             "--set sandbox.allowedProviders=WASM",
-            ConfigMapValidators.configmap_has_key("PHOENIX_ALLOWED_SANDBOX_PROVIDERS", "WASM"),
+            ConfigMapValidators.configmap_has_key("TRACER_ALLOWED_SANDBOX_PROVIDERS", "WASM"),
         ),
         TestCase(
             "Sandbox provider allowlist omitted by default",
             "",
-            ConfigMapValidators.configmap_lacks_key("PHOENIX_ALLOWED_SANDBOX_PROVIDERS"),
+            ConfigMapValidators.configmap_lacks_key("TRACER_ALLOWED_SANDBOX_PROVIDERS"),
         ),
         # Extra Volumes and Mounts
         TestCase(
@@ -3130,8 +3130,8 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         ),
         TestCase(
             "Custom working directory",
-            "--set persistence.mountPath=/data/phoenix --set server.workingDir=/data/phoenix",
-            DeploymentValidators.working_dir("/data/phoenix"),
+            "--set persistence.mountPath=/data/tracer --set server.workingDir=/data/tracer",
+            DeploymentValidators.working_dir("/data/tracer"),
         ),
         TestCase(
             "ReadWriteMany access mode",
@@ -3146,7 +3146,7 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         ),
         TestCase(
             "Staging: PostgreSQL + Ingress",
-            "--set postgresql.enabled=true --set replicaCount=1 --set resources.limits.cpu=500m --set resources.limits.memory=1Gi --set ingress.enabled=true --set ingress.host=staging.phoenix.example.com",
+            "--set postgresql.enabled=true --set replicaCount=1 --set resources.limits.cpu=500m --set resources.limits.memory=1Gi --set ingress.enabled=true --set ingress.host=staging.tracer.example.com",
             all_of(
                 PostgreSQLValidators.is_enabled(),
                 has_ingress,
@@ -3155,7 +3155,7 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         ),
         TestCase(
             "Production (AWS): External RDS + LoadBalancer",
-            "--set postgresql.enabled=false --set database.url=postgresql://user:pass@rds.aws.com:5432/phoenix --set service.type=LoadBalancer --set replicaCount=3 --set autoscaling.enabled=true --set ingress.enabled=true --set ingress.tls.enabled=true --set server.enablePrometheus=true --set database.postgres.host=phoenix-postgresql",
+            "--set postgresql.enabled=false --set database.url=postgresql://user:pass@rds.aws.com:5432/tracer --set service.type=LoadBalancer --set replicaCount=3 --set autoscaling.enabled=true --set ingress.enabled=true --set ingress.tls.enabled=true --set server.enablePrometheus=true --set database.postgres.host=tracer-postgresql",
             all_of(
                 no_postgresql,
                 ServiceValidators.service_type("LoadBalancer"),
@@ -3166,7 +3166,7 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         ),
         TestCase(
             "Production (GCP): Comprehensive secure setup",
-            "--set postgresql.enabled=false --set database.url=postgresql://user:pass@cloudsql:5432/phoenix --set ingress.enabled=true --set ingress.host=phoenix.prod.example.com --set ingress.tls.enabled=true --set tls.enabled=true --set tls.enabledForHttp=true --set tls.enabledForGrpc=true --set tls.certFile=/certs/tls.crt --set tls.keyFile=/certs/tls.key --set logging.mode=structured --set logging.level=info --set instrumentation.otlpTraceCollectorGrpcEndpoint=http://otel:4317 --set smtp.hostname=smtp.sendgrid.net --set smtp.port=587 --set replicaCount=5 --set database.postgres.host=phoenix-postgresql",
+            "--set postgresql.enabled=false --set database.url=postgresql://user:pass@cloudsql:5432/tracer --set ingress.enabled=true --set ingress.host=tracer.prod.example.com --set ingress.tls.enabled=true --set tls.enabled=true --set tls.enabledForHttp=true --set tls.enabledForGrpc=true --set tls.certFile=/certs/tls.crt --set tls.keyFile=/certs/tls.key --set logging.mode=structured --set logging.level=info --set instrumentation.otlpTraceCollectorGrpcEndpoint=http://otel:4317 --set smtp.hostname=smtp.sendgrid.net --set smtp.port=587 --set replicaCount=5 --set database.postgres.host=tracer-postgresql",
             all_of(
                 no_postgresql,
                 has_ingress,
@@ -3178,28 +3178,28 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         ),
         TestCase(
             "Enterprise: OAuth2 + SMTP + OTLP + Custom Resources",
-            "--set auth.oauth2.enabled=true --set auth.oauth2.providers.google.client_id=google-id --set auth.oauth2.providers.google.client_secret=google-secret --set auth.oauth2.providers.google.oidc_config_url=https://accounts.google.com/.well-known/openid-configuration --set smtp.hostname=smtp.office365.com --set smtp.port=587 --set smtp.username=phoenix@company.com --set instrumentation.otlpTraceCollectorGrpcEndpoint=http://jaeger:4317 --set resources.limits.cpu=2000m --set resources.limits.memory=4Gi --set server.hostRootPath=/observability/phoenix --set server.rootUrl=https://tools.company.com/observability/phoenix",
+            "--set auth.oauth2.enabled=true --set auth.oauth2.providers.google.client_id=google-id --set auth.oauth2.providers.google.client_secret=google-secret --set auth.oauth2.providers.google.oidc_config_url=https://accounts.google.com/.well-known/openid-configuration --set smtp.hostname=smtp.office365.com --set smtp.port=587 --set smtp.username=phoenix@company.com --set instrumentation.otlpTraceCollectorGrpcEndpoint=http://jaeger:4317 --set resources.limits.cpu=2000m --set resources.limits.memory=4Gi --set server.hostRootPath=/observability/tracer --set server.rootUrl=https://tools.company.com/observability/phoenix",
             all_of(
                 ConfigMapValidators.configmap_has_key(
-                    "PHOENIX_OAUTH2_GOOGLE_CLIENT_ID", "google-id"
+                    "TRACER_OAUTH2_GOOGLE_CLIENT_ID", "google-id"
                 ),
                 SMTPValidators.smtp_config("smtp.office365.com", "587", "phoenix@company.com"),
                 InstrumentationValidators.otlp_endpoint(grpc_endpoint="http://jaeger:4317"),
                 DeploymentValidators.resource_limits("2000m", "4Gi"),
                 ServerConfigValidators.server_paths(
-                    "/observability/phoenix", "https://tools.company.com/observability/phoenix"
+                    "/observability/tracer", "https://tools.company.com/observability/phoenix"
                 ),
             ),
         ),
         TestCase(
             "Air-gapped secure deployment",
-            "--set server.allowExternalResources=false --set ingress.enabled=false --set service.type=ClusterIP --set image.registry=internal-registry.company.local --set image.repository=phoenix/phoenix --set image.tag=v12.6.0 --set logging.mode=structured --set logging.level=warning",
+            "--set server.allowExternalResources=false --set ingress.enabled=false --set service.type=ClusterIP --set image.registry=internal-registry.company.local --set image.repository=tracer/tracer --set image.tag=v12.6.0 --set logging.mode=structured --set logging.level=warning",
             all_of(
                 ServerConfigValidators.allow_external_resources(False),
                 no_ingress,
                 ServiceValidators.service_type("ClusterIP"),
                 ImageValidators.image_config(
-                    "internal-registry.company.local", "phoenix/phoenix", "v12.6.0"
+                    "internal-registry.company.local", "tracer/tracer", "v12.6.0"
                 ),
                 LoggingValidators.logging_config("structured", "warning", "warning"),
             ),
@@ -3207,13 +3207,13 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         # Naming Overrides (nameOverride and fullnameOverride)
         TestCase(
             "nameOverride: custom name for resources",
-            "--set nameOverride=custom-phoenix",
+            "--set nameOverride=custom-tracer",
             all_of(
                 # When nameOverride is set, fullname becomes {release-name}-{nameOverride}
-                # For release name "test-release", fullname should be "test-release-custom-phoenix"
-                NamingValidators.deployment_name("test-release-custom-phoenix"),
-                NamingValidators.service_name("test-release-custom-phoenix-svc"),
-                NamingValidators.configmap_name("test-release-custom-phoenix-configmap"),
+                # For release name "test-release", fullname should be "test-release-custom-tracer"
+                NamingValidators.deployment_name("test-release-custom-tracer"),
+                NamingValidators.service_name("test-release-custom-tracer-svc"),
+                NamingValidators.configmap_name("test-release-custom-tracer-configmap"),
             ),
         ),
         TestCase(
@@ -3228,10 +3228,10 @@ def get_test_suite() -> list[TestCase | ErrorTestCase]:
         ),
         TestCase(
             "fullnameOverride with persistence",
-            "--set postgresql.enabled=false --set persistence.enabled=true --set fullnameOverride=custom-phoenix-app",
+            "--set postgresql.enabled=false --set persistence.enabled=true --set fullnameOverride=custom-tracer-app",
             all_of(
-                NamingValidators.all_resources_with_fullname("custom-phoenix-app"),
-                NamingValidators.pvc_name("custom-phoenix-app-data-pvc"),
+                NamingValidators.all_resources_with_fullname("custom-tracer-app"),
+                NamingValidators.pvc_name("custom-tracer-app-data-pvc"),
                 has_pvc,
             ),
         ),

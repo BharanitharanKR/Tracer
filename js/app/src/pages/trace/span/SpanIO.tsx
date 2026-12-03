@@ -1,4 +1,4 @@
-import { Flex } from "@phoenix/components";
+import { Flex } from "@tracer/components";
 
 import { SpanInput } from "./SpanInput";
 import { SpanOutput } from "./SpanOutput";

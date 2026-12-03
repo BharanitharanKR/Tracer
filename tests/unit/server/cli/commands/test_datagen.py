@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from phoenix.server.cli.commands import datagen
+from tracer.server.cli.commands import datagen
 
 
 def test_datagen_run_loop_applies_cli_flags_over_environment(
@@ -46,13 +46,13 @@ def test_datagen_run_loop_applies_cli_flags_over_environment(
         events.append(("sleep", seconds))
         raise KeyboardInterrupt
 
-    monkeypatch.setattr("phoenix.experimental.datagen.load_corpus", lambda corpus: corpus)
-    monkeypatch.setattr("phoenix.experimental.datagen.Replayer", FakeReplayer)
-    monkeypatch.setattr("phoenix.experimental.datagen.OTLPHTTPExporter", FakeExporter)
+    monkeypatch.setattr("tracer.experimental.datagen.load_corpus", lambda corpus: corpus)
+    monkeypatch.setattr("tracer.experimental.datagen.Replayer", FakeReplayer)
+    monkeypatch.setattr("tracer.experimental.datagen.OTLPHTTPExporter", FakeExporter)
     monkeypatch.setattr(time, "sleep", sleep)
-    monkeypatch.setenv("PHOENIX_COLLECTOR_ENDPOINT", "https://env.example")
-    monkeypatch.setenv("PHOENIX_API_KEY", "env-key")
-    monkeypatch.setenv("PHOENIX_CLIENT_HEADERS", "x-tenant=tenant%20one,x-route=blue")
+    monkeypatch.setenv("TRACER_COLLECTOR_ENDPOINT", "https://env.example")
+    monkeypatch.setenv("TRACER_API_KEY", "env-key")
+    monkeypatch.setenv("TRACER_CLIENT_HEADERS", "x-tenant=tenant%20one,x-route=blue")
 
     parser = ArgumentParser()
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -101,7 +101,7 @@ def test_datagen_ignores_project_name_environment() -> None:
 
     config = datagen._resolve_config(
         parser.parse_args(["datagen"]),
-        {"PHOENIX_PROJECT_NAME": "env-project"},
+        {"TRACER_PROJECT_NAME": "env-project"},
     )
 
     assert config.project is None
@@ -113,8 +113,8 @@ def test_datagen_pull_prints_the_cached_corpus_path(
     parser = ArgumentParser()
     subparsers = parser.add_subparsers(dest="command", required=True)
     datagen.register(subparsers)
-    cached_path = Path("/tmp/phoenix/datagen/corpus/digest")
-    monkeypatch.setattr("phoenix.experimental.datagen.fetcher.fetch_corpus", lambda: cached_path)
+    cached_path = Path("/tmp/tracer/datagen/corpus/digest")
+    monkeypatch.setattr("tracer.experimental.datagen.fetcher.fetch_corpus", lambda: cached_path)
 
     args = parser.parse_args(["datagen", "pull"])
     args.func(args)

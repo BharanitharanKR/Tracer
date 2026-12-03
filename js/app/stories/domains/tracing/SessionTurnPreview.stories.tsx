@@ -6,11 +6,11 @@ import { Environment, Network, RecordSource, Store } from "relay-runtime";
 import type {
   TokenDetailsBreakdownProps,
   TokenDetailTotals,
-} from "@phoenix/components/trace/TokenDetailsBreakdown";
-import { TOKEN_DETAILS_BREAKDOWN_TOOLTIP_WIDTH } from "@phoenix/components/trace/TokenDetailsBreakdown";
-import type { SessionTurnPreviewTurn } from "@phoenix/pages/trace/SessionTurnPreviewCard";
-import { SessionTurnPreviewCard } from "@phoenix/pages/trace/SessionTurnPreviewCard";
-import { SessionTurnPreviewTooltip } from "@phoenix/pages/trace/SessionTurnPreviewTooltip";
+} from "@tracer/components/trace/TokenDetailsBreakdown";
+import { TOKEN_DETAILS_BREAKDOWN_TOOLTIP_WIDTH } from "@tracer/components/trace/TokenDetailsBreakdown";
+import type { SessionTurnPreviewTurn } from "@tracer/pages/trace/SessionTurnPreviewCard";
+import { SessionTurnPreviewCard } from "@tracer/pages/trace/SessionTurnPreviewCard";
+import { SessionTurnPreviewTooltip } from "@tracer/pages/trace/SessionTurnPreviewTooltip";
 
 import type { SpanAnnotationFixture } from "../../constants/annotationFixtures";
 import {

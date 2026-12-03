@@ -1,6 +1,6 @@
-import { buildRouteInfoCatalog } from "@phoenix/agent/tools/getRouteInfo/catalog";
-import { getRouteInfoFromCatalog } from "@phoenix/agent/tools/getRouteInfo/getRouteInfo";
-import { appRouteObjects } from "@phoenix/Routes";
+import { buildRouteInfoCatalog } from "@tracer/agent/tools/getRouteInfo/catalog";
+import { getRouteInfoFromCatalog } from "@tracer/agent/tools/getRouteInfo/getRouteInfo";
+import { appRouteObjects } from "@tracer/Routes";
 
 describe("profile route information", () => {
   const catalog = buildRouteInfoCatalog(appRouteObjects);
@@ -37,13 +37,13 @@ describe("profile route information", () => {
         path: "/profile/apps",
         label: "Profile Apps",
         description:
-          "Review and revoke OAuth applications connected to your Phoenix account.",
+          "Review and revoke OAuth applications connected to your Tracer account.",
       },
       {
         path: "/profile/preferences",
         label: "Profile Preferences",
         description:
-          "Choose your theme, timezone, code language, and package manager defaults, and see or clear what Phoenix keeps in this browser's local storage.",
+          "Choose your theme, timezone, code language, and package manager defaults, and see or clear what Tracer keeps in this browser's local storage.",
       },
       {
         path: "/profile/accessibility",

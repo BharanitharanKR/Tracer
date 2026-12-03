@@ -15,8 +15,8 @@
  */
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import * as px from "@arizeai/phoenix-client/vitest";
-import { createPiiDetectionEvaluator } from "@arizeai/phoenix-evals";
+import * as px from "tracer-client/vitest";
+import { createPiiDetectionEvaluator } from "tracer-evals";
 
 import { accuracy } from "./evaluators.js";
 import { evalModel, evalModelName } from "./model.js";

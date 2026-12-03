@@ -1,6 +1,6 @@
 """Perf harness for the session filter DSL, measured through the seams the server calls.
 
-Every measured query is built by ``phoenix.server.session_filters`` —
+Every measured query is built by ``tracer.server.session_filters`` —
 ``apply_session_filter_to_page`` for a page and ``get_filtered_session_rowids_subquery`` for a
 count or a sweep — so the harness tracks the shipped dispatch instead of a local reconstruction
 of it. The filter-and-sort overlap case composes ``ProjectSessionSort`` with the page seam the
@@ -42,13 +42,13 @@ from typing import Any, Callable, NamedTuple, Optional
 from sqlalchemy import Engine, create_engine, func, inspect, select, text
 from sqlalchemy.sql.expression import Select
 
-from phoenix.db import models
-from phoenix.server.api.input_types.ProjectSessionSort import (
+from tracer.db import models
+from tracer.server.api.input_types.ProjectSessionSort import (
     ProjectSessionColumn,
     ProjectSessionSort,
 )
-from phoenix.server.api.types.SortDir import SortDir
-from phoenix.server.session_filters import (
+from tracer.server.api.types.SortDir import SortDir
+from tracer.server.session_filters import (
     apply_session_filter_to_page,
     get_filtered_session_rowids_subquery,
 )

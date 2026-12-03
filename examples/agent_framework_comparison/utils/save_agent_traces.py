@@ -1,7 +1,7 @@
 # type: ignore
 import os
 
-from phoenix.client import Client
+from tracer.client import Client
 
 
 # This function saves traces of the agent in the project to a local directory.

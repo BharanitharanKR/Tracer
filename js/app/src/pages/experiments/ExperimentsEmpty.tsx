@@ -2,7 +2,7 @@ import {
   EmptyState,
   EmptyStateArea,
   EmptyStateGraphic,
-} from "@phoenix/components/core/empty";
+} from "@tracer/components/core/empty";
 
 import { RunDatasetExperimentButton } from "../dataset/RunDatasetExperimentButton";
 

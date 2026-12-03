@@ -11,12 +11,12 @@ import {
 } from "@arizeai/openinference-semantic-conventions";
 import chunk from "lodash/chunk";
 
-import type { components } from "@phoenix/api/__generated__/v1";
-import { authApiFetch } from "@phoenix/api/authApiFetch";
+import type { components } from "@tracer/api/__generated__/v1";
+import { authApiFetch } from "@tracer/api/authApiFetch";
 
 type OtlpSpan = components["schemas"]["OtlpSpan"];
 type OtlpKeyValue = components["schemas"]["OtlpKeyValue"];
-type PhoenixSpan = components["schemas"]["Span"];
+type TracerSpan = components["schemas"]["Span"];
 type SpanAnnotation = components["schemas"]["SpanAnnotation"];
 type TraceAnnotation = components["schemas"]["TraceAnnotation"];
 
@@ -257,15 +257,15 @@ function toOtlpAttributes(attributes: AnnotationAttributes): OtlpKeyValue[] {
   }));
 }
 
-export function addAnnotationsToPhoenixSpan({
+export function addAnnotationsToTracerSpan({
   span,
   spanAnnotations,
   traceAnnotations,
 }: {
-  span: PhoenixSpan;
+  span: TracerSpan;
   spanAnnotations: SpanAnnotation[];
   traceAnnotations: TraceAnnotation[];
-}): PhoenixSpan {
+}): TracerSpan {
   const annotationAttributes = buildAnnotationAttributes({
     spanAnnotations,
     traceAnnotations,

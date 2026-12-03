@@ -9,19 +9,19 @@ import {
   TabList,
   TabPanel,
   Tabs,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@phoenix/components/core/dialog";
-import type { LDAPUserFormParams } from "@phoenix/components/settings/LDAPUserForm";
-import { LDAPUserForm } from "@phoenix/components/settings/LDAPUserForm";
-import type { OAuthUserFormParams } from "@phoenix/components/settings/OAuthUserForm";
-import { OAuthUserForm } from "@phoenix/components/settings/OAuthUserForm";
-import type { UserFormParams } from "@phoenix/components/settings/UserForm";
-import { UserForm } from "@phoenix/components/settings/UserForm";
+} from "@tracer/components/core/dialog";
+import type { LDAPUserFormParams } from "@tracer/components/settings/LDAPUserForm";
+import { LDAPUserForm } from "@tracer/components/settings/LDAPUserForm";
+import type { OAuthUserFormParams } from "@tracer/components/settings/OAuthUserForm";
+import { OAuthUserForm } from "@tracer/components/settings/OAuthUserForm";
+import type { UserFormParams } from "@tracer/components/settings/UserForm";
+import { UserForm } from "@tracer/components/settings/UserForm";
 
 import type { NewUserDialogMutation } from "./__generated__/NewUserDialogMutation.graphql";
 

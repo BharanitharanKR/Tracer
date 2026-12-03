@@ -1,13 +1,13 @@
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
-import { handleRegisteredAgentToolCall } from "@phoenix/agent/extensions/toolRegistry";
-import { GENERATIVE_UI_TOOL_NAME } from "@phoenix/components/agent/generativeUICatalog";
-import { createAgentStore } from "@phoenix/store/agentStore";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
+import { handleRegisteredAgentToolCall } from "@tracer/agent/extensions/toolRegistry";
+import { GENERATIVE_UI_TOOL_NAME } from "@tracer/components/agent/generativeUICatalog";
+import { createAgentStore } from "@tracer/store/agentStore";
 
 installTestStorage();
 
 describe("toolRegistry", () => {
   beforeEach(() => {
-    localStorage.removeItem("arize-phoenix-assistant");
+    localStorage.removeItem("tracer-assistant");
   });
 
   it("skips server-executed tools without producing output", async () => {
@@ -18,9 +18,9 @@ describe("toolRegistry", () => {
       toolCall: {
         toolCallId: "tool-call-server-1",
         toolName: "search_docs",
-        input: { query: "phoenix" },
+        input: { query: "tracer" },
         providerMetadata: {
-          phoenix: { toolExecutionEnvironment: "server" },
+          tracer: { toolExecutionEnvironment: "server" },
         },
       },
       sessionId: "session-1",
@@ -43,7 +43,7 @@ describe("toolRegistry", () => {
           questions: [{ id: "q-1", prompt: "Prompt", type: "freeform" }],
         },
         providerMetadata: {
-          phoenix: { toolExecutionEnvironment: "server" },
+          tracer: { toolExecutionEnvironment: "server" },
         },
       },
       sessionId: "session-1",

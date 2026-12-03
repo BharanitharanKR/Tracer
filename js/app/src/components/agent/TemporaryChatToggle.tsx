@@ -6,7 +6,7 @@ import {
   Icons,
   Tooltip,
   TooltipTrigger,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 const temporaryChatTooltipCSS = css`
   max-width: none;

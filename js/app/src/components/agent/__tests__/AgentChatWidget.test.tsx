@@ -2,15 +2,15 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
 import {
   AgentProvider,
   useAgentContext,
   useAgentStore,
-} from "@phoenix/contexts/AgentContext";
-import { PreferencesProvider } from "@phoenix/contexts/PreferencesContext";
-import { ThemeProvider } from "@phoenix/contexts/ThemeContext";
-import type { AgentStore } from "@phoenix/store/agentStore";
+} from "@tracer/contexts/AgentContext";
+import { PreferencesProvider } from "@tracer/contexts/PreferencesContext";
+import { ThemeProvider } from "@tracer/contexts/ThemeContext";
+import type { AgentStore } from "@tracer/store/agentStore";
 
 import { AgentChatWidget } from "../AgentChatWidget";
 

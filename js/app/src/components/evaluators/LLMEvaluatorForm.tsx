@@ -1,13 +1,13 @@
 import { useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { Flex, Heading, Label, Switch, Text, View } from "@phoenix/components";
-import { EvaluatorCategoricalChoiceConfig } from "@phoenix/components/evaluators/EvaluatorCategoricalChoiceConfig";
-import { EvaluatorChatTemplate } from "@phoenix/components/evaluators/EvaluatorChatTemplate";
-import { EvaluatorInputMapping } from "@phoenix/components/evaluators/EvaluatorInputMapping";
-import { EvaluatorPromptPreview } from "@phoenix/components/evaluators/EvaluatorPromptPreview";
-import { useEvaluatorStore } from "@phoenix/contexts/EvaluatorContext";
-import { TemplateFormatRadioGroup } from "@phoenix/pages/playground/TemplateFormatRadioGroup";
+import { Flex, Heading, Label, Switch, Text, View } from "@tracer/components";
+import { EvaluatorCategoricalChoiceConfig } from "@tracer/components/evaluators/EvaluatorCategoricalChoiceConfig";
+import { EvaluatorChatTemplate } from "@tracer/components/evaluators/EvaluatorChatTemplate";
+import { EvaluatorInputMapping } from "@tracer/components/evaluators/EvaluatorInputMapping";
+import { EvaluatorPromptPreview } from "@tracer/components/evaluators/EvaluatorPromptPreview";
+import { useEvaluatorStore } from "@tracer/contexts/EvaluatorContext";
+import { TemplateFormatRadioGroup } from "@tracer/pages/playground/TemplateFormatRadioGroup";
 
 export const LLMEvaluatorForm = () => {
   const evaluatorKind = useEvaluatorStore((state) => state.evaluator.kind);

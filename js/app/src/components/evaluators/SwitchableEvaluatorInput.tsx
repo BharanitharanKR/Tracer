@@ -25,11 +25,11 @@ import {
   SelectValue,
   Text,
   TextField,
-} from "@phoenix/components";
-import { fieldBaseCSS } from "@phoenix/components/core/field/styles";
-import { SelectChevronUpDownIcon } from "@phoenix/components/core/icon";
-import type { SizingProps } from "@phoenix/components/core/types";
-import { hasMappingValue } from "@phoenix/components/evaluators/utils";
+} from "@tracer/components";
+import { fieldBaseCSS } from "@tracer/components/core/field/styles";
+import { SelectChevronUpDownIcon } from "@tracer/components/core/icon";
+import type { SizingProps } from "@tracer/components/core/types";
+import { hasMappingValue } from "@tracer/components/evaluators/utils";
 
 export type MappingMode = "path" | "literal";
 

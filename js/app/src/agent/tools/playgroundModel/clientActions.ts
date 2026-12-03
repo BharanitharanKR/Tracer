@@ -1,9 +1,9 @@
-import { getInstanceLabel } from "@phoenix/agent/tools/playgroundPrompt";
+import { getInstanceLabel } from "@tracer/agent/tools/playgroundPrompt";
 import {
   applyBedrockModelPrefix,
   getProviderKeyForGenerativeModelSDK,
-} from "@phoenix/components/generative/modelProviderUtils";
-import type { AgentClientActionResult } from "@phoenix/store/agentStore";
+} from "@tracer/components/generative/modelProviderUtils";
+import type { AgentClientActionResult } from "@tracer/store/agentStore";
 
 import {
   parseListPlaygroundModelTargetsInput,

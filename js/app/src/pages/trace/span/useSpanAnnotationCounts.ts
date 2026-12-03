@@ -1,6 +1,6 @@
 import { graphql, useLazyLoadQuery } from "react-relay";
 
-import { NOTE_ANNOTATION_NAME } from "@phoenix/constants/annotationConstants";
+import { NOTE_ANNOTATION_NAME } from "@tracer/constants/annotationConstants";
 
 import type { useSpanAnnotationCountsQuery } from "./__generated__/useSpanAnnotationCountsQuery.graphql";
 

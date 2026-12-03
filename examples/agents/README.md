@@ -1,6 +1,6 @@
 # Agents
 
-Example agent implementations instrumented with [OpenInference](https://github.com/Arize-ai/openinference) and traced to [Phoenix](https://github.com/Arize-ai/phoenix). Each example runs benchmark tasks through an agent framework, producing rich traces with LLM calls, tool executions, and multi-turn conversation flows.
+Example agent implementations instrumented with [OpenInference](https://github.com/Arize-ai/openinference) and traced to [Tracer](https://github.com/Arize-ai/phoenix). Each example runs benchmark tasks through an agent framework, producing rich traces with LLM calls, tool executions, and multi-turn conversation flows.
 
 ## What's Inside
 
@@ -16,13 +16,13 @@ Example agent implementations instrumented with [OpenInference](https://github.c
 
 | Script | Purpose |
 |---|---|
-| `run_scaled.py` | Run batch tasks across all implementations with Phoenix tracing |
+| `run_scaled.py` | Run batch tasks across all implementations with Tracer tracing |
 
 ## Prerequisites
 
 - Python 3.11+
 - `OPENAI_API_KEY` environment variable
-- Phoenix running locally (`phoenix serve` or Docker) for trace collection
+- Tracer running locally (`tracer serve` or Docker) for trace collection
 
 ## Setup
 
@@ -37,8 +37,8 @@ uv venv --python 3.11
 source .venv/bin/activate
 uv pip install -r requirements.txt
 
-# Start Phoenix
-phoenix serve
+# Start Tracer
+tracer serve
 ```
 
 > **Note**: The tau-bench dependency installs from GitHub (`tau-bench @ git+https://...`). The TRAJECT-Bench dataset downloads from HuggingFace on first run (~small, cached afterward).
@@ -54,11 +54,11 @@ python -m run_scaled
 # Run specific implementations:
 python -m run_scaled --implementations tau-openai tau-langgraph
 
-# Run without Phoenix tracing:
-python -m run_scaled --no-phoenix
+# Run without Tracer tracing:
+python -m run_scaled --no-tracer
 ```
 
-Results are saved to `results/scaled/` as JSON files. Traces are exported to Phoenix at http://localhost:6006.
+Results are saved to `results/scaled/` as JSON files. Traces are exported to Tracer at http://localhost:6006.
 
 
 ### Run a single implementation directly
@@ -87,7 +87,7 @@ Each agent implementation has:
 - `agent.py` — Agent definition and conversation runner
 - `tools.py` — Tool definitions matching the benchmark's expected API
 - `tasks.py` / `tasks_scaled.py` — Task loading from benchmark datasets
-- `phoenix_setup.py` — OpenTelemetry + Phoenix instrumentation setup
+- `tracer_setup.py` — OpenTelemetry + Tracer instrumentation setup
 - `db.py` — In-memory database for tau-bench (retail domain state)
 - `user_sim.py` — User simulator for tau-bench multi-turn conversations
 
@@ -105,9 +105,9 @@ The TRAJECT-Bench agent handles single-turn tool-calling tasks from the [TRAJECT
 
 Tools are dynamically created per task from the dataset's tool definitions, returning pre-recorded outputs when parameters match ground truth.
 
-## Exploring Traces in Phoenix
+## Exploring Traces in Tracer
 
-After running the examples, open Phoenix at http://localhost:6006. Each implementation sends traces to its own project:
+After running the examples, open Tracer at http://localhost:6006. Each implementation sends traces to its own project:
 
 | Project name | Implementation |
 |---|---|

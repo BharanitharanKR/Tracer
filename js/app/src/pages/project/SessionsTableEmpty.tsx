@@ -10,11 +10,11 @@ import {
   View,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
-import { CodeLanguageRadioGroup } from "@phoenix/components/code";
-import { EmptyState, EmptyStateGraphic } from "@phoenix/components/core/empty";
-import { TableEmptyWrap } from "@phoenix/components/table/TableEmptyWrap";
-import { usePreferencesContext } from "@phoenix/contexts";
+} from "@tracer/components";
+import { CodeLanguageRadioGroup } from "@tracer/components/code";
+import { EmptyState, EmptyStateGraphic } from "@tracer/components/core/empty";
+import { TableEmptyWrap } from "@tracer/components/table/TableEmptyWrap";
+import { usePreferencesContext } from "@tracer/contexts";
 
 import { PythonSessionsGuide } from "./PythonSessionsGuide";
 import { TypeScriptSessionsGuide } from "./TypeScriptSessionsGuide";

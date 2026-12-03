@@ -22,7 +22,7 @@ beneath their parent, popovers locking scroll unexpectedly — trace back to
 answering one of these questions with the other one's vocabulary.
 
 The overlay system is one self-contained module,
-`@phoenix/components/core/overlay` — its `README.md` is the architectural
+`@tracer/components/core/overlay` — its `README.md` is the architectural
 reference (tiers, planes, dismissal, and the ledger of react-aria polyfills
 it carries). This page is the interactive companion.
 
@@ -46,7 +46,7 @@ the labels cannot drift from `GlobalStyles`.
 
 <Canvas of={StackingStories.BandLadder} />
 
-The TypeScript aliases in `@phoenix/components/core/zIndex` mirror these token
+The TypeScript aliases in `@tracer/components/core/zIndex` mirror these token
 names exactly (`APP_FLOATING_Z_INDEX` is `var(--global-z-index-app-floating)`,
 and so on). The constant, the token, and any prop value naming a band share
 one vocabulary, so a grep for any of them finds the others. Never write a raw
@@ -83,7 +83,7 @@ correct contract for a blocking decision — a destructive confirmation, a
 required form. It is the wrong contract for a surface the user consults while
 continuing to work.
 
-Phoenix's `Popover` is **modal by default** (it inherits React Aria's
+Tracer's `Popover` is **modal by default** (it inherits React Aria's
 default), so omitting `isNonModal` is a decision, not a neutral choice.
 Choose from the task, not the appearance:
 
@@ -92,14 +92,14 @@ Choose from the task, not the appearance:
   filter builders → `isNonModal`, usually with `closeOnInteractOutside` (see
   below).
 - Menus, selects, tooltips → transient and light-dismiss; they must never
-  lock scroll or hide the app from assistive technology. **Phoenix menus are
+  lock scroll or hide the app from assistive technology. **Tracer menus are
   non-modal by design**: `MenuContainer` resolves this deliberately, so a
   plain menu needs no modality props at all.
 
 Non-modal does not mean unprotected. React Aria's non-modal popovers do not
 dismiss on outside press by themselves, and a naive implementation would let
 the dismissing press activate whatever sits beneath — the click-through
-defect class. Phoenix's `Popover` closes this categorically with
+defect class. Tracer's `Popover` closes this categorically with
 `closeOnInteractOutside`: the press that dismisses the popover is **consumed**
 (the same guarantee a modal underlay provides) without the scroll lock or the
 `ariaHideOutside` walk, presses inside descendant overlays are recognized

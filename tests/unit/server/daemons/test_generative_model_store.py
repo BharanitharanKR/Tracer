@@ -6,8 +6,8 @@ from unittest.mock import patch
 
 import pytest
 
-from phoenix.server.daemons.generative_model_store import GenerativeModelStore
-from phoenix.server.types import DbSessionFactory
+from tracer.server.daemons.generative_model_store import GenerativeModelStore
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 _CYCLE_TIMEOUT_SECONDS = 30.0
@@ -58,7 +58,7 @@ class _DaemonCycleController:
 @pytest.fixture
 async def daemon_cycles() -> AsyncIterator[_DaemonCycleController]:
     controller = _DaemonCycleController()
-    with patch("phoenix.server.daemons.generative_model_store.sleep", controller.sleep):
+    with patch("tracer.server.daemons.generative_model_store.sleep", controller.sleep):
         yield controller
 
 

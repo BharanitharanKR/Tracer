@@ -1,7 +1,7 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 import { useState } from "react";
 
-import type { OpenTimeRangeWithKey } from "@phoenix/components";
+import type { OpenTimeRangeWithKey } from "@tracer/components";
 import {
   Card,
   Flex,
@@ -9,10 +9,10 @@ import {
   Text,
   TimeRangeSelector,
   View,
-} from "@phoenix/components";
-import { PreferencesProvider } from "@phoenix/contexts";
-import { useTimeFormatters } from "@phoenix/hooks/useTimeFormatters";
-import { ViewerPreferences } from "@phoenix/pages/profile/ViewerPreferences";
+} from "@tracer/components";
+import { PreferencesProvider } from "@tracer/contexts";
+import { useTimeFormatters } from "@tracer/hooks/useTimeFormatters";
+import { ViewerPreferences } from "@tracer/pages/profile/ViewerPreferences";
 
 const meta: Meta = {
   title: "Domains/Settings/Timezone Preferences",

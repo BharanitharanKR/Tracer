@@ -2,13 +2,13 @@ import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
 
 import { useDefaultDrawerSize } from "../useDefaultDrawerSize";
 
 installTestStorage();
 
-const DRAWER_STORAGE_KEY = "arize-phoenix-drawer-trace-details-size-v2";
+const DRAWER_STORAGE_KEY = "tracer-drawer-trace-details-size-v2";
 const PERSIST_DEBOUNCE_MS = 250;
 
 function TestComponent({

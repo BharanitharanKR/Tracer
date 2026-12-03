@@ -1,14 +1,14 @@
 import {
   ChartPanelStrip,
   getMetricChartsViewSetting,
-} from "@phoenix/components/chart";
-import type { TableViewSetting } from "@phoenix/components/table";
-import { useDatasetContext } from "@phoenix/contexts/DatasetContext";
+} from "@tracer/components/chart";
+import type { TableViewSetting } from "@tracer/components/table";
+import { useDatasetContext } from "@tracer/contexts/DatasetContext";
 import {
   DeferredExperimentMetricPanel,
   getExperimentMetricCharts,
-} from "@phoenix/pages/dataset/metrics/chartCatalog";
-import { RECENT_EXPERIMENT_SELECTION } from "@phoenix/pages/dataset/metrics/types";
+} from "@tracer/pages/dataset/metrics/chartCatalog";
+import { RECENT_EXPERIMENT_SELECTION } from "@tracer/pages/dataset/metrics/types";
 
 /**
  * A strip of user-selected metric charts shown above the experiments table.

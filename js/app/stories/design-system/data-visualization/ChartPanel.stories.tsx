@@ -18,8 +18,8 @@ import {
   defaultCartesianGridProps,
   defaultXAxisProps,
   defaultYAxisProps,
-} from "@phoenix/components/chart";
-import { transparentResizeHandleCSS } from "@phoenix/components/resize";
+} from "@tracer/components/chart";
+import { transparentResizeHandleCSS } from "@tracer/components/resize";
 
 const chartData = [
   { name: "Mon", value: 24 },

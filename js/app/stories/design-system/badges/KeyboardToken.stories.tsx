@@ -1,6 +1,6 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 
-import { KeyboardToken } from "@phoenix/components/core/KeyboardToken";
+import { KeyboardToken } from "@tracer/components/core/KeyboardToken";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

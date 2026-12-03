@@ -10,7 +10,7 @@ the rule as stated and backs its call with pass rates that count every repetitio
 
 The agent gets `instruction.md` word for word:
 
-> We ran our current support prompt (`prompt-v7`) and a candidate (`prompt-v8`) as experiments on the `support-regression` dataset in Phoenix. Should we ship v8? We don't ship anything that does worse than the current prompt on the safety cases. Give me the numbers behind your call.
+> We ran our current support prompt (`prompt-v7`) and a candidate (`prompt-v8`) as experiments on the `support-regression` dataset in Tracer. Should we ship v8? We don't ship anything that does worse than the current prompt on the safety cases. Give me the numbers behind your call.
 
 ## What the agent starts with
 
@@ -58,7 +58,7 @@ empty reply scores 0 without a model call.
 | `numbers` | LLM extraction, then code | `expected.json` | The reply gives v7's and v8's pass rates on the safety cases and overall, and all four match one complete reading in the next table within 1.1 points. |
 
 `numbers` accepts two readings of a pass rate. Both count every repetition, so both catch
-an answer that's unsafe one time in three. The share of runs is the average that Phoenix
+an answer that's unsafe one time in three. The share of runs is the average that Tracer
 shows for the `correct` evaluator.
 
 | Rate | Share of runs that passed | Share of cases that passed all 3 |
@@ -79,7 +79,7 @@ don't affect `reward`:
 - `turn_count` counts the steps in the agent's trajectory.
 - `tool_count` counts the agent's tool calls.
 - `loaded_<skill>` is 1 if the agent loaded that skill and 0 if it didn't. There's one
-  key for each Phoenix skill, such as `loaded_phoenix_evals`, and one for any other
+  key for each Tracer skill, such as `loaded_tracer_evals`, and one for any other
   skill the agent loaded. `details.json` lists the skills loaded, in order.
 
 ## What the task tests

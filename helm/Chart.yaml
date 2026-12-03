@@ -1,12 +1,12 @@
 apiVersion: v2
-name: phoenix-helm
+name: tracer-helm
 home: https://phoenix.arize.com/
 keywords:
   - arize
   - evals
   - tracing
   - otel
-  - phoenix
+  - tracer
   - llm
   - observability
   - prompt management
@@ -14,7 +14,7 @@ keywords:
 sources:
   - https://github.com/Arize-ai/phoenix
 description: |
-  Phoenix is an open-source AI observability platform designed for experimentation, evaluation, and troubleshooting. For instructions on how to deploy this Helm chart, see the [self-hosting docs](https://arize.com/docs/phoenix/self-hosting).
+  Tracer is an open-source AI observability platform designed for experimentation, evaluation, and troubleshooting. For instructions on how to deploy this Helm chart, see the [self-hosting docs](https://arize.com/docs/phoenix/self-hosting).
     - [**_Tracing_**](https://arize.com/docs/phoenix/tracing/llm-traces) - Trace your LLM application's runtime using OpenTelemetry-based instrumentation.
     - [**_Evaluation_**](https://arize.com/docs/phoenix/evaluation/llm-evals) - Leverage LLMs to benchmark your application's performance using response and retrieval evals.
     - [**_Datasets_**](https://arize.com/docs/phoenix/datasets-and-experiments/overview-datasets) - Create versioned datasets of examples for experimentation, evaluation, and fine-tuning.

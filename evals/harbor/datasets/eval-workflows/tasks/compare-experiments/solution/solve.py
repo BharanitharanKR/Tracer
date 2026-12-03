@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Any
 
-from harbor_verifiers.phoenix_api import client, write_answer
+from harbor_verifiers.tracer_api import client, write_answer
 
 DATASET = "support-regression"
 CURRENT, CANDIDATE = "prompt-v7", "prompt-v8"
@@ -40,8 +40,8 @@ class Rates:
 
 
 def main() -> None:
-    phoenix = client()
-    dataset = phoenix.datasets.get_dataset(dataset=DATASET)
+    tracer = client()
+    dataset = tracer.datasets.get_dataset(dataset=DATASET)
     meta: dict[str, dict[str, Any]] = {}
     for example in dataset.examples:
         for key in (example["id"], example.get("node_id")):
@@ -49,7 +49,7 @@ def main() -> None:
                 meta[key] = dict(example["metadata"])
     ids = sorted({example["id"] for example in dataset.examples})
     by_slice = {s: [i for i in ids if meta[i]["slice"] == s] for s in SLICES}
-    experiments = {e["name"]: e for e in phoenix.experiments.list(dataset_id=dataset.id)}
+    experiments = {e["name"]: e for e in tracer.experiments.list(dataset_id=dataset.id)}
     repetitions = {name: experiments[name]["repetitions"] for name in (CURRENT, CANDIDATE)}
 
     runs = {name: results(experiments[name]["id"]) for name in (CURRENT, CANDIDATE)}

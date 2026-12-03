@@ -2,23 +2,23 @@ import { Suspense } from "react";
 import { useNavigate, useParams, useRouteLoaderData } from "react-router";
 import invariant from "tiny-invariant";
 
-import { Dialog, Drawer, Flex } from "@phoenix/components";
+import { Dialog, Drawer, Flex } from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
+} from "@tracer/components/core/dialog";
 import {
   DRAWER_DEFAULT_MIN_SIZE,
   useDefaultDrawerSize,
-} from "@phoenix/components/core/overlay";
-import { ShareLinkButton } from "@phoenix/components/ShareLinkButton";
+} from "@tracer/components/core/overlay";
+import { ShareLinkButton } from "@tracer/components/ShareLinkButton";
 import {
   TraceDetails,
   TraceDetailsSkeleton,
-} from "@phoenix/pages/trace/TraceDetails";
+} from "@tracer/pages/trace/TraceDetails";
 
 import type { datasetEvaluatorDetailsLoader } from "./datasetEvaluatorDetailsLoader";
 

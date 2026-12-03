@@ -10,11 +10,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from strawberry.relay import GlobalID
 from typing_extensions import TypeAlias
 
-from phoenix.db import models
-from phoenix.db.types.model_provider import ModelProvider
-from phoenix.server.api.types.node import from_global_id
-from phoenix.server.api.types.ProjectSession import ProjectSession
-from phoenix.server.api.types.Span import Span
+from tracer.db import models
+from tracer.db.types.model_provider import ModelProvider
+from tracer.server.api.types.node import from_global_id
+from tracer.server.api.types.ProjectSession import ProjectSession
+from tracer.server.api.types.Span import Span
 
 _MESSAGE_ID_NAMESPACE = UUID("6f1a7f5e-3f4d-4a5b-8c9d-0e1f2a3b4c5d")
 

@@ -1,0 +1,5 @@
+{
+  "name": "tracer",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

@@ -6,12 +6,12 @@ import pytest
 from sqlalchemy import select
 from starlette.types import ASGIApp
 
-from phoenix.db import models
-from phoenix.server.api.routers import oauth2_authorization_server as auth_server
-from phoenix.server.api.routers.oauth2_authorization_server import (
+from tracer.db import models
+from tracer.server.api.routers import oauth2_authorization_server as auth_server
+from tracer.server.api.routers.oauth2_authorization_server import (
     _cleanup_abandoned_dcr_clients,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 
 
 class TestCleanupAbandonedDcrClients:

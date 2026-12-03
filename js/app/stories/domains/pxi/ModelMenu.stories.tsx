@@ -12,17 +12,17 @@ import {
   MenuTrigger,
   SearchField,
   Text,
-} from "@phoenix/components";
-import { SearchIcon } from "@phoenix/components/core/field";
+} from "@tracer/components";
+import { SearchIcon } from "@tracer/components/core/field";
 import {
   type ModelMenuLeadingItem,
   ModelsByProviderMenu,
   ProviderMenu,
-} from "@phoenix/components/generative/ModelMenu";
+} from "@tracer/components/generative/ModelMenu";
 import type {
   CustomProviderInfo,
   ModelProviderInfo,
-} from "@phoenix/components/generative/useModelMenuData";
+} from "@tracer/components/generative/useModelMenuData";
 
 /**
  * Stories for the model picker menu states: the flagship-provider fallback
@@ -115,7 +115,7 @@ const CUSTOM_PROVIDERS: CustomProviderInfo[] = [
     id: "custom-1",
     name: "In-house vLLM",
     sdk: "OPENAI",
-    modelNames: ["qwen-3-32b", "phoenix-ft-1"],
+    modelNames: ["qwen-3-32b", "tracer-ft-1"],
   },
 ];
 

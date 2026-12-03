@@ -1,5 +1,5 @@
-import { isOperationCallApprovalGranted } from "@phoenix/agent/uiOperations/scriptApprovalGrant";
-import type { AgentClientActionResult } from "@phoenix/store/agentStore";
+import { isOperationCallApprovalGranted } from "@tracer/agent/uiOperations/scriptApprovalGrant";
+import type { AgentClientActionResult } from "@tracer/store/agentStore";
 
 import type { ApprovalApplyResult, PendingApproval } from "./types";
 

@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 
-import { Flex } from "@phoenix/components";
+import { Flex } from "@tracer/components";
 
 import { ToolPartDiffView } from "./ToolPartPierreViews";
 import {

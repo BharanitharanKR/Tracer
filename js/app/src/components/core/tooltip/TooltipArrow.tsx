@@ -1,7 +1,7 @@
 import type { Ref } from "react";
 import { OverlayArrow } from "react-aria-components";
 
-import { classNames } from "@phoenix/utils/classNames";
+import { classNames } from "@tracer/utils/classNames";
 
 import type { StylableProps } from "../types";
 

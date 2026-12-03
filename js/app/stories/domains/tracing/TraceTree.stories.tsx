@@ -7,13 +7,13 @@ import { Environment, Network, RecordSource, Store } from "relay-runtime";
 import {
   TraceTree,
   TraceTreeProvider,
-} from "@phoenix/components/trace/TraceTree";
+} from "@tracer/components/trace/TraceTree";
 import {
   TraceTreeNodeSkeleton,
   TraceTreeSkeleton,
-} from "@phoenix/components/trace/TraceTreeSkeleton";
-import type { ISpanItem } from "@phoenix/components/trace/types";
-import { PreferencesProvider } from "@phoenix/contexts";
+} from "@tracer/components/trace/TraceTreeSkeleton";
+import type { ISpanItem } from "@tracer/components/trace/types";
+import { PreferencesProvider } from "@tracer/contexts";
 
 import {
   annotationConfigsByName,

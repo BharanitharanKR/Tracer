@@ -2,8 +2,8 @@ import type { PropsWithChildren } from "react";
 import { createContext, useCallback, useContext, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
-import { SELECTED_SPAN_NODE_ID_PARAM } from "@phoenix/constants/searchParams";
-import { withSearchParams } from "@phoenix/utils/urlUtils";
+import { SELECTED_SPAN_NODE_ID_PARAM } from "@tracer/constants/searchParams";
+import { withSearchParams } from "@tracer/utils/urlUtils";
 
 /**
  * A sequence of traceId/spanId pairs that represent the trace sequence.

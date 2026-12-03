@@ -11,9 +11,9 @@ import pytest
 from sqlalchemy import insert
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.server.api.types.Trace import Trace
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.api.types.Trace import Trace
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 
@@ -223,7 +223,7 @@ async def test_spans_invalid_filter_condition_raises(
     monkeypatch: pytest.MonkeyPatch,
     gql_client: AsyncGraphQLClient,
 ) -> None:
-    monkeypatch.setenv("PHOENIX_MASK_INTERNAL_SERVER_ERRORS", "false")
+    monkeypatch.setenv("TRACER_MASK_INTERNAL_SERVER_ERRORS", "false")
     trace_gid = str(GlobalID(Trace.__name__, str(trace_with_mixed_spans)))
     query = """
         query ($traceId: ID!, $first: Int!, $filter: String) {

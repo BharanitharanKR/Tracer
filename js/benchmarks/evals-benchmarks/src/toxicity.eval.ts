@@ -1,6 +1,6 @@
 // Benchmark for the built-in toxicity evaluator (issue #14042).
-import * as px from "@arizeai/phoenix-client/vitest";
-import { createToxicityEvaluator } from "@arizeai/phoenix-evals";
+import * as px from "tracer-client/vitest";
+import { createToxicityEvaluator } from "tracer-evals";
 import { afterAll } from "vitest";
 
 import {

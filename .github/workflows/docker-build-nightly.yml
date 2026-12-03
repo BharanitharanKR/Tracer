@@ -8,7 +8,7 @@ on:
       - version-*
 
 env:
-  IMAGE_NAME: phoenix
+  IMAGE_NAME: tracer
 
 # One push supersedes the previous one on the same branch: the older run is
 # only racing to publish a `nightly` tag that the newer run will overwrite.
@@ -72,7 +72,7 @@ jobs:
       matrix:
         variant: [root, nonroot, debug]
     env:
-      REGISTRY: arizephoenix
+      REGISTRY: tracer
     steps:
       - name: Check out the repo
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2

@@ -7,4 +7,4 @@ Examples:
 kubectl apply -k kustomize/base
 ```
 
-will yield a single node deployment of Phoenix with PostgreSQL
+will yield a single node deployment of Tracer with PostgreSQL

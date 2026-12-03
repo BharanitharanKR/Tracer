@@ -7,8 +7,8 @@ import {
   AIQueryDSLFilterField,
   createAnnotationMemberCompletions,
   type DSLFilterAIQueryProps,
-} from "@phoenix/components/filter";
-import environment from "@phoenix/RelayEnvironment";
+} from "@tracer/components/filter";
+import environment from "@tracer/RelayEnvironment";
 
 import type { ExperimentRunFilterConditionFieldCompletionsQuery } from "./__generated__/ExperimentRunFilterConditionFieldCompletionsQuery.graphql";
 import type { ExperimentRunFilterConditionFieldValidationQuery } from "./__generated__/ExperimentRunFilterConditionFieldValidationQuery.graphql";

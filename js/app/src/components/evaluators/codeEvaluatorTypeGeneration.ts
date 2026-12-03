@@ -1,4 +1,4 @@
-import type { EvaluatorMappingSource } from "@phoenix/types";
+import type { EvaluatorMappingSource } from "@tracer/types";
 
 /**
  * Infers a TypeScript type string from a JavaScript value.

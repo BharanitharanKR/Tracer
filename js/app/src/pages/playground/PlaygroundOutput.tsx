@@ -16,22 +16,22 @@ import {
   TooltipTrigger,
   TriggerWrap,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   ConnectedMarkdownBlock,
   ConnectedMarkdownModeSelect,
   MarkdownDisplayProvider,
-} from "@phoenix/components/markdown";
-import { useCredentialsContext } from "@phoenix/contexts/CredentialsContext";
+} from "@tracer/components/markdown";
+import { useCredentialsContext } from "@tracer/contexts/CredentialsContext";
 import {
   usePlaygroundContext,
   usePlaygroundStore,
-} from "@phoenix/contexts/PlaygroundContext";
-import { useChatMessageStyles } from "@phoenix/hooks/useChatMessageStyles";
-import type { ChatMessage, PlaygroundRepetition } from "@phoenix/store";
-import { generateMessageId } from "@phoenix/store";
-import { isStringKeyedObject } from "@phoenix/typeUtils";
-import { getErrorMessagesFromRelaySubscriptionError } from "@phoenix/utils/errorUtils";
+} from "@tracer/contexts/PlaygroundContext";
+import { useChatMessageStyles } from "@tracer/hooks/useChatMessageStyles";
+import type { ChatMessage, PlaygroundRepetition } from "@tracer/store";
+import { generateMessageId } from "@tracer/store";
+import { isStringKeyedObject } from "@tracer/typeUtils";
+import { getErrorMessagesFromRelaySubscriptionError } from "@tracer/utils/errorUtils";
 
 import { ExperimentRepetitionSelector } from "../experiment/ExperimentRepetitionSelector";
 import type {

@@ -1,4 +1,4 @@
-import { createDefaultAgentCapabilities } from "@phoenix/agent/extensions/capabilities";
+import { createDefaultAgentCapabilities } from "@tracer/agent/extensions/capabilities";
 
 describe("agent capabilities", () => {
   it("creates a fresh copy of the default capabilities", () => {

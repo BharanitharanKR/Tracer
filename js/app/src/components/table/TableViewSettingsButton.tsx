@@ -8,7 +8,7 @@ import {
   Icons,
   Popover,
   Switch,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 /**
  * A display preference of a table that can be switched on or off

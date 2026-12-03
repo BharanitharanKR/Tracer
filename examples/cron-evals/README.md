@@ -18,10 +18,10 @@ python build_vector_store.py
 
 This script will persist your vector store to the `vector-store` directory.
 
-Run Phoenix with
+Run Tracer with
 
 ```
-python -m phoenix.server.main serve
+python -m tracer.server.main serve
 ```
 
 In a new terminal, define, instrument, and run a LangChain `RetrievalQA` chain to answer queries over your newly created vector store.
@@ -30,15 +30,15 @@ In a new terminal, define, instrument, and run a LangChain `RetrievalQA` chain t
 python run_chain.py
 ```
 
-This script will loop indefinitely while emitting traces to your running instance of Phoenix. At this point, you should confirm that traces are appearing in the Phoenix app.
+This script will loop indefinitely while emitting traces to your running instance of Tracer. At this point, you should confirm that traces are appearing in the Tracer app.
 
 From a new terminal, add the following line to your crontab using `crontab -e` and replacing the API key and paths as appropriate.
 
 ```
-* * * * * OPENAI_API_KEY=sk-your-openai-api-key /path/to/python /path/to/phoenix/examples/cron-evals/run_evals.py > /path/to/evals.log 2>&1
+* * * * * OPENAI_API_KEY=sk-your-openai-api-key /path/to/python /path/to/tracer/examples/cron-evals/run_evals.py > /path/to/evals.log 2>&1
 ```
 
-Once per minute, the script will query relevant spans from the past minute and compute and log evaluations to Phoenix. You should verify that evaluations appear as annotations on your spans in the Phoenix app at one-minute intervals.
+Once per minute, the script will query relevant spans from the past minute and compute and log evaluations to Tracer. You should verify that evaluations appear as annotations on your spans in the Tracer app at one-minute intervals.
 
 ℹ️ If you are using a virtual environment, you can find the path to your Python interpreter by running `which python` while the environment is activated.
 

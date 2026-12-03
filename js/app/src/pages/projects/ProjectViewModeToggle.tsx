@@ -5,8 +5,8 @@ import {
   SegmentedControlItem,
   Tooltip,
   TooltipTrigger,
-} from "@phoenix/components";
-import { usePreferencesContext } from "@phoenix/contexts";
+} from "@tracer/components";
+import { usePreferencesContext } from "@tracer/contexts";
 
 export const ProjectViewModeToggle = () => {
   const { projectViewMode, setProjectViewMode } = usePreferencesContext(

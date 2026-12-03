@@ -1,8 +1,8 @@
 import { isToolUIPart } from "ai";
 
-import type { AgentContext } from "@phoenix/agent/context/agentContextTypes";
-import type { AgentCapabilities } from "@phoenix/agent/extensions/capabilities";
-import type { components } from "@phoenix/api/__generated__/v1";
+import type { AgentContext } from "@tracer/agent/context/agentContextTypes";
+import type { AgentCapabilities } from "@tracer/agent/extensions/capabilities";
+import type { components } from "@tracer/api/__generated__/v1";
 import {
   getEffectiveAttachUserId,
   getEffectiveTraceRecordingSettings,
@@ -10,7 +10,7 @@ import {
   type AgentObservabilitySettings,
   type AgentPermissions,
   type AgentServerConfig,
-} from "@phoenix/store/agentStore";
+} from "@tracer/store/agentStore";
 
 import {
   isAnsweredToolApprovalPart,
@@ -64,12 +64,12 @@ type BuildAgentChatRequestBodyOptions = {
 type BuildAgentChatRequestBodyResult = components["schemas"]["ChatRequestBody"];
 
 /**
- * Browser-recorded execution timings added to the `phoenix` namespace of
+ * Browser-recorded execution timings added to the `tracer` namespace of
  * `callProviderMetadata` on resolved client-tool parts. Picked from the
  * generated wire contract so a server-side rename fails compilation here.
  */
 type ClientToolTimingMetadata = Pick<
-  components["schemas"]["PhoenixToolCallCallbackProviderMetadata"],
+  components["schemas"]["TracerToolCallCallbackProviderMetadata"],
   "clientStartedAt" | "clientEndedAt"
 >;
 
@@ -302,8 +302,8 @@ export function enrichMessageWithClientToolMetadata({
       ...part,
       callProviderMetadata: {
         ...part.callProviderMetadata,
-        phoenix: {
-          ...part.callProviderMetadata?.phoenix,
+        tracer: {
+          ...part.callProviderMetadata?.tracer,
           ...timingMetadata,
           ...(isInterrupted ? { outcome: "interrupted" as const } : null),
         },

@@ -10,20 +10,20 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const packageDocMap = {
-  "phoenix-client": {
+  "tracer-client": {
     sourceDir:
-      "docs/phoenix/sdk-api-reference/typescript/packages/phoenix-client",
-    targetDir: "js/packages/phoenix-client/docs",
+      "docs/tracer/sdk-api-reference/typescript/packages/tracer-client",
+    targetDir: "js/packages/tracer-client/docs",
   },
-  "phoenix-evals": {
+  "tracer-evals": {
     sourceDir:
-      "docs/phoenix/sdk-api-reference/typescript/packages/phoenix-evals",
-    targetDir: "js/packages/phoenix-evals/docs",
+      "docs/tracer/sdk-api-reference/typescript/packages/tracer-evals",
+    targetDir: "js/packages/tracer-evals/docs",
   },
-  "phoenix-otel": {
+  "tracer-otel": {
     sourceDir:
-      "docs/phoenix/sdk-api-reference/typescript/packages/phoenix-otel",
-    targetDir: "js/packages/phoenix-otel/docs",
+      "docs/tracer/sdk-api-reference/typescript/packages/tracer-otel",
+    targetDir: "js/packages/tracer-otel/docs",
   },
 };
 

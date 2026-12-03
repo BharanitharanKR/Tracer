@@ -27,9 +27,9 @@ import {
   View,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
-import type { AnnotationConfig } from "@phoenix/components/annotation";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
+} from "@tracer/components";
+import type { AnnotationConfig } from "@tracer/components/annotation";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
 import {
   calculateAnnotationListHeight,
   calculateEstimatedRowHeight,
@@ -42,33 +42,33 @@ import {
   ExperimentReferenceOutputCell,
   ExperimentRunCellAnnotationsList,
   useExperimentColors,
-} from "@phoenix/components/experiment";
-import { ExperimentActionMenu } from "@phoenix/components/experiment/ExperimentActionMenu";
+} from "@tracer/components/experiment";
+import { ExperimentActionMenu } from "@tracer/components/experiment/ExperimentActionMenu";
 import {
   CellTop,
   PaddedCell,
   TableViewSettingsButton,
-} from "@phoenix/components/table";
-import { borderedTableCSS, tableCSS } from "@phoenix/components/table/styles";
-import { TableEmpty } from "@phoenix/components/table/TableEmpty";
-import type { ColumnDef, Table } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { SELECTED_SPAN_NODE_ID_PARAM } from "@phoenix/constants/searchParams";
-import { useStableSearchParams } from "@phoenix/hooks";
-import type { ComparedExperimentSelection } from "@phoenix/pages/dataset/metrics/types";
-import { ExampleDetailsDialog } from "@phoenix/pages/example/ExampleDetailsDialog";
+} from "@tracer/components/table";
+import { borderedTableCSS, tableCSS } from "@tracer/components/table/styles";
+import { TableEmpty } from "@tracer/components/table/TableEmpty";
+import type { ColumnDef, Table } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { SELECTED_SPAN_NODE_ID_PARAM } from "@tracer/constants/searchParams";
+import { useStableSearchParams } from "@tracer/hooks";
+import type { ComparedExperimentSelection } from "@tracer/pages/dataset/metrics/types";
+import { ExampleDetailsDialog } from "@tracer/pages/example/ExampleDetailsDialog";
 import {
   ExperimentCompareSlideover,
   getExperimentExampleCount,
   getCompareRowProps,
   useExperimentCompareSlideoverState,
-} from "@phoenix/pages/experiment/compareSlideover";
-import { ExperimentComparePageQueriesCompareGridQuery } from "@phoenix/pages/experiment/ExperimentComparePageQueries";
-import { ExperimentRunErrorContent } from "@phoenix/pages/experiment/ExperimentRunErrorContent";
-import type { SelectedTraceDetails } from "@phoenix/pages/experiment/TraceDetailsDrawer";
-import { TraceDetailsDrawer } from "@phoenix/pages/experiment/TraceDetailsDrawer";
-import { datasetEvaluatorsToAnnotationConfigs } from "@phoenix/utils/datasetEvaluatorUtils";
-import { makeSafeColumnId } from "@phoenix/utils/tableUtils";
+} from "@tracer/pages/experiment/compareSlideover";
+import { ExperimentComparePageQueriesCompareGridQuery } from "@tracer/pages/experiment/ExperimentComparePageQueries";
+import { ExperimentRunErrorContent } from "@tracer/pages/experiment/ExperimentRunErrorContent";
+import type { SelectedTraceDetails } from "@tracer/pages/experiment/TraceDetailsDrawer";
+import { TraceDetailsDrawer } from "@tracer/pages/experiment/TraceDetailsDrawer";
+import { datasetEvaluatorsToAnnotationConfigs } from "@tracer/utils/datasetEvaluatorUtils";
+import { makeSafeColumnId } from "@tracer/utils/tableUtils";
 
 import type {
   ExperimentCompareTable_comparisons$data,

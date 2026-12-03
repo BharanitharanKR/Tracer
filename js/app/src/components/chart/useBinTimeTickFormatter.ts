@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 
-import { usePreferencesContext } from "@phoenix/contexts";
-import { assertUnreachable } from "@phoenix/typeUtils";
-import { createTimeFormatter } from "@phoenix/utils/timeFormatUtils";
-import { getLocale } from "@phoenix/utils/timeUtils";
+import { usePreferencesContext } from "@tracer/contexts";
+import { assertUnreachable } from "@tracer/typeUtils";
+import { createTimeFormatter } from "@tracer/utils/timeFormatUtils";
+import { getLocale } from "@tracer/utils/timeUtils";
 
 /**
  * A react hook that returns a time formatter for time series charts

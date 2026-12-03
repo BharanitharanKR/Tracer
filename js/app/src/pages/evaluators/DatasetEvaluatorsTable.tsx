@@ -15,38 +15,38 @@ import {
 } from "react";
 import { graphql, readInlineData } from "react-relay";
 
-import { Flex, Icon, Icons, Link, Text } from "@phoenix/components";
+import { Flex, Icon, Icons, Link, Text } from "@tracer/components";
 import {
   CompactEmptyState,
   EmptyState,
   EmptyStateGraphic,
-} from "@phoenix/components/core/empty";
-import { PythonSVG, TypeScriptSVG } from "@phoenix/components/core/icon/Icons";
-import { LineClamp } from "@phoenix/components/core/utility/LineClamp";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { EvaluatorKindToken } from "@phoenix/components/evaluators/EvaluatorKindToken";
-import { GenerativeProviderIcon } from "@phoenix/components/generative";
-import { SandboxConfigLabel } from "@phoenix/components/sandbox/SandboxConfigLabel";
-import { TextCell } from "@phoenix/components/table";
-import { selectableTableCSS } from "@phoenix/components/table/styles";
-import { TableEmptyWrap } from "@phoenix/components/table/TableEmptyWrap";
-import type { ColumnDef } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { TimestampCell } from "@phoenix/components/table/TimestampCell";
-import { UserPicture } from "@phoenix/components/user/UserPicture";
-import type { DatasetEvaluatorsPage_builtInEvaluators$data } from "@phoenix/pages/dataset/evaluators/__generated__/DatasetEvaluatorsPage_builtInEvaluators.graphql";
+} from "@tracer/components/core/empty";
+import { PythonSVG, TypeScriptSVG } from "@tracer/components/core/icon/Icons";
+import { LineClamp } from "@tracer/components/core/utility/LineClamp";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { EvaluatorKindToken } from "@tracer/components/evaluators/EvaluatorKindToken";
+import { GenerativeProviderIcon } from "@tracer/components/generative";
+import { SandboxConfigLabel } from "@tracer/components/sandbox/SandboxConfigLabel";
+import { TextCell } from "@tracer/components/table";
+import { selectableTableCSS } from "@tracer/components/table/styles";
+import { TableEmptyWrap } from "@tracer/components/table/TableEmptyWrap";
+import type { ColumnDef } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { TimestampCell } from "@tracer/components/table/TimestampCell";
+import { UserPicture } from "@tracer/components/user/UserPicture";
+import type { DatasetEvaluatorsPage_builtInEvaluators$data } from "@tracer/pages/dataset/evaluators/__generated__/DatasetEvaluatorsPage_builtInEvaluators.graphql";
 import type {
   DatasetEvaluatorFilter,
   DatasetEvaluatorSort,
-} from "@phoenix/pages/dataset/evaluators/__generated__/DatasetEvaluatorsTableEvaluatorsQuery.graphql";
-import { DatasetEvaluatorActionMenu } from "@phoenix/pages/dataset/evaluators/DatasetEvaluatorActionMenu";
+} from "@tracer/pages/dataset/evaluators/__generated__/DatasetEvaluatorsTableEvaluatorsQuery.graphql";
+import { DatasetEvaluatorActionMenu } from "@tracer/pages/dataset/evaluators/DatasetEvaluatorActionMenu";
 import type {
   DatasetEvaluatorsTable_row$key,
   EvaluatorKind,
-} from "@phoenix/pages/evaluators/__generated__/DatasetEvaluatorsTable_row.graphql";
-import { useDatasetEvaluatorsFilterContext } from "@phoenix/pages/evaluators/DatasetEvaluatorsFilterProvider";
-import { PromptCell } from "@phoenix/pages/evaluators/PromptCell";
-import { isModelProvider } from "@phoenix/utils/generativeUtils";
+} from "@tracer/pages/evaluators/__generated__/DatasetEvaluatorsTable_row.graphql";
+import { useDatasetEvaluatorsFilterContext } from "@tracer/pages/evaluators/DatasetEvaluatorsFilterProvider";
+import { PromptCell } from "@tracer/pages/evaluators/PromptCell";
+import { isModelProvider } from "@tracer/utils/generativeUtils";
 
 export const convertEvaluatorSortToTanstackSort = (
   sort: DatasetEvaluatorSort | null | undefined

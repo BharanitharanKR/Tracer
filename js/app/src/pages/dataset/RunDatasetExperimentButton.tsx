@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 
-import type { ButtonProps } from "@phoenix/components";
+import type { ButtonProps } from "@tracer/components";
 import {
   Button,
   DialogTrigger,
@@ -13,9 +13,9 @@ import {
   MenuTrigger,
   Popover,
   Text,
-} from "@phoenix/components";
-import { ExperimentCodeModal } from "@phoenix/components/experiment";
-import { useDatasetContext } from "@phoenix/contexts/DatasetContext";
+} from "@tracer/components";
+import { ExperimentCodeModal } from "@tracer/components/experiment";
+import { useDatasetContext } from "@tracer/contexts/DatasetContext";
 
 type RunDatasetExperimentButtonProps = Pick<ButtonProps, "variant" | "size">;
 

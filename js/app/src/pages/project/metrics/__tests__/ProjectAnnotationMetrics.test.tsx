@@ -10,13 +10,13 @@ import {
 } from "relay-runtime";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type * as PhoenixChart from "@phoenix/components/chart";
-import type { MetricChartTableView } from "@phoenix/pages/project/constants";
+import type * as TracerChart from "@tracer/components/chart";
+import type { MetricChartTableView } from "@tracer/pages/project/constants";
 
 import { ProjectAnnotationMetricsGrid } from "../ProjectAnnotationMetrics";
 
-vi.mock("@phoenix/components/chart", async (importOriginal) => ({
-  ...(await importOriginal<typeof PhoenixChart>()),
+vi.mock("@tracer/components/chart", async (importOriginal) => ({
+  ...(await importOriginal<typeof TracerChart>()),
   ChartPanel: ({ children }: { children: ReactNode }) => <div>{children}</div>,
   ChartSkeleton: () => <div>loading chart</div>,
 }));

@@ -3,12 +3,12 @@ import {
   parseSavePromptInput,
   savePlaygroundPrompt,
   type SavePromptMutationCommitter,
-} from "@phoenix/agent/tools/playgroundSavePrompt";
+} from "@tracer/agent/tools/playgroundSavePrompt";
 import {
   _resetInstanceId,
   _resetMessageId,
   createPlaygroundStore,
-} from "@phoenix/store/playground";
+} from "@tracer/store/playground";
 
 describe("playground save prompt agent tool", () => {
   beforeEach(() => {

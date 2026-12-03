@@ -19,23 +19,23 @@ from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 from strawberry.relay import GlobalID
 from typing_extensions import assert_never
 
-from phoenix.config import DEFAULT_PROJECT_NAME
-from phoenix.db import models
-from phoenix.db.helpers import SupportedSQLDialect
-from phoenix.db.insertion.span import insert_span
-from phoenix.db.types.annotation_configs import (
+from tracer.config import DEFAULT_PROJECT_NAME
+from tracer.db import models
+from tracer.db.helpers import SupportedSQLDialect
+from tracer.db.insertion.span import insert_span
+from tracer.db.types.annotation_configs import (
     AnnotationType,
     CategoricalAnnotationConfig,
     CategoricalAnnotationValue,
     OptimizationDirection,
 )
-from phoenix.server.api.input_types.TimeBinConfig import TimeBinConfig, TimeBinScale
-from phoenix.server.api.input_types.TimeRange import TimeRange
-from phoenix.server.api.types.pagination import Cursor, CursorSortColumn, CursorSortColumnDataType
-from phoenix.server.api.types.Project import Project
-from phoenix.server.types import DbSessionFactory
-from phoenix.trace.dsl import SpanFilter
-from phoenix.trace.otel import decode_otlp_span
+from tracer.server.api.input_types.TimeBinConfig import TimeBinConfig, TimeBinScale
+from tracer.server.api.input_types.TimeRange import TimeRange
+from tracer.server.api.types.pagination import Cursor, CursorSortColumn, CursorSortColumnDataType
+from tracer.server.api.types.Project import Project
+from tracer.server.types import DbSessionFactory
+from tracer.trace.dsl import SpanFilter
+from tracer.trace.otel import decode_otlp_span
 from tests.unit.graphql import AsyncGraphQLClient
 
 from ...._helpers import _add_project, _add_project_session, _add_span, _add_trace, _gid, _node
@@ -1350,7 +1350,7 @@ async def test_project_spans_require_first(
     gql_client: AsyncGraphQLClient,
     llama_index_rag_spans: Any,
 ) -> None:
-    monkeypatch.setenv("PHOENIX_MASK_INTERNAL_SERVER_ERRORS", "false")
+    monkeypatch.setenv("TRACER_MASK_INTERNAL_SERVER_ERRORS", "false")
     query = """
       query ($projectId: ID!) {
         node(id: $projectId) {
@@ -1380,7 +1380,7 @@ async def test_project_spans_limit_first_page_size(
     gql_client: AsyncGraphQLClient,
     llama_index_rag_spans: Any,
 ) -> None:
-    monkeypatch.setenv("PHOENIX_MASK_INTERNAL_SERVER_ERRORS", "false")
+    monkeypatch.setenv("TRACER_MASK_INTERNAL_SERVER_ERRORS", "false")
     query = """
       query ($projectId: ID!, $first: Int!) {
         node(id: $projectId) {
@@ -4093,7 +4093,7 @@ class TestProject:
         gql_client: AsyncGraphQLClient,
         db: DbSessionFactory,
     ) -> None:
-        from phoenix.trace.dsl.session_filter import SESSION_BINDINGS
+        from tracer.trace.dsl.session_filter import SESSION_BINDINGS
 
         base_time = datetime.fromisoformat("2024-01-01T00:00:00+00:00")
         async with db() as session:
@@ -4591,7 +4591,7 @@ class TestProject:
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
         """Byte truncation preserves the newest session's root-span attribute names."""
-        from phoenix.server.api.types import Project as project_module
+        from tracer.server.api.types import Project as project_module
 
         monkeypatch.setattr(project_module, "_VOCABULARY_ATTRIBUTE_SCAN_LIMIT", 2)
         monkeypatch.setattr(project_module, "_VOCABULARY_ATTRIBUTE_SCAN_BYTE_LIMIT", 64)
@@ -5297,7 +5297,7 @@ async def test_spans_sorted_by_start_time_page_through_the_unpaged_list(
         if by_trace:
             assert expected != await unpaged(condition, time_range)
         for first, walk in product([1, 4, 30], [1, 3, 5000]) if by_trace else [(first, 5000)]:
-            monkeypatch.setattr("phoenix.server.api.types.Project._NEWEST_TRACES_WALK", walk)
+            monkeypatch.setattr("tracer.server.api.types.Project._NEWEST_TRACES_WALK", walk)
             actual = await paged(
                 first,
                 dir="desc" if descending else "asc",
@@ -5497,7 +5497,7 @@ async def test_newest_root_spans_that_start_their_traces_are_listed_by_span_star
         )
     assert len(expected) == 40
     for first, walk in product([1, 7, 30], [1, 3, 5000]):
-        monkeypatch.setattr("phoenix.server.api.types.Project._NEWEST_TRACES_WALK", walk)
+        monkeypatch.setattr("tracer.server.api.types.Project._NEWEST_TRACES_WALK", walk)
         actual = await _page_through_spans_by_start_time(
             gql_client, project_rowid, first, filterCondition=filter_condition
         )
@@ -5610,7 +5610,7 @@ async def test_newest_root_spans_are_listed_by_trace_then_by_span(
     async with db() as session:
         project_rowid, rowids = await _add_traces_whose_root_spans_do_not_start_them(session)
     for first, walk in product([1, 2, 30], [1, 2, 5000]):
-        monkeypatch.setattr("phoenix.server.api.types.Project._NEWEST_TRACES_WALK", walk)
+        monkeypatch.setattr("tracer.server.api.types.Project._NEWEST_TRACES_WALK", walk)
         actual = await _page_through_spans_by_start_time(
             gql_client,
             project_rowid,
@@ -5671,7 +5671,7 @@ async def test_newest_root_spans_in_a_time_range_are_those_that_start_in_it(
     if end is not None:
         time_range["end"] = (_ROOT_SPANS_BASE_TIME + timedelta(hours=end)).isoformat()
     for first, walk in product([1, 2, 30], [1, 2, 5000]):
-        monkeypatch.setattr("phoenix.server.api.types.Project._NEWEST_TRACES_WALK", walk)
+        monkeypatch.setattr("tracer.server.api.types.Project._NEWEST_TRACES_WALK", walk)
         actual = await _page_through_spans_by_start_time(
             gql_client, project_rowid, first, filterCondition=filter_condition, timeRange=time_range
         )
@@ -5856,7 +5856,7 @@ async def test_a_page_of_newest_root_spans_never_holds_a_span_twice(
     span it is newer than."""
     if db.dialect is not SupportedSQLDialect.POSTGRESQL:
         pytest.skip("commits on a second connection, which the SQLite fixture does not have")
-    monkeypatch.setattr("phoenix.server.api.types.Project._NEWEST_TRACES_WALK", 3)
+    monkeypatch.setattr("tracer.server.api.types.Project._NEWEST_TRACES_WALK", 3)
     base_time = datetime.fromisoformat("2024-01-01T00:00:00+00:00")
 
     async def add_trace(second: int, root: bool) -> models.Span:

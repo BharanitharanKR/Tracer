@@ -8,8 +8,8 @@ import {
   Text,
   Token,
   VisuallyHidden,
-} from "@phoenix/components";
-import { classNames } from "@phoenix/utils/classNames";
+} from "@tracer/components";
+import { classNames } from "@tracer/utils/classNames";
 
 import type { SlashMenuItem } from "./usePromptSkillCommand";
 

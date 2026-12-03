@@ -3,7 +3,7 @@ import { z } from "zod";
 import {
   datasetExampleSchema,
   jsonObjectSchema,
-} from "@phoenix/agent/shared/datasetExampleSchema";
+} from "@tracer/agent/shared/datasetExampleSchema";
 
 // The only schema for the `dataset.examples.add` operation input: a non-empty
 // `examples` array; each item has a required `input` object and optional

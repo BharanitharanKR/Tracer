@@ -11,13 +11,13 @@ import {
   TextField,
   Token,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   ColorSwatch,
   ColorSwatchPicker,
   ColorSwatchPickerItem,
-} from "@phoenix/components/color";
-import { fieldBaseCSS } from "@phoenix/components/core/field/styles";
+} from "@tracer/components/color";
+import { fieldBaseCSS } from "@tracer/components/core/field/styles";
 
 export type LabelParams = {
   name: string;

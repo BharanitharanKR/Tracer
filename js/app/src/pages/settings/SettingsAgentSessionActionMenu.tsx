@@ -23,17 +23,17 @@ import {
   Popover,
   Text,
   View,
-} from "@phoenix/components";
-import type { EditAgentSessionTitleDialog_session$key } from "@phoenix/components/agent/__generated__/EditAgentSessionTitleDialog_session.graphql";
+} from "@tracer/components";
+import type { EditAgentSessionTitleDialog_session$key } from "@tracer/components/agent/__generated__/EditAgentSessionTitleDialog_session.graphql";
 import {
   AGENT_SESSIONS_CONNECTION_KEY,
   SETTINGS_AGENT_SESSIONS_CONNECTION_KEY,
-} from "@phoenix/components/agent/agentSessionRelay";
-import { EditAgentSessionTitleDialog } from "@phoenix/components/agent/EditAgentSessionTitleDialog";
-import { useAgentChatRuntime } from "@phoenix/contexts/AgentChatRuntimeContext";
-import { useAgentContext, useAgentStore } from "@phoenix/contexts/AgentContext";
-import { DRAFT_SESSION_ID } from "@phoenix/store/agentStore";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components/agent/agentSessionRelay";
+import { EditAgentSessionTitleDialog } from "@tracer/components/agent/EditAgentSessionTitleDialog";
+import { useAgentChatRuntime } from "@tracer/contexts/AgentChatRuntimeContext";
+import { useAgentContext, useAgentStore } from "@tracer/contexts/AgentContext";
+import { DRAFT_SESSION_ID } from "@tracer/store/agentStore";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { SettingsAgentSessionActionMenuDeleteMutation } from "./__generated__/SettingsAgentSessionActionMenuDeleteMutation.graphql";
 

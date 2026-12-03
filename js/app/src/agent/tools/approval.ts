@@ -2,10 +2,10 @@ import {
   approvalOutcome,
   type ApprovalOutcome,
   type ApprovalSource,
-} from "@phoenix/agent/shared/pendingApproval";
-import { isOperationCallApprovalGranted } from "@phoenix/agent/uiOperations/scriptApprovalGrant";
-import { parseUIOperationCallContext } from "@phoenix/agent/uiOperations/types";
-import type { AgentClientActionResult } from "@phoenix/store/agentStore";
+} from "@tracer/agent/shared/pendingApproval";
+import { isOperationCallApprovalGranted } from "@tracer/agent/uiOperations/scriptApprovalGrant";
+import { parseUIOperationCallContext } from "@tracer/agent/uiOperations/types";
+import type { AgentClientActionResult } from "@tracer/store/agentStore";
 
 export type { ApprovalSource };
 

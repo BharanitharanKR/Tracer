@@ -1,8 +1,8 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Arize-Phoenix REST API",
-    "description": "Schema for Arize-Phoenix REST API",
+    "title": "Tracer REST API",
+    "description": "Schema for Tracer REST API",
     "version": "1.0"
   },
   "paths": {
@@ -7671,7 +7671,7 @@
           "model_providers"
         ],
         "summary": "List built-in model provider families",
-        "description": "Retrieve the built-in model provider families available to this deployment. Built-in families are a fixed enum rather than stored records, so this list is not paginated; it is narrowed by the PHOENIX_ALLOWED_PROVIDERS environment variable when that is set. User-defined providers are listed separately by `GET /v1/custom_model_providers`.",
+        "description": "Retrieve the built-in model provider families available to this deployment. Built-in families are a fixed enum rather than stored records, so this list is not paginated; it is narrowed by the TRACER_ALLOWED_PROVIDERS environment variable when that is set. User-defined providers are listed separately by `GET /v1/custom_model_providers`.",
         "operationId": "getModelProviders",
         "responses": {
           "200": {
@@ -9041,7 +9041,7 @@
           "chat_completions"
         ],
         "summary": "OpenAI-compatible chat completions",
-        "description": "Creates a chat completion using the OpenAI wire format, proxying to the selected provider with credentials resolved on the server (secret store first, environment second) \u2014 callers never handle provider API keys. Model must be '{provider}:{model_name}' for a built-in provider (one of anthropic, aws, azure_openai, cerebras, deepseek, fireworks, google, groq, meta, minimax, moonshot, ollama, openai, perplexity, together, xai, zai) or 'custom:{provider_id}:{model_name}' for a stored custom provider, e.g. 'openai:gpt-4o' or 'anthropic:claude-sonnet-4-5'. Set `stream: true` for server-sent events of `chat.completion.chunk` payloads terminated by `data: [DONE]`. Tool calling is not supported.\n\n**Phoenix is not an AI gateway.** The same server also takes on trace ingestion traffic, so routing production LLM calls through it competes with ingestion. Use this endpoint only to quickly try out different models in non-production environments.",
+        "description": "Creates a chat completion using the OpenAI wire format, proxying to the selected provider with credentials resolved on the server (secret store first, environment second) \u2014 callers never handle provider API keys. Model must be '{provider}:{model_name}' for a built-in provider (one of anthropic, aws, azure_openai, cerebras, deepseek, fireworks, google, groq, meta, minimax, moonshot, ollama, openai, perplexity, together, xai, zai) or 'custom:{provider_id}:{model_name}' for a stored custom provider, e.g. 'openai:gpt-4o' or 'anthropic:claude-sonnet-4-5'. Set `stream: true` for server-sent events of `chat.completion.chunk` payloads terminated by `data: [DONE]`. Tool calling is not supported.\n\n**Tracer is not an AI gateway.** The same server also takes on trace ingestion traffic, so routing production LLM calls through it competes with ingestion. Use this endpoint only to quickly try out different models in non-production environments.",
         "operationId": "createChatCompletion",
         "requestBody": {
           "content": {
@@ -9391,16 +9391,16 @@
             }
           },
           {
-            "name": "phoenix-oauth2-state",
+            "name": "tracer-oauth2-state",
             "in": "cookie",
             "required": true,
             "schema": {
               "type": "string",
-              "title": "Phoenix-Oauth2-State"
+              "title": "Tracer-Oauth2-State"
             }
           },
           {
-            "name": "phoenix-oauth2-login-context",
+            "name": "tracer-oauth2-login-context",
             "in": "cookie",
             "required": false,
             "schema": {
@@ -9412,20 +9412,20 @@
                   "type": "null"
                 }
               ],
-              "title": "Phoenix-Oauth2-Login-Context"
+              "title": "Tracer-Oauth2-Login-Context"
             }
           },
           {
-            "name": "phoenix-oauth2-nonce",
+            "name": "tracer-oauth2-nonce",
             "in": "cookie",
             "required": true,
             "schema": {
               "type": "string",
-              "title": "Phoenix-Oauth2-Nonce"
+              "title": "Tracer-Oauth2-Nonce"
             }
           },
           {
-            "name": "phoenix-oauth2-code-verifier",
+            "name": "tracer-oauth2-code-verifier",
             "in": "cookie",
             "required": false,
             "schema": {
@@ -9437,7 +9437,7 @@
                   "type": "null"
                 }
               ],
-              "title": "Phoenix-Oauth2-Code-Verifier"
+              "title": "Tracer-Oauth2-Code-Verifier"
             }
           }
         ],
@@ -10493,10 +10493,10 @@
         }
       }
     },
-    "/arize_phoenix_version": {
+    "/tracer_version": {
       "get": {
         "summary": "Version",
-        "operationId": "version_arize_phoenix_version_get",
+        "operationId": "version_tracer_version_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -11167,7 +11167,7 @@
           "modelName"
         ],
         "title": "BuiltInProviderModelSelection",
-        "description": "Chat against a Phoenix built-in provider.\n\nCredentials and connection details (base URL, Azure endpoint, AWS\nregion) are resolved from the secret store first and the process\nenvironment second."
+        "description": "Chat against a Tracer built-in provider.\n\nCredentials and connection details (base URL, Azure endpoint, AWS\nregion) are resolved from the secret store first and the process\nenvironment second."
       },
       "CategoricalAnnotationConfig": {
         "properties": {
@@ -11641,7 +11641,7 @@
           "message": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/PhoenixUIMessage"
+                "$ref": "#/components/schemas/TracerUIMessage"
               },
               {
                 "type": "null"
@@ -11653,16 +11653,16 @@
             "items": {
               "anyOf": [
                 {
-                  "$ref": "#/components/schemas/phoenix__db__types__data_stream_protocol__request_types__ToolOutputAvailablePart"
+                  "$ref": "#/components/schemas/tracer__db__types__data_stream_protocol__request_types__ToolOutputAvailablePart"
                 },
                 {
-                  "$ref": "#/components/schemas/phoenix__db__types__data_stream_protocol__request_types__ToolOutputErrorPart"
+                  "$ref": "#/components/schemas/tracer__db__types__data_stream_protocol__request_types__ToolOutputErrorPart"
                 },
                 {
-                  "$ref": "#/components/schemas/phoenix__db__types__data_stream_protocol__request_types__DynamicToolOutputAvailablePart"
+                  "$ref": "#/components/schemas/tracer__db__types__data_stream_protocol__request_types__DynamicToolOutputAvailablePart"
                 },
                 {
-                  "$ref": "#/components/schemas/phoenix__db__types__data_stream_protocol__request_types__DynamicToolOutputErrorPart"
+                  "$ref": "#/components/schemas/tracer__db__types__data_stream_protocol__request_types__DynamicToolOutputErrorPart"
                 }
               ]
             },
@@ -11711,7 +11711,7 @@
           "instrumentUserId": {
             "type": "boolean",
             "title": "Instrumentuserid",
-            "description": "When true and the request is authenticated as a PhoenixUser, attaches the user's email as the OpenInference ``user.id`` span attribute on all traced work for this request.",
+            "description": "When true and the request is authenticated as a TracerUser, attaches the user's email as the OpenInference ``user.id`` span attribute on all traced work for this request.",
             "default": false
           }
         },
@@ -11790,7 +11790,7 @@
       "CompactAgentSessionResponseBody": {
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/PhoenixUIMessage"
+            "$ref": "#/components/schemas/TracerUIMessage"
           }
         },
         "type": "object",
@@ -15214,7 +15214,7 @@
           "parts"
         ],
         "title": "LegacyAssistantMetadataUIMessage",
-        "description": "``UIMessage`` with ``metadata`` narrowed to ``PhoenixAssistantMessageMetadata``."
+        "description": "``UIMessage`` with ``metadata`` narrowed to ``TracerAssistantMessageMetadata``."
       },
       "LegacyChatRegenerateMessage": {
         "properties": {
@@ -15258,7 +15258,7 @@
           "attachUserId": {
             "type": "boolean",
             "title": "Attachuserid",
-            "description": "When true and the request is authenticated as a PhoenixUser, attaches the user's email as the OpenInference ``user.id`` span attribute on all traced work for this request.",
+            "description": "When true and the request is authenticated as a TracerUser, attaches the user's email as the OpenInference ``user.id`` span attribute on all traced work for this request.",
             "default": false
           },
           "contexts": {
@@ -15298,7 +15298,7 @@
           "model"
         ],
         "title": "LegacyChatRegenerateMessage",
-        "description": "Regenerate message extended with Phoenix-specific fields."
+        "description": "Regenerate message extended with Tracer-specific fields."
       },
       "LegacyChatRequest": {
         "oneOf": [
@@ -15351,7 +15351,7 @@
           "attachUserId": {
             "type": "boolean",
             "title": "Attachuserid",
-            "description": "When true and the request is authenticated as a PhoenixUser, attaches the user's email as the OpenInference ``user.id`` span attribute on all traced work for this request.",
+            "description": "When true and the request is authenticated as a TracerUser, attaches the user's email as the OpenInference ``user.id`` span attribute on all traced work for this request.",
             "default": false
           },
           "contexts": {
@@ -15390,13 +15390,13 @@
           "model"
         ],
         "title": "LegacyChatSubmitMessage",
-        "description": "Submit message extended with Phoenix-specific fields."
+        "description": "Submit message extended with Tracer-specific fields."
       },
       "ListAgentSessionMessagesResponseBody": {
         "properties": {
           "data": {
             "items": {
-              "$ref": "#/components/schemas/PhoenixUIMessage"
+              "$ref": "#/components/schemas/TracerUIMessage"
             },
             "type": "array",
             "title": "Data"
@@ -15793,22 +15793,22 @@
       },
       "MessageMetadata": {
         "properties": {
-          "phoenix": {
+          "tracer": {
             "anyOf": [
               {
                 "oneOf": [
                   {
-                    "$ref": "#/components/schemas/PhoenixAssistantMessageMetadata"
+                    "$ref": "#/components/schemas/TracerAssistantMessageMetadata"
                   },
                   {
-                    "$ref": "#/components/schemas/PhoenixUserMessageMetadata"
+                    "$ref": "#/components/schemas/TracerUserMessageMetadata"
                   }
                 ],
                 "discriminator": {
                   "propertyName": "type",
                   "mapping": {
-                    "assistant": "#/components/schemas/PhoenixAssistantMessageMetadata",
-                    "user": "#/components/schemas/PhoenixUserMessageMetadata"
+                    "assistant": "#/components/schemas/TracerAssistantMessageMetadata",
+                    "user": "#/components/schemas/TracerUserMessageMetadata"
                   }
                 }
               },
@@ -15816,7 +15816,7 @@
                 "type": "null"
               }
             ],
-            "title": "Phoenix"
+            "title": "Tracer"
           },
           "pydantic_ai": {
             "anyOf": [
@@ -16552,7 +16552,7 @@
         ],
         "title": "PatchPromptResponseBody"
       },
-      "PhoenixAssistantMessageMetadata": {
+      "TracerAssistantMessageMetadata": {
         "properties": {
           "type": {
             "type": "string",
@@ -16595,10 +16595,10 @@
           "type",
           "sessionId"
         ],
-        "title": "PhoenixAssistantMessageMetadata",
-        "description": "The ``phoenix`` metadata namespace of an assistant message."
+        "title": "TracerAssistantMessageMetadata",
+        "description": "The ``tracer`` metadata namespace of an assistant message."
       },
-      "PhoenixUIMessage": {
+      "TracerUIMessage": {
         "properties": {
           "id": {
             "type": "string",
@@ -16633,16 +16633,16 @@
                   "$ref": "#/components/schemas/ReasoningUIPart"
                 },
                 {
-                  "$ref": "#/components/schemas/phoenix__db__types__data_stream_protocol__request_types__ToolInputStreamingPart"
+                  "$ref": "#/components/schemas/tracer__db__types__data_stream_protocol__request_types__ToolInputStreamingPart"
                 },
                 {
                   "$ref": "#/components/schemas/ToolInputAvailablePart"
                 },
                 {
-                  "$ref": "#/components/schemas/phoenix__db__types__data_stream_protocol__request_types__ToolOutputAvailablePart"
+                  "$ref": "#/components/schemas/tracer__db__types__data_stream_protocol__request_types__ToolOutputAvailablePart"
                 },
                 {
-                  "$ref": "#/components/schemas/phoenix__db__types__data_stream_protocol__request_types__ToolOutputErrorPart"
+                  "$ref": "#/components/schemas/tracer__db__types__data_stream_protocol__request_types__ToolOutputErrorPart"
                 },
                 {
                   "$ref": "#/components/schemas/ToolApprovalRequestedPart"
@@ -16654,16 +16654,16 @@
                   "$ref": "#/components/schemas/ToolOutputDeniedPart"
                 },
                 {
-                  "$ref": "#/components/schemas/phoenix__db__types__data_stream_protocol__request_types__DynamicToolInputStreamingPart"
+                  "$ref": "#/components/schemas/tracer__db__types__data_stream_protocol__request_types__DynamicToolInputStreamingPart"
                 },
                 {
                   "$ref": "#/components/schemas/DynamicToolInputAvailablePart"
                 },
                 {
-                  "$ref": "#/components/schemas/phoenix__db__types__data_stream_protocol__request_types__DynamicToolOutputAvailablePart"
+                  "$ref": "#/components/schemas/tracer__db__types__data_stream_protocol__request_types__DynamicToolOutputAvailablePart"
                 },
                 {
-                  "$ref": "#/components/schemas/phoenix__db__types__data_stream_protocol__request_types__DynamicToolOutputErrorPart"
+                  "$ref": "#/components/schemas/tracer__db__types__data_stream_protocol__request_types__DynamicToolOutputErrorPart"
                 },
                 {
                   "$ref": "#/components/schemas/DynamicToolApprovalRequestedPart"
@@ -16702,10 +16702,10 @@
           "role",
           "parts"
         ],
-        "title": "PhoenixUIMessage",
-        "description": "``UIMessage`` with metadata narrowed to the Phoenix wire shapes."
+        "title": "TracerUIMessage",
+        "description": "``UIMessage`` with metadata narrowed to the Tracer wire shapes."
       },
-      "PhoenixUserMessageMetadata": {
+      "TracerUserMessageMetadata": {
         "properties": {
           "type": {
             "type": "string",
@@ -16754,8 +16754,8 @@
           "currentDateTime",
           "timeZone"
         ],
-        "title": "PhoenixUserMessageMetadata",
-        "description": "The ``phoenix`` metadata namespace the browser attaches to outgoing\nuser messages."
+        "title": "TracerUserMessageMetadata",
+        "description": "The ``tracer`` metadata namespace the browser attaches to outgoing\nuser messages."
       },
       "PlaygroundBuiltinModelUIContext": {
         "properties": {
@@ -20608,7 +20608,7 @@
       "SubmitAgentSessionToolApprovalsResponseBody": {
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/PhoenixUIMessage"
+            "$ref": "#/components/schemas/TracerUIMessage"
           }
         },
         "type": "object",
@@ -20624,16 +20624,16 @@
             "items": {
               "anyOf": [
                 {
-                  "$ref": "#/components/schemas/phoenix__db__types__data_stream_protocol__request_types__ToolOutputAvailablePart"
+                  "$ref": "#/components/schemas/tracer__db__types__data_stream_protocol__request_types__ToolOutputAvailablePart"
                 },
                 {
-                  "$ref": "#/components/schemas/phoenix__db__types__data_stream_protocol__request_types__ToolOutputErrorPart"
+                  "$ref": "#/components/schemas/tracer__db__types__data_stream_protocol__request_types__ToolOutputErrorPart"
                 },
                 {
-                  "$ref": "#/components/schemas/phoenix__db__types__data_stream_protocol__request_types__DynamicToolOutputAvailablePart"
+                  "$ref": "#/components/schemas/tracer__db__types__data_stream_protocol__request_types__DynamicToolOutputAvailablePart"
                 },
                 {
-                  "$ref": "#/components/schemas/phoenix__db__types__data_stream_protocol__request_types__DynamicToolOutputErrorPart"
+                  "$ref": "#/components/schemas/tracer__db__types__data_stream_protocol__request_types__DynamicToolOutputErrorPart"
                 }
               ]
             },
@@ -20659,7 +20659,7 @@
       "SubmitAgentSessionToolOutputsResponseBody": {
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/PhoenixUIMessage"
+            "$ref": "#/components/schemas/TracerUIMessage"
           }
         },
         "type": "object",
@@ -22401,7 +22401,7 @@
         "title": "WebAccessContext",
         "description": "User's per-turn request to expose web search / fetch tools."
       },
-      "phoenix__db__types__data_stream_protocol__request_types__DynamicToolInputStreamingPart": {
+      "tracer__db__types__data_stream_protocol__request_types__DynamicToolInputStreamingPart": {
         "properties": {
           "type": {
             "type": "string",
@@ -22504,7 +22504,7 @@
         "title": "DynamicToolInputStreamingPart",
         "description": "Dynamic tool part in input-streaming state."
       },
-      "phoenix__db__types__data_stream_protocol__request_types__DynamicToolOutputAvailablePart": {
+      "tracer__db__types__data_stream_protocol__request_types__DynamicToolOutputAvailablePart": {
         "properties": {
           "type": {
             "type": "string",
@@ -22621,7 +22621,7 @@
         "title": "DynamicToolOutputAvailablePart",
         "description": "Dynamic tool part in output-available state."
       },
-      "phoenix__db__types__data_stream_protocol__request_types__DynamicToolOutputErrorPart": {
+      "tracer__db__types__data_stream_protocol__request_types__DynamicToolOutputErrorPart": {
         "properties": {
           "type": {
             "type": "string",
@@ -22728,7 +22728,7 @@
         "title": "DynamicToolOutputErrorPart",
         "description": "Dynamic tool part in output-error state."
       },
-      "phoenix__db__types__data_stream_protocol__request_types__ToolInputStreamingPart": {
+      "tracer__db__types__data_stream_protocol__request_types__ToolInputStreamingPart": {
         "properties": {
           "type": {
             "type": "string",
@@ -22826,7 +22826,7 @@
         "title": "ToolInputStreamingPart",
         "description": "Tool part in input-streaming state."
       },
-      "phoenix__db__types__data_stream_protocol__request_types__ToolOutputAvailablePart": {
+      "tracer__db__types__data_stream_protocol__request_types__ToolOutputAvailablePart": {
         "properties": {
           "type": {
             "type": "string",
@@ -22948,7 +22948,7 @@
         "title": "ToolOutputAvailablePart",
         "description": "Tool part in output-available state."
       },
-      "phoenix__db__types__data_stream_protocol__request_types__ToolOutputErrorPart": {
+      "tracer__db__types__data_stream_protocol__request_types__ToolOutputErrorPart": {
         "properties": {
           "type": {
             "type": "string",
@@ -23704,9 +23704,9 @@
         "title": "AgentErrorData",
         "type": "object"
       },
-      "PhoenixToolCallCallbackProviderMetadata": {
+      "TracerToolCallCallbackProviderMetadata": {
         "additionalProperties": false,
-        "description": "Shape of the ``phoenix`` namespace the browser returns in\n``callProviderMetadata`` on resolved tool parts: the server-stamped fields\nplus browser-recorded execution timings.",
+        "description": "Shape of the ``tracer`` namespace the browser returns in\n``callProviderMetadata`` on resolved tool parts: the server-stamped fields\nplus browser-recorded execution timings.",
         "properties": {
           "toolExecutionEnvironment": {
             "enum": [
@@ -23769,12 +23769,12 @@
         "required": [
           "toolExecutionEnvironment"
         ],
-        "title": "PhoenixToolCallCallbackProviderMetadata",
+        "title": "TracerToolCallCallbackProviderMetadata",
         "type": "object"
       },
-      "PhoenixToolCallProviderMetadata": {
+      "TracerToolCallProviderMetadata": {
         "additionalProperties": false,
-        "description": "Payload Phoenix stamps under the ``phoenix`` namespace of Vercel AI\n``providerMetadata`` on tool-call chunks (``tool-input-start`` and\n``tool-input-available``).",
+        "description": "Payload Tracer stamps under the ``tracer`` namespace of Vercel AI\n``providerMetadata`` on tool-call chunks (``tool-input-start`` and\n``tool-input-available``).",
         "properties": {
           "toolExecutionEnvironment": {
             "enum": [
@@ -23800,7 +23800,7 @@
         "required": [
           "toolExecutionEnvironment"
         ],
-        "title": "PhoenixToolCallProviderMetadata",
+        "title": "TracerToolCallProviderMetadata",
         "type": "object"
       },
       "SessionSummaryChunk": {

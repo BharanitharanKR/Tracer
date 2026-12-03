@@ -4,21 +4,21 @@ import { flexRender, useTable } from "@tanstack/react-table";
 import { useMemo, useState } from "react";
 import { graphql, useFragment, useLazyLoadQuery } from "react-relay";
 
-import { Alert, Flex, Icon, Icons, Truncate } from "@phoenix/components";
-import { JSONText } from "@phoenix/components/code/JSONText";
-import { PreformattedTextCell } from "@phoenix/components/table";
+import { Alert, Flex, Icon, Icons, Truncate } from "@tracer/components";
+import { JSONText } from "@tracer/components/code/JSONText";
+import { PreformattedTextCell } from "@tracer/components/table";
 import {
   getCommonPinningStyles,
   tableCSS,
-} from "@phoenix/components/table/styles";
-import { TableEmpty } from "@phoenix/components/table/TableEmpty";
-import type { ColumnDef } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { TimestampCell } from "@phoenix/components/table/TimestampCell";
-import { AnnotatorKindToken } from "@phoenix/components/trace/AnnotatorKindToken";
-import { SessionAnnotationDeleteButton } from "@phoenix/components/trace/SessionAnnotationDeleteButton";
-import { UserPicture } from "@phoenix/components/user/UserPicture";
-import { useNotifySuccess } from "@phoenix/contexts";
+} from "@tracer/components/table/styles";
+import { TableEmpty } from "@tracer/components/table/TableEmpty";
+import type { ColumnDef } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { TimestampCell } from "@tracer/components/table/TimestampCell";
+import { AnnotatorKindToken } from "@tracer/components/trace/AnnotatorKindToken";
+import { SessionAnnotationDeleteButton } from "@tracer/components/trace/SessionAnnotationDeleteButton";
+import { UserPicture } from "@tracer/components/user/UserPicture";
+import { useNotifySuccess } from "@tracer/contexts";
 
 import type {
   SessionAnnotationsTable_annotations$data,

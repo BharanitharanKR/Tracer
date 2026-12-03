@@ -19,9 +19,9 @@ import {
   Tooltip,
   TooltipTrigger,
   View,
-} from "@phoenix/components";
-import { Toolbar } from "@phoenix/components/core/toolbar";
-import { FloatingToolbarContainer } from "@phoenix/components/core/toolbar/FloatingToolbarContainer";
+} from "@tracer/components";
+import { Toolbar } from "@tracer/components/core/toolbar";
+import { FloatingToolbarContainer } from "@tracer/components/core/toolbar/FloatingToolbarContainer";
 import {
   CHECKBOX_COLUMN_ID,
   CHECKBOX_COLUMN_PINNING,
@@ -30,14 +30,14 @@ import {
   IntCell,
   TextCell,
   useShiftClickRowSelection,
-} from "@phoenix/components/table";
+} from "@tracer/components/table";
 import {
   getCommonPinningStyles,
   selectableTableCSS,
-} from "@phoenix/components/table/styles";
-import { TableEmpty } from "@phoenix/components/table/TableEmpty";
-import type { ColumnDef } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
+} from "@tracer/components/table/styles";
+import { TableEmpty } from "@tracer/components/table/TableEmpty";
+import type { ColumnDef } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
 
 // Mock data types
 type Person = {

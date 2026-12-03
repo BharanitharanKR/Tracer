@@ -6,8 +6,8 @@ import type {
   ElicitationQuestion,
   ElicitToolInput,
   ElicitToolOutput,
-} from "@phoenix/agent/tools/elicit";
-import { parseElicitToolInput } from "@phoenix/agent/tools/elicit";
+} from "@tracer/agent/tools/elicit";
+import { parseElicitToolInput } from "@tracer/agent/tools/elicit";
 
 import { useElicitationDraft } from "./ElicitationDraftContext";
 import { ToolPartCodeBlock, ToolPartLabel } from "./ToolPartPrimitives";

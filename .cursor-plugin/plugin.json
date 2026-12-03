@@ -1,8 +1,8 @@
 {
-  "name": "arize-phoenix",
-  "displayName": "Arize Phoenix",
+  "name": "tracer",
+  "displayName": "Tracer",
   "version": "0.1.0",
-  "description": "Connect Cursor to your Phoenix instance and the Phoenix docs. Ships the remote MCP server, the docs MCP, and skills for debugging traces, running evals, and instrumenting with OpenInference.",
+  "description": "Connect Cursor to your Tracer instance and the Tracer docs. Ships the remote MCP server, the docs MCP, and skills for debugging traces, running evals, and instrumenting with OpenInference.",
   "author": {
     "name": "Arize AI",
     "email": "oss@arize.com"
@@ -11,7 +11,7 @@
   "repository": "https://github.com/Arize-ai/phoenix",
   "license": "Apache-2.0",
   "keywords": [
-    "phoenix",
+    "tracer",
     "arize",
     "observability",
     "tracing",
@@ -22,21 +22,21 @@
   "logo": ".cursor-plugin/logo.svg",
   "mcpServers": ".cursor-plugin/mcp.json",
   "skills": [
-    "skills/phoenix-cli",
-    "skills/phoenix-error-analysis",
-    "skills/phoenix-evals",
-    "skills/phoenix-experiments",
-    "skills/phoenix-harbor",
-    "skills/phoenix-judge-alignment",
-    "skills/phoenix-tracing"
+    "skills/tracer-cli",
+    "skills/tracer-error-analysis",
+    "skills/tracer-evals",
+    "skills/tracer-experiments",
+    "skills/tracer-harbor",
+    "skills/tracer-judge-alignment",
+    "skills/tracer-tracing"
   ],
   "variables": {
     "type": "object",
     "properties": {
-      "PHOENIX_ENDPOINT": {
+      "TRACER_ENDPOINT": {
         "type": "string",
-        "title": "Phoenix endpoint",
-        "description": "Base URL of your Phoenix instance, with no trailing slash (e.g. https://phoenix.example.com). The plugin appends /mcp. Same value as the PHOENIX_ENDPOINT environment variable the px CLI reads. Leave the default for a local Phoenix.",
+        "title": "Tracer endpoint",
+        "description": "Base URL of your Tracer instance, with no trailing slash (e.g. https://phoenix.example.com). The plugin appends /mcp. Same value as the TRACER_ENDPOINT environment variable the px CLI reads. Leave the default for a local Tracer.",
         "default": "http://localhost:6006"
       }
     }

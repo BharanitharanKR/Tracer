@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { AgentUIMessage } from "@phoenix/agent/chat/types";
+import type { AgentUIMessage } from "@tracer/agent/chat/types";
 
 import { getConversationUsage } from "../ChatSessionUsage";
 
@@ -23,7 +23,7 @@ function createAssistantMessage({
     role: "assistant",
     parts: [{ type: "text", text: "response" }],
     metadata: {
-      phoenix: {
+      tracer: {
         type: "assistant",
         sessionId: "session-1",
         usage: {
@@ -48,7 +48,7 @@ describe("getConversationUsage", () => {
         id: "older-compaction-boundary",
         role: "user",
         metadata: {
-          phoenix: {
+          tracer: {
             type: "user",
             currentDateTime: "2026-01-01T00:00:00Z",
             timeZone: "UTC",
@@ -141,7 +141,7 @@ describe("getConversationUsage", () => {
         id: "compaction-boundary",
         role: "user",
         metadata: {
-          phoenix: {
+          tracer: {
             type: "user",
             currentDateTime: "2026-01-01T00:00:00Z",
             timeZone: "UTC",
@@ -187,7 +187,7 @@ describe("getConversationUsage", () => {
         id: "compaction-boundary",
         role: "user",
         metadata: {
-          phoenix: {
+          tracer: {
             type: "user",
             currentDateTime: "2026-01-01T00:00:00Z",
             timeZone: "UTC",

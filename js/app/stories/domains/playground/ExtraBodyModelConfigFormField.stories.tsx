@@ -1,13 +1,13 @@
 import { css } from "@emotion/react";
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { View } from "@phoenix/components";
-import { ExtraBodyModelConfigFormField } from "@phoenix/components/playground/model";
+import { View } from "@tracer/components";
+import { ExtraBodyModelConfigFormField } from "@tracer/components/playground/model";
 import {
   PlaygroundProvider,
   usePlaygroundContext,
-} from "@phoenix/contexts/PlaygroundContext";
-import type { PlaygroundState } from "@phoenix/store";
+} from "@tracer/contexts/PlaygroundContext";
+import type { PlaygroundState } from "@tracer/store";
 
 const storyContainerCSS = css`
   width: var(--global-dimension-size-6000);

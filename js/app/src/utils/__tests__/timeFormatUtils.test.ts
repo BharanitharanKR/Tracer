@@ -4,7 +4,7 @@ import {
   ONE_DAY_MS,
   ONE_HOUR_MS,
   ONE_MINUTE_MS,
-} from "@phoenix/constants/timeConstants";
+} from "@tracer/constants/timeConstants";
 
 import {
   createDateFormatter,

@@ -2,9 +2,9 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { AnnotationOptimizationConfig } from "@phoenix/components/annotation/optimizationUtils";
-import type { AnnotationSummary } from "@phoenix/components/annotation/types";
-import { ThemeProvider } from "@phoenix/contexts/ThemeContext";
+import type { AnnotationOptimizationConfig } from "@tracer/components/annotation/optimizationUtils";
+import type { AnnotationSummary } from "@tracer/components/annotation/types";
+import { ThemeProvider } from "@tracer/contexts/ThemeContext";
 
 import {
   SpanPreviewAnnotations,

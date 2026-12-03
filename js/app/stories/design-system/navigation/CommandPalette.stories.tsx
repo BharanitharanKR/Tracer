@@ -13,7 +13,7 @@ import {
   MatchText,
   Text,
   useFilter,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 export default {
   title: "Design System/Navigation/Command Palette",

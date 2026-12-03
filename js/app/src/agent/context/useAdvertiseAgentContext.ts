@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
-import { useAgentStore } from "@phoenix/contexts/AgentContext";
-import { generateUUID } from "@phoenix/utils/uuidUtils";
+import { useAgentStore } from "@tracer/contexts/AgentContext";
+import { generateUUID } from "@tracer/utils/uuidUtils";
 
 import type { AgentContext } from "./agentContextTypes";
 

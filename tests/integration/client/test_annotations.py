@@ -13,8 +13,8 @@ from opentelemetry.sdk.trace import ReadableSpan
 from opentelemetry.sdk.trace.export import SpanExportResult
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from opentelemetry.trace import format_span_id, format_trace_id
-from phoenix.client import Client as _PhoenixClient
-from phoenix.client.__generated__ import v1
+from tracer.client import Client as _TracerClient
+from tracer.client.__generated__ import v1
 
 from .._helpers import (
     _SYSTEM_USER_GID,
@@ -32,7 +32,7 @@ _ANNOTATOR_KINDS = ["LLM", "CODE", "HUMAN"]
 
 
 class TestClientForSpanAnnotations:
-    """Tests the Phoenix span annotation client functionality.
+    """Tests the Tracer span annotation client functionality.
 
     Verifies that the client can:
     - Create and update single annotations
@@ -96,8 +96,8 @@ class TestClientForSpanAnnotations:
         api_key = _app.admin_secret
 
         # Import appropriate client based on test parameter
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -204,8 +204,8 @@ class TestClientForSpanAnnotations:
         api_key = _app.admin_secret
 
         # Import appropriate client based on test parameter
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -345,8 +345,8 @@ class TestClientForSpanAnnotations:
         api_key = _app.admin_secret
 
         # Import appropriate client based on test parameter
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -597,8 +597,8 @@ class TestClientForSpanAnnotations:
         api_key = _app.admin_secret
 
         # Import appropriate client based on test parameter
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -675,8 +675,8 @@ class TestClientForSpanAnnotations:
         api_key = _app.admin_secret
 
         # Import appropriate client based on test parameter
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -756,7 +756,7 @@ class TestClientForSpanAnnotations:
         assert _existing_spans, "At least one existing span is required for this test"
         span_gid1, span_id1, *_ = choice(_existing_spans)
         api_key = _app.admin_secret
-        from phoenix.client import AsyncClient
+        from tracer.client import AsyncClient
 
         # ============================================================================
         # Test Case: Burst Annotations
@@ -839,7 +839,7 @@ class TestClientForSpanAnnotations:
 
 
 class TestClientForSpanDocumentAnnotations:
-    """Tests the Phoenix span document annotation client functionality.
+    """Tests the Tracer span document annotation client functionality.
 
     Verifies that the client can:
     - Create and update single span document annotations
@@ -896,8 +896,8 @@ class TestClientForSpanDocumentAnnotations:
         api_key = _app.admin_secret
 
         # Setup client
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -988,8 +988,8 @@ class TestClientForSpanDocumentAnnotations:
         api_key = _app.admin_secret
 
         # Setup client
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -1098,8 +1098,8 @@ class TestClientForSpanDocumentAnnotations:
         api_key = _app.admin_secret
 
         # Setup client
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -1189,8 +1189,8 @@ class TestClientForSpanDocumentAnnotations:
         api_key = _app.admin_secret
 
         # Setup client
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -1292,7 +1292,7 @@ class TestClientForSpanDocumentAnnotations:
 
 
 class TestClientForTraceAnnotations:
-    """Tests the Phoenix trace annotation client functionality.
+    """Tests the Tracer trace annotation client functionality.
 
     Verifies that the client can:
     - Create and update single trace annotations
@@ -1353,8 +1353,8 @@ class TestClientForTraceAnnotations:
         api_key = _app.admin_secret
 
         # Import appropriate client based on test parameter
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -1451,8 +1451,8 @@ class TestClientForTraceAnnotations:
         api_key = _app.admin_secret
 
         # Import appropriate client based on test parameter
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -1596,8 +1596,8 @@ class TestClientForTraceAnnotations:
         api_key = _app.admin_secret
 
         # Import appropriate client based on test parameter
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -1850,8 +1850,8 @@ class TestClientForTraceAnnotations:
         api_key = _app.admin_secret
 
         # Import appropriate client based on test parameter
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -1930,8 +1930,8 @@ class TestClientForTraceAnnotations:
         api_key = _app.admin_secret
 
         # Import appropriate client based on test parameter
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -2009,7 +2009,7 @@ class TestClientForTraceAnnotations:
         trace_gid1 = span1.trace.id
         trace_id1 = span1.trace.trace_id
         api_key = _app.admin_secret
-        from phoenix.client import AsyncClient
+        from tracer.client import AsyncClient
 
         # Test Case: Burst Trace Annotations
         annotation_name = token_hex(8)
@@ -2094,7 +2094,7 @@ class TestClientForTraceAnnotations:
 
 
 class TestClientForSessionAnnotations:
-    """Tests the Phoenix session annotation client functionality.
+    """Tests the Tracer session annotation client functionality.
 
     Verifies that the client can:
     - Create and update single session annotations
@@ -2157,8 +2157,8 @@ class TestClientForSessionAnnotations:
         api_key = _app.admin_secret
 
         # Import appropriate client based on test parameter
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -2317,8 +2317,8 @@ class TestClientForSessionAnnotations:
         api_key = _app.admin_secret
 
         # Import appropriate client based on test parameter
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -2462,8 +2462,8 @@ class TestClientForSessionAnnotations:
         api_key = _app.admin_secret
 
         # Import appropriate client based on test parameter
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -2583,8 +2583,8 @@ class TestClientForSessionAnnotations:
         api_key = _app.admin_secret
 
         # Import appropriate client based on test parameter
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -2665,8 +2665,8 @@ class TestClientForSessionAnnotations:
         api_key = _app.admin_secret
 
         # Import appropriate client based on test parameter
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -2747,7 +2747,7 @@ class TestClientForSessionAnnotations:
         session_gid1 = span1.trace.session.id
         session_id1 = span1.trace.session.session_id
         api_key = _app.admin_secret
-        from phoenix.client import AsyncClient
+        from tracer.client import AsyncClient
 
         # Test Case: Burst Session Annotations
         annotation_name = token_hex(8)
@@ -3021,7 +3021,7 @@ class TestSendingAnnotationsBeforeSpan:
 
         # Set up the client
         api_key = str(_app.admin_secret)
-        from phoenix.client import Client
+        from tracer.client import Client
 
         client = Client(base_url=_app.base_url, api_key=api_key)
 
@@ -3156,7 +3156,7 @@ class TestSendingAnnotationsBeforeSpan:
                 sync=False,
             )
 
-            _eval_client = _PhoenixClient(base_url=_app.base_url, api_key=api_key)
+            _eval_client = _TracerClient(base_url=_app.base_url, api_key=api_key)
             _eval_client.spans.log_span_annotations_dataframe(
                 dataframe=pd.DataFrame(
                     {
@@ -3473,7 +3473,7 @@ class TestSendingAnnotationsBeforeSpan:
             sync=False,
         )
 
-        _eval_client = _PhoenixClient(base_url=_app.base_url, api_key=api_key)
+        _eval_client = _TracerClient(base_url=_app.base_url, api_key=api_key)
         _eval_client.spans.log_span_annotations_dataframe(
             dataframe=pd.DataFrame(
                 {

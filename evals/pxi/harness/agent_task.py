@@ -15,35 +15,35 @@ from pydantic_ai.models import Model as PydanticAIModel
 from evals.pxi.harness.backend import (
     EvalBackendCapability,
     eval_graphql_schema,
-    eval_phoenix_mcp_server,
+    eval_tracer_mcp_server,
     unavailable_graphql_context,
 )
 from evals.pxi.harness.datastream_protocol_messages import (
     convert_fixture_data_to_datastream_protocol_messages,
 )
-from phoenix.config import (
+from tracer.config import (
     get_env_allow_external_resources,
     get_env_collector_endpoint,
     get_env_disable_agent_assistant,
 )
-from phoenix.db.types.data_stream_protocol.phoenix_types import PhoenixUIMessage
-from phoenix.server.agents.agent_factory import build_agent
-from phoenix.server.agents.capabilities import MintlifyDocsMCPServer
-from phoenix.server.agents.context import (
+from tracer.db.types.data_stream_protocol.tracer_types import TracerUIMessage
+from tracer.server.agents.agent_factory import build_agent
+from tracer.server.agents.capabilities import MintlifyDocsMCPServer
+from tracer.server.agents.context import (
     ChatContext,
     ResolvedContexts,
     resolve_contexts,
 )
-from phoenix.server.agents.model_factory import (
+from tracer.server.agents.model_factory import (
     _build_openai_model as build_openai_model,
 )
-from phoenix.server.agents.model_factory import (
+from tracer.server.agents.model_factory import (
     azure_endpoint_to_base_url,
 )
-from phoenix.server.agents.prompts import UI_STATE_TEMPLATE
-from phoenix.server.agents.pydantic_ai import OpenInferenceModelWrapper
-from phoenix.server.agents.types import AgentDependencies, AgentOutput
-from phoenix.server.api.routers.agents import (
+from tracer.server.agents.prompts import UI_STATE_TEMPLATE
+from tracer.server.agents.pydantic_ai import OpenInferenceModelWrapper
+from tracer.server.agents.types import AgentDependencies, AgentOutput
+from tracer.server.api.routers.agents import (
     _get_ui_contexts,
     _get_user_message_metadata,
     _prepend_ui_state_block,
@@ -56,9 +56,9 @@ from phoenix.server.api.routers.agents import (
 DEFAULT_ASSISTANT_PROVIDER = "OPENAI"
 DEFAULT_ASSISTANT_MODEL = "gpt-5.4"
 DEFAULT_ASSISTANT_OPENAI_API_TYPE = "responses"
-ENV_ASSISTANT_PROVIDER = "PHOENIX_AGENTS_ASSISTANT_PROVIDER"
-ENV_ASSISTANT_MODEL = "PHOENIX_AGENTS_ASSISTANT_MODEL"
-ENV_ASSISTANT_OPENAI_API_TYPE = "PHOENIX_AGENTS_ASSISTANT_OPENAI_API_TYPE"
+ENV_ASSISTANT_PROVIDER = "TRACER_AGENTS_ASSISTANT_PROVIDER"
+ENV_ASSISTANT_MODEL = "TRACER_AGENTS_ASSISTANT_MODEL"
+ENV_ASSISTANT_OPENAI_API_TYPE = "TRACER_AGENTS_ASSISTANT_OPENAI_API_TYPE"
 _MAX_ERROR_MESSAGE_LEN = 200
 
 # Fallback only: the pytest plugin's capture_spans relabels in-test spans to
@@ -71,7 +71,7 @@ _tracer_provider_built = False
 
 def _get_tracer_provider() -> TracerProvider | None:
     """Process-local provider (built once per worker) exporting agent spans
-    to the same Phoenix collector the pytest plugin uses. ``None`` when no
+    to the same Tracer collector the pytest plugin uses. ``None`` when no
     collector is configured or setup fails, in which case the agent runs
     untraced."""
     global _tracer_provider, _tracer_provider_built
@@ -81,7 +81,7 @@ def _get_tracer_provider() -> TracerProvider | None:
     if not get_env_collector_endpoint():
         return None
     try:
-        from phoenix.otel import register
+        from tracer.otel import register
 
         _tracer_provider = register(
             project_name=_STRAY_SPAN_PROJECT,
@@ -204,7 +204,7 @@ def build_shared_docs_mcp_server() -> MCPToolset[Any] | None:
 
     The production server constructs this once at startup and enters its
     async context manager via the FastAPI lifespan
-    (``phoenix.server.app:697-698``). The harness must do the same: a fresh
+    (``tracer.server.app:697-698``). The harness must do the same: a fresh
     toolset per task plus concurrency causes anyio to fail with "Attempted
     to exit cancel scope in a different task than it was entered in"
     because the underlying streamable-HTTP client opens/closes scopes that
@@ -266,7 +266,7 @@ def _ui_state_block(deps: AgentDependencies) -> str:
     )
 
 
-def _prepare_transcript(input: dict[str, Any]) -> list[PhoenixUIMessage]:
+def _prepare_transcript(input: dict[str, Any]) -> list[TracerUIMessage]:
     messages = convert_fixture_data_to_datastream_protocol_messages(input.get("messages"))
     rendered = _prepend_ui_state_blocks_from_metadata(messages)
     # Legacy shorthand has no persisted metadata. Its top-level contexts describe
@@ -295,7 +295,7 @@ def _build_run_inputs(
     """Replay a public session transcript through the production chat adapter.
 
     The transcript includes the latest user message or completed tool output.
-    Returning no separate prompt lets Phoenix's adapter preserve message parts,
+    Returning no separate prompt lets Tracer's adapter preserve message parts,
     structured outputs and per-turn state exactly as it does for stored sessions.
     """
     return None, _to_pydantic_ai_messages(_prepare_transcript(input))
@@ -345,7 +345,7 @@ def _example_input(example: dict[str, Any]) -> dict[str, Any]:
 def make_task(
     docs_mcp_server: MCPToolset[Any] | None = None,
 ) -> Any:
-    """Build a Phoenix experiment task callable bound to a shared toolset.
+    """Build a Tracer experiment task callable bound to a shared toolset.
 
     The returned coroutine receives an experiment example dict
     (``{id, input, ...}``) and routes it to :func:`run_pxi_example`,
@@ -401,7 +401,7 @@ async def run_pxi_example(
 
     The returned ``error`` field is bounded in length and contains only the
     exception type plus a truncated message (no stack traces). When the
-    harness is pointed at a shared Phoenix the value is uploaded as-is, so
+    harness is pointed at a shared Tracer the value is uploaded as-is, so
     avoid pasting credentials into request URLs while debugging.
     """
     try:
@@ -414,7 +414,7 @@ async def run_pxi_example(
             model = OpenInferenceModelWrapper(
                 model,
                 tracer=OITracer(
-                    tracer_provider.get_tracer("phoenix.server.agents"),
+                    tracer_provider.get_tracer("tracer.server.agents"),
                     config=TraceConfig(),
                 ),
             )
@@ -423,7 +423,7 @@ async def run_pxi_example(
             headless=False,
             model=model,
             docs_mcp_server=docs_mcp_server,
-            phoenix_mcp_server=eval_phoenix_mcp_server(),
+            tracer_mcp_server=eval_tracer_mcp_server(),
             schema=eval_graphql_schema(),
             build_graphql_context=unavailable_graphql_context,
             tracer_provider=tracer_provider,

@@ -2,14 +2,14 @@ from typing import Any
 
 import pytest
 
-from phoenix.server.api.helpers.message_helpers import (
+from tracer.server.api.helpers.message_helpers import (
     PlaygroundMessage,
     convert_openai_message_to_internal,
     create_playground_message,
     extract_and_convert_example_messages,
     extract_value_from_path,
 )
-from phoenix.server.api.types.ChatCompletionMessageRole import ChatCompletionMessageRole
+from tracer.server.api.types.ChatCompletionMessageRole import ChatCompletionMessageRole
 
 
 class TestExtractValueFromPath:

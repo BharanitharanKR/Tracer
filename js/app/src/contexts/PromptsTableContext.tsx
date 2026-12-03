@@ -1,5 +1,5 @@
-import { PROMPTS_TABLE_STORAGE_KEY } from "@phoenix/constants/storageConstants";
-import { createTablePreferencesContext } from "@phoenix/contexts/createTablePreferencesContext";
+import { PROMPTS_TABLE_STORAGE_KEY } from "@tracer/constants/storageConstants";
+import { createTablePreferencesContext } from "@tracer/contexts/createTablePreferencesContext";
 
 export const {
   Provider: PromptsTableProvider,

@@ -1,4 +1,4 @@
-import { ONE_DAY_MS } from "@phoenix/constants/timeConstants";
+import { ONE_DAY_MS } from "@tracer/constants/timeConstants";
 
 import { getBrushGestureTimeRange } from "../TimeRangeChartBrush";
 

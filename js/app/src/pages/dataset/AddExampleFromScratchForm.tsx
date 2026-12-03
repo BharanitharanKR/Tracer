@@ -4,7 +4,7 @@ import { Controller, useForm } from "react-hook-form";
 import { useHotkeys } from "react-hotkeys-hook";
 import { graphql, useMutation } from "react-relay";
 
-import type { CardProps } from "@phoenix/components";
+import type { CardProps } from "@tracer/components";
 import {
   Alert,
   Button,
@@ -23,14 +23,14 @@ import {
   TextField,
   View,
   VisuallyHidden,
-} from "@phoenix/components";
-import { JSONEditor } from "@phoenix/components/code";
-import { useModifierKey } from "@phoenix/hooks/useModifierKey";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components";
+import { JSONEditor } from "@tracer/components/code";
+import { useModifierKey } from "@tracer/hooks/useModifierKey";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 import {
   createEmptyJSONStructure,
   isJSONObjectString,
-} from "@phoenix/utils/jsonUtils";
+} from "@tracer/utils/jsonUtils";
 
 import type { AddExampleFromScratchFormMutation } from "./__generated__/AddExampleFromScratchFormMutation.graphql";
 

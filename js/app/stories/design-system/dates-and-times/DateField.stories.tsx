@@ -1,14 +1,14 @@
 import { parseDate } from "@internationalized/date";
 import type { Meta, StoryFn } from "@storybook/react";
 
-import type { DateFieldProps, DateValue } from "@phoenix/components";
+import type { DateFieldProps, DateValue } from "@tracer/components";
 import {
   DateField,
   DateInput,
   DateSegment,
   I18nProvider,
   Label,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 const meta: Meta = {
   title: "Design System/Dates and times/Date Field",

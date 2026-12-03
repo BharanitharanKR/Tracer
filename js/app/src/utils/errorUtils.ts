@@ -1,4 +1,4 @@
-import { isPlainObject } from "@phoenix/utils/jsonUtils";
+import { isPlainObject } from "@tracer/utils/jsonUtils";
 
 /**
  * Type-guard for the `AbortError` browsers raise when the user dismisses a
@@ -135,7 +135,7 @@ export const getErrorMessagesFromRelaySubscriptionError = (
 
 /**
  * Extracts the server's message from the `error` body openapi-fetch returns
- * for a failed REST request. Phoenix serves HTTPExceptions as plain text;
+ * for a failed REST request. Tracer serves HTTPExceptions as plain text;
  * FastAPI otherwise sends `{ detail: string }` for an HTTPException and
  * `{ detail: [{ msg, ... }] }` for a request validation error.
  */

@@ -24,7 +24,7 @@ rules and the catch-all boundary, not from this file.
 
 import pytest
 
-from phoenix.trace.dsl.filter import SpanFilter, root_span_scope
+from tracer.trace.dsl.filter import SpanFilter, root_span_scope
 
 # Every form the grammar accepts.
 ACCEPTED = [
@@ -363,7 +363,7 @@ def test_int_is_an_alias_for_float_and_does_not_truncate() -> None:
     name is load-bearing in the SpanQuery surface."""
     import ast as _ast
 
-    from phoenix.trace.dsl.filter import _FilterTranslator
+    from tracer.trace.dsl.filter import _FilterTranslator
 
     rendered = _ast.unparse(
         _FilterTranslator().visit(_ast.parse("latency_ms > int(1.9)", mode="eval"))
@@ -397,7 +397,7 @@ def test_field_vocabulary_is_exhaustive() -> None:
     """
     import ast as _ast
 
-    from phoenix.trace.dsl.filter import Projector, _FilterTranslator
+    from tracer.trace.dsl.filter import Projector, _FilterTranslator
 
     rendered = _ast.unparse(_FilterTranslator().visit(_ast.parse("events == 'x'", mode="eval")))
     assert "attributes[['events']]" in rendered

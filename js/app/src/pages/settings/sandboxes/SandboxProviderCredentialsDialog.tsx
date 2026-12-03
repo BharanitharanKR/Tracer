@@ -17,9 +17,9 @@ import {
   Form,
   RedactedCredentialField,
   Text,
-} from "@phoenix/components";
-import { useNotifySuccess } from "@phoenix/contexts";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components";
+import { useNotifySuccess } from "@tracer/contexts";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { SandboxProviderCredentialsDialogQuery } from "./__generated__/SandboxProviderCredentialsDialogQuery.graphql";
 import type { SandboxProviderCredentialsDialogUpsertMutation } from "./__generated__/SandboxProviderCredentialsDialogUpsertMutation.graphql";

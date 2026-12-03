@@ -1,10 +1,10 @@
 import { useMemo } from "react";
 import { graphql, usePaginationFragment } from "react-relay";
 
-import { Alert, Button, Flex } from "@phoenix/components";
-import { useProjectAnnotationConfigsByName } from "@phoenix/components/annotation/useProjectAnnotationConfigsByName";
-import type { TraceTreeProps } from "@phoenix/components/trace/TraceTree";
-import { TraceTree } from "@phoenix/components/trace/TraceTree";
+import { Alert, Button, Flex } from "@tracer/components";
+import { useProjectAnnotationConfigsByName } from "@tracer/components/annotation/useProjectAnnotationConfigsByName";
+import type { TraceTreeProps } from "@tracer/components/trace/TraceTree";
+import { TraceTree } from "@tracer/components/trace/TraceTree";
 
 import type { ConnectedTraceTree$key } from "./__generated__/ConnectedTraceTree.graphql";
 import type { ConnectedTraceTreeQuery } from "./__generated__/ConnectedTraceTreeQuery.graphql";

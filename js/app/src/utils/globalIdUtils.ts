@@ -3,7 +3,7 @@
  *
  * A global node ID is the standard base64 encoding of `"<TypeName>:<nodeId>"`
  * — e.g. `btoa("Span:123")`. These helpers mirror the backend global-ID
- * parsing in `phoenix/server/api/types/node.py`: they decode the ID and inspect
+ * parsing in `tracer/server/api/types/node.py`: they decode the ID and inspect
  * the encoded type, rather than matching a regex against the opaque encoded
  * string (which cannot tell you what type an ID refers to). Expected-type
  * checks raise the same shape of error the server returns.

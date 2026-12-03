@@ -3,7 +3,7 @@ export function getLanggraphCodePython({
 }: {
   projectName: string;
 }): string {
-  return `from phoenix.otel import register
+  return `from tracer.otel import register
 
 tracer_provider = register(
   project_name="${projectName}",
@@ -26,7 +26,7 @@ export function getLanggraphCodeTypescript({
 }: {
   projectName: string;
 }): string {
-  return `import { register } from "@arizeai/phoenix-otel";
+  return `import { register } from "tracer-otel";
 import { LangChainInstrumentation } from "@arizeai/openinference-instrumentation-langchain";
 import * as CallbackManagerModule from "@langchain/core/callbacks/manager";
 import { ChatOpenAI } from "@langchain/openai";

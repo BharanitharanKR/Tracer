@@ -7,7 +7,7 @@ import { defineConfig } from "drizzle-kit";
 // CLI and the server target the same database file.
 const dbFile =
   process.env.DB_FILE_NAME ??
-  path.join(os.homedir(), ".phoenix", ".gh-comment-watch", "local.db");
+  path.join(os.homedir(), ".tracer", ".gh-comment-watch", "local.db");
 fs.mkdirSync(path.dirname(dbFile), { recursive: true });
 
 export default defineConfig({

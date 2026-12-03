@@ -1,6 +1,6 @@
-# Maintenance README for Phoenix Sphinx API Documentation
+# Maintenance README for Tracer Sphinx API Documentation
 
-This API reference provides comprehensive details for Phoenix's API. The documentation covers only public, user-facing API endpoints offered in Phoenix. The main GitBook-based documentation for Phoenix is located in phoenix/docs.
+This API reference provides comprehensive details for Tracer's API. The documentation covers only public, user-facing API endpoints offered in Tracer. The main GitBook-based documentation for Tracer is located in tracer/docs.
 
 Maintaining the API reference consists of two parts:
 
@@ -34,7 +34,7 @@ api_reference
 - requirements.txt: This file is necessary for management of dependencies on the readthedocs platform and its build process.
 - make files: Not required but useful in generating static HTML pages locally.
 
-`requirements.txt` contains all Sphinx-related dependencies. Although this file is mainly for the readthedocs build process, to run and build locally, you must download all dependencies found in `requirements.txt` (local Phoenix packages such as packages/phoenix-evals should be installed as a dev dependency using `-e`). Paths for local dependencies in this file must be defined from the reference of the location of `.readthedocs.yaml` (most likely the root).
+`requirements.txt` contains all Sphinx-related dependencies. Although this file is mainly for the readthedocs build process, to run and build locally, you must download all dependencies found in `requirements.txt` (local Tracer packages such as packages/tracer-evals should be installed as a dev dependency using `-e`). Paths for local dependencies in this file must be defined from the reference of the location of `.readthedocs.yaml` (most likely the root).
 
 ## Building the Documentation
 
@@ -121,19 +121,19 @@ The PyData theme that we use for our API reference has its own theme-related con
 
 ## Read the docs
 
-Sphinx serves solely as a documentation generator and does not offer hosting capabilities for our documentation. To host the documentation and enable automatic updates linked to changes on the GitHub repo, we need to use Read the Docs. As Phoenix is an open-source project, Read the Docs is free under the community version.
+Sphinx serves solely as a documentation generator and does not offer hosting capabilities for our documentation. To host the documentation and enable automatic updates linked to changes on the GitHub repo, we need to use Read the Docs. As Tracer is an open-source project, Read the Docs is free under the community version.
 
 ### .readthedocs.yaml
 
-Configurations for readthedocs can be found in the root directory in the file `/.readthedocs.yaml`. It must have the correct path to both Sphinx's `conf.py` file and to the `requirements.txt` in the API reference's directory. Once there are valid rst or md files for Phoenix's modules, a valid `.readthedocs.yaml`, and valid `conf.py`, readthedocs will automatically build our documentation. When a new commit is pushed to the Phoenix repository, readthedocs receives a webhook and a new build of the references is rendered to match the new commit. Whenever a new tag is updated on the repo, that tag will also be automatically built and updated to be public as per settings set on `Automation Rules` on readthedocs.
+Configurations for readthedocs can be found in the root directory in the file `/.readthedocs.yaml`. It must have the correct path to both Sphinx's `conf.py` file and to the `requirements.txt` in the API reference's directory. Once there are valid rst or md files for Tracer's modules, a valid `.readthedocs.yaml`, and valid `conf.py`, readthedocs will automatically build our documentation. When a new commit is pushed to the Tracer repository, readthedocs receives a webhook and a new build of the references is rendered to match the new commit. Whenever a new tag is updated on the repo, that tag will also be automatically built and updated to be public as per settings set on `Automation Rules` on readthedocs.
 
 ### api_reference/requirements.txt
 
-This file is used by readthedocs to download the correct dependencies to build and render the API docs. The dependencies also include local Phoenix packages. This file is read at the root level and any references to local dependencies should reflect this.
+This file is used by readthedocs to download the correct dependencies to build and render the API docs. The dependencies also include local Tracer packages. This file is read at the root level and any references to local dependencies should reflect this.
 
 ### Versioning
 
-The Read the Docs version build automation is configured under the `Automation Rules` in the admin settings of the Read the Docs platform. The `Automatic Version Build and Activation (Tag)` rule governs the process of automatically building and categorizing new Phoenix versions upon release. This rule does not cover the continuous integration (CI) process triggered by updates to the main branch. Instead, it ensures that users can access previous versions of Phoenix. The current state of the main branch in the Phoenix GitHub repository is always labeled as `latest`, regardless of its actual version. To update the version control in the reference's version dropdown within the navigation bar, the switcher.json file must be manually edited.
+The Read the Docs version build automation is configured under the `Automation Rules` in the admin settings of the Read the Docs platform. The `Automatic Version Build and Activation (Tag)` rule governs the process of automatically building and categorizing new Tracer versions upon release. This rule does not cover the continuous integration (CI) process triggered by updates to the main branch. Instead, it ensures that users can access previous versions of Tracer. The current state of the main branch in the Tracer GitHub repository is always labeled as `latest`, regardless of its actual version. To update the version control in the reference's version dropdown within the navigation bar, the switcher.json file must be manually edited.
 
 For reference:
 

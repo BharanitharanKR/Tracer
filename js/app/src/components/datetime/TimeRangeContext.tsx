@@ -9,12 +9,12 @@ import React, {
 } from "react";
 import { useSearchParams } from "react-router";
 
-import type { SetTimeRangeInput } from "@phoenix/agent/tools/timeRange";
-import { registerUIOperations } from "@phoenix/agent/uiOperations/catalog";
-import { setTimeRangeOperation } from "@phoenix/agent/uiOperations/operations/setTimeRange";
-import { useAgentStore } from "@phoenix/contexts/AgentContext";
-import { usePreferencesContext } from "@phoenix/contexts/PreferencesContext";
-import type { AgentClientActionResult } from "@phoenix/store/agentStore";
+import type { SetTimeRangeInput } from "@tracer/agent/tools/timeRange";
+import { registerUIOperations } from "@tracer/agent/uiOperations/catalog";
+import { setTimeRangeOperation } from "@tracer/agent/uiOperations/operations/setTimeRange";
+import { useAgentStore } from "@tracer/contexts/AgentContext";
+import { usePreferencesContext } from "@tracer/contexts/PreferencesContext";
+import type { AgentClientActionResult } from "@tracer/store/agentStore";
 
 import type { OpenTimeRangeWithKey } from "./types";
 import {

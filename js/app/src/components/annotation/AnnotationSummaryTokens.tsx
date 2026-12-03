@@ -1,13 +1,13 @@
 import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 
-import { Text } from "@phoenix/components";
-import { AnnotationLabel } from "@phoenix/components/annotation/AnnotationLabel";
-import { AnnotationSummaryPopover } from "@phoenix/components/annotation/AnnotationSummaryPopover";
+import { Text } from "@tracer/components";
+import { AnnotationLabel } from "@tracer/components/annotation/AnnotationLabel";
+import { AnnotationSummaryPopover } from "@tracer/components/annotation/AnnotationSummaryPopover";
 import {
   SummaryValueLabelPreview,
   SummaryValuePreview,
-} from "@phoenix/pages/project/AnnotationSummary";
+} from "@tracer/pages/project/AnnotationSummary";
 
 import { hasAnnotationValue } from "./annotationUtils";
 import type { AnnotationOptimizationConfig } from "./optimizationUtils";

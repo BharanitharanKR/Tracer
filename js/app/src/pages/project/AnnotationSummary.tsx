@@ -10,30 +10,30 @@ import {
   TooltipTrigger,
   TriggerWrap,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   getOptimizationValueFromConfig,
   type AnnotationOptimizationConfig,
-} from "@phoenix/components/annotation";
-import type { ProjectAnnotationConfigsByNameFragment$key } from "@phoenix/components/annotation/__generated__/ProjectAnnotationConfigsByNameFragment.graphql";
-import { MeanScore } from "@phoenix/components/annotation/MeanScore";
-import { useProjectAnnotationConfigsByName } from "@phoenix/components/annotation/useProjectAnnotationConfigsByName";
+} from "@tracer/components/annotation";
+import type { ProjectAnnotationConfigsByNameFragment$key } from "@tracer/components/annotation/__generated__/ProjectAnnotationConfigsByNameFragment.graphql";
+import { MeanScore } from "@tracer/components/annotation/MeanScore";
+import { useProjectAnnotationConfigsByName } from "@tracer/components/annotation/useProjectAnnotationConfigsByName";
 import {
   ChartTooltipDivider,
   ChartTooltipItem,
   useSequentialChartColors,
-} from "@phoenix/components/chart";
+} from "@tracer/components/chart";
 import type {
   ComponentSize,
   SizingProps,
   TextSize,
-} from "@phoenix/components/core/types";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { useTimeRange } from "@phoenix/components/datetime";
-import { useRefetchOnStreamAdvance } from "@phoenix/hooks/useRefetchOnStreamAdvance";
-import { useWordColor } from "@phoenix/hooks/useWordColor";
-import type { Mutable } from "@phoenix/typeUtils";
-import { formatPercent } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/components/core/types";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { useTimeRange } from "@tracer/components/datetime";
+import { useRefetchOnStreamAdvance } from "@tracer/hooks/useRefetchOnStreamAdvance";
+import { useWordColor } from "@tracer/hooks/useWordColor";
+import type { Mutable } from "@tracer/typeUtils";
+import { formatPercent } from "@tracer/utils/numberFormatUtils";
 
 import type { AnnotationSummaryQuery } from "./__generated__/AnnotationSummaryQuery.graphql";
 import type { AnnotationSummaryValueFragment$key } from "./__generated__/AnnotationSummaryValueFragment.graphql";

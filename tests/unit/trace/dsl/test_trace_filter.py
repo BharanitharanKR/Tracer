@@ -7,10 +7,10 @@ from sqlalchemy.dialects import postgresql, sqlite
 from sqlalchemy.engine.interfaces import Dialect
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from phoenix.db import models
-from phoenix.server.trace_filters import apply_trace_filter_to_page
-from phoenix.server.types import DbSessionFactory
-from phoenix.trace.dsl.trace_filter import (
+from tracer.db import models
+from tracer.server.trace_filters import apply_trace_filter_to_page
+from tracer.server.types import DbSessionFactory
+from tracer.trace.dsl.trace_filter import (
     _ITERABLE_SPECS,
     FilterLowering,
     TraceFilter,

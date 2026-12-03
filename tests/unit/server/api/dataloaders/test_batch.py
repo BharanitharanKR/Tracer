@@ -12,7 +12,7 @@ import strawberry.dataloader
 from fastapi import FastAPI
 from strawberry.dataloader import DataLoader
 
-from phoenix.server.api.dataloaders.batch import (
+from tracer.server.api.dataloaders.batch import (
     CancellationTrackingBatch,
 )
 
@@ -23,9 +23,9 @@ VERIFIED_STRAWBERRY_VERSION = "0.341.2"
 STRAWBERRY_BATCH = CancellationTrackingBatch.__base__
 
 _BUMP_STEPS = """\
-strawberry-graphql is {installed}; Phoenix's loader patch was verified against {verified}.
+strawberry-graphql is {installed}; Tracer's loader patch was verified against {verified}.
 
-Why: Phoenix replaces Strawberry's Batch._on_future_done, which rescans a whole batch for
+Why: Tracer replaces Strawberry's Batch._on_future_done, which rescans a whole batch for
 each cancelled future and freezes the server for seconds when a large batch is cancelled
 (strawberry-graphql/strawberry#4803).
 Measured just now: Strawberry {verdict}.
@@ -33,10 +33,10 @@ Measured just now: Strawberry {verdict}.
 1. Run: pytest tests/unit/server/api/dataloaders/test_batch.py -k still_rescans
    passes: Strawberry still rescans, keep the patch (step 3).
    fails: Strawberry no longer rescans, remove the patch (step 2).
-2. Remove: delete src/phoenix/server/api/dataloaders/batch.py and
+2. Remove: delete src/tracer/server/api/dataloaders/batch.py and
    tests/unit/server/api/dataloaders/test_batch.py, and the
    install_cancellation_tracking_batch import and call in create_app,
-   src/phoenix/server/app.py.
+   src/tracer/server/app.py.
 3. Keep: run pytest tests/unit/server/api/dataloaders (it includes
    test_matches_strawberrys_batch). If it passes, set VERIFIED_STRAWBERRY_VERSION to
    "{installed}" in tests/unit/server/api/dataloaders/test_batch.py. If it fails, fix the
@@ -126,7 +126,7 @@ async def test_strawberry_still_rescans_a_cancelled_batch() -> None:
     reads = await _future_reads_when_a_batch_is_cancelled(STRAWBERRY_BATCH, _SIZE)
     assert _rescans(reads), (
         f"Strawberry no longer rescans a cancelled batch ({reads} future reads for "
-        f"{_SIZE} futures): delete phoenix's override, its install line and these tests "
+        f"{_SIZE} futures): delete tracer's override, its install line and these tests "
         "(the steps are in _BUMP_STEPS in this file)."
     )
 

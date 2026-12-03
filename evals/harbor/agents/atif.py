@@ -73,7 +73,7 @@ def final_reply(trajectory: Trajectory) -> str:
 def llm_latencies_ms(trajectory: Trajectory) -> list[float] | None:
     """The matched LLM latency of every agent step, in order, or ``None`` if any is missing.
 
-    The Phoenix Harbor plugin applies the list positionally to the trajectory's LLM
+    The Tracer Harbor plugin applies the list positionally to the trajectory's LLM
     steps and ignores it when the counts differ, so a partial list is worth nothing.
     """
     latencies: list[float] = []
@@ -245,7 +245,7 @@ def _turn_started_at(messages: list[Message], user_position: int) -> str | None:
         if message.get("role") == "user":
             return None
         if message.get("role") == "assistant":
-            context = ((message.get("metadata") or {}).get("phoenix") or {}).get(
+            context = ((message.get("metadata") or {}).get("tracer") or {}).get(
                 "turnTraceContext"
             ) or {}
             started_at = context.get("startedAt")
@@ -256,7 +256,7 @@ def _turn_started_at(messages: list[Message], user_position: int) -> str | None:
 def _message_metrics(message: Message) -> Metrics | None:
     """The turn's usage as the server reports it on the message: the last LLM call's."""
     metadata = message.get("metadata") or {}
-    usage = (metadata.get("phoenix") or {}).get("usage")
+    usage = (metadata.get("tracer") or {}).get("usage")
     if not isinstance(usage, dict):
         return None
     tokens = usage.get("tokens") or {}

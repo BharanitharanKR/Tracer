@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 
-import type { LoadMoreButtonProps } from "@phoenix/components/core/LoadMoreButton";
-import { LoadMoreButton } from "@phoenix/components/core/LoadMoreButton";
+import type { LoadMoreButtonProps } from "@tracer/components/core/LoadMoreButton";
+import { LoadMoreButton } from "@tracer/components/core/LoadMoreButton";
 
 const tdCSS = css`
   text-align: center;

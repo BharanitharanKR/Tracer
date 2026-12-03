@@ -8,17 +8,17 @@ import {
   Icons,
   RedactedCredentialField,
   Text,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   AgentGitHubSettings,
   AgentSubagentsSettings,
   AgentWebAccessSettings,
-} from "@phoenix/components/agent";
-import { useNotifyError, useNotifySuccess } from "@phoenix/contexts";
-import { useAgentContext, useAgentStore } from "@phoenix/contexts/AgentContext";
-import { useIsAdminOrAuthDisabled } from "@phoenix/contexts/ViewerContext";
-import { GITHUB_PAT_CREDENTIAL_KEY } from "@phoenix/store/agentStore";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components/agent";
+import { useNotifyError, useNotifySuccess } from "@tracer/contexts";
+import { useAgentContext, useAgentStore } from "@tracer/contexts/AgentContext";
+import { useIsAdminOrAuthDisabled } from "@tracer/contexts/ViewerContext";
+import { GITHUB_PAT_CREDENTIAL_KEY } from "@tracer/store/agentStore";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { SettingsAgentsToolsTabSetAgentGithubEnabledMutation } from "./__generated__/SettingsAgentsToolsTabSetAgentGithubEnabledMutation.graphql";
 import { useSecretMutation } from "./secrets/SecretsMutation";
@@ -153,7 +153,7 @@ function AdminGithubWorkspaceTokenSetting() {
 
 /**
  * System-scoped switch controlling whether the GitHub tools are available to
- * anyone on this Phoenix instance, plus the shared workspace token while the
+ * anyone on this Tracer instance, plus the shared workspace token while the
  * tools are on. Rendered only for admins.
  */
 function GithubToolsSystemSetting() {

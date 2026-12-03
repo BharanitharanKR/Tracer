@@ -1,14 +1,14 @@
-import { getActiveContext } from "@phoenix/agent/context/selectors";
-import { stageDatasetWriteOperation } from "@phoenix/agent/shared/pendingDatasetWrite";
-import { verifyExamplesInDataset } from "@phoenix/agent/shared/verifyExamplesInDataset";
+import { getActiveContext } from "@tracer/agent/context/selectors";
+import { stageDatasetWriteOperation } from "@tracer/agent/shared/pendingDatasetWrite";
+import { verifyExamplesInDataset } from "@tracer/agent/shared/verifyExamplesInDataset";
 import {
   createDatasetSplitOperation,
   deleteDatasetSplitsOperation,
   patchDatasetSplitOperation,
   setDatasetExampleSplitsOperation,
-} from "@phoenix/agent/uiOperations/operations/datasetSplits";
-import type { UIOperationHandler } from "@phoenix/agent/uiOperations/types";
-import type { AgentStore } from "@phoenix/store/agentStore";
+} from "@tracer/agent/uiOperations/operations/datasetSplits";
+import type { UIOperationHandler } from "@tracer/agent/uiOperations/types";
+import type { AgentStore } from "@tracer/store/agentStore";
 
 import {
   DATASET_SPLITS_NO_DATASET_ERROR,

@@ -1,11 +1,11 @@
 import { z } from "zod";
 
-import { readExperimentResultsInputSchema } from "@phoenix/agent/tools/experimentResults/schemas";
-import { readPlaygroundOutputInputSchema } from "@phoenix/agent/tools/playgroundOutput/schemas";
+import { readExperimentResultsInputSchema } from "@tracer/agent/tools/experimentResults/schemas";
+import { readPlaygroundOutputInputSchema } from "@tracer/agent/tools/playgroundOutput/schemas";
 import {
   cancelPlaygroundRunInputSchema,
   runPlaygroundInputSchema,
-} from "@phoenix/agent/tools/playgroundRun/schemas";
+} from "@tracer/agent/tools/playgroundRun/schemas";
 
 import type { UIOperationDescriptor } from "../types";
 import { defineUIOperation } from "../types";
@@ -68,7 +68,7 @@ export const readPlaygroundOutputOperation = defineUIOperation({
   description:
     "Read the output from the currently mounted playground's latest run. The result " +
     "includes each matching instance's raw output, run status, errors, tool calls, " +
-    "and traceId when the run produced a Phoenix trace. Use this after `playground.run` " +
+    "and traceId when the run produced a Tracer trace. Use this after `playground.run` " +
     "finishes so you can inspect the model response and analyze the trace.",
   inputSchema: readPlaygroundOutputInputSchema,
   // Documentation-only: `instances` carries per-instance repetition

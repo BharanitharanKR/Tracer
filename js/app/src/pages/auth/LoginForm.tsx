@@ -15,13 +15,13 @@ import {
   Link,
   TextField,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   assignAppRelativeLocation,
   getReturnUrl,
   isServerOwnedPath,
   prependBasename,
-} from "@phoenix/utils/routingUtils";
+} from "@tracer/utils/routingUtils";
 
 type LoginFormParams = {
   email: string;

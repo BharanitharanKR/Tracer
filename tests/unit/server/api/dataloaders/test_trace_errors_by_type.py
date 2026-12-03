@@ -4,9 +4,9 @@ from typing import Any
 import pytest
 from sqlalchemy import insert
 
-from phoenix.db import models
-from phoenix.server.api.dataloaders.trace_errors_by_type import TraceErrorsByTypeDataLoader
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.api.dataloaders.trace_errors_by_type import TraceErrorsByTypeDataLoader
+from tracer.server.types import DbSessionFactory
 
 
 def _exception_event(exception_type: str | None) -> dict[str, Any]:

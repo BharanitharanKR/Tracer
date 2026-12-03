@@ -1,10 +1,10 @@
 import { css } from "@emotion/react";
 import type { HTMLAttributes, Ref } from "react";
 
-import type { TextProps } from "@phoenix/components";
-import { Text } from "@phoenix/components";
-import { quietHoverCSS } from "@phoenix/components/core/styles";
-import { costFormatter } from "@phoenix/utils/numberFormatUtils";
+import type { TextProps } from "@tracer/components";
+import { Text } from "@tracer/components";
+import { quietHoverCSS } from "@tracer/components/core/styles";
+import { costFormatter } from "@tracer/utils/numberFormatUtils";
 
 const tokenCostsItemCSS = css`
   display: flex;

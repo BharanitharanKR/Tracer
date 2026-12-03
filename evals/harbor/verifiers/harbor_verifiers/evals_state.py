@@ -1,4 +1,4 @@
-"""Reads the datasets and experiments an agent left in Phoenix, whatever interface it used."""
+"""Reads the datasets and experiments an agent left in Tracer, whatever interface it used."""
 
 from __future__ import annotations
 
@@ -12,14 +12,14 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
 
-from harbor_verifiers.phoenix_api import PHOENIX_URL
+from harbor_verifiers.tracer_api import TRACER_URL
 
 
 def get_json(path: str, params: Mapping[str, Any] | None = None) -> Any:
     """Returns the JSON body of a GET request, or None for a 404."""
     query = "?" + urllib.parse.urlencode(params, doseq=True) if params else ""
     try:
-        with urllib.request.urlopen(f"{PHOENIX_URL}{path}{query}", timeout=120) as response:
+        with urllib.request.urlopen(f"{TRACER_URL}{path}{query}", timeout=120) as response:
             return json.load(response)
     except urllib.error.HTTPError as error:
         if error.code == 404:

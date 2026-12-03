@@ -1,13 +1,13 @@
 import { startTransition, useState } from "react";
 import { graphql, useMutation, useRefetchableFragment } from "react-relay";
 
-import { Alert, Card } from "@phoenix/components";
-import { APIKeysList } from "@phoenix/components/auth";
-import { useNotifySuccess } from "@phoenix/contexts";
-import type { UserAPIKeysCardDeleteAPIKeyMutation } from "@phoenix/pages/settings/__generated__/UserAPIKeysCardDeleteAPIKeyMutation.graphql";
-import type { UserAPIKeysCardFragment$key } from "@phoenix/pages/settings/__generated__/UserAPIKeysCardFragment.graphql";
-import type { UserAPIKeysCardQuery } from "@phoenix/pages/settings/__generated__/UserAPIKeysCardQuery.graphql";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+import { Alert, Card } from "@tracer/components";
+import { APIKeysList } from "@tracer/components/auth";
+import { useNotifySuccess } from "@tracer/contexts";
+import type { UserAPIKeysCardDeleteAPIKeyMutation } from "@tracer/pages/settings/__generated__/UserAPIKeysCardDeleteAPIKeyMutation.graphql";
+import type { UserAPIKeysCardFragment$key } from "@tracer/pages/settings/__generated__/UserAPIKeysCardFragment.graphql";
+import type { UserAPIKeysCardQuery } from "@tracer/pages/settings/__generated__/UserAPIKeysCardQuery.graphql";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 export function UserAPIKeysCard({
   user,

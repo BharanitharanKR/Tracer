@@ -11,9 +11,9 @@ import {
   IconButton,
   Icons,
   Text,
-} from "@phoenix/components";
-import { AnnotationNameAndValue } from "@phoenix/components/annotation/AnnotationNameAndValue";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
+} from "@tracer/components";
+import { AnnotationNameAndValue } from "@tracer/components/annotation/AnnotationNameAndValue";
+import { CompactEmptyState } from "@tracer/components/core/empty";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

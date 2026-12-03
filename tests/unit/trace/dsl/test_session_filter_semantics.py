@@ -17,10 +17,10 @@ import pytest
 from openinference.semconv.trace import SpanAttributes
 from sqlalchemy import select
 
-from phoenix.db import models
-from phoenix.server.types import DbSessionFactory
-from phoenix.trace.dsl.filter import SpanFilter
-from phoenix.trace.dsl.session_filter import FilterLowering, SessionFilter
+from tracer.db import models
+from tracer.server.types import DbSessionFactory
+from tracer.trace.dsl.filter import SpanFilter
+from tracer.trace.dsl.session_filter import FilterLowering, SessionFilter
 from tests.unit._helpers import _add_project, _add_project_session, _add_span, _add_trace
 
 _INPUT_VALUE = SpanAttributes.INPUT_VALUE.split(".")

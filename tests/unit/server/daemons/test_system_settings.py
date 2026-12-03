@@ -4,16 +4,16 @@ from __future__ import annotations
 
 import pytest
 
-from phoenix.db import models
-from phoenix.server.daemons.system_settings import SystemSettings
-from phoenix.server.settings.registry import (
+from tracer.db import models
+from tracer.server.daemons.system_settings import SystemSettings
+from tracer.server.settings.registry import (
     DEFAULT_AGENT_SESSION_MAX_COUNT_PER_USER,
     DEFAULT_AGENT_SESSION_MAX_IDLE_DAYS,
     SETTINGS_REGISTRY,
     AgentSessionRetentionSetting,
     AgentTraceRecordingSetting,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 
 
 @pytest.mark.asyncio

@@ -1,4 +1,4 @@
-import type { AgentStore } from "@phoenix/store/agentStore";
+import type { AgentStore } from "@tracer/store/agentStore";
 
 import {
   type AgentCapabilities,
@@ -102,11 +102,11 @@ export function createAgentToolDispatcher(
       appendMessagePart,
       agentStore,
     }) => {
-      // Server-executed tools (MCP, function tools) run on the Phoenix server;
+      // Server-executed tools (MCP, function tools) run on the Tracer server;
       // the result streams back as `tool-output-available` and must not be
       // intercepted by the frontend registry.
       if (
-        toolCall.providerMetadata?.phoenix?.toolExecutionEnvironment ===
+        toolCall.providerMetadata?.tracer?.toolExecutionEnvironment ===
         "server"
       ) {
         return;

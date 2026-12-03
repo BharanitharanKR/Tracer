@@ -3,7 +3,7 @@ import { FileDiff } from "@pierre/diffs/react";
 import { useMemo } from "react";
 import { graphql, useFragment } from "react-relay";
 
-import { useTheme } from "@phoenix/contexts";
+import { useTheme } from "@tracer/contexts";
 
 import type {
   PromptVersionDiffView__template$data,

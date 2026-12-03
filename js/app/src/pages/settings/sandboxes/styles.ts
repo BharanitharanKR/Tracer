@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
 
-import { tableCSS } from "@phoenix/components/table/styles";
+import { tableCSS } from "@tracer/components/table/styles";
 
 export const sandboxesTableWrapCSS = css`
   overflow: hidden;

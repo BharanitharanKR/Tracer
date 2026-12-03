@@ -1,8 +1,8 @@
 import { commitMutation, graphql } from "react-relay";
 
-import { emitAgentDataChange } from "@phoenix/agent/shared/agentDataChanges";
-import { commitAddDatasetExamples } from "@phoenix/agent/tools/datasetExamples";
-import RelayEnvironment from "@phoenix/RelayEnvironment";
+import { emitAgentDataChange } from "@tracer/agent/shared/agentDataChanges";
+import { commitAddDatasetExamples } from "@tracer/agent/tools/datasetExamples";
+import RelayEnvironment from "@tracer/RelayEnvironment";
 
 import type { createDatasetToolMutation } from "./__generated__/createDatasetToolMutation.graphql";
 import type { CreateDatasetInput, CreateDatasetResult } from "./types";

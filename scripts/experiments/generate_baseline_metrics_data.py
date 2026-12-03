@@ -7,17 +7,17 @@ from typing import Any
 import httpx
 import pandas as pd
 from opentelemetry import trace as trace_api
-from phoenix.client import Client
-from phoenix.client.experiments import create_evaluator
-from phoenix.otel import register
+from tracer.client import Client
+from tracer.client.experiments import create_evaluator
+from tracer.otel import register
 
-PHOENIX_URL = "http://localhost:6006"
+TRACER_URL = "http://localhost:6006"
 
 
 random.seed(20260709)
 register(auto_instrument=False)
 tracer = trace_api.get_tracer("baseline-seed")
-phoenix_client = Client(base_url=PHOENIX_URL)
+tracer_client = Client(base_url=TRACER_URL)
 
 
 def clamp_score(score: float) -> float:
@@ -37,7 +37,7 @@ examples = [
 ]
 
 dataset_name = f"baseline-metrics-dataset-{uuid.uuid4()}"
-dataset = phoenix_client.datasets.create_dataset(
+dataset = tracer_client.datasets.create_dataset(
     name=dataset_name,
     dataframe=pd.DataFrame(examples),
     input_keys=["question"],
@@ -86,7 +86,7 @@ experiment_ids: list[str] = []
 for index in range(10):
     quality_bias = 0.48 + index * 0.045
     error_rate = [0.04, 0.08, 0.02, 0.18, 0.03, 0.02, 0.14, 0.02, 0.01, 0.01][index]
-    experiment = phoenix_client.experiments.run_experiment(
+    experiment = tracer_client.experiments.run_experiment(
         dataset=dataset,
         task=make_task(
             latency_seconds=0.16 - index * 0.01,
@@ -109,7 +109,7 @@ for index in range(10):
     experiment_ids.append(experiment_id)
 
 response = httpx.post(
-    f"{PHOENIX_URL}/graphql",
+    f"{TRACER_URL}/graphql",
     json={
         "query": """
           mutation SetBaseline($id: ID!) {

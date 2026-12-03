@@ -1,7 +1,7 @@
-import { AlphabeticIndexIcon } from "@phoenix/components/AlphabeticIndexIcon";
-import { Counter } from "@phoenix/components/core/counter";
-import { Flex } from "@phoenix/components/core/layout";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
+import { AlphabeticIndexIcon } from "@tracer/components/AlphabeticIndexIcon";
+import { Counter } from "@tracer/components/core/counter";
+import { Flex } from "@tracer/components/core/layout";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
 
 import { PlaygroundInstanceProgressIndicator } from "./PlaygroundInstanceProgressIndicator";
 

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { Focusable } from "react-aria";
 
-import { RichTooltip, TooltipArrow, TooltipTrigger } from "@phoenix/components";
+import { RichTooltip, TooltipArrow, TooltipTrigger } from "@tracer/components";
 
 import { SpanMetricsDetailsById } from "./SpanMetricsDetails";
 import type { SpanMetricsRowProps } from "./SpanMetricsRow";

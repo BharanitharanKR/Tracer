@@ -18,11 +18,11 @@ from typing import Any
 import pytest
 from sqlalchemy import insert, select
 
-from phoenix.db import models
-from phoenix.server.api.helpers.experiment_run_filters import (
+from tracer.db import models
+from tracer.server.api.helpers.experiment_run_filters import (
     update_examples_query_with_filter_condition,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 
 _TS = datetime(2026, 1, 1, tzinfo=timezone.utc)
 

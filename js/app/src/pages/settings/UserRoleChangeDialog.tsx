@@ -1,16 +1,16 @@
 import { useCallback, useState } from "react";
 import { graphql, useMutation } from "react-relay";
 
-import { Alert, Button, Dialog, Flex, Text, View } from "@phoenix/components";
+import { Alert, Button, Dialog, Flex, Text, View } from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
-import { normalizeUserRole } from "@phoenix/constants";
-import { useNotifySuccess } from "@phoenix/contexts";
+} from "@tracer/components/core/dialog";
+import { normalizeUserRole } from "@tracer/constants";
+import { useNotifySuccess } from "@tracer/contexts";
 
 import type {
   UserRoleChangeDialogMutation,

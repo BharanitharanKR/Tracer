@@ -9,23 +9,23 @@ Points at localhost:6006.
 import asyncio
 import os
 
-os.environ["PHOENIX_COLLECTOR_ENDPOINT"] = "http://localhost:6006"
+os.environ["TRACER_COLLECTOR_ENDPOINT"] = "http://localhost:6006"
 
 from urllib.request import urlopen
 
-from phoenix.client import AsyncClient, Client
-from phoenix.client.helpers.spans import get_input_output_context, get_retrieved_documents
-from phoenix.evals import async_evaluate_dataframe, bind_evaluator
-from phoenix.evals.llm import LLM
-from phoenix.evals.metrics import (  # type: ignore[attr-defined]
+from tracer.client import AsyncClient, Client
+from tracer.client.helpers.spans import get_input_output_context, get_retrieved_documents
+from tracer.evals import async_evaluate_dataframe, bind_evaluator
+from tracer.evals.llm import LLM
+from tracer.evals.metrics import (  # type: ignore[attr-defined]
     CorrectnessEvaluator,
     FaithfulnessEvaluator,
     RetrievalRelevanceEvaluator,
 )
-from phoenix.evals.utils import to_annotation_dataframe
+from tracer.evals.utils import to_annotation_dataframe
 
-from phoenix.trace.trace_dataset import TraceDataset
-from phoenix.trace.utils import json_lines_to_df
+from tracer.trace.trace_dataset import TraceDataset
+from tracer.trace.utils import json_lines_to_df
 
 # ── Cell 2: Download pre-existing trace data ──
 print("=== Cell 2: Downloading trace data ===")
@@ -89,8 +89,8 @@ async def run_evals():  # type: ignore[no-untyped-def]
 
 faithfulness_and_qa_df, relevance_eval_df = asyncio.run(run_evals())  # type: ignore[no-untyped-call]
 
-# ── Cell 15: Log evaluations to Phoenix ──
-print("=== Cell 15: Logging evaluations to Phoenix ===")
+# ── Cell 15: Log evaluations to Tracer ──
+print("=== Cell 15: Logging evaluations to Tracer ===")
 
 
 async def log_evals() -> None:

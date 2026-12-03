@@ -1,6 +1,6 @@
 import { graphql, useMutation } from "react-relay";
 
-import { Button } from "@phoenix/components";
+import { Button } from "@tracer/components";
 
 import type { GenerateSystemAPIKeyButtonMutation } from "./__generated__/GenerateSystemAPIKeyButtonMutation.graphql";
 

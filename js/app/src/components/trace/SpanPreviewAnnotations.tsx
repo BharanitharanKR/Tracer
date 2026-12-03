@@ -1,17 +1,17 @@
 import { css } from "@emotion/react";
 import { useId } from "react";
 
-import { Text } from "@phoenix/components";
-import { AnnotationColorSwatch } from "@phoenix/components/annotation/AnnotationColorSwatch";
-import { sortAnnotationSummariesForTriage } from "@phoenix/components/annotation/annotationSummaryUtils";
-import { AnnotationSummaryValue } from "@phoenix/components/annotation/AnnotationSummaryValue";
+import { Text } from "@tracer/components";
+import { AnnotationColorSwatch } from "@tracer/components/annotation/AnnotationColorSwatch";
+import { sortAnnotationSummariesForTriage } from "@tracer/components/annotation/annotationSummaryUtils";
+import { AnnotationSummaryValue } from "@tracer/components/annotation/AnnotationSummaryValue";
 import {
   type AnnotationOptimizationConfig,
   getOptimizationValueFromConfig,
-} from "@phoenix/components/annotation/optimizationUtils";
-import type { AnnotationSummary } from "@phoenix/components/annotation/types";
-import { truncateSingleCSS } from "@phoenix/components/core/utility/Truncate";
-import { classNames } from "@phoenix/utils/classNames";
+} from "@tracer/components/annotation/optimizationUtils";
+import type { AnnotationSummary } from "@tracer/components/annotation/types";
+import { truncateSingleCSS } from "@tracer/components/core/utility/Truncate";
+import { classNames } from "@tracer/utils/classNames";
 
 const annotationsCSS = css`
   display: flex;

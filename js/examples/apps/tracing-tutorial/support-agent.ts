@@ -1,5 +1,5 @@
 /**
- * Phoenix Tracing Tutorial - Support Agent
+ * Tracer Tracing Tutorial - Support Agent
  *
  * A complete support agent that demonstrates all three tracing patterns:
  * - LLM calls (query classification)
@@ -12,7 +12,7 @@
  *
  * All operations are traced under a single parent span.
  * After generating responses, prompts for interactive user feedback
- * (thumbs up/down) which is sent to Phoenix as annotations.
+ * (thumbs up/down) which is sent to Tracer as annotations.
  *
  * Run with: pnpm start
  * Run multi-turn demo with: pnpm start -- --sessions
@@ -21,8 +21,8 @@
 import { openai } from "@ai-sdk/openai";
 import { setSession } from "@arizeai/openinference-core";
 import { SemanticConventions } from "@arizeai/openinference-semantic-conventions";
-import { logSpanAnnotations } from "@arizeai/phoenix-client/spans";
-import { trace, SpanStatusCode, context } from "@arizeai/phoenix-otel";
+import { logSpanAnnotations } from "tracer-client/spans";
+import { trace, SpanStatusCode, context } from "tracer-otel";
 import { embed, generateText, tool } from "ai";
 import { z } from "zod";
 
@@ -552,15 +552,15 @@ async function collectUserFeedback(responses: AgentResponse[]): Promise<void> {
 
   if (annotations.length > 0) {
     console.log("-".repeat(60));
-    console.log("\n📤 Sending feedback to Phoenix...");
+    console.log("\n📤 Sending feedback to Tracer...");
 
     try {
       await logSpanAnnotations({
         spanAnnotations: annotations,
-        sync: false, // async mode - Phoenix processes in background
+        sync: false, // async mode - Tracer processes in background
       });
       console.log(
-        `✅ Logged ${annotations.length} feedback annotations to Phoenix`
+        `✅ Logged ${annotations.length} feedback annotations to Tracer`
       );
     } catch (error) {
       console.error("❌ Failed to log feedback:", error);
@@ -647,7 +647,7 @@ async function runMultiTurnConversation(
  */
 async function runSessionsDemo(): Promise<void> {
   console.log("=".repeat(60));
-  console.log("Phoenix Tracing Tutorial - Sessions Demo");
+  console.log("Tracer Tracing Tutorial - Sessions Demo");
   console.log("=".repeat(60));
   console.log(
     "\nThis demo shows multi-turn conversations tracked as sessions."
@@ -655,7 +655,7 @@ async function runSessionsDemo(): Promise<void> {
   console.log(
     "Each conversation has a unique session ID that links all turns together."
   );
-  console.log("View them in Phoenix UI under the 'Sessions' tab.\n");
+  console.log("View them in Tracer UI under the 'Sessions' tab.\n");
 
   // Initialize FAQ embeddings first
   await initializeFAQEmbeddings();
@@ -744,7 +744,7 @@ async function runSessionsDemo(): Promise<void> {
     console.log(`   ${i + 1}. ${id} (${scenarios[i].name})`);
   });
   console.log("\n" + "=".repeat(60));
-  console.log("👀 Open Phoenix UI at http://localhost:6006");
+  console.log("👀 Open Tracer UI at http://localhost:6006");
   console.log("");
   console.log("What to look for:");
   console.log("   1. Click the 'Sessions' tab in your project");
@@ -770,7 +770,7 @@ async function main() {
 
   // Default: run single-turn demo
   console.log("=".repeat(60));
-  console.log("Phoenix Tracing Tutorial - Support Agent with Feedback");
+  console.log("Tracer Tracing Tutorial - Support Agent with Feedback");
   console.log("=".repeat(60));
   console.log(
     "\n💡 Tip: Run with --sessions flag for multi-turn conversation demo"
@@ -812,7 +812,7 @@ async function main() {
   await collectUserFeedback(responses);
 
   console.log("\n" + "=".repeat(60));
-  console.log("👀 Open Phoenix UI at http://localhost:6006");
+  console.log("👀 Open Tracer UI at http://localhost:6006");
   console.log("");
   console.log("What to look for:");
   console.log("   Each 'support-agent' trace contains:");

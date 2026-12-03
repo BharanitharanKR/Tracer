@@ -3,8 +3,8 @@ from datetime import datetime, timezone
 
 import numpy as np
 
-from phoenix.trace.schemas import Span, SpanContext, SpanKind, SpanStatusCode
-from phoenix.trace.span_json_encoder import span_to_json
+from tracer.trace.schemas import Span, SpanContext, SpanKind, SpanStatusCode
+from tracer.trace.span_json_encoder import span_to_json
 
 
 def test_span_to_json() -> None:

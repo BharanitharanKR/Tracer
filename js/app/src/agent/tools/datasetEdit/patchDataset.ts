@@ -1,10 +1,10 @@
 import { graphql } from "react-relay";
 
-import { emitAgentDataChange } from "@phoenix/agent/shared/agentDataChanges";
+import { emitAgentDataChange } from "@tracer/agent/shared/agentDataChanges";
 import {
   runDatasetMutation,
   type DatasetWriteApplyResult,
-} from "@phoenix/agent/shared/pendingDatasetWrite";
+} from "@tracer/agent/shared/pendingDatasetWrite";
 
 import type { patchDatasetToolMutation } from "./__generated__/patchDatasetToolMutation.graphql";
 import type { PatchDatasetInput } from "./types";

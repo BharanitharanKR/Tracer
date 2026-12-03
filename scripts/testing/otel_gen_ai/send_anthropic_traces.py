@@ -10,7 +10,7 @@
 #     "vcrpy>=8.3",
 # ]
 # ///
-"""Send Anthropic API traces to a local Phoenix at http://localhost:6006/v1/traces.
+"""Send Anthropic API traces to a local Tracer at http://localhost:6006/v1/traces.
 
 Run via:
 
@@ -20,15 +20,15 @@ Run via:
 Uses ``opentelemetry-instrumentation-anthropic`` (whatever's currently published
 under that PyPI name). As of 2026-05 it emits the older flat-key gen_ai schema
 (``gen_ai.prompt.{i}.role``, ``gen_ai.completion.{i}.role``, ``llm.usage.*``,
-``gen_ai.request.model``, etc.) — useful for stress-testing Phoenix's normalizer.
+``gen_ai.request.model``, etc.) — useful for stress-testing Tracer's normalizer.
 
 Network payloads to api.anthropic.com are recorded via VCR (the lib pytest-recording
 wraps) into ``scripts/testing/otel_gen_ai/cassettes/<span-name>.yaml`` (gitignored).
 Auth/identity headers are scrubbed. Mode is ``once``: first run hits the live API,
 subsequent runs replay the cassette. To force re-record, delete the cassette files.
-Phoenix-bound OTLP traffic is excluded from recording via ``ignore_hosts``.
+Tracer-bound OTLP traffic is excluded from recording via ``ignore_hosts``.
 
-Override the endpoint with ``PHOENIX_COLLECTOR_ENDPOINT`` if your Phoenix isn't on :6006.
+Override the endpoint with ``TRACER_COLLECTOR_ENDPOINT`` if your Tracer isn't on :6006.
 """
 
 from __future__ import annotations
@@ -54,11 +54,11 @@ from vcr.record_mode import RecordMode
 def _traces_endpoint() -> str:
     """OTLP traces URL for the exporter below.
 
-    ``PHOENIX_COLLECTOR_ENDPOINT`` may be a base URL or already carry the OTLP path;
+    ``TRACER_COLLECTOR_ENDPOINT`` may be a base URL or already carry the OTLP path;
     the exporter POSTs to exactly the URL it is given, so append the path when missing.
     """
     endpoint = (
-        os.environ.get("PHOENIX_COLLECTOR_ENDPOINT") or "http://localhost:6006/v1/traces"
+        os.environ.get("TRACER_COLLECTOR_ENDPOINT") or "http://localhost:6006/v1/traces"
     ).rstrip("/")
     if urlparse(endpoint).path.endswith("/v1/traces"):
         return endpoint
@@ -69,8 +69,8 @@ TRACES_ENDPOINT = _traces_endpoint()
 MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-opus-4-7")
 CASSETTE_DIR = Path(__file__).resolve().parent / "cassettes"
 
-# Don't record OTLP traffic to Phoenix — only the Anthropic API calls.
-_phoenix_host = urlparse(TRACES_ENDPOINT).hostname or "localhost"
+# Don't record OTLP traffic to Tracer — only the Anthropic API calls.
+_tracer_host = urlparse(TRACES_ENDPOINT).hostname or "localhost"
 recorder = vcr.VCR(
     cassette_library_dir=str(CASSETTE_DIR),
     record_mode=RecordMode.ALL,
@@ -83,7 +83,7 @@ recorder = vcr.VCR(
         ("set-cookie", "REDACTED"),
         ("cf-ray", "REDACTED"),
     ],
-    ignore_hosts=[_phoenix_host],
+    ignore_hosts=[_tracer_host],
 )
 
 
@@ -255,7 +255,7 @@ def main() -> int:
         ant_req = urllib.request.Request(
             ant_image_url,
             headers={
-                "User-Agent": ("phoenix-otel-test/1.0 (+https://github.com/Arize-ai/phoenix)")
+                "User-Agent": ("tracer-otel-test/1.0 (+https://github.com/Arize-ai/phoenix)")
             },
         )
         with urllib.request.urlopen(ant_req) as resp:  # noqa: S310

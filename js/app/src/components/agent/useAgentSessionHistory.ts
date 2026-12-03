@@ -3,18 +3,18 @@ import { getToolName, isToolUIPart } from "ai";
 import { useCallback } from "react";
 import { ConnectionHandler, graphql, useMutation } from "react-relay";
 
-import { buildAgentChatApiUrl } from "@phoenix/agent/chat/agentChatApi";
-import { isRequestActive } from "@phoenix/agent/chat/chatUtils";
+import { buildAgentChatApiUrl } from "@tracer/agent/chat/agentChatApi";
+import { isRequestActive } from "@tracer/agent/chat/chatUtils";
 import {
   REWIND_CLEANUP_TOOL_NAMES,
   cleanupPendingToolState,
-} from "@phoenix/agent/chat/pendingToolStateCleanup";
-import { getRemovedUserMessageText } from "@phoenix/agent/chat/removedUserMessageText";
-import type { AgentUIMessage } from "@phoenix/agent/chat/types";
-import type { PendingElicitation } from "@phoenix/agent/tools/elicit";
-import { useAgentChatRuntime } from "@phoenix/contexts/AgentChatRuntimeContext";
-import { useAgentStore } from "@phoenix/contexts/AgentContext";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/agent/chat/pendingToolStateCleanup";
+import { getRemovedUserMessageText } from "@tracer/agent/chat/removedUserMessageText";
+import type { AgentUIMessage } from "@tracer/agent/chat/types";
+import type { PendingElicitation } from "@tracer/agent/tools/elicit";
+import { useAgentChatRuntime } from "@tracer/contexts/AgentChatRuntimeContext";
+import { useAgentStore } from "@tracer/contexts/AgentContext";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { useAgentSessionHistoryBranchAgentSessionMutation } from "./__generated__/useAgentSessionHistoryBranchAgentSessionMutation.graphql";
 import type { useAgentSessionHistoryTruncateAgentSessionMutation } from "./__generated__/useAgentSessionHistoryTruncateAgentSessionMutation.graphql";

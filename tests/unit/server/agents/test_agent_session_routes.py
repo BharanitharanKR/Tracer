@@ -3,10 +3,10 @@ from datetime import datetime, timedelta, timezone
 import httpx2
 from strawberry.relay import GlobalID
 
-from phoenix.config import EPHEMERAL_AGENT_SESSION_TIME_TO_LIVE_HOURS
-from phoenix.db import models
-from phoenix.db.types.data_stream_protocol import PhoenixUIMessage, TextUIPart
-from phoenix.server.types import DbSessionFactory
+from tracer.config import EPHEMERAL_AGENT_SESSION_TIME_TO_LIVE_HOURS
+from tracer.db import models
+from tracer.db.types.data_stream_protocol import TracerUIMessage, TextUIPart
+from tracer.server.types import DbSessionFactory
 from tests.unit._helpers import _agent_session_model_kwargs, _message_uuid
 
 
@@ -16,7 +16,7 @@ async def _insert_agent_session(
     title: str,
     updated_at: datetime,
     is_ephemeral: bool = False,
-    messages: list[PhoenixUIMessage] | None = None,
+    messages: list[TracerUIMessage] | None = None,
 ) -> models.AgentSession:
     async with db() as session:
         agent_session = models.AgentSession(
@@ -126,12 +126,12 @@ class TestGetAgentSession:
     ) -> None:
         now = datetime.now(timezone.utc)
         messages = [
-            PhoenixUIMessage(
+            TracerUIMessage(
                 id=_message_uuid("user-message"),
                 role="user",
                 parts=[TextUIPart(type="text", text="Hello")],
             ),
-            PhoenixUIMessage(
+            TracerUIMessage(
                 id=_message_uuid("assistant-message"),
                 role="assistant",
                 parts=[TextUIPart(type="text", text="Hi")],
@@ -238,12 +238,12 @@ class TestListAgentSessionMessages:
             title="Conversation",
             updated_at=datetime.now(timezone.utc),
             messages=[
-                PhoenixUIMessage(
+                TracerUIMessage(
                     id=_message_uuid("user-message"),
                     role="user",
                     parts=[TextUIPart(type="text", text="Hello")],
                 ),
-                PhoenixUIMessage(
+                TracerUIMessage(
                     id=_message_uuid("assistant-message"),
                     role="assistant",
                     parts=[TextUIPart(type="text", text="Hi")],
@@ -275,7 +275,7 @@ class TestListAgentSessionMessages:
             title="Conversation",
             updated_at=datetime.now(timezone.utc),
             messages=[
-                PhoenixUIMessage(
+                TracerUIMessage(
                     id=message_id,
                     role="user" if index % 2 == 0 else "assistant",
                     parts=[TextUIPart(type="text", text=f"Message {index}")],

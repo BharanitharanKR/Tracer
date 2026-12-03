@@ -5,17 +5,17 @@ import {
   ChartPanel,
   type ChartTypeIconType,
   DeferredChartPanel,
-} from "@phoenix/components/chart";
+} from "@tracer/components/chart";
 import type {
   BuiltInExperimentMetricChartKey,
   ExperimentMetricChartKey,
-} from "@phoenix/pages/dataset/constants";
+} from "@tracer/pages/dataset/constants";
 import {
   EXPERIMENT_ANNOTATION_METRIC_CHART_DESCRIPTION,
   EXPERIMENT_METRIC_CHART_KEYS,
   EXPERIMENT_METRICS_EXPERIMENT_COUNT,
   getExperimentAnnotationName,
-} from "@phoenix/pages/dataset/constants";
+} from "@tracer/pages/dataset/constants";
 
 import { ExperimentAnnotationMetricPanel } from "./ExperimentAnnotationMetricsGrid";
 import { ExperimentAnnotationScoresChart } from "./ExperimentAnnotationScoresChart";

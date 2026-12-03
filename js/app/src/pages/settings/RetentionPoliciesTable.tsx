@@ -3,19 +3,19 @@ import { useMemo } from "react";
 import { graphql, readInlineData, usePaginationFragment } from "react-relay";
 import { useNavigate, useParams } from "react-router";
 
-import { Flex, Text } from "@phoenix/components";
-import { ProjectToken } from "@phoenix/components/project";
-import { StopPropagation } from "@phoenix/components/StopPropagation";
-import { selectableTableCSS } from "@phoenix/components/table/styles";
+import { Flex, Text } from "@tracer/components";
+import { ProjectToken } from "@tracer/components/project";
+import { StopPropagation } from "@tracer/components/StopPropagation";
+import { selectableTableCSS } from "@tracer/components/table/styles";
 import {
   appTableFeatures,
   type ColumnDef,
-} from "@phoenix/components/table/tableFeatures";
-import { useViewerCanManageRetentionPolicy } from "@phoenix/contexts/ViewerContext";
+} from "@tracer/components/table/tableFeatures";
+import { useViewerCanManageRetentionPolicy } from "@tracer/contexts/ViewerContext";
 import {
   createPolicyRuleSummaryText,
   createPolicyScheduleSummaryText,
-} from "@phoenix/utils/retentionPolicyUtils";
+} from "@tracer/utils/retentionPolicyUtils";
 
 import type { RetentionPoliciesTable_policies$key } from "./__generated__/RetentionPoliciesTable_policies.graphql";
 import type { RetentionPoliciesTable_retentionPolicy$key } from "./__generated__/RetentionPoliciesTable_retentionPolicy.graphql";

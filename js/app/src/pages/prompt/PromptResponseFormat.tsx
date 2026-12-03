@@ -8,10 +8,10 @@ import {
   Flex,
   Text,
   View,
-} from "@phoenix/components";
-import { JSONBlock } from "@phoenix/components/code";
-import type { PromptResponseFormatFragment$key } from "@phoenix/pages/prompt/__generated__/PromptResponseFormatFragment.graphql";
-import { safelyStringifyJSON } from "@phoenix/utils/jsonUtils";
+} from "@tracer/components";
+import { JSONBlock } from "@tracer/components/code";
+import type { PromptResponseFormatFragment$key } from "@tracer/pages/prompt/__generated__/PromptResponseFormatFragment.graphql";
+import { safelyStringifyJSON } from "@tracer/utils/jsonUtils";
 
 export function PromptResponseFormat({
   promptVersion,

@@ -18,14 +18,14 @@ from pydantic_ai.models import ModelRequestContext
 from pydantic_ai.tools import ToolDefinition
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from phoenix.server.agents.types import AgentDependencies
-from phoenix.server.api.context import Context
-from phoenix.server.api.routers.v1 import create_v1_router
-from phoenix.server.api.schema import build_graphql_schema
-from phoenix.server.mcp.skills import PXI_SKILLS_ROOTS, SKILL_TOOL_NAMES
-from phoenix.server.mcp_server import build_phoenix_mcp_server
-from phoenix.server.monty_runtime import MontyRuntime
-from phoenix.server.types import DbSessionFactory
+from tracer.server.agents.types import AgentDependencies
+from tracer.server.api.context import Context
+from tracer.server.api.routers.v1 import create_v1_router
+from tracer.server.api.schema import build_graphql_schema
+from tracer.server.mcp.skills import PXI_SKILLS_ROOTS, SKILL_TOOL_NAMES
+from tracer.server.mcp_server import build_tracer_mcp_server
+from tracer.server.monty_runtime import MontyRuntime
+from tracer.server.types import DbSessionFactory
 
 
 @lru_cache(maxsize=1)
@@ -44,7 +44,7 @@ async def _unavailable_db_session() -> AsyncIterator[AsyncSession]:
 
 
 @lru_cache(maxsize=1)
-def eval_phoenix_mcp_server() -> FastMCP:
+def eval_tracer_mcp_server() -> FastMCP:
     """Share the production read-only catalog and skill server within a worker.
 
     Routes supply schemas only. No app lifespan, database, or sandbox worker
@@ -52,7 +52,7 @@ def eval_phoenix_mcp_server() -> FastMCP:
     """
     app = FastAPI()
     app.include_router(create_v1_router(authentication_enabled=False))
-    server, _ = build_phoenix_mcp_server(
+    server, _ = build_tracer_mcp_server(
         app,
         monty_runtime=MontyRuntime(),
         code_mode=True,

@@ -13,13 +13,13 @@ from _pytest.fixtures import SubRequest
 from faker import Faker
 from opentelemetry.sdk.trace import ReadableSpan
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
-from phoenix.client.__generated__ import v1
+from tracer.client.__generated__ import v1
 from smtpdfix import AuthController, Config, SMTPDFix
 from smtpdfix.certs import _generate_certs
 from sqlalchemy import URL, make_url
 from typing_extensions import assert_never
 
-from phoenix.server.api.input_types.UserRoleInput import UserRoleInput
+from tracer.server.api.input_types.UserRoleInput import UserRoleInput
 
 from ._helpers import (
     _DB_BACKEND,
@@ -116,7 +116,7 @@ def _sql_database_url(
     if _db_backend == "sqlite":
         return make_url("sqlite:///:memory:")
     if _db_backend == "postgresql":
-        return make_url("postgresql://127.0.0.1:5432/postgres?user=postgres&password=phoenix")
+        return make_url("postgresql://127.0.0.1:5432/postgres?user=postgres&password=tracer")
     assert_never(_db_backend)
 
 
@@ -270,10 +270,10 @@ def _env_ports(
 ) -> dict[str, str]:
     """Configure port environment variables for testing."""
     return {
-        "PHOENIX_PORT": str(next(_ports)),
-        "PHOENIX_GRPC_PORT": str(next(_ports)),
+        "TRACER_PORT": str(next(_ports)),
+        "TRACER_GRPC_PORT": str(next(_ports)),
         # Disable error masking to see actual errors in tests
-        "PHOENIX_MASK_INTERNAL_SERVER_ERRORS": "false",
+        "TRACER_MASK_INTERNAL_SERVER_ERRORS": "false",
     }
 
 
@@ -284,7 +284,7 @@ def _env_database(
     """Configure database environment variables for testing."""
     import asyncio
 
-    env = {"PHOENIX_SQL_DATABASE_URL": _sql_database_url.render_as_string()}
+    env = {"TRACER_SQL_DATABASE_URL": _sql_database_url.render_as_string()}
     if not _sql_database_url.get_backend_name().startswith("postgresql"):
         yield env
     else:
@@ -292,7 +292,7 @@ def _env_database(
         ctx = _random_schema(_sql_database_url)
         schema = loop.run_until_complete(ctx.__aenter__())
         try:
-            yield {**env, "PHOENIX_SQL_DATABASE_SCHEMA": schema}
+            yield {**env, "TRACER_SQL_DATABASE_SCHEMA": schema}
         finally:
             loop.run_until_complete(ctx.__aexit__(None, None, None))
             loop.close()
@@ -303,8 +303,8 @@ def _env_auth() -> dict[str, str]:
     """Configure authentication and security environment variables for testing."""
     return {
         **_auth_env(),
-        "PHOENIX_DISABLE_RATE_LIMIT": "true",
-        "PHOENIX_CSRF_TRUSTED_ORIGINS": ",http://localhost,",
+        "TRACER_DISABLE_RATE_LIMIT": "true",
+        "TRACER_CSRF_TRUSTED_ORIGINS": ",http://localhost,",
     }
 
 
@@ -314,11 +314,11 @@ def _env_smtp(
 ) -> dict[str, str]:
     """Configure SMTP environment variables for testing."""
     return {
-        "PHOENIX_SMTP_HOSTNAME": _smtpd.config.host or "127.0.0.1",
-        "PHOENIX_SMTP_PORT": str(_smtpd.config.port),
-        "PHOENIX_SMTP_USERNAME": _smtpd.config.login_username,
-        "PHOENIX_SMTP_PASSWORD": _smtpd.config.login_password,
-        "PHOENIX_SMTP_VALIDATE_CERTS": "false",
+        "TRACER_SMTP_HOSTNAME": _smtpd.config.host or "127.0.0.1",
+        "TRACER_SMTP_PORT": str(_smtpd.config.port),
+        "TRACER_SMTP_USERNAME": _smtpd.config.login_username,
+        "TRACER_SMTP_PASSWORD": _smtpd.config.login_password,
+        "TRACER_SMTP_VALIDATE_CERTS": "false",
     }
 
 

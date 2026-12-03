@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import type { CSSProperties } from "react";
 
-import { AnnotationSummaryBadge } from "@phoenix/components/annotation/AnnotationSummaryBadge";
-import type { AnnotationOptimizationConfig } from "@phoenix/components/annotation/optimizationUtils";
-import type { AnnotationSummary } from "@phoenix/components/annotation/types";
+import { AnnotationSummaryBadge } from "@tracer/components/annotation/AnnotationSummaryBadge";
+import type { AnnotationOptimizationConfig } from "@tracer/components/annotation/optimizationUtils";
+import type { AnnotationSummary } from "@tracer/components/annotation/types";
 
 import { annotationConfigsByName } from "../../constants/annotationFixtures";
 import { OptionGrid } from "../../utils/OptionGrid";

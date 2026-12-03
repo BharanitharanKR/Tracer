@@ -14,12 +14,12 @@ import {
   SelectValue,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   AIOutline,
   type AIOutlineProps,
   type AIOutlineState,
-} from "@phoenix/components/ai/AIOutline";
+} from "@tracer/components/ai/AIOutline";
 
 const meta = {
   title: "Domains/PXI/AI Outline",

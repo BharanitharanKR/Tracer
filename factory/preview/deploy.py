@@ -32,7 +32,7 @@ from preview_project import (
 )
 from settings import BASELINE_OPTIONS, DATABASE_OPTIONS, PreviewSettings
 
-PHOENIX_PORT = 6006
+TRACER_PORT = 6006
 DEPLOY_TIMEOUT_SECONDS = 15 * 60
 SKIPPED_GRACE_SECONDS = 120
 LOG_LAG_ALLOWANCE_SECONDS = 120
@@ -233,7 +233,7 @@ def clip_for_comment(text: str) -> str:
     return clipped
 
 
-DASHBOARD_UID = "phoenix-preview-compare"
+DASHBOARD_UID = "tracer-preview-compare"
 
 
 def allow_preview_removals(*, changes: list[dict[str, Any]], settings: PreviewSettings) -> bool:
@@ -241,7 +241,7 @@ def allow_preview_removals(*, changes: list[dict[str, Any]], settings: PreviewSe
     for revision in ("base", "head"):
         for engine in ("sqlite", "postgres"):
             if revision not in settings.revisions or engine not in settings.engines:
-                name = f"phoenix-{revision}-{engine}"
+                name = f"tracer-{revision}-{engine}"
                 allowed.add(f"Delete service {name}")
                 if engine == "postgres":
                     allowed.add(f"Delete database {name}-db")
@@ -344,7 +344,7 @@ def configure_grafana(
         }
         for revision_index, revision in enumerate(settings.revisions)
         for engine_index, engine in enumerate(settings.engines)
-        for name in (f"phoenix-{revision}-{engine}",)
+        for name in (f"tracer-{revision}-{engine}",)
     ]
     grafana_request(
         domain=domain,
@@ -353,7 +353,7 @@ def configure_grafana(
         payload={
             "dashboard": {
                 "uid": DASHBOARD_UID,
-                "title": "Phoenix Preview Logs",
+                "title": "Tracer Preview Logs",
                 "schemaVersion": 39,
                 "time": {"from": "now-1h", "to": "now"},
                 "panels": panels,
@@ -411,7 +411,7 @@ def read_result(
         project_id=project.id,
         environment_id=project.environment_id,
         service_id=service_id,
-        port=PHOENIX_PORT,
+        port=TRACER_PORT,
     )
     deployment_id, status = wait_for_deployment(
         environment_id=project.environment_id, service_id=service_id, image=image
@@ -446,7 +446,7 @@ def format_comment(
         title,
         "",
         f"[Railway project](https://railway.com/project/{project.id}) · "
-        f"[Compare logs](https://{grafana}/d/{DASHBOARD_UID}/phoenix-preview-logs) · "
+        f"[Compare logs](https://{grafana}/d/{DASHBOARD_UID}/tracer-preview-logs) · "
         f"[Grafana MCP](https://{mcp}/mcp) · [Workflow run]({args.run_url})",
         "",
         f"Baseline: {baseline}. Database: {settings.database}. Seed: {args.seed}.",
@@ -458,7 +458,7 @@ def format_comment(
     for engine in settings.engines:
         cells = []
         for revision in settings.revisions:
-            result = by_name[f"phoenix-{revision}-{engine}"]
+            result = by_name[f"tracer-{revision}-{engine}"]
             outcome = result.seed_outcome.removeprefix("preview: ")
             cells.append(f"[Open]({result.url}) · {result.status.lower()}, {outcome}")
         lines.append(f"| {engine} | {' | '.join(cells)} |")
@@ -535,7 +535,7 @@ def run_deploy(args: argparse.Namespace) -> int:
         return 0
     services = list_services(project)
     selected = {
-        f"phoenix-{revision}-{engine}": os.environ[f"PREVIEW_{revision.upper()}_IMAGE"]
+        f"tracer-{revision}-{engine}": os.environ[f"PREVIEW_{revision.upper()}_IMAGE"]
         for revision in settings.revisions
         for engine in settings.engines
     }

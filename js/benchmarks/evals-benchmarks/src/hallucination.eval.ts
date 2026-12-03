@@ -1,6 +1,6 @@
 /** Hallucination evaluator benchmark: grounded responses vs fabrications and contradictions. */
-import * as px from "@arizeai/phoenix-client/vitest";
-import { createHallucinationEvaluator } from "@arizeai/phoenix-evals";
+import * as px from "tracer-client/vitest";
+import { createHallucinationEvaluator } from "tracer-evals";
 
 import {
   createLabelAccumulator,

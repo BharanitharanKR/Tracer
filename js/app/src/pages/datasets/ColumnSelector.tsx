@@ -10,7 +10,7 @@ import {
   SelectChevronUpDownIcon,
   SelectValue,
   Text,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 const NONE_KEY = "__none__";
 

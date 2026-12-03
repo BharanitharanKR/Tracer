@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 import type { PropsWithChildren } from "react";
 
-import { View } from "@phoenix/components";
-import { breakpoints } from "@phoenix/constants";
+import { View } from "@tracer/components";
+import { breakpoints } from "@tracer/constants";
 
 /**
  * The bordered card that frames auth page content (login, consent, etc.)
@@ -118,7 +118,7 @@ export function AuthLayout({ children }: PropsWithChildren) {
         <a href="https://twitter.com/ArizePhoenix">X</a>
         <a href="https://www.linkedin.com/showcase/113218220">LinkedIn</a>
         <a href="https://github.com/Arize-ai/phoenix">GitHub</a>
-        <a href="https://github.com/Arize-ai/phoenix/releases">{`arize-phoenix v${window.Config.platformVersion}`}</a>
+        <a href="https://github.com/Arize-ai/phoenix/releases">{`tracer v${window.Config.platformVersion}`}</a>
       </footer>
     </main>
   );

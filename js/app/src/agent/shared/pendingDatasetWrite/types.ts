@@ -1,9 +1,9 @@
 import type {
   ApprovalApplyResult,
   PendingApproval,
-} from "@phoenix/agent/shared/pendingApproval";
+} from "@tracer/agent/shared/pendingApproval";
 
-export type { ApprovalSource } from "@phoenix/agent/shared/pendingApproval";
+export type { ApprovalSource } from "@tracer/agent/shared/pendingApproval";
 
 /** One row in a previewed dataset write. */
 export type DatasetWriteExampleRow = {

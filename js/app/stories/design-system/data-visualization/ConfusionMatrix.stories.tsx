@@ -2,14 +2,14 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { interpolateMagma, interpolateViridis } from "d3-scale-chromatic";
 import type { ComponentProps } from "react";
 
-import { Flex, Heading, View } from "@phoenix/components";
+import { Flex, Heading, View } from "@tracer/components";
 import {
   ConfusionMatrix,
   ConfusionMatrixLegend,
   reverseColorInterpolator,
   useSequentialBlueColorInterpolator,
-} from "@phoenix/components/chart";
-import { useTheme } from "@phoenix/contexts";
+} from "@tracer/components/chart";
+import { useTheme } from "@tracer/contexts";
 
 /**
  * A binary eval: "hallucinated" is the positive class, so quadrant labels

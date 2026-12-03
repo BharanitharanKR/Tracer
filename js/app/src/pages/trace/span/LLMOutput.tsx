@@ -1,9 +1,9 @@
-import { Card, CopyToClipboardButton, Flex } from "@phoenix/components";
+import { Card, CopyToClipboardButton, Flex } from "@tracer/components";
 import {
   ConnectedMarkdownModeSelect,
   MarkdownDisplayProvider,
-} from "@phoenix/components/markdown";
-import type { AttributeMessage } from "@phoenix/openInference/tracing/types";
+} from "@tracer/components/markdown";
+import type { AttributeMessage } from "@tracer/openInference/tracing/types";
 
 import { useSpanInfoCardProps } from "../SpanInfoCardsContext";
 import { defaultCardProps } from "./constants";

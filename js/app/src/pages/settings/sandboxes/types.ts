@@ -47,6 +47,6 @@ export type SandboxConfigFormValues = {
 };
 
 // Must stay aligned with the backend column server_default in
-// src/phoenix/db/models.py and the mutation fallback in
-// src/phoenix/server/api/mutations/sandbox_config_mutations.py.
+// src/tracer/db/models.py and the mutation fallback in
+// src/tracer/server/api/mutations/sandbox_config_mutations.py.
 export const DEFAULT_SANDBOX_TIMEOUT_SECONDS = 300;

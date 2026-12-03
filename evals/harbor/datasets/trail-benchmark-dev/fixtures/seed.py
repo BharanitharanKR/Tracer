@@ -1,6 +1,6 @@
-"""Create a complete Phoenix SQLite fixture from TRAIL rows.
+"""Create a complete Tracer SQLite fixture from TRAIL rows.
 
-Run this script with ``uv run`` from the repository root to use Phoenix from the current
+Run this script with ``uv run`` from the repository root to use Tracer from the current
 checkout. The script checkpoints the write-ahead log before moving the database to
 ``--output``.
 """
@@ -81,25 +81,25 @@ def seed(rows_path: Path, output: Path, project: str) -> dict[str, Any]:
     expected_traces = len({json.loads(row["trace"])["trace_id"] for row in rows})
     port, grpc_port = free_port(), free_port()
     base = f"http://127.0.0.1:{port}"
-    with tempfile.TemporaryDirectory(prefix="phoenix-trail-seed-") as scratch:
-        database = Path(scratch) / "phoenix.db"
+    with tempfile.TemporaryDirectory(prefix="tracer-trail-seed-") as scratch:
+        database = Path(scratch) / "tracer.db"
         env = {
             **os.environ,
-            "PHOENIX_WORKING_DIR": scratch,
-            "PHOENIX_SQL_DATABASE_URL": f"sqlite:///{database}",
-            "PHOENIX_PORT": str(port),
-            "PHOENIX_GRPC_PORT": str(grpc_port),
-            "PHOENIX_TELEMETRY_ENABLED": "false",
-            "PHOENIX_DISABLE_AGENT_ASSISTANT": "true",
-            "PHOENIX_ALLOWED_SANDBOX_PROVIDERS": "MONTY",
+            "TRACER_WORKING_DIR": scratch,
+            "TRACER_SQL_DATABASE_URL": f"sqlite:///{database}",
+            "TRACER_PORT": str(port),
+            "TRACER_GRPC_PORT": str(grpc_port),
+            "TRACER_TELEMETRY_ENABLED": "false",
+            "TRACER_DISABLE_AGENT_ASSISTANT": "true",
+            "TRACER_ALLOWED_SANDBOX_PROVIDERS": "MONTY",
         }
-        log_path = Path(scratch) / "phoenix.log"
+        log_path = Path(scratch) / "tracer.log"
         with open(log_path, "w") as log:
             server = subprocess.Popen(
-                ["phoenix", "serve", "--no-ui"], env=env, stdout=log, stderr=subprocess.STDOUT
+                ["tracer", "serve", "--no-ui"], env=env, stdout=log, stderr=subprocess.STDOUT
             )
             try:
-                wait_for(lambda: healthy(base), timeout=120, what="Phoenix did not become healthy")
+                wait_for(lambda: healthy(base), timeout=120, what="Tracer did not become healthy")
                 subprocess.run(
                     [
                         "uv",
@@ -117,11 +117,11 @@ def seed(rows_path: Path, output: Path, project: str) -> dict[str, Any]:
                         "--scores-on-trace",
                     ],
                     check=True,
-                    # Remove inherited Phoenix settings so the loader sends every row to
+                    # Remove inherited Tracer settings so the loader sends every row to
                     # this server.
                     env={
-                        **{k: v for k, v in os.environ.items() if not k.startswith("PHOENIX_")},
-                        "PHOENIX_COLLECTOR_ENDPOINT": base,
+                        **{k: v for k, v in os.environ.items() if not k.startswith("TRACER_")},
+                        "TRACER_COLLECTOR_ENDPOINT": base,
                     },
                 )
 
@@ -156,7 +156,7 @@ def seed(rows_path: Path, output: Path, project: str) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rows", type=Path, required=True, help="the downloaded TRAIL rows")
-    parser.add_argument("--output", type=Path, required=True, help="where to write phoenix.db")
+    parser.add_argument("--output", type=Path, required=True, help="where to write tracer.db")
     parser.add_argument("--project", default="research-assistant")
     args = parser.parse_args()
     summary = seed(args.rows, args.output, args.project)

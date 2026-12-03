@@ -2,8 +2,8 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from phoenix.server.mcp.sql.allowlist import load_allowlist
-from phoenix.server.mcp.sql.manifest import (
+from tracer.server.mcp.sql.allowlist import load_allowlist
+from tracer.server.mcp.sql.manifest import (
     AnalyticsSqlManifest,
     Area,
     TableCuration,

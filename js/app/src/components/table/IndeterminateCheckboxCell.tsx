@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 import { useRef, useState } from "react";
 
-import type { CheckboxProps } from "@phoenix/components/core/checkbox";
-import { Checkbox } from "@phoenix/components/core/checkbox";
+import type { CheckboxProps } from "@tracer/components/core/checkbox";
+import { Checkbox } from "@tracer/components/core/checkbox";
 
 type IndeterminateCheckboxCellProps = CheckboxProps & {
   /**

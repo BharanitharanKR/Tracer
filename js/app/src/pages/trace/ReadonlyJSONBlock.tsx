@@ -4,8 +4,8 @@ import type { BasicSetupOptions } from "@uiw/react-codemirror";
 import CodeMirror, { EditorView } from "@uiw/react-codemirror";
 import { useMemo } from "react";
 
-import { pierreDark, pierreLight } from "@phoenix/components/code";
-import { useTheme } from "@phoenix/contexts";
+import { pierreDark, pierreLight } from "@tracer/components/code";
+import { useTheme } from "@tracer/contexts";
 
 const codeMirrorCSS = css`
   width: 100%;

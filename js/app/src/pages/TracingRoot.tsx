@@ -1,9 +1,9 @@
 import React from "react";
 import { useParams } from "react-router";
 
-import { TracingProvider } from "@phoenix/contexts/TracingContext";
-import { useProjectRootPath } from "@phoenix/hooks/useProjectRootPath";
-import { isProjectTab } from "@phoenix/pages/project/constants";
+import { TracingProvider } from "@tracer/contexts/TracingContext";
+import { useProjectRootPath } from "@tracer/hooks/useProjectRootPath";
+import { isProjectTab } from "@tracer/pages/project/constants";
 
 export function TracingRoot({ children }: React.PropsWithChildren) {
   const { projectId } = useParams();

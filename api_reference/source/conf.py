@@ -11,14 +11,14 @@ https://www.sphinx-doc.org/en/master/usage/configuration.html
 import os
 import sys
 
-import phoenix
+import tracer
 
 # Path setup for autodoc
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, os.path.join(BASE_DIR, "src", "phoenix"))
-sys.path.insert(0, os.path.join(BASE_DIR, "packages", "phoenix-client", "src", "phoenix"))
-sys.path.insert(0, os.path.join(BASE_DIR, "packages", "phoenix-evals", "src", "phoenix"))
-sys.path.insert(0, os.path.join(BASE_DIR, "packages", "phoenix-otel", "src", "phoenix"))
+sys.path.insert(0, os.path.join(BASE_DIR, "src", "tracer"))
+sys.path.insert(0, os.path.join(BASE_DIR, "packages", "tracer-client", "src", "tracer"))
+sys.path.insert(0, os.path.join(BASE_DIR, "packages", "tracer-evals", "src", "tracer"))
+sys.path.insert(0, os.path.join(BASE_DIR, "packages", "tracer-otel", "src", "tracer"))
 
 
 # -- Generation setup --------------------------------------------------------
@@ -70,7 +70,7 @@ def setup(app):
 
 # -- Project information -----------------------------------------------------
 
-project = "Phoenix Python Reference"
+project = "Tracer Python Reference"
 copyright = "2025, Arize AI"
 author = "Arize AI"
 
@@ -143,7 +143,7 @@ json_url = "https://arize-phoenix.readthedocs.io/en/latest/_static/switcher.json
 
 # Define the version we use for matching in the version switcher.
 version_match = os.environ.get("READTHEDOCS_VERSION")
-release = phoenix.__version__
+release = tracer.__version__
 
 # If READTHEDOCS_VERSION doesn't exist, we're not on RTD
 # If it is an integer, we're in a PR build and the version isn't correct.
@@ -164,7 +164,7 @@ html_show_sphinx = False
 
 html_theme_options = {
     "logo": {
-        "text": "Phoenix Python",
+        "text": "Tracer Python",
         "image_light": "logo.png",
         "image_dark": "logo.png",
     },
@@ -186,10 +186,10 @@ html_theme_options = {
         },
     ],
     "external_links": [
-        {"name": "Phoenix Otel", "url": "https://phoenix-otel.readthedocs.io/"},
-        {"name": "Phoenix Client", "url": "https://phoenix-client.readthedocs.io/"},
-        {"name": "Phoenix Evals", "url": "https://phoenix-evals.readthedocs.io/"},
-        {"name": "Phoenix Docs", "url": "https://arize.com/docs/phoenix"},
+        {"name": "Tracer Otel", "url": "https://phoenix-otel.readthedocs.io/"},
+        {"name": "Tracer Client", "url": "https://phoenix-client.readthedocs.io/"},
+        {"name": "Tracer Evals", "url": "https://phoenix-evals.readthedocs.io/"},
+        {"name": "Tracer Docs", "url": "https://arize.com/docs/phoenix"},
     ],
     "navbar_align": "content",
     "navbar_start": ["navbar-logo", "version-switcher"],

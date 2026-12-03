@@ -1,16 +1,16 @@
-import type { AgentUIMessagePart } from "@phoenix/agent/chat/types";
-import type { AddToolOutput } from "@phoenix/agent/extensions/registry/defineTool";
+import type { AgentUIMessagePart } from "@tracer/agent/chat/types";
+import type { AddToolOutput } from "@tracer/agent/extensions/registry/defineTool";
 /**
  * For the workflow to add, edit, or remove a PXI tool, see the `defineTool`
  * helper in
- * `@phoenix/agent/extensions/registry` and the registry aggregator in
- * `@phoenix/agent/extensions/toolRegistry`.
+ * `@tracer/agent/extensions/registry` and the registry aggregator in
+ * `@tracer/agent/extensions/toolRegistry`.
  */
 import {
   handleRegisteredAgentToolCall,
   type AgentToolCall,
-} from "@phoenix/agent/extensions/toolRegistry";
-import type { AgentStore } from "@phoenix/store/agentStore";
+} from "@tracer/agent/extensions/toolRegistry";
+import type { AgentStore } from "@tracer/store/agentStore";
 
 type AppendMessagePart = (part: AgentUIMessagePart) => void;
 

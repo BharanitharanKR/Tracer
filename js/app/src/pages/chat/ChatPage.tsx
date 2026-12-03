@@ -18,7 +18,7 @@ import {
   Loading,
   Tooltip,
   TooltipTrigger,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   Message,
   MessageAction,
@@ -27,7 +27,7 @@ import {
   MessageCopyAction,
   MessageResponse,
   MessageToolbar,
-} from "@phoenix/components/ai/message";
+} from "@tracer/components/ai/message";
 import {
   PromptInput,
   PromptInputActions,
@@ -36,19 +36,19 @@ import {
   PromptInputSubmit,
   PromptInputTextarea,
   PromptInputTools,
-} from "@phoenix/components/ai/prompt-input";
-import { Shimmer } from "@phoenix/components/ai/shimmer";
-import { ChatTokenUsage } from "@phoenix/components/ai/token-usage";
+} from "@tracer/components/ai/prompt-input";
+import { Shimmer } from "@tracer/components/ai/shimmer";
+import { ChatTokenUsage } from "@tracer/components/ai/token-usage";
 import {
   BROWSER_AI_MENU_ITEM_ID,
   getBrowserBuiltInModel,
   useBrowserAIMenuItem,
-} from "@phoenix/components/generative/browserAI";
-import type { ModelMenuValue } from "@phoenix/components/generative/ModelMenu";
-import { ModelMenu } from "@phoenix/components/generative/ModelMenu";
-import { isProviderProvisioned } from "@phoenix/components/generative/modelProviderUtils";
-import { useModelMenuData } from "@phoenix/components/generative/useModelMenuData";
-import { compactResizeHandleCSS } from "@phoenix/components/resize";
+} from "@tracer/components/generative/browserAI";
+import type { ModelMenuValue } from "@tracer/components/generative/ModelMenu";
+import { ModelMenu } from "@tracer/components/generative/ModelMenu";
+import { isProviderProvisioned } from "@tracer/components/generative/modelProviderUtils";
+import { useModelMenuData } from "@tracer/components/generative/useModelMenuData";
+import { compactResizeHandleCSS } from "@tracer/components/resize";
 
 import type { ChatModelSelection } from "./chatModel";
 import { getStoredChatModel, storeChatModel } from "./chatModelStorage";
@@ -235,7 +235,7 @@ const chatPageCSS = css`
 `;
 
 /**
- * A direct line to the models configured in Phoenix: messages go straight to
+ * A direct line to the models configured in Tracer: messages go straight to
  * the server's OpenAI-compatible `/v1/chat/completions` proxy with no agent,
  * tools, or persistence in between.
  */

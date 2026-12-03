@@ -43,8 +43,8 @@ def extract_filter_dsl_expressions(path: Path, key: str) -> list[str]:
 
 
 def main() -> int:
-    from phoenix.trace.dsl.session_filter import SessionFilter
-    from phoenix.trace.dsl.trace_filter import TraceFilter
+    from tracer.trace.dsl.session_filter import SessionFilter
+    from tracer.trace.dsl.trace_filter import TraceFilter
 
     compilers: list[tuple[Path, Callable[[str], object]]] = [
         (PROJECT_PAGES / "traceFilterDSL.ts", TraceFilter),

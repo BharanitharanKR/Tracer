@@ -6,44 +6,44 @@ import {
   buildAgentChatRequestBody,
   enrichMessageWithClientToolMetadata,
   type AgentModelSelection,
-} from "@phoenix/agent/chat/buildAgentChatRequestBody";
+} from "@tracer/agent/chat/buildAgentChatRequestBody";
 import {
   createClientToolTimingRecorder,
   type ClientToolTimingRecorder,
-} from "@phoenix/agent/chat/clientToolTimings";
-import { createFlushQueue } from "@phoenix/agent/chat/flushQueue";
-import { handleAgentToolCall } from "@phoenix/agent/chat/handleAgentToolCall";
+} from "@tracer/agent/chat/clientToolTimings";
+import { createFlushQueue } from "@tracer/agent/chat/flushQueue";
+import { handleAgentToolCall } from "@tracer/agent/chat/handleAgentToolCall";
 import {
   partitionPendingClientToolCalls,
   resolveStalePendingToolCallParts,
-} from "@phoenix/agent/chat/rehydratePendingToolCalls";
-import { shouldSendAutomaticallyAfterToolOutput } from "@phoenix/agent/chat/shouldSendAutomatically";
-import { flushToolApprovals } from "@phoenix/agent/chat/toolApprovalFlush";
-import { flushToolOutputs } from "@phoenix/agent/chat/toolOutputFlush";
-import { createTranscriptPersistenceCoordinator } from "@phoenix/agent/chat/transcriptPersistence";
-import { createTurnCompletionGate } from "@phoenix/agent/chat/turnCompletion";
+} from "@tracer/agent/chat/rehydratePendingToolCalls";
+import { shouldSendAutomaticallyAfterToolOutput } from "@tracer/agent/chat/shouldSendAutomatically";
+import { flushToolApprovals } from "@tracer/agent/chat/toolApprovalFlush";
+import { flushToolOutputs } from "@tracer/agent/chat/toolOutputFlush";
+import { createTranscriptPersistenceCoordinator } from "@tracer/agent/chat/transcriptPersistence";
+import { createTurnCompletionGate } from "@tracer/agent/chat/turnCompletion";
 import type {
   AgentUIMessage,
   AgentUIMessagePart,
-} from "@phoenix/agent/chat/types";
-import { selectActiveContexts } from "@phoenix/agent/context/selectors";
+} from "@tracer/agent/chat/types";
+import { selectActiveContexts } from "@tracer/agent/context/selectors";
 import {
   isRehydratableAgentTool,
   type AgentToolCall,
-} from "@phoenix/agent/extensions/toolRegistry";
-import { authFetch } from "@phoenix/authFetch";
+} from "@tracer/agent/extensions/toolRegistry";
+import { authFetch } from "@tracer/authFetch";
 import {
   readAgentSessionModelSelection,
   readAgentSessionModelSelectionFromFragment,
   shouldNotifyModelChangedElsewhere,
   toAgentModelSelection,
-} from "@phoenix/components/agent/agentSessionModel";
+} from "@tracer/components/agent/agentSessionModel";
 import {
   refetchAgentSession,
   type AgentSessionSyncState,
   type RelayEnvironment,
-} from "@phoenix/components/agent/agentSessionRelay";
-import type { AgentStore } from "@phoenix/store/agentStore";
+} from "@tracer/components/agent/agentSessionRelay";
+import type { AgentStore } from "@tracer/store/agentStore";
 
 import {
   SESSION_BUSY_ERROR_CODE,
@@ -161,7 +161,7 @@ export function createAgentSessionChat({
   /** Execute a tool call in the browser and add its output to the chat. */
   const runAgentToolCall = (toolCall: AgentToolCall) => {
     const isServerExecuted =
-      toolCall.providerMetadata?.phoenix?.toolExecutionEnvironment === "server";
+      toolCall.providerMetadata?.tracer?.toolExecutionEnvironment === "server";
     if (!isServerExecuted) {
       toolTimings.recordStart(toolCall.toolCallId);
     }

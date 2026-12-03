@@ -1,4 +1,4 @@
-from phoenix.trace.span_json_decoder import json_to_span
+from tracer.trace.span_json_decoder import json_to_span
 
 
 def test_span_json_decoder_document_retrieval() -> None:

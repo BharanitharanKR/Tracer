@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 
-import { useEvaluatorStore } from "@phoenix/contexts/EvaluatorContext";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
-import { PlaygroundTemplate } from "@phoenix/pages/playground/PlaygroundTemplate";
-import { extractPathsFromDatasetExamples } from "@phoenix/utils/objectUtils";
+import { useEvaluatorStore } from "@tracer/contexts/EvaluatorContext";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
+import { PlaygroundTemplate } from "@tracer/pages/playground/PlaygroundTemplate";
+import { extractPathsFromDatasetExamples } from "@tracer/utils/objectUtils";
 
 export const EvaluatorChatTemplate = () => {
   const instances = usePlaygroundContext((state) => state.instances);

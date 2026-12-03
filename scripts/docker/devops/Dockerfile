@@ -5,23 +5,23 @@ ARG NODE_VERSION=24
 
 # Stage 1: Frontend Builder
 FROM node:${NODE_VERSION}-slim AS frontend-builder
-WORKDIR /phoenix/js
+WORKDIR /tracer/js
 # The app lives in the js/ pnpm workspace and depends on workspace packages
-# (@arizeai/phoenix-client, @arizeai/phoenix-evals), so the whole workspace is
-# copied. schemas/ is needed by phoenix-client's prebuild OpenAPI codegen.
+# (tracer-client, tracer-evals), so the whole workspace is
+# copied. schemas/ is needed by tracer-client's prebuild OpenAPI codegen.
 COPY ./js ./
-COPY ./schemas /phoenix/schemas
+COPY ./schemas /tracer/schemas
 RUN npm i -g corepack && \
     corepack enable && \
     pnpm install --frozen-lockfile
 # Create directory structure that vite expects
-RUN mkdir -p /phoenix/src/phoenix/server/static
-# Build the app (phoenix-ui) and its workspace dependencies in topological order
-RUN pnpm --filter 'phoenix-ui...' run build
+RUN mkdir -p /tracer/src/tracer/server/static
+# Build the app (tracer-ui) and its workspace dependencies in topological order
+RUN pnpm --filter 'tracer-ui...' run build
 
 # Stage 2: Backend Builder  
 FROM python:${PYTHON_VERSION}-slim-trixie AS backend-builder
-WORKDIR /phoenix
+WORKDIR /tracer
 
 # Install uv - pin version to match pyproject.toml [tool.uv] required-version
 RUN pip install uv==0.13.7
@@ -30,7 +30,7 @@ RUN pip install uv==0.13.7
 COPY ./pyproject.toml ./uv.lock ./LICENSE ./IP_NOTICE ./README.md ./
 
 # Copy only essential files needed for dependency resolution and version detection
-COPY ./src/phoenix/__init__.py ./src/phoenix/version.py ./src/phoenix/
+COPY ./src/tracer/__init__.py ./src/tracer/version.py ./src/tracer/
 
 # Install dependencies first (this layer will be cached)
 # --no-sources ignores workspace member references that don't exist in Docker context
@@ -47,19 +47,19 @@ RUN uv pip install debugpy
 # Copy actual source code (this layer changes more frequently)
 COPY ./src ./src
 
-# Build and install Phoenix with the real source code (fast since deps are cached)
+# Build and install Tracer with the real source code (fast since deps are cached)
 # Remove broken symlinks (workspace packages not in Docker context), then build a wheel
-# Flatten site-packages into /phoenix/env so the runtime stage has no version-specific paths
+# Flatten site-packages into /tracer/env so the runtime stage has no version-specific paths
 RUN find src/ -xtype l -delete && \
     uv build && \
     uv pip install dist/*.whl --no-deps && \
-    cp -a .venv/lib/python*/site-packages/ /phoenix/env/
+    cp -a .venv/lib/python*/site-packages/ /tracer/env/
 
 # Pre-download the CPython WASM binary so the WASM sandbox provider works
 # without network egress at runtime. Same URL/filename/sha256 as the
 # production Dockerfile — keep in sync with
-# src/phoenix/server/sandbox/_download.py (_WASM_URL / _WASM_FILENAME /
-# _WASM_SHA256); PHOENIX_WASM_BINARY_PATH (set in the runtime stage) is
+# src/tracer/server/sandbox/_download.py (_WASM_URL / _WASM_FILENAME /
+# _WASM_SHA256); TRACER_WASM_BINARY_PATH (set in the runtime stage) is
 # the authoritative resolver hook consumed by ensure_wasm_binary(). The
 # sha256 assertion guards against upstream release-asset tampering — TLS
 # alone is not enough for a binary that executes user code in the sandbox.
@@ -81,7 +81,7 @@ FROM denoland/deno:bin-2.1.4 AS deno-binary
 
 # Stage 3: Runtime (combines everything)
 FROM python:${PYTHON_VERSION}-slim-trixie AS runtime
-WORKDIR /phoenix
+WORKDIR /tracer
 
 # Install only essential system dependencies for runtime
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -91,13 +91,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
 
 # Copy startup script
-COPY --chmod=755 scripts/docker/devops/scripts/start-phoenix.sh /usr/local/bin/start-phoenix.sh
+COPY --chmod=755 scripts/docker/devops/scripts/start-tracer.sh /usr/local/bin/start-tracer.sh
 
 # Copy Python environment (version-independent flat directory)
-COPY --from=backend-builder /phoenix/env ./env
+COPY --from=backend-builder /tracer/env ./env
 
 # Copy built frontend from frontend builder to correct location
-COPY --from=frontend-builder /phoenix/src/phoenix/server/static/ ./env/phoenix/server/static/
+COPY --from=frontend-builder /tracer/src/tracer/server/static/ ./env/tracer/server/static/
 
 # Bundled local sandbox runtimes (Deno + CPython WASM). Mirrors the
 # production Dockerfile so devops images behave the same as shipped
@@ -105,29 +105,29 @@ COPY --from=frontend-builder /phoenix/src/phoenix/server/static/ ./env/phoenix/s
 # default PATH for python:slim-trixie, so shutil.which("deno") in
 # deno_backend.py resolves the bundled binary.
 COPY --chmod=755 --from=deno-binary /deno /usr/local/bin/deno
-COPY --from=backend-builder /wasm/python-3.12.0.wasm /opt/phoenix/wasm/python-3.12.0.wasm
-ENV PHOENIX_WASM_BINARY_PATH=/opt/phoenix/wasm/python-3.12.0.wasm
+COPY --from=backend-builder /wasm/python-3.12.0.wasm /opt/tracer/wasm/python-3.12.0.wasm
+ENV TRACER_WASM_BINARY_PATH=/opt/tracer/wasm/python-3.12.0.wasm
 
 # The `monty` worker binary that the Monty sandbox and MCP code mode spawn.
 # pydantic-monty-runtime installs it into the builder venv's bin directory,
 # which the site-packages-only copy above does not carry, so it has to come
 # across on its own. /usr/local/bin is both this image's scripts directory
 # and on PATH, so find_monty_binary() in pydantic_monty._binary resolves it.
-COPY --from=backend-builder /phoenix/.venv/bin/monty /usr/local/bin/monty
+COPY --from=backend-builder /tracer/.venv/bin/monty /usr/local/bin/monty
 
 # Environment setup
-ENV PYTHONPATH="/phoenix/env"
+ENV PYTHONPATH="/tracer/env"
 ENV PYTHONUNBUFFERED=1
 # Bind all IPv4 and IPv6 interfaces (dual-stack) for HTTP, gRPC, and Prometheus.
-ENV PHOENIX_HOST=::
+ENV TRACER_HOST=::
 
 # Create VS Code configuration for debugging
-RUN mkdir -p /phoenix/env/phoenix/.vscode
-COPY scripts/docker/devops/vscode-config/launch.json /phoenix/env/phoenix/.vscode/launch.json
-COPY scripts/docker/devops/vscode-config/phoenix-debug.code-workspace /root/phoenix-debug.code-workspace
+RUN mkdir -p /tracer/env/tracer/.vscode
+COPY scripts/docker/devops/vscode-config/launch.json /tracer/env/tracer/.vscode/launch.json
+COPY scripts/docker/devops/vscode-config/tracer-debug.code-workspace /root/tracer-debug.code-workspace
 
 # Expose ports
 EXPOSE 6006 4317 9090
 
 # Default command
-CMD ["/usr/local/bin/start-phoenix.sh"]
+CMD ["/usr/local/bin/start-tracer.sh"]

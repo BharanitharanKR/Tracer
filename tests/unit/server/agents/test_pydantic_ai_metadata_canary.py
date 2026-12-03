@@ -27,18 +27,18 @@ from pydantic_ai.ui.vercel_ai import VercelAIEventStream
 from pydantic_ai.ui.vercel_ai.request_types import SubmitMessage
 from pydantic_ai.ui.vercel_ai.response_types import BaseChunk
 
-from phoenix.db import models
-from phoenix.db.types.data_stream_protocol import (
-    PhoenixUIMessage,
+from tracer.db import models
+from tracer.db.types.data_stream_protocol import (
+    TracerUIMessage,
     PydanticAIToolPartKind,
 )
-from phoenix.db.types.model_provider import ModelProvider
-from phoenix.server.agents.vercel_ui_message_stream import read_ui_message_stream
-from phoenix.server.api.routers.agents import (
+from tracer.db.types.model_provider import ModelProvider
+from tracer.server.agents.vercel_ui_message_stream import read_ui_message_stream
+from tracer.server.api.routers.agents import (
     _resolve_interrupted_tool_parts,
     _to_pydantic_ai_messages,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 
 _EXPECTED_UI_MESSAGES: list[dict[str, Any]] = [
     {"id": "user-1", "role": "user", "parts": [{"type": "text", "text": "look this up"}]},
@@ -63,7 +63,7 @@ _EXPECTED_UI_MESSAGES: list[dict[str, Any]] = [
                 "type": "tool-web_search",
                 "toolCallId": "srvtoolu_1",
                 "state": "output-available",
-                "input": {"query": "phoenix observability"},
+                "input": {"query": "tracer observability"},
                 "output": {"results": []},
                 "providerExecuted": True,
                 "callProviderMetadata": {
@@ -147,7 +147,7 @@ _TEXT = TextPart(
 )
 _NATIVE_CALL = NativeToolCallPart(
     tool_name="web_search",
-    args={"query": "phoenix observability"},
+    args={"query": "tracer observability"},
     tool_call_id="srvtoolu_1",
     id="srvtoolu_1",
     provider_name="anthropic",
@@ -189,7 +189,7 @@ _UNRESOLVED_CALL = ToolCallPart(
 )
 
 
-async def _persist_turn() -> PhoenixUIMessage:
+async def _persist_turn() -> TracerUIMessage:
     """Persist a turn as production does: installed event stream -> reducer ->
     validation -> repair (the final call is left unresolved to exercise it)."""
     event_stream = VercelAIEventStream(run_input=SubmitMessage(id="run", messages=[]))
@@ -227,7 +227,7 @@ async def _persist_turn() -> PhoenixUIMessage:
     assert reduced is not None
     dumped = reduced.model_dump(mode="json", by_alias=True, exclude_unset=True)
     dumped["id"] = "assistant-1"
-    message = PhoenixUIMessage.model_validate(dumped)
+    message = TracerUIMessage.model_validate(dumped)
     repaired = _resolve_interrupted_tool_parts(message)
     assert repaired is not None, "the unresolved tool call should trigger repair"
     return repaired
@@ -245,7 +245,7 @@ async def test_writing_a_turn_produces_the_expected_messages() -> None:
 
 
 def test_expected_messages_reload_with_nothing_lost() -> None:
-    messages = [PhoenixUIMessage.model_validate(message) for message in _EXPECTED_UI_MESSAGES]
+    messages = [TracerUIMessage.model_validate(message) for message in _EXPECTED_UI_MESSAGES]
     _assert_all_metadata_restored(_to_pydantic_ai_messages(messages))
 
 
@@ -265,7 +265,7 @@ async def test_streamed_google_reply_can_be_saved_and_replayed(db: DbSessionFact
     ]
     payload = snapshots[-1].model_dump(mode="json", by_alias=True, exclude_unset=True)
     payload["id"] = str(uuid4())
-    message = PhoenixUIMessage.model_validate(payload)
+    message = TracerUIMessage.model_validate(payload)
 
     async with db() as session:
         agent_session = models.AgentSession(

@@ -1,5 +1,5 @@
-import { Flex } from "@phoenix/components";
-import { AlphabeticIndexIcon } from "@phoenix/components/AlphabeticIndexIcon";
+import { Flex } from "@tracer/components";
+import { AlphabeticIndexIcon } from "@tracer/components/AlphabeticIndexIcon";
 /**
  * Display the alphabetic index and title in a single line
  */

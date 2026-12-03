@@ -4,7 +4,7 @@ import {
   ONE_HOUR_MS,
   ONE_MINUTE_MS,
   ONE_SECOND_MS,
-} from "@phoenix/constants/timeConstants";
+} from "@tracer/constants/timeConstants";
 
 type NumberFormatFn = (number: number) => string;
 type MaybeNumber = number | null | undefined;

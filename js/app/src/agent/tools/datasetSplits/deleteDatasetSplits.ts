@@ -1,11 +1,11 @@
 import { graphql } from "react-relay";
 
-import { emitAgentDataChange } from "@phoenix/agent/shared/agentDataChanges";
+import { emitAgentDataChange } from "@tracer/agent/shared/agentDataChanges";
 import {
   runDatasetMutation,
   type DatasetWriteApplyResult,
-} from "@phoenix/agent/shared/pendingDatasetWrite";
-import { resolveNamesToIds } from "@phoenix/agent/shared/resolveNamesToIds";
+} from "@tracer/agent/shared/pendingDatasetWrite";
+import { resolveNamesToIds } from "@tracer/agent/shared/resolveNamesToIds";
 
 import type { deleteDatasetSplitsToolMutation } from "./__generated__/deleteDatasetSplitsToolMutation.graphql";
 import { fetchSplitsByNames } from "./listSplits";

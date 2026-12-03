@@ -1,15 +1,15 @@
 {
-  "name": "phoenix-smtp-dev-server",
+  "name": "tracer-smtp-dev-server",
   "version": "1.0.0",
-  "description": "Development SMTP server for Phoenix with React UI",
+  "description": "Development SMTP server for Tracer with React UI",
   "keywords": [
     "development",
     "email",
-    "phoenix",
+    "tracer",
     "smtp"
   ],
   "license": "MIT",
-  "author": "Phoenix Dev Team",
+  "author": "Tracer Dev Team",
   "type": "module",
   "main": "dist/server.js",
   "scripts": {

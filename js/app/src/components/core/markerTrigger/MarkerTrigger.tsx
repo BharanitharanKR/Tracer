@@ -10,7 +10,7 @@ import {
   Tooltip,
   TooltipArrow,
   TooltipTrigger,
-} from "@phoenix/components/core/tooltip";
+} from "@tracer/components/core/tooltip";
 
 type MarkerTriggerBaseProps = Omit<
   AriaButtonProps,

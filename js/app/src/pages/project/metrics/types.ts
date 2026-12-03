@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 
-import { useFrozenWhileHidden } from "@phoenix/hooks/useFrozenWhileHidden";
+import { useFrozenWhileHidden } from "@tracer/hooks/useFrozenWhileHidden";
 
 /**
  * Recharts syncId shared by every project metric chart so tooltip hover and

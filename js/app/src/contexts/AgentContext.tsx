@@ -6,8 +6,8 @@ import type {
   AgentProps,
   AgentState,
   AgentStore,
-} from "@phoenix/store/agentStore";
-import { createAgentStore } from "@phoenix/store/agentStore";
+} from "@tracer/store/agentStore";
+import { createAgentStore } from "@tracer/store/agentStore";
 
 /** React context that holds the Zustand agent store instance. */
 export const AgentContext = createContext<AgentStore | null>(null);

@@ -2,7 +2,7 @@
  * Stacking — the paint-order half of the overlay contract.
  *
  * Every value here is a CSS variable alias for a token the host application
- * must define (Phoenix defines them in `GlobalStyles`). Constant names mirror
+ * must define (Tracer defines them in `GlobalStyles`). Constant names mirror
  * the `--global-z-index-app-*` token names exactly so the constant, the
  * token, and any prop value naming a band share one vocabulary — a grep for
  * any of them finds the others.

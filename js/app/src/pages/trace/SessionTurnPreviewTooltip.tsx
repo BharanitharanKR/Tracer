@@ -14,13 +14,13 @@ import { graphql } from "react-relay";
 import type { TooltipTriggerState } from "react-stately";
 import { useTooltipTriggerState } from "react-stately";
 
-import { RichTooltip, TooltipArrow } from "@phoenix/components";
-import type { AnnotationOptimizationConfig } from "@phoenix/components/annotation/optimizationUtils";
+import { RichTooltip, TooltipArrow } from "@tracer/components";
+import type { AnnotationOptimizationConfig } from "@tracer/components/annotation/optimizationUtils";
 import {
   rowPreviewTooltipCSS,
   RowPreviewQuery,
-} from "@phoenix/components/trace/RowPreviewQuery";
-import { TOKEN_DETAILS_BREAKDOWN_TOOLTIP_WIDTH } from "@phoenix/components/trace/TokenDetailsBreakdown";
+} from "@tracer/components/trace/RowPreviewQuery";
+import { TOKEN_DETAILS_BREAKDOWN_TOOLTIP_WIDTH } from "@tracer/components/trace/TokenDetailsBreakdown";
 
 import type { SessionTurnPreviewTooltipUsageQuery as SessionTurnPreviewTooltipUsageQueryType } from "./__generated__/SessionTurnPreviewTooltipUsageQuery.graphql";
 import type {

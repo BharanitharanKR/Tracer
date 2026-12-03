@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { graphql, useLazyLoadQuery } from "react-relay";
 
-import { Alert } from "@phoenix/components";
+import { Alert } from "@tracer/components";
 
 import type { PublicEncryptionKeyWarningQuery } from "./__generated__/PublicEncryptionKeyWarningQuery.graphql";
 
@@ -37,8 +37,8 @@ function PublicEncryptionKeyWarningAlert({ banner }: { banner?: boolean }) {
       title="Configure encryption for saved credentials"
       banner={banner}
     >
-      PHOENIX_SECRET is not set. Saved credentials use a default encryption key,
-      so anyone with a copy of the database can decrypt them. Set PHOENIX_SECRET
+      TRACER_SECRET is not set. Saved credentials use a default encryption key,
+      so anyone with a copy of the database can decrypt them. Set TRACER_SECRET
       on the server to protect saved credentials; existing credentials will need
       to be entered again.
     </Alert>

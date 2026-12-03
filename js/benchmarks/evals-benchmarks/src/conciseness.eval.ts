@@ -3,10 +3,10 @@
  *
  * Runs the conciseness evaluator against rubric boundary conditions and gates
  * the suite on how accurately the evaluator reproduces the expected labels.
- * Each example becomes a dataset example / experiment run on Phoenix.
+ * Each example becomes a dataset example / experiment run on Tracer.
  */
-import * as px from "@arizeai/phoenix-client/vitest";
-import { createConcisenessEvaluator } from "@arizeai/phoenix-evals";
+import * as px from "tracer-client/vitest";
+import { createConcisenessEvaluator } from "tracer-evals";
 
 import {
   createLabelAccumulator,

@@ -2,8 +2,8 @@ import { startTransition } from "react";
 import { graphql, useLazyLoadQuery, useRefetchableFragment } from "react-relay";
 import { useParams } from "react-router";
 
-import { useTimeRange } from "@phoenix/components/datetime";
-import { useRefetchOnStreamAdvance } from "@phoenix/hooks/useRefetchOnStreamAdvance";
+import { useTimeRange } from "@tracer/components/datetime";
+import { useRefetchOnStreamAdvance } from "@tracer/hooks/useRefetchOnStreamAdvance";
 
 import type { SessionAnnotationSummaryQuery } from "./__generated__/SessionAnnotationSummaryQuery.graphql";
 import type { SessionAnnotationSummaryValueFragment$key } from "./__generated__/SessionAnnotationSummaryValueFragment.graphql";

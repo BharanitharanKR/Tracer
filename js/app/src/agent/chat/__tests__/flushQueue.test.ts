@@ -1,4 +1,4 @@
-import { createFlushQueue } from "@phoenix/agent/chat/flushQueue";
+import { createFlushQueue } from "@tracer/agent/chat/flushQueue";
 
 /** A promise plus the function that resolves it. */
 function deferred(): { promise: Promise<void>; resolve: () => void } {

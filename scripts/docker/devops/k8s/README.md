@@ -44,27 +44,27 @@ kubectl apply -f k8s/postgres.yml
 kubectl wait --for=condition=ready pod -l app=postgres --timeout=60s
 ```
 
-### 4. Deploy Phoenix with OIDC sidecar
+### 4. Deploy Tracer with OIDC sidecar
 
 ```bash
 # Apply the OAuth secret (contains ROLE_ATTRIBUTE_PATH='MEMBER' with NO ROLE_MAPPING)
 kubectl apply -f k8s/test-secret.yml
 
-# Install Phoenix via Helm (path is relative to scripts/docker/devops)
-helm install phoenix ../../../helm -f k8s/test-values.yml
+# Install Tracer via Helm (path is relative to scripts/docker/devops)
+helm install tracer ../../../helm -f k8s/test-values.yml
 
-# Add OIDC dev server as sidecar to Phoenix pod
-kubectl patch deployment phoenix --patch-file k8s/phoenix-oidc-sidecar-patch.yml
+# Add OIDC dev server as sidecar to Tracer pod
+kubectl patch deployment tracer --patch-file k8s/tracer-oidc-sidecar-patch.yml
 
-# Wait for Phoenix to be ready (may take a moment after patch)
-kubectl wait --for=condition=ready pod -l app=phoenix --timeout=120s
+# Wait for Tracer to be ready (may take a moment after patch)
+kubectl wait --for=condition=ready pod -l app=tracer --timeout=120s
 ```
 
 ### 5. Verify the environment variable
 
 ```bash
 # Check that the secret value is correctly set
-kubectl get secret phoenix-oauth-test -o jsonpath='{.data.PHOENIX_OAUTH2_DEV_ROLE_ATTRIBUTE_PATH}' | base64 -d && echo
+kubectl get secret tracer-oauth-test -o jsonpath='{.data.TRACER_OAUTH2_DEV_ROLE_ATTRIBUTE_PATH}' | base64 -d && echo
 
 # Expected output: 'MEMBER' (with single quotes)
 ```
@@ -72,8 +72,8 @@ kubectl get secret phoenix-oauth-test -o jsonpath='{.data.PHOENIX_OAUTH2_DEV_ROL
 ### 6. Test the OIDC login
 
 ```bash
-# Port-forward both Phoenix (6006) and OIDC sidecar (9000) from the same pod
-kubectl port-forward deploy/phoenix 6006:6006 9000:9000
+# Port-forward both Tracer (6006) and OIDC sidecar (9000) from the same pod
+kubectl port-forward deploy/tracer 6006:6006 9000:9000
 ```
 
 Then:
@@ -97,7 +97,7 @@ correctly assign the MEMBER role without needing `ROLE_MAPPING`?
 ## Cleanup
 
 ```bash
-helm uninstall phoenix
+helm uninstall tracer
 kubectl delete -f k8s/test-secret.yml
 kubectl delete -f k8s/postgres.yml
 ```

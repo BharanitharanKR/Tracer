@@ -3,14 +3,14 @@ import {
   OpenInferenceSpanKind,
   SemanticConventions,
 } from "@arizeai/openinference-semantic-conventions";
-import { createOrGetDataset } from "@arizeai/phoenix-client/datasets";
+import { createOrGetDataset } from "tracer-client/datasets";
 import {
   asExperimentEvaluator,
   runExperiment,
-} from "@arizeai/phoenix-client/experiments";
-import type { Example } from "@arizeai/phoenix-client/types/datasets";
-import type { EvaluatorParams } from "@arizeai/phoenix-client/types/experiments";
-import { createClassificationEvaluator } from "@arizeai/phoenix-evals";
+} from "tracer-client/experiments";
+import type { Example } from "tracer-client/types/datasets";
+import type { EvaluatorParams } from "tracer-client/types/experiments";
+import { createClassificationEvaluator } from "tracer-evals";
 import { SpanStatusCode, trace } from "@opentelemetry/api";
 import { generateText } from "ai";
 

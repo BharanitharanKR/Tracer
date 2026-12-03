@@ -1,13 +1,13 @@
 import { css } from "@emotion/react";
 import { Suspense, useCallback, useState } from "react";
 
-import { Flex, Icon, Icons, Text } from "@phoenix/components";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
+import { Flex, Icon, Icons, Text } from "@tracer/components";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
 import {
   getInvocationFamilyForProvider,
   InvocationFamily,
-} from "@phoenix/pages/playground/invocationParameterSpecs";
-import { areRequiredInvocationParametersConfigured } from "@phoenix/pages/playground/playgroundUtils";
+} from "@tracer/pages/playground/invocationParameterSpecs";
+import { areRequiredInvocationParametersConfigured } from "@tracer/pages/playground/playgroundUtils";
 
 import { CustomHeadersModelConfigFormField } from "./CustomHeadersModelConfigFormField";
 import { ExtraBodyModelConfigFormField } from "./ExtraBodyModelConfigFormField";

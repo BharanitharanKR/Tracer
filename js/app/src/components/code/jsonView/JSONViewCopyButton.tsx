@@ -1,4 +1,4 @@
-import { CopyToClipboardButton } from "@phoenix/components/core/copy";
+import { CopyToClipboardButton } from "@tracer/components/core/copy";
 
 import { useJSONView } from "./JSONViewContext";
 

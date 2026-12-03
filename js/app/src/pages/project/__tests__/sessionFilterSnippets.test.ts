@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { MAX_BROWSE_SUGGESTIONS } from "@phoenix/components/filter";
+import { MAX_BROWSE_SUGGESTIONS } from "@tracer/components/filter";
 
 import {
   createSessionFilterAIQueryDSL,

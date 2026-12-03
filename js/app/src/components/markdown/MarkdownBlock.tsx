@@ -33,10 +33,10 @@ const streamingAnimation: AnimateOptions = {
 };
 
 // ---------------------------------------------------------------------------
-// Icon overrides — match streamdown's code-block action icons to Phoenix's
+// Icon overrides — match streamdown's code-block action icons to Tracer's
 // icon set so they look consistent with the table toolbar controls.
 // Streamdown's IconComponent type expects (props: SVGProps & {size?}) but
-// Phoenix icons are zero-prop components. CSS in styles.ts handles sizing,
+// Tracer icons are zero-prop components. CSS in styles.ts handles sizing,
 // so the size prop can be safely ignored.
 // ---------------------------------------------------------------------------
 

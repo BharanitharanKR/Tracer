@@ -4,7 +4,7 @@ import { createContext, useContext, useMemo, useState } from "react";
 import type {
   FlatJSONEntry,
   FlatJSONIndexNotation,
-} from "@phoenix/utils/jsonUtils";
+} from "@tracer/utils/jsonUtils";
 import {
   expandStringifiedJSON,
   filterFlatJSONEntries,
@@ -12,7 +12,7 @@ import {
   safelyParseJSONObjectString,
   safelyStringifyJSON,
   toFlatJSONEntries,
-} from "@phoenix/utils/jsonUtils";
+} from "@tracer/utils/jsonUtils";
 
 import type { JSONViewMode } from "./types";
 

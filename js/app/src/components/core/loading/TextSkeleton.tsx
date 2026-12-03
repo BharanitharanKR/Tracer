@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
 
-import { classNames } from "@phoenix/utils/classNames";
+import { classNames } from "@tracer/utils/classNames";
 
 import type { TextSize } from "../types/sizing";
 import { Skeleton } from "./Skeleton";

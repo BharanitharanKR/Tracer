@@ -1,4 +1,4 @@
-// Observe Your Agent: make one OpenAI call that Phoenix traces.
+// Observe Your Agent: make one OpenAI call that Tracer traces.
 
 // docs:start call
 import "./instrumentation";

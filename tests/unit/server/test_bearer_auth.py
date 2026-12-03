@@ -2,8 +2,8 @@
 
 Covers the in-process principal path: internal dispatch (the mounted MCP server
 calling back into /v1) authenticates by placing an already-authenticated
-``PhoenixUser`` in the ASGI scope rather than replaying the caller's bearer
-token. The backend must accept exactly that — a ``PhoenixUser`` under the scope
+``TracerUser`` in the ASGI scope rather than replaying the caller's bearer
+token. The backend must accept exactly that — a ``TracerUser`` under the scope
 key — and nothing an external request could fabricate, since external requests
 control headers but never scope keys.
 """
@@ -14,13 +14,13 @@ from unittest.mock import MagicMock
 
 from starlette.requests import HTTPConnection
 
-from phoenix.server.bearer_auth import (
+from tracer.server.bearer_auth import (
     INTERNAL_PRINCIPAL_SCOPE_KEY,
     BearerTokenAuthBackend,
-    PhoenixUser,
+    TracerUser,
     token_audience_permits,
 )
-from phoenix.server.types import (
+from tracer.server.types import (
     AccessTokenAttributes,
     AccessTokenClaims,
     AccessTokenId,
@@ -29,7 +29,7 @@ from phoenix.server.types import (
 )
 
 
-def _phoenix_user() -> PhoenixUser:
+def _tracer_user() -> TracerUser:
     user_id = UserId(1)
     claims = AccessTokenClaims(
         subject=user_id,
@@ -39,7 +39,7 @@ def _phoenix_user() -> PhoenixUser:
             refresh_token_id=RefreshTokenId(1),
         ),
     )
-    return PhoenixUser(user_id, claims)
+    return TracerUser(user_id, claims)
 
 
 def _connection(
@@ -58,7 +58,7 @@ def _connection(
 async def test_internal_principal_in_scope_authenticates_without_a_token_read() -> None:
     token_store = MagicMock()
     backend = BearerTokenAuthBackend(token_store)
-    principal = _phoenix_user()
+    principal = _tracer_user()
 
     result = await backend.authenticate(
         _connection(scope_extra={INTERNAL_PRINCIPAL_SCOPE_KEY: principal})
@@ -87,7 +87,7 @@ async def test_internal_principal_key_sent_as_header_does_not_authenticate() -> 
     assert result is None
 
 
-async def test_non_phoenix_user_under_internal_principal_key_is_ignored() -> None:
+async def test_non_tracer_user_under_internal_principal_key_is_ignored() -> None:
     backend = BearerTokenAuthBackend(MagicMock())
 
     result = await backend.authenticate(

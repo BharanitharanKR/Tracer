@@ -14,78 +14,78 @@ import { Group, useDefaultLayout } from "react-resizable-panels";
 import type { BlockerFunction } from "react-router";
 import { useBlocker, useSearchParams } from "react-router";
 
-import { useAdvertiseAgentContext } from "@phoenix/agent/context/useAdvertiseAgentContext";
-import { createReadExperimentResultsClientAction } from "@phoenix/agent/tools/experimentResults";
-import { createSetAppendedMessagesPathClientAction } from "@phoenix/agent/tools/playgroundAppendedMessagesPath";
-import { createSetPlaygroundExperimentRecordingClientAction } from "@phoenix/agent/tools/playgroundExperimentRecording";
-import { createLoadDatasetClientAction } from "@phoenix/agent/tools/playgroundLoadDataset";
+import { useAdvertiseAgentContext } from "@tracer/agent/context/useAdvertiseAgentContext";
+import { createReadExperimentResultsClientAction } from "@tracer/agent/tools/experimentResults";
+import { createSetAppendedMessagesPathClientAction } from "@tracer/agent/tools/playgroundAppendedMessagesPath";
+import { createSetPlaygroundExperimentRecordingClientAction } from "@tracer/agent/tools/playgroundExperimentRecording";
+import { createLoadDatasetClientAction } from "@tracer/agent/tools/playgroundLoadDataset";
 import {
   createListPlaygroundModelTargetsClientAction,
   createSetPlaygroundModelClientAction,
-} from "@phoenix/agent/tools/playgroundModel";
-import { createReadPlaygroundOutputClientAction } from "@phoenix/agent/tools/playgroundOutput";
+} from "@tracer/agent/tools/playgroundModel";
+import { createReadPlaygroundOutputClientAction } from "@tracer/agent/tools/playgroundOutput";
 import {
   createAddPromptInstanceClientAction,
   createClonePromptInstanceClientAction,
   createEditPromptClientAction,
   createReadPromptClientAction,
   createRemovePromptInstanceClientAction,
-} from "@phoenix/agent/tools/playgroundPrompt";
+} from "@tracer/agent/tools/playgroundPrompt";
 import {
   createReadPromptToolsClientAction,
   createWritePromptToolsClientAction,
-} from "@phoenix/agent/tools/playgroundPromptTools";
-import { createSetPlaygroundRepetitionsClientAction } from "@phoenix/agent/tools/playgroundRepetitions";
+} from "@tracer/agent/tools/playgroundPromptTools";
+import { createSetPlaygroundRepetitionsClientAction } from "@tracer/agent/tools/playgroundRepetitions";
 import {
   createCancelPlaygroundRunClientAction,
   createRunPlaygroundClientAction,
-} from "@phoenix/agent/tools/playgroundRun";
-import { createSavePromptClientAction } from "@phoenix/agent/tools/playgroundSavePrompt";
-import { createSetTemplateVariablesPathClientAction } from "@phoenix/agent/tools/playgroundTemplateVariablesPath";
-import { createSetVariableValuesClientAction } from "@phoenix/agent/tools/playgroundVariableValues";
-import { registerUIOperations } from "@phoenix/agent/uiOperations/catalog";
+} from "@tracer/agent/tools/playgroundRun";
+import { createSavePromptClientAction } from "@tracer/agent/tools/playgroundSavePrompt";
+import { createSetTemplateVariablesPathClientAction } from "@tracer/agent/tools/playgroundTemplateVariablesPath";
+import { createSetVariableValuesClientAction } from "@tracer/agent/tools/playgroundVariableValues";
+import { registerUIOperations } from "@tracer/agent/uiOperations/catalog";
 import {
   editCodeEvaluatorDraftOperation,
   openCodeEvaluatorFormOperation,
   readCodeEvaluatorDraftOperation,
   testCodeEvaluatorDraftOperation,
-} from "@phoenix/agent/uiOperations/operations/codeEvaluatorDraft";
+} from "@tracer/agent/uiOperations/operations/codeEvaluatorDraft";
 import {
   editLlmEvaluatorDraftOperation,
   openLlmEvaluatorFormOperation,
   readLlmEvaluatorDraftOperation,
   testLlmEvaluatorDraftOperation,
-} from "@phoenix/agent/uiOperations/operations/llmEvaluatorDraft";
-import { loadDatasetOperation } from "@phoenix/agent/uiOperations/operations/playgroundLoadDataset";
+} from "@tracer/agent/uiOperations/operations/llmEvaluatorDraft";
+import { loadDatasetOperation } from "@tracer/agent/uiOperations/operations/playgroundLoadDataset";
 import {
   listPlaygroundModelTargetsOperation,
   setPlaygroundModelOperation,
-} from "@phoenix/agent/uiOperations/operations/playgroundModel";
+} from "@tracer/agent/uiOperations/operations/playgroundModel";
 import {
   addPromptInstanceOperation,
   clonePromptInstanceOperation,
   editPromptOperation,
   readPromptOperation,
   removePromptInstanceOperation,
-} from "@phoenix/agent/uiOperations/operations/playgroundPrompt";
+} from "@tracer/agent/uiOperations/operations/playgroundPrompt";
 import {
   readPromptToolsOperation,
   writePromptToolsOperation,
-} from "@phoenix/agent/uiOperations/operations/playgroundPromptTools";
+} from "@tracer/agent/uiOperations/operations/playgroundPromptTools";
 import {
   cancelPlaygroundRunOperation,
   readExperimentResultsOperation,
   readPlaygroundOutputOperation,
   runPlaygroundOperation,
-} from "@phoenix/agent/uiOperations/operations/playgroundRun";
-import { savePromptOperation } from "@phoenix/agent/uiOperations/operations/playgroundSavePrompt";
+} from "@tracer/agent/uiOperations/operations/playgroundRun";
+import { savePromptOperation } from "@tracer/agent/uiOperations/operations/playgroundSavePrompt";
 import {
   setAppendedMessagesPathOperation,
   setPlaygroundExperimentRecordingOperation,
   setPlaygroundRepetitionsOperation,
   setTemplateVariablesPathOperation,
   setVariableValuesOperation,
-} from "@phoenix/agent/uiOperations/operations/playgroundSettings";
+} from "@tracer/agent/uiOperations/operations/playgroundSettings";
 import {
   Button,
   Flex,
@@ -93,31 +93,31 @@ import {
   Icons,
   PageHeader,
   View,
-} from "@phoenix/components";
-import { ConfirmNavigationDialog } from "@phoenix/components/ConfirmNavigation";
-import { useModelMenuData } from "@phoenix/components/generative";
-import { TitledPanel } from "@phoenix/components/react-resizable-panels";
-import { TableSkeleton } from "@phoenix/components/table";
-import { TemplateFormats } from "@phoenix/components/templateEditor/constants";
-import { useAgentStore } from "@phoenix/contexts/AgentContext";
+} from "@tracer/components";
+import { ConfirmNavigationDialog } from "@tracer/components/ConfirmNavigation";
+import { useModelMenuData } from "@tracer/components/generative";
+import { TitledPanel } from "@tracer/components/react-resizable-panels";
+import { TableSkeleton } from "@tracer/components/table";
+import { TemplateFormats } from "@tracer/components/templateEditor/constants";
+import { useAgentStore } from "@tracer/contexts/AgentContext";
 import {
   PlaygroundProvider,
   usePlaygroundContext,
   usePlaygroundStore,
-} from "@phoenix/contexts/PlaygroundContext";
-import { usePreferencesContext } from "@phoenix/contexts/PreferencesContext";
-import { ConfirmExperimentNavigationDialog } from "@phoenix/pages/playground/ConfirmExperimentNavigationDialog";
-import { PlaygroundExamplePage } from "@phoenix/pages/playground/PlaygroundExamplePage";
-import type { PromptParam } from "@phoenix/pages/playground/playgroundURLSearchParamsUtils";
+} from "@tracer/contexts/PlaygroundContext";
+import { usePreferencesContext } from "@tracer/contexts/PreferencesContext";
+import { ConfirmExperimentNavigationDialog } from "@tracer/pages/playground/ConfirmExperimentNavigationDialog";
+import { PlaygroundExamplePage } from "@tracer/pages/playground/PlaygroundExamplePage";
+import type { PromptParam } from "@tracer/pages/playground/playgroundURLSearchParamsUtils";
 import {
   resolvePlaygroundDatasetId,
   setPromptParams,
-} from "@phoenix/pages/playground/playgroundURLSearchParamsUtils";
-import type { PlaygroundProps } from "@phoenix/store";
+} from "@tracer/pages/playground/playgroundURLSearchParamsUtils";
+import type { PlaygroundProps } from "@tracer/store";
 import {
   type AgentClientActionResult,
   waitForRegisteredClientActions,
-} from "@phoenix/store/agentStore";
+} from "@tracer/store/agentStore";
 
 import type { PlaygroundQuery } from "./__generated__/PlaygroundQuery.graphql";
 import { NUM_MAX_PLAYGROUND_INSTANCES } from "./constants";

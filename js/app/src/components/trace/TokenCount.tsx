@@ -1,13 +1,13 @@
 import { css } from "@emotion/react";
 import type { HTMLAttributes, Ref } from "react";
 
-import type { TextProps } from "@phoenix/components/core/content";
-import { Text } from "@phoenix/components/core/content";
-import { textSizeCSS } from "@phoenix/components/core/content/styles";
-import { getTextColor } from "@phoenix/components/core/content/textUtils";
-import { Icon, Icons } from "@phoenix/components/core/icon";
-import { quietHoverCSS } from "@phoenix/components/core/styles";
-import { formatNumber } from "@phoenix/utils/numberFormatUtils";
+import type { TextProps } from "@tracer/components/core/content";
+import { Text } from "@tracer/components/core/content";
+import { textSizeCSS } from "@tracer/components/core/content/styles";
+import { getTextColor } from "@tracer/components/core/content/textUtils";
+import { Icon, Icons } from "@tracer/components/core/icon";
+import { quietHoverCSS } from "@tracer/components/core/styles";
+import { formatNumber } from "@tracer/utils/numberFormatUtils";
 
 const tokenCountItemCSS = css`
   display: flex;

@@ -2,7 +2,7 @@ import { fetchQuery, graphql, loadQuery } from "react-relay";
 import type { LoaderFunctionArgs } from "react-router";
 import invariant from "tiny-invariant";
 
-import RelayEnvironment from "@phoenix/RelayEnvironment";
+import RelayEnvironment from "@tracer/RelayEnvironment";
 
 import type { datasetEvaluatorDetailsLoaderQuery } from "./__generated__/datasetEvaluatorDetailsLoaderQuery.graphql";
 

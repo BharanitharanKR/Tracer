@@ -16,11 +16,11 @@ import {
   Text,
   TextErrorBoundaryFallback,
   View,
-} from "@phoenix/components";
-import { TitledPanel } from "@phoenix/components/react-resizable-panels";
-import { compactResizeHandleCSS } from "@phoenix/components/resize";
-import { LatencyText } from "@phoenix/components/trace/LatencyText";
-import { useProjectContext } from "@phoenix/contexts/ProjectContext";
+} from "@tracer/components";
+import { TitledPanel } from "@tracer/components/react-resizable-panels";
+import { compactResizeHandleCSS } from "@tracer/components/resize";
+import { LatencyText } from "@tracer/components/trace/LatencyText";
+import { useProjectContext } from "@tracer/contexts/ProjectContext";
 
 const ASIDE_PANEL_DEFAULT_SIZE_PIXELS = 360;
 const ASIDE_PANEL_MIN_SIZE_PIXELS = 320;

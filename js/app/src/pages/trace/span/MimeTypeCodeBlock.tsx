@@ -1,5 +1,5 @@
-import { ConnectedMarkdownBlock } from "@phoenix/components/markdown";
-import { assertUnreachable } from "@phoenix/typeUtils";
+import { ConnectedMarkdownBlock } from "@tracer/components/markdown";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 import { ReadonlyJSONBlock } from "../ReadonlyJSONBlock";
 import type { SpanIOValue } from "./types";

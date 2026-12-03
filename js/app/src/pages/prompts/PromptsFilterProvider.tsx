@@ -1,7 +1,7 @@
 import type { Dispatch, PropsWithChildren, SetStateAction } from "react";
 import { createContext, useContext, useState } from "react";
 
-import { useLabelFilterSearchParams } from "@phoenix/hooks";
+import { useLabelFilterSearchParams } from "@tracer/hooks";
 
 export type PromptsFilterContext = {
   filter: string;

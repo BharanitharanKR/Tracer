@@ -1,7 +1,7 @@
 import { css, keyframes } from "@emotion/react";
 import type { ReactNode } from "react";
 
-import { Skeleton, View } from "@phoenix/components";
+import { Skeleton, View } from "@tracer/components";
 
 import { CHART_MIN_WIDTH } from "./ChartPanel";
 

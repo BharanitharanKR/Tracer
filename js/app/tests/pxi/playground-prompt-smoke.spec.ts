@@ -17,7 +17,7 @@ const JUDGE_RUBRIC = [
 ];
 
 const JUDGE_SYSTEM =
-  "You are judging a Phoenix PXI E2E answer about playground prompt editing. Return a label, score, and brief explanation.";
+  "You are judging a Tracer PXI E2E answer about playground prompt editing. Return a label, score, and brief explanation.";
 
 /**
  * Playground prompt tools smoke test.

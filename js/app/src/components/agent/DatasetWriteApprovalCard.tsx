@@ -1,5 +1,5 @@
-import type { PendingDatasetWrite } from "@phoenix/agent/shared/pendingDatasetWrite";
-import { assertUnreachable } from "@phoenix/typeUtils";
+import type { PendingDatasetWrite } from "@tracer/agent/shared/pendingDatasetWrite";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 import {
   ApprovalCard,

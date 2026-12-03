@@ -38,15 +38,15 @@ import {
   View,
   ViewportModal,
   ViewportModalOverlay,
-} from "@phoenix/components";
-import type { AnnotationConfig } from "@phoenix/components/annotation";
+} from "@tracer/components";
+import type { AnnotationConfig } from "@tracer/components/annotation";
 import {
   Tooltip,
   TooltipArrow,
   TooltipTrigger,
-} from "@phoenix/components/core/tooltip";
-import type { ExecutionState } from "@phoenix/components/core/types";
-import { DynamicContent } from "@phoenix/components/DynamicContent";
+} from "@tracer/components/core/tooltip";
+import type { ExecutionState } from "@tracer/components/core/types";
+import { DynamicContent } from "@tracer/components/DynamicContent";
 import {
   type AnnotationError,
   type AnnotationWithTrace,
@@ -59,32 +59,32 @@ import {
   ExperimentInputCell,
   ExperimentReferenceOutputCell,
   ExperimentRunCellAnnotationsList,
-} from "@phoenix/components/experiment";
-import type { AnnotationSummary } from "@phoenix/components/experiment/ExperimentAnnotationAggregates";
-import { CellTop } from "@phoenix/components/table";
-import { borderedTableCSS, tableCSS } from "@phoenix/components/table/styles";
-import { TableEmpty } from "@phoenix/components/table/TableEmpty";
-import type { ColumnDef, Table } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { SpanTokenCosts } from "@phoenix/components/trace";
-import { LatencyText } from "@phoenix/components/trace/LatencyText";
-import { SpanTokenCount } from "@phoenix/components/trace/SpanTokenCount";
-import { SELECTED_SPAN_NODE_ID_PARAM } from "@phoenix/constants/searchParams";
-import { useCredentialsContext } from "@phoenix/contexts/CredentialsContext";
+} from "@tracer/components/experiment";
+import type { AnnotationSummary } from "@tracer/components/experiment/ExperimentAnnotationAggregates";
+import { CellTop } from "@tracer/components/table";
+import { borderedTableCSS, tableCSS } from "@tracer/components/table/styles";
+import { TableEmpty } from "@tracer/components/table/TableEmpty";
+import type { ColumnDef, Table } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { SpanTokenCosts } from "@tracer/components/trace";
+import { LatencyText } from "@tracer/components/trace/LatencyText";
+import { SpanTokenCount } from "@tracer/components/trace/SpanTokenCount";
+import { SELECTED_SPAN_NODE_ID_PARAM } from "@tracer/constants/searchParams";
+import { useCredentialsContext } from "@tracer/contexts/CredentialsContext";
 import {
   usePlaygroundContext,
   usePlaygroundStore,
-} from "@phoenix/contexts/PlaygroundContext";
+} from "@tracer/contexts/PlaygroundContext";
 import {
   assertUnreachable,
   isStringArray,
   isStringKeyedObject,
-} from "@phoenix/typeUtils";
-import { getErrorMessagesFromRelaySubscriptionError } from "@phoenix/utils/errorUtils";
+} from "@tracer/typeUtils";
+import { getErrorMessagesFromRelaySubscriptionError } from "@tracer/utils/errorUtils";
 import {
   extractPathsFromDatasetExamples,
   getValueAtPath,
-} from "@phoenix/utils/objectUtils";
+} from "@tracer/utils/objectUtils";
 
 import { ExperimentCompareDetailsDialog } from "../experiment/ExperimentCompareDetailsDialog";
 import { ExperimentRepetitionSelector } from "../experiment/ExperimentRepetitionSelector";

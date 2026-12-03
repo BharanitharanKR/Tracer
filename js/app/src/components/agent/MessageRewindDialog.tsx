@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
 
-import { Alert, Button, Flex, Text } from "@phoenix/components";
+import { Alert, Button, Flex, Text } from "@tracer/components";
 
 /** Which action the confirmation is gating. */
 export type MessageRewindMode = "rewind" | "fork";

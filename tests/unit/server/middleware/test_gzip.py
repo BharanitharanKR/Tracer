@@ -3,7 +3,7 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from starlette.middleware.gzip import GZipMiddleware as _GZipMiddleware
 
-from phoenix.server.middleware.gzip import GZipMiddleware, _is_multipart, _remove_accept_encoding
+from tracer.server.middleware.gzip import GZipMiddleware, _is_multipart, _remove_accept_encoding
 
 
 @pytest.fixture

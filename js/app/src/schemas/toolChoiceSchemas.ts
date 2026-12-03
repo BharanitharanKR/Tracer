@@ -79,7 +79,7 @@ export type AnthropicToolChoice = z.infer<typeof anthropicToolChoiceSchema>;
  * Google's tool choice schema (ToolConfig / FunctionCallingConfig)
  *
  * mode is case-insensitive: the Python SDK uses uppercase ("AUTO", "ANY", "NONE",
- * "VALIDATED", "MODE_UNSPECIFIED") but Phoenix-generated spans emit lowercase.
+ * "VALIDATED", "MODE_UNSPECIFIED") but Tracer-generated spans emit lowercase.
  * We normalize to lowercase during parsing.
  *
  * @see https://github.com/googleapis/python-genai/blob/main/google/genai/types.py

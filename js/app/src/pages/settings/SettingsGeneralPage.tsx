@@ -10,15 +10,15 @@ import {
   Label,
   Text,
   View,
-} from "@phoenix/components";
-import { CanManageRetentionPolicy } from "@phoenix/components/auth";
-import { PlatformVersionStatus } from "@phoenix/components/nav";
-import { BASE_URL, VERSION } from "@phoenix/config";
-import type { settingsGeneralPageLoaderQuery } from "@phoenix/pages/settings/__generated__/settingsGeneralPageLoaderQuery.graphql";
-import { DBUsagePieChart } from "@phoenix/pages/settings/DBUsagePieChart";
-import { GlobalRetentionPolicyCard } from "@phoenix/pages/settings/GlobalRetentionPolicyCard";
-import type { settingsGeneralPageLoaderType } from "@phoenix/pages/settings/settingsGeneralPageLoader";
-import { settingsGeneralPageLoaderGQL } from "@phoenix/pages/settings/settingsGeneralPageLoader";
+} from "@tracer/components";
+import { CanManageRetentionPolicy } from "@tracer/components/auth";
+import { PlatformVersionStatus } from "@tracer/components/nav";
+import { BASE_URL, VERSION } from "@tracer/config";
+import type { settingsGeneralPageLoaderQuery } from "@tracer/pages/settings/__generated__/settingsGeneralPageLoaderQuery.graphql";
+import { DBUsagePieChart } from "@tracer/pages/settings/DBUsagePieChart";
+import { GlobalRetentionPolicyCard } from "@tracer/pages/settings/GlobalRetentionPolicyCard";
+import type { settingsGeneralPageLoaderType } from "@tracer/pages/settings/settingsGeneralPageLoader";
+import { settingsGeneralPageLoaderGQL } from "@tracer/pages/settings/settingsGeneralPageLoader";
 
 const gridCSS = css`
   display: grid;
@@ -57,12 +57,12 @@ export function SettingsGeneralPage() {
           <CopyField value={BASE_URL}>
             <Label>Hostname</Label>
             <CopyInput />
-            <Text slot="description">Connect to Phoenix over HTTP</Text>
+            <Text slot="description">Connect to Tracer over HTTP</Text>
           </CopyField>
           <CopyField value={VERSION}>
             <Label>Platform Version</Label>
             <CopyInput />
-            <Text slot="description">The version of the Phoenix server</Text>
+            <Text slot="description">The version of the Tracer server</Text>
           </CopyField>
           <PlatformVersionStatus />
         </form>

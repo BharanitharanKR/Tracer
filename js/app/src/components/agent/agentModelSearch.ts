@@ -11,7 +11,7 @@
 import type {
   CustomProviderRef,
   ModelMenuValue,
-} from "@phoenix/components/generative/ModelMenu";
+} from "@tracer/components/generative/ModelMenu";
 import {
   BEDROCK_REGION_PREFIXES,
   getProviderKeyForGenerativeModelSDK,
@@ -19,15 +19,15 @@ import {
   providerSupportsDefaultCredentialChain,
   type ProviderCredentialStatus,
   stripBedrockRegionPrefix,
-} from "@phoenix/components/generative/modelProviderUtils";
+} from "@tracer/components/generative/modelProviderUtils";
 import type {
   CustomProviderInfo,
   GenerativeProviderKey,
-} from "@phoenix/components/generative/useModelMenuData";
+} from "@tracer/components/generative/useModelMenuData";
 import {
   getProviderName,
   isModelProvider,
-} from "@phoenix/utils/generativeUtils";
+} from "@tracer/utils/generativeUtils";
 
 import {
   getAgentCuratedModelDisplayName,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { createUIProxy } from "@phoenix/agent/uiOperations/runtime/jsSandboxWorker";
+import { createUIProxy } from "@tracer/agent/uiOperations/runtime/jsSandboxWorker";
 
 const CATALOG = [
   "timeRange.set",

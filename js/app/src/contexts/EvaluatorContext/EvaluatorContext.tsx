@@ -4,8 +4,8 @@ import {
   createEvaluatorStore,
   type EvaluatorStoreInstance,
   type EvaluatorStoreProps,
-} from "@phoenix/store/evaluatorStore";
-import type { EvaluatorKind } from "@phoenix/types";
+} from "@tracer/store/evaluatorStore";
+import type { EvaluatorKind } from "@tracer/types";
 
 export const EvaluatorContext = createContext<EvaluatorStoreInstance | null>(
   null

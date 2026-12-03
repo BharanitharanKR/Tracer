@@ -3,10 +3,10 @@ from __future__ import annotations
 import pytest
 from pydantic import SecretStr
 
-from phoenix.db import models
-from phoenix.server.agents.github import GITHUB_PAT_SECRET_KEY, resolve_github_token
-from phoenix.server.encryption import EncryptionService
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.agents.github import GITHUB_PAT_SECRET_KEY, resolve_github_token
+from tracer.server.encryption import EncryptionService
+from tracer.server.types import DbSessionFactory
 
 
 @pytest.fixture

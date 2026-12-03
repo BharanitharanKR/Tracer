@@ -3,7 +3,7 @@ export function getTanStackAiCodeTypescript({
 }: {
   projectName: string;
 }): string {
-  return `import { register } from "@arizeai/phoenix-otel";
+  return `import { register } from "tracer-otel";
 import { chat, streamToText } from "@tanstack/ai";
 import { openaiText } from "@tanstack/ai-openai";
 import { openInferenceMiddleware } from "@arizeai/openinference-tanstack-ai";

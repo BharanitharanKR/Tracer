@@ -1,10 +1,10 @@
 import { css } from "@emotion/react";
 import { Suspense, useState } from "react";
 
-import { Flex, LinkButton, TitleWithID, View } from "@phoenix/components";
-import { ErrorBoundary } from "@phoenix/components/exception";
-import { HotkeysEnabledProvider } from "@phoenix/contexts";
-import { TraceDetailsSkeleton, TraceDetailsView } from "@phoenix/pages/trace";
+import { Flex, LinkButton, TitleWithID, View } from "@tracer/components";
+import { ErrorBoundary } from "@tracer/components/exception";
+import { HotkeysEnabledProvider } from "@tracer/contexts";
+import { TraceDetailsSkeleton, TraceDetailsView } from "@tracer/pages/trace";
 
 import { ExperimentCompareLaneEmpty } from "./ExperimentCompareLaneEmpty";
 import type { CompareLane } from "./experimentCompareLaneTypes";

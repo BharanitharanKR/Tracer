@@ -1,12 +1,12 @@
 import type { RouteObject } from "react-router";
 
-import { flattenRouteObjects } from "@phoenix/routing/routeObjects";
+import { flattenRouteObjects } from "@tracer/routing/routeObjects";
 
 import { agentRouteMetadataSchema } from "./schemas";
 import type { AgentRouteMetadata } from "./schemas";
 import type { RouteCatalogEntry, RouteInfoHandle } from "./types";
 
-export { normalizePath } from "@phoenix/routing/routeObjects";
+export { normalizePath } from "@tracer/routing/routeObjects";
 
 /**
  * Checks whether a route handle value matches the PXI metadata contract.

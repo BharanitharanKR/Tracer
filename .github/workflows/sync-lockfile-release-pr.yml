@@ -3,7 +3,7 @@ name: Sync uv.lock on Release PRs
 on:
   push:
     branches:
-      - "release-please--branches--main--components--arize-phoenix**"
+      - "release-please--branches--main--components--tracer**"
 
 permissions:
   contents: write

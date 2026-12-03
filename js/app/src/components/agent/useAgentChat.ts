@@ -10,30 +10,30 @@ import {
   SESSION_MODEL_STALE_ERROR_CODE,
   buildAgentChatApiUrl,
   buildAgentCompactApiUrl,
-} from "@phoenix/agent/chat/agentChatApi";
-import type { AgentChatRequestBodyPatch } from "@phoenix/agent/chat/buildAgentChatRequestBody";
-import { isRequestActive } from "@phoenix/agent/chat/chatUtils";
+} from "@tracer/agent/chat/agentChatApi";
+import type { AgentChatRequestBodyPatch } from "@tracer/agent/chat/buildAgentChatRequestBody";
+import { isRequestActive } from "@tracer/agent/chat/chatUtils";
 import {
   createAgentSessionChat,
   getTurnClientState,
-} from "@phoenix/agent/chat/createAgentSessionChat";
-import { getUnresolvedToolCalls } from "@phoenix/agent/chat/interruptToolCalls";
-import { cleanupPendingToolState } from "@phoenix/agent/chat/pendingToolStateCleanup";
-import { USER_INTERRUPT_ERROR } from "@phoenix/agent/chat/shouldSendAutomatically";
-import type { AgentUIMessage } from "@phoenix/agent/chat/types";
-import { buildUserMessageMetadata } from "@phoenix/agent/chat/userMessageMetadata";
+} from "@tracer/agent/chat/createAgentSessionChat";
+import { getUnresolvedToolCalls } from "@tracer/agent/chat/interruptToolCalls";
+import { cleanupPendingToolState } from "@tracer/agent/chat/pendingToolStateCleanup";
+import { USER_INTERRUPT_ERROR } from "@tracer/agent/chat/shouldSendAutomatically";
+import type { AgentUIMessage } from "@tracer/agent/chat/types";
+import { buildUserMessageMetadata } from "@tracer/agent/chat/userMessageMetadata";
 import type {
   ElicitToolOutput,
   PendingElicitation,
-} from "@phoenix/agent/tools/elicit";
-import { authFetch } from "@phoenix/authFetch";
-import { useAgentChatRuntime } from "@phoenix/contexts/AgentChatRuntimeContext";
-import { useAgentContext, useAgentStore } from "@phoenix/contexts/AgentContext";
+} from "@tracer/agent/tools/elicit";
+import { authFetch } from "@tracer/authFetch";
+import { useAgentChatRuntime } from "@tracer/contexts/AgentChatRuntimeContext";
+import { useAgentContext, useAgentStore } from "@tracer/contexts/AgentContext";
 import {
   DRAFT_SESSION_ID,
   type PendingAgentMessage,
-} from "@phoenix/store/agentStore";
-import { isRecord } from "@phoenix/utils/typeUtils";
+} from "@tracer/store/agentStore";
+import { isRecord } from "@tracer/utils/typeUtils";
 
 import {
   readAgentSessionModelSelection,
@@ -553,11 +553,11 @@ function markTrailingAssistantMessageInterrupted(
   if (!trailing || trailing.role !== "assistant") {
     return messages;
   }
-  const phoenixMetadata =
-    trailing.metadata?.phoenix?.type === "assistant"
-      ? { ...trailing.metadata.phoenix, interrupted: true }
+  const tracerMetadata =
+    trailing.metadata?.tracer?.type === "assistant"
+      ? { ...trailing.metadata.tracer, interrupted: true }
       : { type: "assistant" as const, sessionId, interrupted: true };
-  const metadata = { ...trailing.metadata, phoenix: phoenixMetadata };
+  const metadata = { ...trailing.metadata, tracer: tracerMetadata };
   return [...messages.slice(0, -1), { ...trailing, metadata }];
 }
 
@@ -651,9 +651,9 @@ function getCompactionMessageFromResponse(
     message.role !== "user" ||
     !Array.isArray(message.parts) ||
     !isRecord(message.metadata) ||
-    !isRecord(message.metadata.phoenix) ||
-    message.metadata.phoenix.type !== "user" ||
-    message.metadata.phoenix.isCompactionMessage !== true
+    !isRecord(message.metadata.tracer) ||
+    message.metadata.tracer.type !== "user" ||
+    message.metadata.tracer.isCompactionMessage !== true
   ) {
     return null;
   }

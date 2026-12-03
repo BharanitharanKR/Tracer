@@ -9,7 +9,7 @@ import {
   Tab,
   TabList,
   Tabs,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 export type SessionView = "turns" | "traces" | "annotations";
 

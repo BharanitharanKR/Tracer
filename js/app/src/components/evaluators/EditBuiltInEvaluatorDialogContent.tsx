@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 import { useState } from "react";
 
-import { Alert } from "@phoenix/components/core/alert";
-import { Button } from "@phoenix/components/core/button";
+import { Alert } from "@tracer/components/core/alert";
+import { Button } from "@tracer/components/core/button";
 import {
   DialogCloseButton,
   DialogContent,
@@ -10,10 +10,10 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
-import { EvaluatorForm } from "@phoenix/components/evaluators/EvaluatorForm";
-import { CodeEvaluatorInputVariablesProvider } from "@phoenix/components/evaluators/EvaluatorInputVariablesContext/CodeEvaluatorInputVariablesProvider";
-import { useEvaluatorStoreInstance } from "@phoenix/contexts/EvaluatorContext";
+} from "@tracer/components/core/dialog";
+import { EvaluatorForm } from "@tracer/components/evaluators/EvaluatorForm";
+import { CodeEvaluatorInputVariablesProvider } from "@tracer/components/evaluators/EvaluatorInputVariablesContext/CodeEvaluatorInputVariablesProvider";
+import { useEvaluatorStoreInstance } from "@tracer/contexts/EvaluatorContext";
 
 export const EditBuiltInEvaluatorDialogContent = ({
   onSubmit,

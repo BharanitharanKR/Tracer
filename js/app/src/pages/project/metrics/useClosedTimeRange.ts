@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
-import { useTimeRange } from "@phoenix/components";
-import { ONE_MONTH_MS } from "@phoenix/constants/timeConstants";
+import { useTimeRange } from "@tracer/components";
+import { ONE_MONTH_MS } from "@tracer/constants/timeConstants";
 
 /**
  * Hook that converts an open time range from context into a closed time range.

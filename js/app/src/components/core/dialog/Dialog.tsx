@@ -6,15 +6,15 @@ import {
   type DialogProps as AriaDialogProps,
 } from "react-aria-components";
 
-import type { ButtonProps } from "@phoenix/components/core/button";
-import { Button } from "@phoenix/components/core/button";
-import type { HeadingProps } from "@phoenix/components/core/content";
-import { Heading } from "@phoenix/components/core/content";
-import { Icon, Icons } from "@phoenix/components/core/icon";
-import type { FlexProps } from "@phoenix/components/core/layout";
-import { Flex } from "@phoenix/components/core/layout";
-import { DrawerContext } from "@phoenix/components/core/overlay";
-import { classNames } from "@phoenix/utils/classNames";
+import type { ButtonProps } from "@tracer/components/core/button";
+import { Button } from "@tracer/components/core/button";
+import type { HeadingProps } from "@tracer/components/core/content";
+import { Heading } from "@tracer/components/core/content";
+import { Icon, Icons } from "@tracer/components/core/icon";
+import type { FlexProps } from "@tracer/components/core/layout";
+import { Flex } from "@tracer/components/core/layout";
+import { DrawerContext } from "@tracer/components/core/overlay";
+import { classNames } from "@tracer/utils/classNames";
 
 export type DialogProps = AriaDialogProps;
 

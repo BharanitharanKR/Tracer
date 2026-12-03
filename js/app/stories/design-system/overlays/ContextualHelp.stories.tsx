@@ -10,7 +10,7 @@ import {
   Heading,
   Label,
   Text,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 /**
  * Contextual help is the small help or info icon that sits beside a label,
@@ -21,7 +21,7 @@ import {
  *   picks the glyph: `help` (the default, a question mark) or `info`. Give
  *   `triggerAriaLabel` when "More information" does not describe the icon,
  *   and pass tooltip props such as `placement` through.
- * - **`DocumentationHelp`** is `ContextualHelp` bound to a registered Phoenix
+ * - **`DocumentationHelp`** is `ContextualHelp` bound to a registered Tracer
  *   documentation topic. It renders the `info` variant with the icon as a
  *   link to the topic's documentation, a short description, and a "View
  *   documentation" link. Prefer it wherever a documentation page exists.
@@ -150,7 +150,7 @@ export const DocumentationTopic: Story = {
       titleExtra={
         <DocumentationHelp topic="apiKeys">
           Create system-wide credentials for automated and programmatic access
-          to Phoenix.
+          to Tracer.
         </DocumentationHelp>
       }
     />

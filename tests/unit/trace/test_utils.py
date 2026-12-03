@@ -1,6 +1,6 @@
 import pytest
 
-from phoenix.trace.utils import json_lines_to_df
+from tracer.trace.utils import json_lines_to_df
 
 
 @pytest.mark.parametrize("lines", [[], [""], ["\n", " \t "]])

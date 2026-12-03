@@ -1,6 +1,6 @@
-import type { ViewProps } from "@phoenix/components";
-import { DebouncedSearch, Flex, View } from "@phoenix/components";
-import { useDatasetEvaluatorsFilterContext } from "@phoenix/pages/evaluators/DatasetEvaluatorsFilterProvider";
+import type { ViewProps } from "@tracer/components";
+import { DebouncedSearch, Flex, View } from "@tracer/components";
+import { useDatasetEvaluatorsFilterContext } from "@tracer/pages/evaluators/DatasetEvaluatorsFilterProvider";
 
 export const DatasetEvaluatorsFilterBar = ({
   extraActions,

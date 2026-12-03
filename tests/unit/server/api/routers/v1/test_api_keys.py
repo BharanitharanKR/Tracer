@@ -5,7 +5,7 @@ from strawberry.relay import GlobalID
 from tests.unit.graphql import AsyncGraphQLClient
 
 # The unit-test app is built with `authentication_enabled=False`, which is precisely the
-# configuration in which these endpoints must refuse to act: without authentication Phoenix
+# configuration in which these endpoints must refuse to act: without authentication Tracer
 # has no notion of identity, so minting an API key would hand out a durable credential to an
 # anonymous caller. Every route must fail closed with a 403.
 _API_KEY_ROUTES = [

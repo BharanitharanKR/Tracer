@@ -1,10 +1,10 @@
-# Arize Phoenix App
+# Tracer App
 
-The Phoenix application is a web application built to enable rapid troubleshooting and EDA of model inferences and LLM applications. It is hosted by the Phoenix server and consumes the GraphQL API served by the Python runtime.
+The Tracer application is a web application built to enable rapid troubleshooting and EDA of model inferences and LLM applications. It is hosted by the Tracer server and consumes the GraphQL API served by the Python runtime.
 
 ## Installation
 
-The app is a package (`phoenix-ui`) in the pnpm workspace rooted at [`js/`](../), and depends on the workspace packages `@arizeai/phoenix-client` and `@arizeai/phoenix-evals` via `workspace:*`.
+The app is a package (`tracer-ui`) in the pnpm workspace rooted at [`js/`](../), and depends on the workspace packages `tracer-client` and `tracer-evals` via `workspace:*`.
 
 To build and develop the web application, you must first install the dependencies via `pnpm` (performant node package manager). Once [installed](https://pnpm.io/installation), install the dependencies using the following command (from this directory or the workspace root `js/`):
 
@@ -40,7 +40,7 @@ Depending on what flows you are trying to build features for, you may want to ad
 
 ## Production
 
-The phoenix UI is packaged into a bundle that is served by the python back-end. To simulate this you can run:
+The tracer UI is packaged into a bundle that is served by the python back-end. To simulate this you can run:
 
 ```shell
 pnpm run prod
@@ -50,7 +50,7 @@ pnpm run prod
 
 The following environment variables can be configured in your `.env` file:
 
-- **`PHOENIX_ENABLE_SOURCE_MAP`**: This enables source maps during Vite builds. It's useful for when you want a production build but still have debug capabilities for the JS bundles.
+- **`TRACER_ENABLE_SOURCE_MAP`**: This enables source maps during Vite builds. It's useful for when you want a production build but still have debug capabilities for the JS bundles.
 
 ### Authentication
 
@@ -59,7 +59,7 @@ For local development, you have two options for authentication:
 1. **Bypass Authentication:**
    - Edit your `.env` file and set:
      ```
-     PHOENIX_ENABLE_AUTH=False
+     TRACER_ENABLE_AUTH=False
      ```
    - This will disable authentication and allow you to access the app without logging in.
 
@@ -80,7 +80,7 @@ The web build ensures that the UI as well as the data-fetching layer is fully ty
 
 ## Test
 
-The Phoenix app is statically analyzed for type safety via `typescript`, statically analyzed for best practices via [oxlint](https://oxc.rs/docs/guide/usage/linter) (with [type-aware linting](https://oxc.rs/docs/guide/usage/linter/type-aware) via `oxlint-tsgolint`, enabled through the `typeAware` option in `.oxlintrc.json`), and the formatting is enforced via the `oxfmt` code formatter. React Compiler rules are configured as errors, so every new compiler diagnostic fails both local linting and CI. Existing React Compiler bailouts are suppressed at their current callsites; do not suppress new findings without documenting why the affected code must remain uncompiled. For unit testing, the app leverages [vitest](https://vitest.dev/) as a unit testing framework. Lastly, for integration tests (e.g. end-to-end or e2e), [playwright](https://playwright.dev) is used. The following `pnpm` commands correspond to the above safeguards.
+The Tracer app is statically analyzed for type safety via `typescript`, statically analyzed for best practices via [oxlint](https://oxc.rs/docs/guide/usage/linter) (with [type-aware linting](https://oxc.rs/docs/guide/usage/linter/type-aware) via `oxlint-tsgolint`, enabled through the `typeAware` option in `.oxlintrc.json`), and the formatting is enforced via the `oxfmt` code formatter. React Compiler rules are configured as errors, so every new compiler diagnostic fails both local linting and CI. Existing React Compiler bailouts are suppressed at their current callsites; do not suppress new findings without documenting why the affected code must remain uncompiled. For unit testing, the app leverages [vitest](https://vitest.dev/) as a unit testing framework. Lastly, for integration tests (e.g. end-to-end or e2e), [playwright](https://playwright.dev) is used. The following `pnpm` commands correspond to the above safeguards.
 
 ```shell
 pnpm run typecheck
@@ -94,7 +94,7 @@ NB: Formatting is also enforced via [pre-commit](https://pre-commit.com/) hooks.
 
 ### Integration Tests
 
-The integration tests run against the phoenix server built in "production" mode. Meaning you will have to have phoenix installed in your local python environment.
+The integration tests run against the tracer server built in "production" mode. Meaning you will have to have tracer installed in your local python environment.
 
 ```shell
 # from the root of the repository
@@ -107,31 +107,31 @@ pnpm run test:e2e
 
 ## Architecture
 
-The Phoenix app is a [react](https://react.dev) application built on top of a [graphql](https://graphql.org) API. The data-fetching for the API is managed via [react-relay](https://relay.dev/), an opinionated data fetching and storage library. The API contract between the server and the app is managed via a `schema.graphql` file stored at the root of this directory. The schema is generated via server build scripts. Similarly the queries against the schema are compiled via the `relay-compiler`. `relay` allows the application to colocate the data requirements of components with the components itself, enabling maximal efficiency and clarity as to how data flows through the system.
+The Tracer app is a [react](https://react.dev) application built on top of a [graphql](https://graphql.org) API. The data-fetching for the API is managed via [react-relay](https://relay.dev/), an opinionated data fetching and storage library. The API contract between the server and the app is managed via a `schema.graphql` file stored at the root of this directory. The schema is generated via server build scripts. Similarly the queries against the schema are compiled via the `relay-compiler`. `relay` allows the application to colocate the data requirements of components with the components itself, enabling maximal efficiency and clarity as to how data flows through the system.
 
 Within the [react](https://react.dev) app, there is additional `state` and `context` that is managed via `react`'s built-in hooks. In addition to `react`'s built-in state management, [zustand](https://github.com/pmndrs/zustand) is also leveraged as central store to manage the large amount of state for the point-cloud visualization. `zustand` provides a highly scalable way to manage a large amount of state across components without paying a performance penalty when sub-parts of the state changes due to user interaction.
 
-The phoenix app is a client-side only SPA (single-page application), meaning that it entirely manages the routing of the pages via [react-router](https://reactrouter.com/en/main). `react-router` is leveraged to provide nested routing (e.g. rendering different parts of the UI based on the path) and is also utilized to load data as routes change (see [loaders](https://reactrouter.com/en/main/route/loader)).
+The tracer app is a client-side only SPA (single-page application), meaning that it entirely manages the routing of the pages via [react-router](https://reactrouter.com/en/main). `react-router` is leveraged to provide nested routing (e.g. rendering different parts of the UI based on the path) and is also utilized to load data as routes change (see [loaders](https://reactrouter.com/en/main/route/loader)).
 
 Phoenix uses `react-aria-components` for it's components. Arize also maintains `@arizeai/point-cloud` a 3D visualization library built on top of [threejs](https://threejs.org/) and [react-three-fiber](https://docs.pmnd.rs/react-three-fiber/getting-started/introduction).
 
 ## Dev Tools
 
-The following browser extensions are recommended for developing the Phoenix app:
+The following browser extensions are recommended for developing the Tracer app:
 
-- **[Redux DevTools](https://chromewebstore.google.com/detail/redux-devtools/lmhkpmbekcpmknklioeibfkpmmfibljd?hl=en&pli=1)** - For debugging application state changes. Works with any state management architecture, including Zustand which is used in Phoenix for managing playground state and more.
+- **[Redux DevTools](https://chromewebstore.google.com/detail/redux-devtools/lmhkpmbekcpmknklioeibfkpmmfibljd?hl=en&pli=1)** - For debugging application state changes. Works with any state management architecture, including Zustand which is used in Tracer for managing playground state and more.
 
 - **[React Developer Tools](https://react.dev/learn/react-developer-tools)** - For inspecting React components, editing props and state, and identifying performance problems. Essential for debugging performance issues and react compiler optimizations.
 
-- **[GraphQL Network Inspector](https://chromewebstore.google.com/detail/graphql-network-inspector/ndlbedplllcgconngcnfmkadhokfaaln)** - For inspecting GraphQL requests, including support for query batching. Useful for debugging the GraphQL API interactions between the Phoenix app and server.
+- **[GraphQL Network Inspector](https://chromewebstore.google.com/detail/graphql-network-inspector/ndlbedplllcgconngcnfmkadhokfaaln)** - For inspecting GraphQL requests, including support for query batching. Useful for debugging the GraphQL API interactions between the Tracer app and server.
 
-- **[Relay Developer Tools](https://chromewebstore.google.com/detail/relay-developer-tools/ncedobpgnmkhcmnnkcimnobpfepidadl)** - For inspecting data in the Relay store and how data changes over time in response to GraphQL queries and mutations. Essential for debugging the React Relay data-fetching layer used throughout Phoenix.
+- **[Relay Developer Tools](https://chromewebstore.google.com/detail/relay-developer-tools/ncedobpgnmkhcmnnkcimnobpfepidadl)** - For inspecting data in the Relay store and how data changes over time in response to GraphQL queries and mutations. Essential for debugging the React Relay data-fetching layer used throughout Tracer.
 
 ### MCP servers
 
 These MCP servers help coding agents debug the app:
 
-- **Phoenix MCP** – built into the Phoenix server at `/mcp` (`http://localhost:6006/mcp` for `pnpm dev`). Agents can read the traces, spans, datasets and experiments behind what the UI shows. Setup for each MCP client is in [`docs/phoenix/integrations/mcp.mdx`](../../docs/phoenix/integrations/mcp.mdx).
+- **Tracer MCP** – built into the Tracer server at `/mcp` (`http://localhost:6006/mcp` for `pnpm dev`). Agents can read the traces, spans, datasets and experiments behind what the UI shows. Setup for each MCP client is in [`docs/tracer/integrations/mcp.mdx`](../../docs/tracer/integrations/mcp.mdx).
 - **[Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp)** – drives Chrome. Agents can take screenshots and read the console and network requests. With the React DevTools tools below, they can also read the component tree, props and hooks, and profile render timing.
 
 #### Chrome DevTools MCP with React DevTools
@@ -157,5 +157,5 @@ To set it up:
    }
    ```
 
-2. Run the app with a dev server (`pnpm dev` or `pnpm dev:ui-only`). A production build (`pnpm prod`, `phoenix serve`) has no React tools.
-3. Have the agent open the app in the Chrome DevTools MCP browser and call `list_3p_developer_tools`. The list includes the `react_*` tools. With `pnpm dev`, open the Phoenix server (`http://localhost:6006` by default), not the Vite port. With `pnpm dev:ui-only`, open the Vite server (`http://localhost:5173` by default).
+2. Run the app with a dev server (`pnpm dev` or `pnpm dev:ui-only`). A production build (`pnpm prod`, `tracer serve`) has no React tools.
+3. Have the agent open the app in the Chrome DevTools MCP browser and call `list_3p_developer_tools`. The list includes the `react_*` tools. With `pnpm dev`, open the Tracer server (`http://localhost:6006` by default), not the Vite port. With `pnpm dev:ui-only`, open the Vite server (`http://localhost:5173` by default).

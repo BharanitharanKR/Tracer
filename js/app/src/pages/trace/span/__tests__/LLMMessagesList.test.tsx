@@ -2,10 +2,10 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { installTestMatchMedia } from "@phoenix/__tests__/installTestMatchMedia";
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
-import { PreferencesProvider } from "@phoenix/contexts";
-import type { AttributeMessage } from "@phoenix/openInference/tracing/types";
+import { installTestMatchMedia } from "@tracer/__tests__/installTestMatchMedia";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
+import { PreferencesProvider } from "@tracer/contexts";
+import type { AttributeMessage } from "@tracer/openInference/tracing/types";
 
 import { LLMMessagesCollapseProvider } from "../LLMMessagesCollapseContext";
 import { LLMMessagesCollapseToggle } from "../LLMMessagesCollapseToggle";

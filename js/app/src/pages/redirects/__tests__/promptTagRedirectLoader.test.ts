@@ -11,9 +11,9 @@ vi.mock("react-relay", () => ({
   graphql: relayMocks.graphql,
 }));
 
-vi.mock("@phoenix/RelayEnvironment", () => ({ default: {} }));
+vi.mock("@tracer/RelayEnvironment", () => ({ default: {} }));
 
-import { ServerResponseError } from "@phoenix/components/exception/serverConnectionError";
+import { ServerResponseError } from "@tracer/components/exception/serverConnectionError";
 
 import { promptTagRedirectLoader } from "../promptTagRedirectLoader";
 

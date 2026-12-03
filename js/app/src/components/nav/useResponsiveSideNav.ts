@@ -1,6 +1,6 @@
-import { breakpoints } from "@phoenix/constants";
-import { usePreferencesContext } from "@phoenix/contexts";
-import { useMediaQuery } from "@phoenix/hooks";
+import { breakpoints } from "@tracer/constants";
+import { usePreferencesContext } from "@tracer/contexts";
+import { useMediaQuery } from "@tracer/hooks";
 
 /**
  * Below this width the expanded side nav leaves too little room for page

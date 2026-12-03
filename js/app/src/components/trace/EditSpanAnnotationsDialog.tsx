@@ -1,11 +1,11 @@
-import { Dialog } from "@phoenix/components";
+import { Dialog } from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
+} from "@tracer/components/core/dialog";
 
 import type { SpanAnnotationsEditorProps } from "./SpanAnnotationsEditor";
 import { SpanAnnotationsEditor } from "./SpanAnnotationsEditor";

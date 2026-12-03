@@ -1,7 +1,7 @@
 import pytest
 from fastapi import APIRouter, FastAPI
 
-from phoenix.server.prometheus import _resolve_route_path, start_prometheus
+from tracer.server.prometheus import _resolve_route_path, start_prometheus
 
 
 def _scope(path: str) -> dict[str, object]:
@@ -61,9 +61,9 @@ def test_resolve_route_path_under_host_root_path() -> None:
     app.mount("/", FastAPI())
 
     scope = {
-        **_scope("/phoenix/v1/traces"),
+        **_scope("/tracer/v1/traces"),
         "method": "POST",
-        "root_path": "/phoenix",
+        "root_path": "/tracer",
     }
     assert _resolve_route_path(app.routes, scope) == "/v1/traces"
 
@@ -106,7 +106,7 @@ def test_start_prometheus_binds_host(
         bound["port"] = port
         bound["addr"] = addr
 
-    monkeypatch.setattr("phoenix.server.prometheus.start_http_server", fake_start)
-    monkeypatch.setattr("phoenix.server.prometheus.Thread", _IdleThread)
+    monkeypatch.setattr("tracer.server.prometheus.start_http_server", fake_start)
+    monkeypatch.setattr("tracer.server.prometheus.Thread", _IdleThread)
     start_prometheus(host)
     assert bound == {"port": 9090, "addr": expected}

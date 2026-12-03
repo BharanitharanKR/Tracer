@@ -12,9 +12,9 @@ import {
   Icons,
   Loading,
   View,
-} from "@phoenix/components";
-import { useNotifySuccess } from "@phoenix/contexts";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components";
+import { useNotifySuccess } from "@tracer/contexts";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { UsersCardQuery } from "./__generated__/UsersCardQuery.graphql";
 import { NewUserDialog } from "./NewUserDialog";
@@ -72,7 +72,7 @@ export function UsersCard() {
         title="Users"
         titleExtra={
           <DocumentationHelp topic="userAccess">
-            Add users and manage access to this Phoenix instance.
+            Add users and manage access to this Tracer instance.
           </DocumentationHelp>
         }
         extra={

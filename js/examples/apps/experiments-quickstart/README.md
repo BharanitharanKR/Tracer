@@ -1,6 +1,6 @@
 # TypeScript Experiments Quickstart
 
-This tutorial demonstrates how to run experiments with Phoenix using TypeScript. It shows how to create datasets, define task functions, use code-based and LLM-as-a-Judge evaluators, and compare different versions of an AI agent.
+This tutorial demonstrates how to run experiments with Tracer using TypeScript. It shows how to create datasets, define task functions, use code-based and LLM-as-a-Judge evaluators, and compare different versions of an AI agent.
 
 ## Overview
 
@@ -18,7 +18,7 @@ The tutorial runs three experiments:
 
 ## Prerequisites
 
-- Phoenix Cloud account
+- Tracer Cloud account
 - OpenAI API key
 
 ## Setup
@@ -36,8 +36,8 @@ npm install
 Create a `.env` file in this directory:
 
 ```env
-PHOENIX_ENDPOINT=https://app.phoenix.arize.com/s/your-space
-PHOENIX_API_KEY=your-phoenix-api-key
+TRACER_ENDPOINT=https://app.phoenix.arize.com/s/your-space
+TRACER_API_KEY=your-tracer-api-key
 OPENAI_API_KEY=your-openai-api-key
 ```
 
@@ -47,7 +47,7 @@ OPENAI_API_KEY=your-openai-api-key
 npm start
 ```
 
-From here, you can view experiment results and traces in Phoenix!
+From here, you can view experiment results and traces in Tracer!
 
 ## Documentation
 

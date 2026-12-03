@@ -2,7 +2,7 @@
     <a target="_blank" href="https://phoenix.arize.com" style="background:none">
         <picture>
             <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arize-ai/phoenix/main/assets/brand/arize-phoenix-banner-dark.svg">
-            <img alt="phoenix banner" src="https://raw.githubusercontent.com/Arize-ai/phoenix/main/assets/brand/arize-phoenix-banner-light.svg" width="100%">
+            <img alt="tracer banner" src="https://raw.githubusercontent.com/Arize-ai/phoenix/main/assets/brand/arize-phoenix-banner-light.svg" width="100%">
         </picture>
     </a>
     <br/>
@@ -40,13 +40,13 @@
     <a target="_blank" href="https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server">
         <img src="https://badge.mcpx.dev?status=on" title="MCP Enabled"/>
     </a>
-    <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=phoenix&config=eyJ1cmwiOiJodHRwOi8vbG9jYWxob3N0OjYwMDYvbWNwIn0%3D"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Arize Phoenix MCP server to Cursor" height=20 /></a>
+    <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=tracer&config=eyJ1cmwiOiJodHRwOi8vbG9jYWxob3N0OjYwMDYvbWNwIn0%3D"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Tracer MCP server to Cursor" height=20 /></a>
     <img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=8e8e8b34-7900-43fa-a38f-1f070bd48c64&page=README.cs.md" />
 </p>
 
 <p align="center">
     <a target="_blank" href="https://github.com/Arize-ai/phoenix/stargazers">
-        <img alt="Star Arize Phoenix on GitHub" src="https://img.shields.io/github/stars/Arize-ai/phoenix?style=social&label=Star%20on%20GitHub" />
+        <img alt="Star Tracer on GitHub" src="https://img.shields.io/github/stars/Arize-ai/phoenix?style=social&label=Star%20on%20GitHub" />
     </a>
 </p>
 
@@ -64,16 +64,16 @@ Arize Phoenix je open-source platforma společnosti Arize pro pozorovatelnost (o
 - [**_Experimenty_**](https://arize.com/docs/phoenix/datasets-and-experiments/overview-datasets#experiments) - Sledujte a vyhodnocujte změny promptů, LLM a vyhledávání.
 - [**_Playground_**](https://arize.com/docs/phoenix/prompt-engineering/overview-prompts)- Optimalizujte prompty, porovnávejte modely, upravujte parametry a znovu přehrávejte trasovaná volání LLM.
 - [**_Správa promptů_**](https://arize.com/docs/phoenix/prompt-engineering/overview-prompts/prompt-management)- Spravujte a testujte změny promptů systematicky pomocí správy verzí, štítků a experimentování.
-- [**_PXI (Phoenix Intelligence)_**](https://arize.com/docs/phoenix/pxi) - AI inženýrský agent zabudovaný přímo do Phoenixu pro ladění tras, iterování nad prompty a navigaci v produktu.
-- [**_Vzdálený MCP server_**](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server) - Připojte Claude Code, Cursor a další MCP klienty přímo k endpointu `/mcp` vaší instance Phoenix a dotazujte se na trasy, datové sady, experimenty a další.
+- [**_PXI (Tracer Intelligence)_**](https://arize.com/docs/phoenix/pxi) - AI inženýrský agent zabudovaný přímo do Traceru pro ladění tras, iterování nad prompty a navigaci v produktu.
+- [**_Vzdálený MCP server_**](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server) - Připojte Claude Code, Cursor a další MCP klienty přímo k endpointu `/mcp` vaší instance Tracer a dotazujte se na trasy, datové sady, experimenty a další.
 
 <p align="center">
     <video src="https://storage.googleapis.com/arize-phoenix-assets/assets/videos/tracing_realtime.mp4" controls muted loop playsinline width="800"></video>
 </p>
 
-Phoenix je nezávislý na dodavateli i programovacím jazyce a nabízí okamžitou podporu populárních frameworků ([OpenAI Agents SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai-agents-sdk), [Claude Agent SDK](https://arize.com/docs/phoenix/integrations/python/claude-agent-sdk), [LangGraph](https://arize.com/docs/phoenix/tracing/integrations-tracing/langchain), [Vercel AI SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/vercel-ai-sdk), [Mastra](https://arize.com/docs/phoenix/integrations/typescript/mastra), [CrewAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/crewai), [LlamaIndex](https://arize.com/docs/phoenix/tracing/integrations-tracing/llamaindex), [DSPy](https://arize.com/docs/phoenix/tracing/integrations-tracing/dspy)) a poskytovatelů LLM ([OpenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai), [Anthropic](https://arize.com/docs/phoenix/tracing/integrations-tracing/anthropic), [Google GenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/google-genai), [Google ADK](https://arize.com/docs/phoenix/integrations/llm-providers/google-gen-ai/google-adk-tracing), [AWS Bedrock](https://arize.com/docs/phoenix/tracing/integrations-tracing/bedrock), [OpenRouter](https://arize.com/docs/phoenix/integrations/python/openrouter), [LiteLLM](https://arize.com/docs/phoenix/tracing/integrations-tracing/litellm) a dalších). Podrobnosti o automatické instrumentaci najdete v projektu [OpenInference](https://github.com/Arize-ai/openinference).
+Tracer je nezávislý na dodavateli i programovacím jazyce a nabízí okamžitou podporu populárních frameworků ([OpenAI Agents SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai-agents-sdk), [Claude Agent SDK](https://arize.com/docs/phoenix/integrations/python/claude-agent-sdk), [LangGraph](https://arize.com/docs/phoenix/tracing/integrations-tracing/langchain), [Vercel AI SDK](https://arize.com/docs/phoenix/tracing/integrations-tracing/vercel-ai-sdk), [Mastra](https://arize.com/docs/phoenix/integrations/typescript/mastra), [CrewAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/crewai), [LlamaIndex](https://arize.com/docs/phoenix/tracing/integrations-tracing/llamaindex), [DSPy](https://arize.com/docs/phoenix/tracing/integrations-tracing/dspy)) a poskytovatelů LLM ([OpenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/openai), [Anthropic](https://arize.com/docs/phoenix/tracing/integrations-tracing/anthropic), [Google GenAI](https://arize.com/docs/phoenix/tracing/integrations-tracing/google-genai), [Google ADK](https://arize.com/docs/phoenix/integrations/llm-providers/google-gen-ai/google-adk-tracing), [AWS Bedrock](https://arize.com/docs/phoenix/tracing/integrations-tracing/bedrock), [OpenRouter](https://arize.com/docs/phoenix/integrations/python/openrouter), [LiteLLM](https://arize.com/docs/phoenix/tracing/integrations-tracing/litellm) a dalších). Podrobnosti o automatické instrumentaci najdete v projektu [OpenInference](https://github.com/Arize-ai/openinference).
 
-Phoenix běží prakticky kdekoli, včetně vašeho lokálního počítače, kontejnerového nasazení nebo cloudu. Průvodce jednotlivými možnostmi najdete v části [Prostředí](https://arize.com/docs/phoenix/self-hosting), nebo rovnou přejděte na [Rychlý start s trasováním](https://arize.com/docs/phoenix/get-started/get-started-tracing).
+Tracer běží prakticky kdekoli, včetně vašeho lokálního počítače, kontejnerového nasazení nebo cloudu. Průvodce jednotlivými možnostmi najdete v části [Prostředí](https://arize.com/docs/phoenix/self-hosting), nebo rovnou přejděte na [Rychlý start s trasováním](https://arize.com/docs/phoenix/get-started/get-started-tracing).
 
 > [!NOTE]
 > Phoenix je open-source a provozujete jej sami (self-hosted). Jako spravovanou platformu nabízí Arize [Arize AX](https://arize.com/products/ax/?utm_source=github&utm_medium=community&utm_campaign=px-to-ax&utm_content=readme-cs) — stejná instrumentace OpenTelemetry/OpenInference funguje s oběma. Viz [úplné srovnání](https://arize.com/docs/phoenix/resources/frequently-asked-questions/what-is-the-difference-between-phoenix-and-arize).
@@ -92,17 +92,17 @@ Phoenix běží prakticky kdekoli, včetně vašeho lokálního počítače, kon
 
 ## Spuštění lokálně
 
-Nainstalujte Phoenix pomocí `pip` nebo `conda` a získejte plně funkční Phoenix. Všechny možnosti instalace a hostování najdete v [instalační příručce](https://arize.com/docs/phoenix).
+Nainstalujte Tracer pomocí `pip` nebo `conda` a získejte plně funkční Tracer. Všechny možnosti instalace a hostování najdete v [instalační příručce](https://arize.com/docs/phoenix).
 
 ```shell
-pip install arize-phoenix
-phoenix serve
+pip install tracer
+tracer serve
 ```
 
 Nebo jej spusťte bez instalace pomocí [`uvx`](https://docs.astral.sh/uv/):
 
 ```shell
-uvx arize-phoenix serve
+uvx tracer serve
 ```
 
 ## Trasování vaší aplikace
@@ -110,15 +110,15 @@ uvx arize-phoenix serve
 Nejrychlejší způsob, jak odesílat trasy, je nechat vašeho [kódovacího agenta](https://arize.com/docs/phoenix/integrations/developer-tools/coding-agents) (Claude Code, Codex, Cursor a další) instrumentovat vaši aplikaci. V adresáři projektu spusťte:
 
 ```shell
-npx @arizeai/phoenix-cli setup
-# nebo, s nainstalovaným Phoenixem: px setup
+npx tracer-cli setup
+# nebo, s nainstalovaným Tracerem: px setup
 ```
 
 Setup rozpozná váš framework a poskytovatele LLM, nainstaluje správnou instrumentaci [OpenInference](https://github.com/Arize-ai/openinference) a nastaví export tras. Dáváte přednost zapojení v kódu? Viz [dokumentace k trasování](https://arize.com/docs/phoenix/tracing/llm-traces).
 
 ## Nasazení
 
-Kontejnerové obrazy Phoenixu jsou k dispozici na [Docker Hub](https://hub.docker.com/r/arizephoenix/phoenix) a lze je nasadit pomocí Dockeru nebo Kubernetes přes [Helm chart](https://github.com/Arize-ai/phoenix/tree/main/helm).
+Kontejnerové obrazy Traceru jsou k dispozici na [Docker Hub](https://hub.docker.com/r/arizephoenix/phoenix) a lze je nasadit pomocí Dockeru nebo Kubernetes přes [Helm chart](https://github.com/Arize-ai/phoenix/tree/main/helm).
 
 Pro Docker Compose, Kubernetes/Helm a další možnosti nasazení viz [dokumentace k self-hostingu](https://arize.com/docs/phoenix/self-hosting).
 
@@ -135,32 +135,32 @@ Pro Docker Compose, Kubernetes/Helm a další možnosti nasazení viz [dokumenta
 </p>
 
 > [!NOTE]
-> Tlačítko Google Cloud sestaví Phoenix ze zdrojového kódu v Cloud Shell, místo aby nasadilo předpřipravený obraz z Docker Hubu. Šablona pro Azure poskytuje čisté HTTP (Azure Container Instances neukončuje TLS) — před produkčním použitím před ni předřaďte TLS proxy, například Application Gateway.
+> Tlačítko Google Cloud sestaví Tracer ze zdrojového kódu v Cloud Shell, místo aby nasadilo předpřipravený obraz z Docker Hubu. Šablona pro Azure poskytuje čisté HTTP (Azure Container Instances neukončuje TLS) — před produkčním použitím před ni předřaďte TLS proxy, například Application Gateway.
 
 ## Balíčky
 
-Balíček `arize-phoenix` obsahuje celou platformu Phoenix. Pokud však již platformu Phoenix máte nasazenou, existují odlehčené podbalíčky pro Python a balíčky pro TypeScript, které lze s platformou používat.
+Balíček `tracer` obsahuje celou platformu Tracer. Pokud však již platformu Tracer máte nasazenou, existují odlehčené podbalíčky pro Python a balíčky pro TypeScript, které lze s platformou používat.
 
 ### Podbalíčky pro Python
 
 | Balíček | Verze a dokumentace | Popis |
 | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| [arize-phoenix-otel](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-otel)     | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-otel)](https://pypi.org/project/arize-phoenix-otel/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/otel/en/latest/index.html)       | Poskytuje odlehčenou obálku nad primitivy OpenTelemetry s výchozím nastavením pro Phoenix |
-| [arize-phoenix-client](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-client) | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-client)](https://pypi.org/project/arize-phoenix-client/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/client/en/latest/index.html) | Odlehčený klient pro komunikaci se serverem Phoenix přes jeho rozhraní OpenAPI REST |
-| [arize-phoenix-evals](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-evals)   | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-evals)](https://pypi.org/project/arize-phoenix-evals/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/evals/en/latest/index.html)    | Nástroje pro evaluaci LLM aplikací včetně relevance RAG, relevance odpovědí a dalších |
+| [tracer-otel](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-otel)     | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-otel)](https://pypi.org/project/arize-phoenix-otel/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/otel/en/latest/index.html)       | Poskytuje odlehčenou obálku nad primitivy OpenTelemetry s výchozím nastavením pro Tracer |
+| [tracer-client](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-client) | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-client)](https://pypi.org/project/arize-phoenix-client/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/client/en/latest/index.html) | Odlehčený klient pro komunikaci se serverem Tracer přes jeho rozhraní OpenAPI REST |
+| [tracer-evals](https://github.com/Arize-ai/phoenix/tree/main/packages/phoenix-evals)   | [![PyPI Version](https://img.shields.io/pypi/v/arize-phoenix-evals)](https://pypi.org/project/arize-phoenix-evals/) [![Docs](https://img.shields.io/badge/docs-blue?logo=readthedocs&logoColor=white)](https://arize-phoenix.readthedocs.io/projects/evals/en/latest/index.html)    | Nástroje pro evaluaci LLM aplikací včetně relevance RAG, relevance odpovědí a dalších |
 
 ### Podbalíčky pro TypeScript
 
 | Balíček | Verze a dokumentace | Popis |
 | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| [@arizeai/phoenix-otel](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-otel)     | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-otel)](https://www.npmjs.com/package/@arizeai/phoenix-otel) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                           | Poskytuje odlehčenou obálku nad primitivy OpenTelemetry s výchozím nastavením pro Phoenix |
-| [@arizeai/phoenix-client](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-client) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-client)](https://www.npmjs.com/package/@arizeai/phoenix-client) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                       | Klient pro API Arize Phoenix |
-| [@arizeai/phoenix-evals](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-evals)   | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-evals)](https://www.npmjs.com/package/@arizeai/phoenix-evals) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                         | Evaluační knihovna v TypeScriptu pro LLM aplikace (alfa verze) |
-| [@arizeai/phoenix-cli](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-cli)       | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-cli)](https://www.npmjs.com/package/@arizeai/phoenix-cli) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli) | CLI pro načítání tras, datových sad a experimentů pro použití s Claude Code, Cursor a dalšími kódovacími agenty |
+| [tracer-otel](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-otel)     | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-otel)](https://www.npmjs.com/package/@arizeai/phoenix-otel) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                           | Poskytuje odlehčenou obálku nad primitivy OpenTelemetry s výchozím nastavením pro Tracer |
+| [tracer-client](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-client) | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-client)](https://www.npmjs.com/package/@arizeai/phoenix-client) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                       | Klient pro API Tracer |
+| [tracer-evals](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-evals)   | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-evals)](https://www.npmjs.com/package/@arizeai/phoenix-evals) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize-ai.github.io/phoenix/)                                         | Evaluační knihovna v TypeScriptu pro LLM aplikace (alfa verze) |
+| [tracer-cli](https://github.com/Arize-ai/phoenix/tree/main/js/packages/phoenix-cli)       | [![NPM Version](https://img.shields.io/npm/v/%40arizeai%2Fphoenix-cli)](https://www.npmjs.com/package/@arizeai/phoenix-cli) [![Docs](https://img.shields.io/badge/docs-blue?logo=typescript&logoColor=white)](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli) | CLI pro načítání tras, datových sad a experimentů pro použití s Claude Code, Cursor a dalšími kódovacími agenty |
 
 ## Integrace pro trasování
 
-Phoenix je postaven na OpenTelemetry a je nezávislý na dodavateli, jazyce i frameworku. Podrobnosti o integracích pro trasování a ukázkových aplikacích najdete v projektu [OpenInference](https://github.com/Arize-ai/openinference) a v [dokumentaci k integracím](https://arize.com/docs/phoenix/integrations).
+Tracer je postaven na OpenTelemetry a je nezávislý na dodavateli, jazyce i frameworku. Podrobnosti o integracích pro trasování a ukázkových aplikacích najdete v projektu [OpenInference](https://github.com/Arize-ai/openinference) a v [dokumentaci k integracím](https://arize.com/docs/phoenix/integrations).
 
 **Integrace pro Python**
 | | Integrace | Balíček | Verze |
@@ -264,7 +264,7 @@ Normalizujte a převádějte data napříč dalšími instrumentačními knihovn
 
 ## Sandboxy
 
-Spouštějte [evaluátory kódu](https://arize.com/docs/phoenix/evaluation/server-evals/code-evaluators) Phoenixu u poskytovatelů hostovaných sandboxů pro izolaci na úrovni jádra a instalaci závislostí za běhu.
+Spouštějte [evaluátory kódu](https://arize.com/docs/phoenix/evaluation/server-evals/code-evaluators) Traceru u poskytovatelů hostovaných sandboxů pro izolaci na úrovni jádra a instalaci závislostí za běhu.
 
 | Integrace | Popis | Dokumentace |
 | --------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -276,19 +276,19 @@ Spouštějte [evaluátory kódu](https://arize.com/docs/phoenix/evaluation/serve
 
 ## Pro lidi i kódovací agenty
 
-Phoenix je navržen tak, aby jej mohli ovládat lidé i AI kódovací agenti. Tři rozhraní umožňují agentům (Claude Code, Codex, Cursor a dalším) pracovat s vašimi trasami, datovými sadami a experimenty:
+Tracer je navržen tak, aby jej mohli ovládat lidé i AI kódovací agenti. Tři rozhraní umožňují agentům (Claude Code, Codex, Cursor a dalším) pracovat s vašimi trasami, datovými sadami a experimenty:
 
-- **[CLI](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli)** — `npx @arizeai/phoenix-cli` načítá trasy, datové sady a experimenty a instrumentuje vaši aplikaci (`setup`), takže agent může z terminálu získat kontext a pracovat s ním.
-- **[Dovednosti (Skills)](https://docs.anthropic.com/en/docs/claude-code/skills)** — [`skills/`](../../skills/) obsahuje pracovní postupy, které agenty učí, jak s Phoenixem ladit, evaluovat a trasovat.
-- **[Vzdálený MCP server](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server)** — připojte libovolného MCP klienta k endpointu `/mcp` vaší instance a dotazujte se přímo na Phoenix.
+- **[CLI](https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli)** — `npx tracer-cli` načítá trasy, datové sady a experimenty a instrumentuje vaši aplikaci (`setup`), takže agent může z terminálu získat kontext a pracovat s ním.
+- **[Dovednosti (Skills)](https://docs.anthropic.com/en/docs/claude-code/skills)** — [`skills/`](../../skills/) obsahuje pracovní postupy, které agenty učí, jak s Tracerem ladit, evaluovat a trasovat.
+- **[Vzdálený MCP server](https://arize.com/docs/phoenix/integrations/mcp#remote-mcp-server)** — připojte libovolného MCP klienta k endpointu `/mcp` vaší instance a dotazujte se přímo na Tracer.
 
 Nastavení a použití popisuje [dokumentace pro kódovací agenty](https://arize.com/docs/phoenix/integrations/developer-tools/coding-agents).
 
 | Dovednost | Popis |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| [phoenix-cli](../../skills/phoenix-cli/)         | Ladění LLM aplikací pomocí Phoenix CLI — načítání tras, analýza chyb, revize experimentů a dotazy na GraphQL API |
-| [phoenix-evals](../../skills/phoenix-evals/)     | Tvorba a spouštění evaluátorů pro AI/LLM aplikace pomocí Phoenixu |
-| [phoenix-tracing](../../skills/phoenix-tracing/) | Sémantické konvence OpenInference a instrumentace pro trasování LLM aplikací |
+| [tracer-cli](../../skills/tracer-cli/)         | Ladění LLM aplikací pomocí Tracer CLI — načítání tras, analýza chyb, revize experimentů a dotazy na GraphQL API |
+| [tracer-evals](../../skills/tracer-evals/)     | Tvorba a spouštění evaluátorů pro AI/LLM aplikace pomocí Traceru |
+| [tracer-tracing](../../skills/tracer-tracing/) | Sémantické konvence OpenInference a instrumentace pro trasování LLM aplikací |
 
 ## Bezpečnost a soukromí
 
@@ -296,9 +296,9 @@ Bezpečnost a ochranu dat bereme velmi vážně. Další podrobnosti najdete v n
 
 ### Telemetrie
 
-Ve výchozím nastavení Phoenix shromažďuje základní webovou analytiku (např. zobrazení stránek, interakce s UI), která nám pomáhá pochopit, jak se Phoenix používá, a zlepšovat produkt. **Nikdy se neshromažďují žádná data vašich tras, výsledky evaluací ani jakékoli citlivé informace.**
+Ve výchozím nastavení Tracer shromažďuje základní webovou analytiku (např. zobrazení stránek, interakce s UI), která nám pomáhá pochopit, jak se Tracer používá, a zlepšovat produkt. **Nikdy se neshromažďují žádná data vašich tras, výsledky evaluací ani jakékoli citlivé informace.**
 
-Telemetrii můžete vypnout nastavením proměnné prostředí: `PHOENIX_TELEMETRY_ENABLED=false`
+Telemetrii můžete vypnout nastavením proměnné prostředí: `TRACER_TELEMETRY_ENABLED=false`
 
 ## Komunita
 
@@ -326,7 +326,7 @@ Tento software je licencován za podmínek licence Elastic License 2.0 (ELv2). V
 
 ## Star History
 
-Phoenix is fully open source and built in the open. If it helps you, please [⭐ star the repo](https://github.com/Arize-ai/phoenix) to support the project.
+Tracer is fully open source and built in the open. If it helps you, please [⭐ star the repo](https://github.com/Arize-ai/phoenix) to support the project.
 
 <a href="https://www.star-history.com/?repos=arize-ai%2Fphoenix&type=date&legend=top-left">
  <picture>

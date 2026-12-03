@@ -2,9 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import type { PropsWithChildren } from "react";
 import { useEffect } from "react";
 
-import { PlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
-import { PlaygroundOutputHeader } from "@phoenix/pages/playground/PlaygroundOutputHeader";
-import { createPlaygroundStore, type PlaygroundStore } from "@phoenix/store";
+import { PlaygroundContext } from "@tracer/contexts/PlaygroundContext";
+import { PlaygroundOutputHeader } from "@tracer/pages/playground/PlaygroundOutputHeader";
+import { createPlaygroundStore, type PlaygroundStore } from "@tracer/store";
 
 const TOTAL_RUNS = 10;
 const STORY_PROGRESS_INTERVAL_MS = 800;

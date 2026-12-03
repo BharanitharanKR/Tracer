@@ -1,6 +1,6 @@
 import pytest
 
-from phoenix.server.utils import get_root_path, prepend_root_path, strip_root_path
+from tracer.server.utils import get_root_path, prepend_root_path, strip_root_path
 
 
 class TestGetRootPath:
@@ -9,12 +9,12 @@ class TestGetRootPath:
     @pytest.mark.parametrize(
         "scope_root_path,expected",
         [
-            ("/app/phoenix", "/app/phoenix"),
+            ("/app/tracer", "/app/tracer"),
             ("", ""),
             (None, ""),
-            ("/app/phoenix/", "/app/phoenix"),
-            ("app/phoenix", "/app/phoenix"),
-            ("/app/phoenix///", "/app/phoenix"),
+            ("/app/tracer/", "/app/tracer"),
+            ("app/tracer", "/app/tracer"),
+            ("/app/tracer///", "/app/tracer"),
             ("/", ""),
         ],
     )
@@ -36,30 +36,30 @@ class TestPrependRootPath:
             ("", "login", "/login"),
             (None, "/login", "/login"),
             # Standard root path cases
-            ("/app/phoenix", "/login", "/app/phoenix/login"),
-            ("/app/phoenix", "login", "/app/phoenix/login"),
+            ("/app/tracer", "/login", "/app/tracer/login"),
+            ("/app/tracer", "login", "/app/tracer/login"),
             # Path normalization cases
-            ("app/phoenix", "/login", "/app/phoenix/login"),
-            ("app/phoenix", "login", "/app/phoenix/login"),
-            ("/app/phoenix/", "/login", "/app/phoenix/login"),
+            ("app/tracer", "/login", "/app/tracer/login"),
+            ("app/tracer", "login", "/app/tracer/login"),
+            ("/app/tracer/", "/login", "/app/tracer/login"),
             # Edge cases
-            ("/app/phoenix///", "/login", "/app/phoenix/login"),
+            ("/app/tracer///", "/login", "/app/tracer/login"),
             ("/", "/login", "/login"),
-            ("app/phoenix///", "reset-password", "/app/phoenix/reset-password"),
+            ("app/tracer///", "reset-password", "/app/tracer/reset-password"),
             # Root path "/" cases (no trailing slash in result)
-            ("/app/phoenix", "/", "/app/phoenix"),
+            ("/app/tracer", "/", "/app/tracer"),
             ("", "/", "/"),
             (None, "/", "/"),
             # Empty string input cases
-            ("/app/phoenix", "", "/app/phoenix"),
+            ("/app/tracer", "", "/app/tracer"),
             ("", "", "/"),
             (None, "", "/"),
             # Trailing slash in input path (should be stripped)
-            ("/app/phoenix", "login/", "/app/phoenix/login"),
-            ("/app/phoenix", "/login/", "/app/phoenix/login"),
+            ("/app/tracer", "login/", "/app/tracer/login"),
+            ("/app/tracer", "/login/", "/app/tracer/login"),
             ("", "login/", "/login"),
-            ("/app/phoenix", "abc/def/", "/app/phoenix/abc/def"),
-            ("/app/phoenix", "/login///", "/app/phoenix/login"),
+            ("/app/tracer", "abc/def/", "/app/tracer/abc/def"),
+            ("/app/tracer", "/login///", "/app/tracer/login"),
             ("", "login///", "/login"),
         ],
     )
@@ -83,18 +83,18 @@ class TestStripRootPath:
             (None, "/login", "/login"),
             ("/", "/login", "/login"),
             # Standard root path cases
-            ("/app/phoenix", "/app/phoenix/login", "/login"),
-            ("/app/phoenix", "/app/phoenix/oauth2/authorize", "/oauth2/authorize"),
+            ("/app/tracer", "/app/tracer/login", "/login"),
+            ("/app/tracer", "/app/tracer/oauth2/authorize", "/oauth2/authorize"),
             # Exact match yields "/"
-            ("/app/phoenix", "/app/phoenix", "/"),
+            ("/app/tracer", "/app/tracer", "/"),
             # Root path normalization cases
-            ("app/phoenix", "/app/phoenix/login", "/login"),
-            ("/app/phoenix/", "/app/phoenix/login", "/login"),
+            ("app/tracer", "/app/tracer/login", "/login"),
+            ("/app/tracer/", "/app/tracer/login", "/login"),
             # Prefix must match a full path segment
-            ("/app/phoenix", "/app/phoenixfoo", "/app/phoenixfoo"),
+            ("/app/tracer", "/app/tracerfoo", "/app/tracerfoo"),
             # Paths outside the root path are unchanged
-            ("/app/phoenix", "/other", "/other"),
-            ("/app/phoenix", "/", "/"),
+            ("/app/tracer", "/other", "/other"),
+            ("/app/tracer", "/", "/"),
         ],
     )
     def test_strip_root_path_scenarios(
@@ -108,8 +108,8 @@ class TestStripRootPath:
     @pytest.mark.parametrize(
         "root_path,input_path",
         [
-            ("/app/phoenix", "/login"),
-            ("/app/phoenix", "/oauth2/authorize"),
+            ("/app/tracer", "/login"),
+            ("/app/tracer", "/oauth2/authorize"),
             ("", "/login"),
         ],
     )

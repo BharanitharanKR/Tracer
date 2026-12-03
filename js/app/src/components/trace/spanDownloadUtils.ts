@@ -1,19 +1,19 @@
 import chunk from "lodash/chunk";
 
-import type { components } from "@phoenix/api/__generated__/v1";
-import { authApiFetch } from "@phoenix/api/authApiFetch";
-import { isAbortError } from "@phoenix/utils/errorUtils";
+import type { components } from "@tracer/api/__generated__/v1";
+import { authApiFetch } from "@tracer/api/authApiFetch";
+import { isAbortError } from "@tracer/utils/errorUtils";
 
 import {
   addAnnotationsToOtlpSpan,
-  addAnnotationsToPhoenixSpan,
+  addAnnotationsToTracerSpan,
   applyAnnotationsToSpans,
   fetchAnnotationsForTargets,
   type SpanAnnotationTarget,
 } from "./spanDownloadAnnotations";
 
 type OtlpSpan = components["schemas"]["OtlpSpan"];
-type PhoenixSpan = components["schemas"]["Span"];
+type TracerSpan = components["schemas"]["Span"];
 type SpanAnnotation = components["schemas"]["SpanAnnotation"];
 type TraceAnnotation = components["schemas"]["TraceAnnotation"];
 
@@ -219,7 +219,7 @@ async function fetchSpanPage({
 }: {
   projectId: string;
   query: SpanSearchQuery;
-}): Promise<SpanPage<PhoenixSpan>> {
+}): Promise<SpanPage<TracerSpan>> {
   const { data, error, response } = await authApiFetch.GET(
     "/v1/projects/{project_identifier}/spans",
     { params: { path: { project_identifier: projectId }, query } }
@@ -230,7 +230,7 @@ async function fetchSpanPage({
   return data;
 }
 
-function getPhoenixSpanTarget(span: PhoenixSpan): SpanAnnotationTarget {
+function getTracerSpanTarget(span: TracerSpan): SpanAnnotationTarget {
   return {
     spanId: span.context.span_id,
     traceId: span.context.trace_id,
@@ -249,16 +249,16 @@ function getOtlpSpanTarget(span: OtlpSpan): SpanAnnotationTarget | null {
   };
 }
 
-function createPhoenixSpanFormat({
+function createTracerSpanFormat({
   projectId,
 }: {
   projectId: string;
-}): SpanExportFormat<PhoenixSpan> {
+}): SpanExportFormat<TracerSpan> {
   return {
     fetchPage: (query) => fetchSpanPage({ projectId, query }),
-    getTarget: getPhoenixSpanTarget,
+    getTarget: getTracerSpanTarget,
     withAnnotations: (span, spanAnnotations, traceAnnotations) =>
-      addAnnotationsToPhoenixSpan({ span, spanAnnotations, traceAnnotations }),
+      addAnnotationsToTracerSpan({ span, spanAnnotations, traceAnnotations }),
   };
 }
 
@@ -481,7 +481,7 @@ type SpanExportSerializer<Span> = {
 };
 
 /** One span per line, so pages need no framing of their own. */
-function createJsonlSerializer(): SpanExportSerializer<PhoenixSpan> {
+function createJsonlSerializer(): SpanExportSerializer<TracerSpan> {
   return {
     // Built in a single pass rather than `map(...).join(...)`, which would
     // hold a per-span array alongside the flattened result.
@@ -622,7 +622,7 @@ export async function downloadSpanCollection({
     if (format === "jsonl") {
       await streamSpanExport({
         ...shared,
-        exportFormat: createPhoenixSpanFormat({ projectId }),
+        exportFormat: createTracerSpanFormat({ projectId }),
         serializer: createJsonlSerializer(),
       });
     } else {
@@ -679,7 +679,7 @@ async function downloadSingleSpanWithFormat<Span>({
 }
 
 /**
- * Downloads one span as Phoenix JSON or an OTLP JSON export.
+ * Downloads one span as Tracer JSON or an OTLP JSON export.
  *
  * A single span is small enough that it goes straight to a blob: there is
  * nothing to stream, and a save picker would be pure friction on what is
@@ -719,7 +719,7 @@ export async function downloadSingleSpan({
   }
   await downloadSingleSpanWithFormat({
     ...shared,
-    exportFormat: createPhoenixSpanFormat({ projectId }),
+    exportFormat: createTracerSpanFormat({ projectId }),
     toBlobParts: (span) => [JSON.stringify(span, null, 2), "\n"],
   });
 }

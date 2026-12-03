@@ -1,5 +1,5 @@
-import type { StatusCategory } from "@phoenix/components";
-import { MarkerTrigger, StatusIndicator } from "@phoenix/components";
+import type { StatusCategory } from "@tracer/components";
+import { MarkerTrigger, StatusIndicator } from "@tracer/components";
 
 type ExperimentStatusValue = "RUNNING" | "COMPLETED" | "ERROR" | "STOPPED";
 
@@ -55,7 +55,7 @@ function getExperimentStatusPresentation(status: string | null | undefined) {
   return {
     category: "unset",
     label: status,
-    explanation: "This version of Phoenix does not recognize this status",
+    explanation: "This version of Tracer does not recognize this status",
   } satisfies (typeof EXPERIMENT_STATUSES)[ExperimentStatusValue];
 }
 

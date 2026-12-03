@@ -12,9 +12,9 @@ import {
   MenuTrigger,
   Popover,
   truncateSingleCSS,
-} from "@phoenix/components";
-import { SequenceNumberToken } from "@phoenix/components/experiment/SequenceNumberToken";
-import { useDimensions } from "@phoenix/hooks";
+} from "@tracer/components";
+import { SequenceNumberToken } from "@tracer/components/experiment/SequenceNumberToken";
+import { useDimensions } from "@tracer/hooks";
 
 import { partitionPickerExperiments } from "./experimentCompareLanePickerLayout";
 

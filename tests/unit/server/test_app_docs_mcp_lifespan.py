@@ -16,9 +16,9 @@ import pytest
 from asgi_lifespan import LifespanManager
 from fastapi import FastAPI
 
-from phoenix.server.agents.capabilities import MintlifyDocsMCPServer
-from phoenix.server.app import create_app
-from phoenix.server.types import DbSessionFactory
+from tracer.server.agents.capabilities import MintlifyDocsMCPServer
+from tracer.server.app import create_app
+from tracer.server.types import DbSessionFactory
 from tests.unit.conftest import (
     OfflineDocsMCPServer,
     TestBulkInserter,
@@ -41,9 +41,9 @@ async def test_app_starts_up_when_docs_mcp_server_init_fails(
     """A docs MCP server whose handshake fails must not abort startup."""
     # Force the gate open so ``create_app`` constructs the docs MCP server
     # regardless of the ambient test environment.
-    monkeypatch.setattr("phoenix.server.app.get_env_disable_agent_assistant", lambda: False)
-    monkeypatch.setattr("phoenix.server.app.get_env_allow_external_resources", lambda: True)
-    monkeypatch.setattr("phoenix.server.app.MintlifyDocsMCPServer", _ExplodingDocsMCPServer)
+    monkeypatch.setattr("tracer.server.app.get_env_disable_agent_assistant", lambda: False)
+    monkeypatch.setattr("tracer.server.app.get_env_allow_external_resources", lambda: True)
+    monkeypatch.setattr("tracer.server.app.MintlifyDocsMCPServer", _ExplodingDocsMCPServer)
 
     async with AsyncExitStack() as stack:
         await stack.enter_async_context(patch_dml_event_handler())

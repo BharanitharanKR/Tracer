@@ -9,12 +9,12 @@ Usage:
     # Run specific tasks by label:
     python -m traject_bench_langgraph.run --tasks parallel_ecommerce_simple:0 sequential_travel:1
 
-    # Run without Phoenix (no trace export):
-    python -m traject_bench_langgraph.run --no-phoenix
+    # Run without Tracer (no trace export):
+    python -m traject_bench_langgraph.run --no-tracer
 
 Requires:
     - OPENAI_API_KEY environment variable set
-    - Phoenix running locally on port 6006 (unless --no-phoenix)
+    - Tracer running locally on port 6006 (unless --no-tracer)
 """
 
 from __future__ import annotations
@@ -88,7 +88,7 @@ def print_result(result: TaskResult) -> None:
 
 def run_tasks(
     task_ids: list[str] | None = None,
-    enable_phoenix: bool = True,
+    enable_tracer: bool = True,
     model: str = "gpt-4o",
 ) -> list[TaskResult]:
     """Run selected TRAJECT-Bench tasks and collect results.
@@ -96,24 +96,24 @@ def run_tasks(
     Args:
         task_ids: Specific task labels to run (e.g. ["parallel_ecommerce_simple:0"]),
                   or None for all selected.
-        enable_phoenix: Whether to set up Phoenix instrumentation.
+        enable_tracer: Whether to set up Tracer instrumentation.
         model: OpenAI model name. Defaults to gpt-4o.
 
     Returns:
         List of TaskResult for each task.
     """
-    if enable_phoenix:
-        from .phoenix_setup import PHOENIX_PROJECT_NAME, phoenix_ui_url, setup_instrumentation
+    if enable_tracer:
+        from .tracer_setup import TRACER_PROJECT_NAME, tracer_ui_url, setup_instrumentation
 
         tracer_provider = setup_instrumentation()
-        ui_url = phoenix_ui_url()
+        ui_url = tracer_ui_url()
         print(
-            f"Phoenix instrumentation enabled. Traces will be sent to "
-            f"{ui_url} (project: {PHOENIX_PROJECT_NAME})"
+            f"Tracer instrumentation enabled. Traces will be sent to "
+            f"{ui_url} (project: {TRACER_PROJECT_NAME})"
         )
     else:
         tracer_provider = None
-        print("Phoenix instrumentation disabled.")
+        print("Tracer instrumentation disabled.")
 
     # Load tasks
     all_tasks = load_selected_tasks()
@@ -161,11 +161,11 @@ def run_tasks(
         print(f"    Actual:   {actual_names}")
 
     if tracer_provider is not None:
-        from .phoenix_setup import phoenix_ui_url
+        from .tracer_setup import tracer_ui_url
 
         print("\nFlushing traces...")
         tracer_provider.force_flush()
-        print(f"Traces exported to Phoenix. View at {phoenix_ui_url()}")
+        print(f"Traces exported to Tracer. View at {tracer_ui_url()}")
 
     return results
 
@@ -213,9 +213,9 @@ def main() -> None:
         ),
     )
     parser.add_argument(
-        "--no-phoenix",
+        "--no-tracer",
         action="store_true",
-        help="Disable Phoenix instrumentation",
+        help="Disable Tracer instrumentation",
     )
     parser.add_argument(
         "--model",
@@ -235,7 +235,7 @@ def main() -> None:
 
     results = run_tasks(
         task_ids=args.tasks,
-        enable_phoenix=not args.no_phoenix,
+        enable_tracer=not args.no_tracer,
         model=args.model,
     )
 

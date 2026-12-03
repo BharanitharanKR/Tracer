@@ -7,12 +7,12 @@ import {
   Text,
   TextErrorBoundaryFallback,
   View,
-} from "@phoenix/components";
-import { useTimeRange } from "@phoenix/components/datetime";
-import { TitledPanel } from "@phoenix/components/react-resizable-panels";
-import { useStreamState } from "@phoenix/contexts/StreamStateContext";
-import { useTracingContext } from "@phoenix/contexts/TracingContext";
-import { floatFormatter, intFormatter } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/components";
+import { useTimeRange } from "@tracer/components/datetime";
+import { TitledPanel } from "@tracer/components/react-resizable-panels";
+import { useStreamState } from "@tracer/contexts/StreamStateContext";
+import { useTracingContext } from "@tracer/contexts/TracingContext";
+import { floatFormatter, intFormatter } from "@tracer/utils/numberFormatUtils";
 
 import type { SessionsTableAsideQuery } from "./__generated__/SessionsTableAsideQuery.graphql";
 import { SessionAnnotationSummary } from "./SessionAnnotationSummary";

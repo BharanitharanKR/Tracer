@@ -6,10 +6,10 @@ import pytest
 from sqlalchemy import func, insert, select, update
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.server.api import utils as api_utils
-from phoenix.server.api.mutations import experiment_mutations
-from phoenix.server.types import DbSessionFactory
+from tracer.db import models
+from tracer.server.api import utils as api_utils
+from tracer.server.api.mutations import experiment_mutations
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 
@@ -191,7 +191,7 @@ class TestDeleteExperiment:
         monkeypatch.setattr(experiment_mutations, "delete_traces", _failing_delete_traces)
 
         with caplog.at_level(
-            logging.ERROR, logger="phoenix.server.api.mutations.experiment_mutations"
+            logging.ERROR, logger="tracer.server.api.mutations.experiment_mutations"
         ):
             response = await gql_client.execute(
                 query=self.MUTATION,

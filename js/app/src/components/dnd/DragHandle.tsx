@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import type { Ref } from "react";
 
-import { Icon, Icons } from "@phoenix/components";
+import { Icon, Icons } from "@tracer/components";
 
 /**
  * A grab handle for dnd-kit sortables. Pass the sortable's `handleRef` as

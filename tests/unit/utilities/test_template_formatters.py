@@ -2,7 +2,7 @@ from typing import Any
 
 import pytest
 
-from phoenix.utilities.template_formatters import (
+from tracer.utilities.template_formatters import (
     DotDict,
     FStringTemplateFormatter,
     ListWrapper,

@@ -6,16 +6,16 @@ import {
 } from "@tanstack/react-table";
 import { useMemo } from "react";
 
-import { Text } from "@phoenix/components";
-import { Counter } from "@phoenix/components/core/counter";
-import { CompactJSONCell } from "@phoenix/components/table";
-import { borderedTableCSS, tableCSS } from "@phoenix/components/table/styles";
+import { Text } from "@tracer/components";
+import { Counter } from "@tracer/components/core/counter";
+import { CompactJSONCell } from "@tracer/components/table";
+import { borderedTableCSS, tableCSS } from "@tracer/components/table/styles";
 import type {
   AppTableFeatures,
   CellContext,
-} from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { safelyParseJSONObjectString } from "@phoenix/utils/jsonUtils";
+} from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { safelyParseJSONObjectString } from "@tracer/utils/jsonUtils";
 
 const containerCSS = css`
   min-height: 0;

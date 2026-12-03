@@ -4,7 +4,7 @@ A small TypeScript + React app for on-call engineers to catch GitHub issue/PR co
 
 It scans **all open** issues, PRs, **and discussions** across **one or more repos** into a local SQLite cache, figures out who "spoke last" on each thread, and surfaces the ones awaiting a response in a React dashboard. It also has a **My queue** tab for issues/PRs assigned to you or personally awaiting your review. Defaults to monitoring `Arize-ai/phoenix` and `Arize-ai/openinference`; each item is tagged with its repo and the UI has a per-repo filter.
 
-> **State is local and persistent.** The SQLite database defaults to `~/.phoenix/.gh-comment-watch/local.db` — under your home dir, outside the repo, so it survives `git clean` and is shared across checkouts. Startup runs Drizzle Kit migrations before the server starts, so restarts keep the local cache and schema upgrades are applied idempotently.
+> **State is local and persistent.** The SQLite database defaults to `~/.tracer/.gh-comment-watch/local.db` — under your home dir, outside the repo, so it survives `git clean` and is shared across checkouts. Startup runs Drizzle Kit migrations before the server starts, so restarts keep the local cache and schema upgrades are applied idempotently.
 
 > **No activity window.** Every *open* thread is tracked regardless of age — a thread ignored for a year is exactly what this tool exists to surface, so it must never age out. (Closed/merged threads drop off.) The tool only reads GitHub; it never posts, labels, or reacts.
 
@@ -89,7 +89,7 @@ The cursor is a **data watermark**, not wall-clock time: per repo and kind we re
 | --- | --- | --- |
 | `REPOS` | `Arize-ai/phoenix,Arize-ai/openinference` | comma/space-separated `owner/repo` list to monitor (`REPO` still works for a single repo) |
 | `PORT` | `58736` | server port |
-| `DB_FILE_NAME` | `~/.phoenix/.gh-comment-watch/local.db` | local SQLite cache file (parent dir created automatically) |
+| `DB_FILE_NAME` | `~/.tracer/.gh-comment-watch/local.db` | local SQLite cache file (parent dir created automatically) |
 | `SEED_ORG` | first repo's owner | org used to check membership badges (all repos assumed in this org) |
 | `VIEWER` | `@me` (the token's user) | whose personal queue to track for the **My queue** tab |
 | `GITHUB_TOKEN` | — | used instead of the `gh` CLI token if set |

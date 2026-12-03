@@ -2,7 +2,7 @@ import { css } from "@emotion/react";
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 import type { ReactNode } from "react";
 
-import type { ModalProps, ViewportModalProps } from "@phoenix/components";
+import type { ModalProps, ViewportModalProps } from "@tracer/components";
 import {
   Button,
   Dialog,
@@ -15,14 +15,14 @@ import {
   ViewportModal,
   ViewportModalOverlay,
   useOverlayFrame,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
+} from "@tracer/components/core/dialog";
 
 const meta: Meta = {
   title: "Design System/Overlays/Modal",

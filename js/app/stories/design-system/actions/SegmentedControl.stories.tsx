@@ -6,7 +6,7 @@ import type { Key } from "react-aria-components";
 import type {
   SegmentedControlItemProps,
   SegmentedControlProps,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   Flex,
   Icon,
@@ -15,7 +15,7 @@ import {
   SegmentedControlItem,
   Text,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

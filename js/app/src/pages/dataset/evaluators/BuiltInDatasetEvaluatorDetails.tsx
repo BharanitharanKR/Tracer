@@ -3,19 +3,19 @@ import type { ReactNode } from "react";
 import { useFragment } from "react-relay";
 import { graphql } from "relay-runtime";
 
-import { Flex, Heading, Text } from "@phoenix/components";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { ContainsEvaluatorCodeBlock } from "@phoenix/components/evaluators/ContainsEvaluatorCodeBlock";
-import { ContainsEvaluatorDetails } from "@phoenix/components/evaluators/ContainsEvaluatorDetails";
-import { ExactMatchEvaluatorCodeBlock } from "@phoenix/components/evaluators/ExactMatchEvaluatorCodeBlock";
-import { ExactMatchEvaluatorDetails } from "@phoenix/components/evaluators/ExactMatchEvaluatorDetails";
-import { JSONDistanceEvaluatorCodeBlock } from "@phoenix/components/evaluators/JSONDistanceEvaluatorCodeBlock";
-import { JSONDistanceEvaluatorDetails } from "@phoenix/components/evaluators/JSONDistanceEvaluatorDetails";
-import { LevenshteinDistanceEvaluatorCodeBlock } from "@phoenix/components/evaluators/LevenshteinDistanceEvaluatorCodeBlock";
-import { LevenshteinDistanceEvaluatorDetails } from "@phoenix/components/evaluators/LevenshteinDistanceEvaluatorDetails";
-import { RegexEvaluatorCodeBlock } from "@phoenix/components/evaluators/RegexEvaluatorCodeBlock";
-import { RegexEvaluatorDetails } from "@phoenix/components/evaluators/RegexEvaluatorDetails";
-import type { BuiltInDatasetEvaluatorDetails_datasetEvaluator$key } from "@phoenix/pages/dataset/evaluators/__generated__/BuiltInDatasetEvaluatorDetails_datasetEvaluator.graphql";
+import { Flex, Heading, Text } from "@tracer/components";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { ContainsEvaluatorCodeBlock } from "@tracer/components/evaluators/ContainsEvaluatorCodeBlock";
+import { ContainsEvaluatorDetails } from "@tracer/components/evaluators/ContainsEvaluatorDetails";
+import { ExactMatchEvaluatorCodeBlock } from "@tracer/components/evaluators/ExactMatchEvaluatorCodeBlock";
+import { ExactMatchEvaluatorDetails } from "@tracer/components/evaluators/ExactMatchEvaluatorDetails";
+import { JSONDistanceEvaluatorCodeBlock } from "@tracer/components/evaluators/JSONDistanceEvaluatorCodeBlock";
+import { JSONDistanceEvaluatorDetails } from "@tracer/components/evaluators/JSONDistanceEvaluatorDetails";
+import { LevenshteinDistanceEvaluatorCodeBlock } from "@tracer/components/evaluators/LevenshteinDistanceEvaluatorCodeBlock";
+import { LevenshteinDistanceEvaluatorDetails } from "@tracer/components/evaluators/LevenshteinDistanceEvaluatorDetails";
+import { RegexEvaluatorCodeBlock } from "@tracer/components/evaluators/RegexEvaluatorCodeBlock";
+import { RegexEvaluatorDetails } from "@tracer/components/evaluators/RegexEvaluatorDetails";
+import type { BuiltInDatasetEvaluatorDetails_datasetEvaluator$key } from "@tracer/pages/dataset/evaluators/__generated__/BuiltInDatasetEvaluatorDetails_datasetEvaluator.graphql";
 
 const boxCSS = css`
   border-radius: var(--global-rounding-medium);

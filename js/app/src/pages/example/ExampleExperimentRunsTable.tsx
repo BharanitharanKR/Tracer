@@ -4,20 +4,20 @@ import { useCallback, useMemo, useRef } from "react";
 import { graphql, usePaginationFragment } from "react-relay";
 import { useNavigate } from "react-router";
 
-import { Button, Flex, Icon, Icons, Text, View } from "@phoenix/components";
+import { Button, Flex, Icon, Icons, Text, View } from "@tracer/components";
 import {
   AnnotationLabel,
   AnnotationTooltip,
-} from "@phoenix/components/annotation";
-import { EmptyState, EmptyStateGraphic } from "@phoenix/components/core/empty";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { tableCSS } from "@phoenix/components/table/styles";
-import { TableEmptyWrap } from "@phoenix/components/table/TableEmptyWrap";
-import type { ColumnDef } from "@phoenix/components/table/tableFeatures";
-import { appTableFeatures } from "@phoenix/components/table/tableFeatures";
-import { TextCell } from "@phoenix/components/table/TextCell";
-import { TimestampCell } from "@phoenix/components/table/TimestampCell";
-import { LatencyText } from "@phoenix/components/trace/LatencyText";
+} from "@tracer/components/annotation";
+import { EmptyState, EmptyStateGraphic } from "@tracer/components/core/empty";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { tableCSS } from "@tracer/components/table/styles";
+import { TableEmptyWrap } from "@tracer/components/table/TableEmptyWrap";
+import type { ColumnDef } from "@tracer/components/table/tableFeatures";
+import { appTableFeatures } from "@tracer/components/table/tableFeatures";
+import { TextCell } from "@tracer/components/table/TextCell";
+import { TimestampCell } from "@tracer/components/table/TimestampCell";
+import { LatencyText } from "@tracer/components/trace/LatencyText";
 
 import type { ExampleExperimentRunsTableFragment$key } from "./__generated__/ExampleExperimentRunsTableFragment.graphql";
 import type { ExampleExperimentRunsTableQuery } from "./__generated__/ExampleExperimentRunsTableQuery.graphql";

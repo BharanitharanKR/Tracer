@@ -20,17 +20,17 @@ from sqlalchemy.orm import joinedload
 from starlette.types import ASGIApp
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.db.insertion.dataset import ExampleContent
-from phoenix.server.api.routers.v1.datasets import (
+from tracer.db import models
+from tracer.db.insertion.dataset import ExampleContent
+from tracer.server.api.routers.v1.datasets import (
     MAX_DELETE_DATASET_EXAMPLE_IDS,
     FileContentEncoding,
     _process_csv,
     _process_jsonl,
 )
-from phoenix.server.api.types.Dataset import Dataset
-from phoenix.server.api.types.DatasetVersion import DatasetVersion as DatasetVersionType
-from phoenix.server.types import DbSessionFactory
+from tracer.server.api.types.Dataset import Dataset
+from tracer.server.api.types.DatasetVersion import DatasetVersion as DatasetVersionType
+from tracer.server.types import DbSessionFactory
 from tests.unit._helpers import _add_project, _add_trace
 
 
@@ -564,7 +564,7 @@ async def test_get_dataset_jsonl_with_splits(
     assert by_id["ext-1"]["input"] == {"question": "hello"}
     assert by_id["ext-1"]["output"] == {"answer": "world"}
     assert by_id["ext-1"]["metadata"] == {"source": "test"}
-    # node_id is the Phoenix GlobalID regardless of external_id
+    # node_id is the Tracer GlobalID regardless of external_id
     assert by_id["ext-1"]["node_id"] == str(GlobalID("DatasetExample", str(100)))
     # Example 101 has no external_id (uses GlobalID) and is in train+test splits
     example_101_gid = str(GlobalID("DatasetExample", str(101)))
@@ -1148,7 +1148,7 @@ async def test_upload_csv_with_bom_maps_bom_prefixed_non_input_keys_to_column(
     httpx_client: httpx2.AsyncClient,
     db: DbSessionFactory,
 ) -> None:
-    """phoenix-client reads the CSV header without utf-8-sig, so the first column's name
+    """tracer-client reads the CSV header without utf-8-sig, so the first column's name
     arrives with the BOM attached, here for the example id and a metadata key."""
     name = "csv_with_bom_and_bom_prefixed_keys"
     response = await httpx_client.post(
@@ -1185,7 +1185,7 @@ async def test_post_dataset_upload_csv_with_utf8_bom(
 ) -> None:
     """Excel's "CSV UTF-8" export starts the file with a byte order mark.
 
-    The key may come with or without the BOM: phoenix-client infers keys from a header
+    The key may come with or without the BOM: tracer-client infers keys from a header
     read without utf-8-sig, so it sends "\\ufeffquestion".
     """
     for suffix, input_key in (("", "question"), ("_inferred", "\ufeffquestion")):
@@ -2655,7 +2655,7 @@ async def test_append_preserves_splits_of_untouched_examples(
 
 class TestBuildFlattenPlan:
     def test_ignores_unselected_flatten_keys(self) -> None:
-        from phoenix.server.api.routers.v1.datasets import _build_flatten_plans
+        from tracer.server.api.routers.v1.datasets import _build_flatten_plans
 
         rows = [
             {
@@ -2677,7 +2677,7 @@ class TestBuildFlattenPlan:
         assert output_plan.flatten_map == {}
 
     def test_allows_duplicate_children_across_different_buckets(self) -> None:
-        from phoenix.server.api.routers.v1.datasets import _build_flatten_plans
+        from tracer.server.api.routers.v1.datasets import _build_flatten_plans
 
         rows = [{"input": {"text": "Hi"}, "output": {"text": "Hello"}}]
 
@@ -2693,7 +2693,7 @@ class TestBuildFlattenPlan:
         assert output_plan.flatten_map == {"output": frozenset(["text"])}
 
     def test_rejects_duplicate_children_within_same_bucket(self) -> None:
-        from phoenix.server.api.routers.v1.datasets import _build_flatten_plans
+        from tracer.server.api.routers.v1.datasets import _build_flatten_plans
 
         rows = [{"input": {"text": "Hi"}, "output": {"text": "Hello"}}]
 
@@ -2710,7 +2710,7 @@ class TestBuildFlattenPlan:
             )
 
     def test_allows_flatten_keys_used_for_split_selection(self) -> None:
-        from phoenix.server.api.routers.v1.datasets import _build_flatten_plans
+        from tracer.server.api.routers.v1.datasets import _build_flatten_plans
 
         rows = [{"input": {"text": "Hi"}, "split": "train"}]
 
@@ -2725,7 +2725,7 @@ class TestBuildFlattenPlan:
         assert input_plan.flatten_map == {"input": frozenset(["text"])}
 
     def test_rejects_conflict_with_selected_sibling_key_in_same_bucket(self) -> None:
-        from phoenix.server.api.routers.v1.datasets import _build_flatten_plans
+        from tracer.server.api.routers.v1.datasets import _build_flatten_plans
 
         rows = [{"input": {"text": "Hi"}, "text": "plain"}]
 
@@ -2742,7 +2742,7 @@ class TestBuildFlattenPlan:
             )
 
     def test_rejects_rows_with_non_object_flatten_values(self) -> None:
-        from phoenix.server.api.routers.v1.datasets import _build_flatten_plans
+        from tracer.server.api.routers.v1.datasets import _build_flatten_plans
 
         rows: list[dict[str, Any]] = [{"input": {"text": "Hi"}}, {"input": "plain text"}]
 

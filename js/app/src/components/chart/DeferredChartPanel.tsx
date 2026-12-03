@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 
-import { useDeferredVisibility } from "@phoenix/hooks/useDeferredVisibility";
-import { DeferredVisibilityContext } from "@phoenix/hooks/useFrozenWhileHidden";
+import { useDeferredVisibility } from "@tracer/hooks/useDeferredVisibility";
+import { DeferredVisibilityContext } from "@tracer/hooks/useFrozenWhileHidden";
 
 import { CHART_MIN_WIDTH, ChartPanel } from "./ChartPanel";
 import { ChartSkeleton } from "./ChartSkeleton";

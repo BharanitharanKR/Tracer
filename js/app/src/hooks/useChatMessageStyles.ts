@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
-import type { ViewStyleProps } from "@phoenix/components/core/types";
-import { ChatRoleMap } from "@phoenix/constants/generativeConstants";
+import type { ViewStyleProps } from "@tracer/components/core/types";
+import { ChatRoleMap } from "@tracer/constants/generativeConstants";
 
 export function useChatMessageStyles(
   role: string

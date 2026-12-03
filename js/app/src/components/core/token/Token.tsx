@@ -2,7 +2,7 @@ import { css } from "@emotion/react";
 import type { HTMLProps, Ref } from "react";
 import React from "react";
 
-import { useTheme } from "@phoenix/contexts";
+import { useTheme } from "@tracer/contexts";
 
 import { Icon, Icons } from "../icon";
 import type { SizingProps, StylableProps } from "../types";

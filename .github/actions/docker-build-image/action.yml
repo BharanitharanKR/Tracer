@@ -1,4 +1,4 @@
-name: Build every Phoenix variant for one platform
+name: Build every Tracer variant for one platform
 description: >-
   Build each requested variant once for a single platform and upload OCI image
   archives. Independent publishing jobs consume the same archives, so a registry

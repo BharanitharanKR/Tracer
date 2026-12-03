@@ -18,27 +18,27 @@ import {
   Label,
   TextField,
   View,
-} from "@phoenix/components";
-import { CodeWrap, JSONEditor } from "@phoenix/components/code";
-import { fieldBaseCSS } from "@phoenix/components/core/field/styles";
-import { DragHandle } from "@phoenix/components/dnd";
+} from "@tracer/components";
+import { CodeWrap, JSONEditor } from "@tracer/components/code";
+import { fieldBaseCSS } from "@tracer/components/core/field/styles";
+import { DragHandle } from "@tracer/components/dnd";
 import {
   TemplateEditor,
   TemplateEditorWrap,
-} from "@phoenix/components/templateEditor";
-import { TemplateFormats } from "@phoenix/components/templateEditor/constants";
-import { validateMustacheSections } from "@phoenix/components/templateEditor/language/mustacheLike";
-import type { TemplateFormat } from "@phoenix/components/templateEditor/types";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
-import { useChatMessageStyles } from "@phoenix/hooks/useChatMessageStyles";
-import type { ChatMessage, PlaygroundState } from "@phoenix/store";
-import { convertMessageToolCallsToProvider } from "@phoenix/store/playground/playgroundStoreUtils";
+} from "@tracer/components/templateEditor";
+import { TemplateFormats } from "@tracer/components/templateEditor/constants";
+import { validateMustacheSections } from "@tracer/components/templateEditor/language/mustacheLike";
+import type { TemplateFormat } from "@tracer/components/templateEditor/types";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
+import { useChatMessageStyles } from "@tracer/hooks/useChatMessageStyles";
+import type { ChatMessage, PlaygroundState } from "@tracer/store";
+import { convertMessageToolCallsToProvider } from "@tracer/store/playground/playgroundStoreUtils";
 import {
   selectPlaygroundInstance,
   selectPlaygroundInstanceMessage,
-} from "@phoenix/store/playground/selectors";
-import { assertUnreachable } from "@phoenix/typeUtils";
-import { safelyStringifyJSON } from "@phoenix/utils/jsonUtils";
+} from "@tracer/store/playground/selectors";
+import { assertUnreachable } from "@tracer/typeUtils";
+import { safelyStringifyJSON } from "@tracer/utils/jsonUtils";
 
 import { ChatMessageToolCallsEditor } from "./ChatMessageToolCallsEditor";
 import type { AIMessageMode, MessageMode } from "./MessageContentRadioGroup";

@@ -24,10 +24,10 @@ import {
   Popover,
   Text,
   View,
-} from "@phoenix/components";
-import { StopPropagation } from "@phoenix/components/StopPropagation";
-import { DEFAULT_RETENTION_POLICY_NAME } from "@phoenix/constants";
-import { useNotifySuccess } from "@phoenix/contexts/NotificationContext";
+} from "@tracer/components";
+import { StopPropagation } from "@tracer/components/StopPropagation";
+import { DEFAULT_RETENTION_POLICY_NAME } from "@tracer/constants";
+import { useNotifySuccess } from "@tracer/contexts/NotificationContext";
 
 import { EditRetentionPolicy } from "./EditRetentionPolicy";
 

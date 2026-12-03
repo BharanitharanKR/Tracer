@@ -1,7 +1,7 @@
 import { Outlet, useParams } from "react-router";
 import invariant from "tiny-invariant";
 
-import { ProjectProvider } from "@phoenix/contexts/ProjectContext";
+import { ProjectProvider } from "@tracer/contexts/ProjectContext";
 
 export function ProjectRoot() {
   const { projectId } = useParams();

@@ -6,15 +6,15 @@ import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.server.api.exceptions import BadRequest, NotFound
-from phoenix.server.api.helpers.annotations import (
+from tracer.db import models
+from tracer.server.api.exceptions import BadRequest, NotFound
+from tracer.server.api.helpers.annotations import (
     get_note_identifier,
     resolve_project_session_rowids,
     resolve_span_rowids,
     resolve_trace_rowids,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 Resolver = Callable[[AsyncSession, Sequence[GlobalID | str]], Awaitable[list[int]]]

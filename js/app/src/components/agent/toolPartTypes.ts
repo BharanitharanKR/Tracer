@@ -1,8 +1,8 @@
 import type { UIMessage } from "ai";
 import { isToolUIPart } from "ai";
 
-import type { StatusCategory } from "@phoenix/components";
-import { assertUnreachable } from "@phoenix/typeUtils";
+import type { StatusCategory } from "@tracer/components";
+import { assertUnreachable } from "@tracer/typeUtils";
 
 /**
  * Union type of all message parts.

@@ -1,19 +1,19 @@
 /**
- * Phoenix Tracing Tutorial - Instrumentation Setup
+ * Tracer Tracing Tutorial - Instrumentation Setup
  *
- * This file configures OpenTelemetry to send traces to Phoenix.
+ * This file configures OpenTelemetry to send traces to Tracer.
  * Import this file at the top of each tutorial script to enable tracing.
  */
 
-import { register } from "@arizeai/phoenix-otel";
+import { register } from "tracer-otel";
 
-// Register with Phoenix - this handles all the OpenTelemetry boilerplate
+// Register with Tracer - this handles all the OpenTelemetry boilerplate
 export const provider = register({
   projectName: "support-bot",
   // Optional: set batch to false for immediate span delivery during development
   batch: false,
 });
 
-console.log("✅ Phoenix tracing enabled");
+console.log("✅ Tracer tracing enabled");
 console.log(`   Project: support-bot`);
 console.log("");

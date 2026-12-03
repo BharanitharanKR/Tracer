@@ -4,7 +4,7 @@ import type { PropsWithChildren } from "react";
 import {
   DOCUMENTATION_TOPICS,
   type DocumentationTopic,
-} from "@phoenix/constants";
+} from "@tracer/constants";
 
 import { Text } from "../content";
 import { ExternalLink } from "../ExternalLink";
@@ -19,7 +19,7 @@ export type DocumentationHelpProps = PropsWithChildren<{
 }>;
 
 /**
- * Contextual help that links to a registered Phoenix documentation topic.
+ * Contextual help that links to a registered Tracer documentation topic.
  */
 export function DocumentationHelp({ children, topic }: DocumentationHelpProps) {
   const { href, label } = DOCUMENTATION_TOPICS[topic];

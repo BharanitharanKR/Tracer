@@ -1,4 +1,4 @@
-import type { EditableTableMeta } from "@phoenix/types/table";
+import type { EditableTableMeta } from "@tracer/types/table";
 
 import "@tanstack/react-table";
 

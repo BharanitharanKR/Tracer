@@ -1,8 +1,8 @@
-import { Flex, Text, View } from "@phoenix/components";
-import { AnnotationColorSwatch } from "@phoenix/components/annotation/AnnotationColorSwatch";
-import { JSONText } from "@phoenix/components/code/JSONText";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { floatFormatter } from "@phoenix/utils/numberFormatUtils";
+import { Flex, Text, View } from "@tracer/components";
+import { AnnotationColorSwatch } from "@tracer/components/annotation/AnnotationColorSwatch";
+import { JSONText } from "@tracer/components/code/JSONText";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { floatFormatter } from "@tracer/utils/numberFormatUtils";
 
 import { AnnotationScoreText } from "./AnnotationScoreText";
 import type { Annotation } from "./types";

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-import { normalizeAliases } from "@phoenix/agent/tools/playgroundPrompt/schemas";
-import { modelProviderSchema } from "@phoenix/utils/generativeUtils";
+import { normalizeAliases } from "@tracer/agent/tools/playgroundPrompt/schemas";
+import { modelProviderSchema } from "@tracer/utils/generativeUtils";
 
 export const listPlaygroundModelTargetsInputSchema = z
   .preprocess((input) => (input == null ? {} : input), z.object({}).strict())

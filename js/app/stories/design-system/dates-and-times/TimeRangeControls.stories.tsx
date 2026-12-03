@@ -4,9 +4,9 @@ import { useState } from "react";
 import type {
   OpenTimeRangeWithKey,
   TimeRangeControlsProps,
-} from "@phoenix/components";
-import { TimeRangeControls, TimeRangeSelector } from "@phoenix/components";
-import { PreferencesProvider } from "@phoenix/contexts";
+} from "@tracer/components";
+import { TimeRangeControls, TimeRangeSelector } from "@tracer/components";
+import { PreferencesProvider } from "@tracer/contexts";
 
 const meta: Meta = {
   title: "Design System/Dates and times/Time Range Controls",

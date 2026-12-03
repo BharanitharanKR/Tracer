@@ -33,28 +33,28 @@ import {
   useFilter,
   useNullableTimeRangeContext,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import type {
   Annotation,
   AnnotationConfig,
-} from "@phoenix/components/annotation";
-import { AnnotationConfigDialog } from "@phoenix/components/annotation/AnnotationConfigDialog";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
-import { FocusHotkey } from "@phoenix/components/FocusHotkey";
-import type { SpanAnnotationsEditorAddAnnotationConfigToProjectMutation } from "@phoenix/components/trace/__generated__/SpanAnnotationsEditorAddAnnotationConfigToProjectMutation.graphql";
-import type { SpanAnnotationsEditorCreateAnnotationMutation } from "@phoenix/components/trace/__generated__/SpanAnnotationsEditorCreateAnnotationMutation.graphql";
-import type { SpanAnnotationsEditorDeleteAnnotationMutation } from "@phoenix/components/trace/__generated__/SpanAnnotationsEditorDeleteAnnotationMutation.graphql";
-import type { SpanAnnotationsEditorSpanAnnotationsListQuery } from "@phoenix/components/trace/__generated__/SpanAnnotationsEditorSpanAnnotationsListQuery.graphql";
-import { AnnotationConfigList } from "@phoenix/components/trace/AnnotationConfigList";
-import type { AnnotationFormMutationResult } from "@phoenix/components/trace/AnnotationFormProvider";
-import { AnnotationFormProvider } from "@phoenix/components/trace/AnnotationFormProvider";
-import { EDIT_ANNOTATION_HOTKEY } from "@phoenix/constants/annotationConstants";
-import { useViewer } from "@phoenix/contexts/ViewerContext";
-import type { AnnotationConfig as AnnotationConfigType } from "@phoenix/pages/settings/types";
-import { deduplicateAnnotationsByName } from "@phoenix/pages/trace/utils";
-import type { Mutable } from "@phoenix/typeUtils";
-import { isStringArray } from "@phoenix/typeUtils";
-import { getErrorMessagesFromRelayMutationError } from "@phoenix/utils/errorUtils";
+} from "@tracer/components/annotation";
+import { AnnotationConfigDialog } from "@tracer/components/annotation/AnnotationConfigDialog";
+import { CompactEmptyState } from "@tracer/components/core/empty";
+import { FocusHotkey } from "@tracer/components/FocusHotkey";
+import type { SpanAnnotationsEditorAddAnnotationConfigToProjectMutation } from "@tracer/components/trace/__generated__/SpanAnnotationsEditorAddAnnotationConfigToProjectMutation.graphql";
+import type { SpanAnnotationsEditorCreateAnnotationMutation } from "@tracer/components/trace/__generated__/SpanAnnotationsEditorCreateAnnotationMutation.graphql";
+import type { SpanAnnotationsEditorDeleteAnnotationMutation } from "@tracer/components/trace/__generated__/SpanAnnotationsEditorDeleteAnnotationMutation.graphql";
+import type { SpanAnnotationsEditorSpanAnnotationsListQuery } from "@tracer/components/trace/__generated__/SpanAnnotationsEditorSpanAnnotationsListQuery.graphql";
+import { AnnotationConfigList } from "@tracer/components/trace/AnnotationConfigList";
+import type { AnnotationFormMutationResult } from "@tracer/components/trace/AnnotationFormProvider";
+import { AnnotationFormProvider } from "@tracer/components/trace/AnnotationFormProvider";
+import { EDIT_ANNOTATION_HOTKEY } from "@tracer/constants/annotationConstants";
+import { useViewer } from "@tracer/contexts/ViewerContext";
+import type { AnnotationConfig as AnnotationConfigType } from "@tracer/pages/settings/types";
+import { deduplicateAnnotationsByName } from "@tracer/pages/trace/utils";
+import type { Mutable } from "@tracer/typeUtils";
+import { isStringArray } from "@tracer/typeUtils";
+import { getErrorMessagesFromRelayMutationError } from "@tracer/utils/errorUtils";
 
 import type { SpanAnnotationsEditor_spanAnnotations$key } from "./__generated__/SpanAnnotationsEditor_spanAnnotations.graphql";
 import type {

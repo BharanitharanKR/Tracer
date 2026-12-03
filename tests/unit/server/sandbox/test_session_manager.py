@@ -21,12 +21,12 @@ from unittest.mock import patch
 
 import pytest
 
-from phoenix.server.sandbox.session_manager import (
+from tracer.server.sandbox.session_manager import (
     SandboxSessionManager,
     SessionInvalidated,
     SessionLimitExceeded,
 )
-from phoenix.server.sandbox.types import (
+from tracer.server.sandbox.types import (
     BaseNoSessionBackend,
     ExecutionResult,
     SandboxBackend,
@@ -145,7 +145,7 @@ async def sweep_trigger() -> AsyncIterator[Event]:
         await event.wait()
         event.clear()
 
-    with patch("phoenix.server.sandbox.session_manager.sleep", wait_for_event):
+    with patch("tracer.server.sandbox.session_manager.sleep", wait_for_event):
         yield event
 
 

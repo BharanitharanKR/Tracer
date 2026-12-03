@@ -7,7 +7,7 @@
  * message and executed by the chat surface before any remaining text is sent.
  */
 
-import type { PendingAgentMessage } from "@phoenix/store/agentStore";
+import type { PendingAgentMessage } from "@tracer/store/agentStore";
 
 import type { SlashTokenMatch } from "./slashTokens";
 

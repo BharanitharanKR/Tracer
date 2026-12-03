@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { createTablePreferencesStore } from "../tablePreferencesStore";
 
-const STORAGE_KEY = "arize-phoenix-test-table";
+const STORAGE_KEY = "tracer-test-table";
 
 const createStore = () =>
   createTablePreferencesStore({

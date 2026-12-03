@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { DEFAULT_QUICK_ACTIONS } from "@phoenix/components/agent/ChatEmptyState";
+import { DEFAULT_QUICK_ACTIONS } from "@tracer/components/agent/ChatEmptyState";
 
 import { buildAgentQuickActions } from "../quickActions";
 

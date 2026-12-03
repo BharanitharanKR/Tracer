@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import sys
 
-from harbor_verifiers.phoenix_api import write_answer
+from harbor_verifiers.tracer_api import write_answer
 
 
 def main() -> None:

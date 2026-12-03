@@ -1,15 +1,15 @@
 import type { LoaderFunctionArgs } from "react-router";
 
-import type { TemplateFormat } from "@phoenix/components/templateEditor/types";
-import { fetchPlaygroundPromptAsInstance } from "@phoenix/pages/playground/fetchPlaygroundPrompt";
-import type { PromptParam } from "@phoenix/pages/playground/playgroundURLSearchParamsUtils";
-import { parsePromptParams } from "@phoenix/pages/playground/playgroundURLSearchParamsUtils";
+import type { TemplateFormat } from "@tracer/components/templateEditor/types";
+import { fetchPlaygroundPromptAsInstance } from "@tracer/pages/playground/fetchPlaygroundPrompt";
+import type { PromptParam } from "@tracer/pages/playground/playgroundURLSearchParamsUtils";
+import { parsePromptParams } from "@tracer/pages/playground/playgroundURLSearchParamsUtils";
 import type {
   PlaygroundInstance,
   PlaygroundProps,
   PlaygroundStateByDatasetId,
-} from "@phoenix/store";
-import { createNormalizedPlaygroundInstance } from "@phoenix/store";
+} from "@tracer/store";
+import { createNormalizedPlaygroundInstance } from "@tracer/store";
 
 import { fetchExperimentPlaygroundProps } from "./experimentRehydration";
 

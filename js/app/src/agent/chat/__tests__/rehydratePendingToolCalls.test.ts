@@ -4,18 +4,18 @@ import {
   PENDING_TOOL_CALL_NOT_RESTORED_ERROR,
   partitionPendingClientToolCalls,
   resolveStalePendingToolCallParts,
-} from "@phoenix/agent/chat/rehydratePendingToolCalls";
+} from "@tracer/agent/chat/rehydratePendingToolCalls";
 import type {
   AgentUIMessage,
   AgentUIMessagePart,
-} from "@phoenix/agent/chat/types";
+} from "@tracer/agent/chat/types";
 
 const CLIENT_EXECUTION_METADATA = {
-  phoenix: { toolExecutionEnvironment: "client" },
+  tracer: { toolExecutionEnvironment: "client" },
 };
 
 const SERVER_EXECUTION_METADATA = {
-  phoenix: { toolExecutionEnvironment: "server" },
+  tracer: { toolExecutionEnvironment: "server" },
 };
 
 const REHYDRATABLE_TOOL = "create_annotation_config";

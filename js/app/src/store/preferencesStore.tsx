@@ -2,15 +2,15 @@ import type { StateCreator } from "zustand";
 import { create } from "zustand";
 import { devtools, persist } from "zustand/middleware";
 
-import type { LastNTimeRangeKey } from "@phoenix/components/datetime/types";
-import type { AIQueryModelConfig } from "@phoenix/components/filter/ai/types";
-import { PREFERENCES_STORAGE_KEY } from "@phoenix/constants/storageConstants";
-import type { PackageManager, ProgrammingLanguage } from "@phoenix/types/code";
+import type { LastNTimeRangeKey } from "@tracer/components/datetime/types";
+import type { AIQueryModelConfig } from "@tracer/components/filter/ai/types";
+import { PREFERENCES_STORAGE_KEY } from "@tracer/constants/storageConstants";
+import type { PackageManager, ProgrammingLanguage } from "@tracer/types/code";
 import {
   pythonPackageManagers,
   typescriptPackageManagers,
-} from "@phoenix/types/code";
-import { getSupportedTimezones } from "@phoenix/utils/timeUtils";
+} from "@tracer/types/code";
+import { getSupportedTimezones } from "@tracer/utils/timeUtils";
 
 import type { ModelConfig } from "./playground";
 

@@ -19,7 +19,7 @@ inputs:
     description: Package name used in the release tag prefix.
     required: true
   package-path:
-    description: Package key in .release-please-manifest.json (e.g. . for Phoenix).
+    description: Package key in .release-please-manifest.json (e.g. . for Tracer).
     required: true
   branch:
     description: >-

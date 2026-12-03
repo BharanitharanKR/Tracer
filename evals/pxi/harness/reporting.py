@@ -1,7 +1,7 @@
 """Reporting helpers for the PXI eval experiment runner.
 
 Pure functions over :class:`RanExperiment` and :class:`EvalDataset` -- no
-Phoenix network calls -- so the console summary and failure reports stay
+Tracer network calls -- so the console summary and failure reports stay
 unit-testable without a live server.
 """
 
@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 from urllib.parse import urljoin
 
-from phoenix.client.resources.experiments.types import ExperimentEvaluationRun, RanExperiment
+from tracer.client.resources.experiments.types import ExperimentEvaluationRun, RanExperiment
 
 from evals.pxi.harness.datasets import DATASETS_DIR, EvalDataset
 
@@ -302,7 +302,7 @@ def _experiment_url(experiment: RanExperiment, base_url: str) -> str | None:
 
 
 def _trace_url(trace_id: str | None, base_url: str) -> str | None:
-    """Per-trace deep link via Phoenix's OTEL-id redirect route.
+    """Per-trace deep link via Tracer's OTEL-id redirect route.
 
     ``/redirects/traces/<trace_otel_id>`` resolves a bare OTEL trace id to
     the project trace page without needing the project node id.
@@ -385,7 +385,7 @@ def build_report(
 ) -> Report:
     """Build a failure report from a completed experiment.
 
-    Pure function over ``RanExperiment`` + ``EvalDataset`` -- no Phoenix
+    Pure function over ``RanExperiment`` + ``EvalDataset`` -- no Tracer
     calls. Only failed or errored examples carry full payloads; passing
     examples contribute to counts only, keeping artifacts small.
     """
@@ -650,7 +650,7 @@ def _md_footer(report: Report) -> list[str]:
         "",
     ]
     if report.experiment_url:
-        lines.extend([f"Experiment (Phoenix): {report.experiment_url}", ""])
+        lines.extend([f"Experiment (Tracer): {report.experiment_url}", ""])
     return lines
 
 

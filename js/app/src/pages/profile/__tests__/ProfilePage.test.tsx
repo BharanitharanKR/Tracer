@@ -4,11 +4,11 @@ import { createMemoryRouter, useLocation } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { vi } from "vitest";
 
-import { installTestMatchMedia } from "@phoenix/__tests__/installTestMatchMedia";
+import { installTestMatchMedia } from "@tracer/__tests__/installTestMatchMedia";
 import {
   buildRouteNavigationCatalog,
   registerRouteNavigationCatalog,
-} from "@phoenix/routing/routeNavigation";
+} from "@tracer/routing/routeNavigation";
 
 import { ProfilePage } from "../ProfilePage";
 
@@ -16,7 +16,7 @@ const viewerState = vi.hoisted((): { viewer: object | null } => ({
   viewer: {},
 }));
 
-vi.mock("@phoenix/contexts/ViewerContext", () => ({
+vi.mock("@tracer/contexts/ViewerContext", () => ({
   useViewer: () => ({
     viewer: viewerState.viewer,
     refetchViewer: () => undefined,

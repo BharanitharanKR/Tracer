@@ -2,9 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Suspense } from "react";
 import { Pressable } from "react-aria";
 
-import { Loading, RichTooltip, TooltipTrigger } from "@phoenix/components";
-import { TokenCount } from "@phoenix/components/trace/TokenCount";
-import { TokenCountDetails } from "@phoenix/components/trace/TokenCountDetails";
+import { Loading, RichTooltip, TooltipTrigger } from "@tracer/components";
+import { TokenCount } from "@tracer/components/trace/TokenCount";
+import { TokenCountDetails } from "@tracer/components/trace/TokenCountDetails";
 
 /**
  * TokenCount displays a token count with an icon. When composed with tooltips,

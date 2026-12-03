@@ -15,16 +15,16 @@ import {
   TooltipArrow,
   TooltipTrigger,
   View,
-} from "@phoenix/components";
-import { AlphabeticIndexIcon } from "@phoenix/components/AlphabeticIndexIcon";
-import { InvocationParameterSpecsSync } from "@phoenix/components/playground/model/InvocationParameterSpecsSync";
-import { ModelParametersConfigButton } from "@phoenix/components/playground/model/ModelParametersConfigButton";
-import { PlaygroundModelMenu } from "@phoenix/components/playground/model/PlaygroundModelMenu";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
-import { fetchPlaygroundPromptAsInstance } from "@phoenix/pages/playground/fetchPlaygroundPrompt";
-import { PlaygroundChatTemplate } from "@phoenix/pages/playground/PlaygroundChatTemplate";
-import { PromptMenu } from "@phoenix/pages/playground/PromptMenu";
-import { UpsertPromptFromTemplateDialog } from "@phoenix/pages/playground/UpsertPromptFromTemplateDialog";
+} from "@tracer/components";
+import { AlphabeticIndexIcon } from "@tracer/components/AlphabeticIndexIcon";
+import { InvocationParameterSpecsSync } from "@tracer/components/playground/model/InvocationParameterSpecsSync";
+import { ModelParametersConfigButton } from "@tracer/components/playground/model/ModelParametersConfigButton";
+import { PlaygroundModelMenu } from "@tracer/components/playground/model/PlaygroundModelMenu";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
+import { fetchPlaygroundPromptAsInstance } from "@tracer/pages/playground/fetchPlaygroundPrompt";
+import { PlaygroundChatTemplate } from "@tracer/pages/playground/PlaygroundChatTemplate";
+import { PromptMenu } from "@tracer/pages/playground/PromptMenu";
+import { UpsertPromptFromTemplateDialog } from "@tracer/pages/playground/UpsertPromptFromTemplateDialog";
 
 import type { PlaygroundInstanceProps } from "./types";
 

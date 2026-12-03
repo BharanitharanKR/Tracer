@@ -45,15 +45,15 @@ import {
   Text,
   TooltipTrigger,
   VisuallyHidden,
-} from "@phoenix/components";
-import { pierreDark, pierreLight } from "@phoenix/components/code";
+} from "@tracer/components";
+import { pierreDark, pierreLight } from "@tracer/components/code";
 import {
   ValidationBadge,
   ValidationTooltip,
-} from "@phoenix/components/core/alert";
-import type { SeverityLevel } from "@phoenix/components/core/types";
-import { useTheme } from "@phoenix/contexts";
-import { classNames } from "@phoenix/utils/classNames";
+} from "@tracer/components/core/alert";
+import type { SeverityLevel } from "@tracer/components/core/types";
+import { useTheme } from "@tracer/contexts";
+import { classNames } from "@tracer/utils/classNames";
 
 import {
   createDSLFilterCompletionSource,

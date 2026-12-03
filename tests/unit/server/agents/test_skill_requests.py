@@ -6,18 +6,18 @@ from pydantic import TypeAdapter
 from pydantic_ai.ui.vercel_ai import VercelAIAdapter
 from pydantic_ai.ui.vercel_ai.request_types import UIMessage as PydanticAIUIMessage
 
-from phoenix.db.types.data_stream_protocol import (
+from tracer.db.types.data_stream_protocol import (
     TextUIPart,
     ToolOutputAvailablePart,
     UIMessage,
 )
-from phoenix.server.agents.skill_requests import (
+from tracer.server.agents.skill_requests import (
     LOAD_SKILL_TOOL_NAME,
     inject_requested_skills,
     iter_requested_skill_response_chunks,
     resolve_requested_skills,
 )
-from phoenix.server.mcp.skills import Skill
+from tracer.server.mcp.skills import Skill
 
 
 def _make_skill(name: str) -> Skill:

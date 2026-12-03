@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from phoenix.server.settings.registry import (
+from tracer.server.settings.registry import (
     DEFAULT_AGENT_SESSION_MAX_COUNT_PER_USER,
     DEFAULT_AGENT_SESSION_MAX_IDLE_DAYS,
 )

@@ -1,11 +1,11 @@
 import type { Meta, StoryFn, StoryObj } from "@storybook/react";
 import { fn } from "storybook/test";
 
-import { Button, Counter, MarkerTrigger } from "@phoenix/components";
+import { Button, Counter, MarkerTrigger } from "@tracer/components";
 import type {
   CounterNotation,
   CounterVariant,
-} from "@phoenix/components/core/counter";
+} from "@tracer/components/core/counter";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

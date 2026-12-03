@@ -7,9 +7,9 @@ import {
   SharedElementTransition,
 } from "react-aria-components";
 
-import type { StylableProps } from "@phoenix/components/core/types";
-import { useMediaQuery } from "@phoenix/hooks/useMediaQuery";
-import { classNames } from "@phoenix/utils/classNames";
+import type { StylableProps } from "@tracer/components/core/types";
+import { useMediaQuery } from "@tracer/hooks/useMediaQuery";
+import { classNames } from "@tracer/utils/classNames";
 
 import { useHorizontalOverflow } from "../tabs/useHorizontalOverflow";
 import { resolveActiveSectionId } from "./resolveActiveSectionId";

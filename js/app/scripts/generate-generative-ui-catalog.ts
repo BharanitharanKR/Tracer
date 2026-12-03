@@ -9,7 +9,7 @@ import {
 
 /**
  * Generates the frontend-owned generative UI catalog artifacts in
- * `src/phoenix/server/generative_ui` from the frontend generative UI catalog.
+ * `src/tracer/server/generative_ui` from the frontend generative UI catalog.
  *
  * The Python agent tool owns the static external-tool definition and loads only
  * the catalog-derived pieces it cannot know itself: the json-render spec schema,
@@ -19,7 +19,7 @@ import {
  * checked-in artifacts stay in sync whenever the frontend catalog changes.
  */
 const repoRoot = path.resolve(process.cwd(), "../..");
-const outputDirectory = path.join(repoRoot, "src/phoenix/server/generative_ui");
+const outputDirectory = path.join(repoRoot, "src/tracer/server/generative_ui");
 
 const manifest = {
   version: 1,

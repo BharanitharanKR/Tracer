@@ -2,8 +2,8 @@ from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import select
 
-from phoenix.db import models
-from phoenix.db.session_aggregates import (
+from tracer.db import models
+from tracer.db.session_aggregates import (
     earliest_root_span_by_session,
     num_traces_by_session,
     num_traces_with_error_by_session,
@@ -11,7 +11,7 @@ from phoenix.db.session_aggregates import (
     span_kind_count_by_session,
     token_counts_by_session,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 from tests.unit._helpers import _add_project, _add_project_session, _add_span, _add_trace
 
 

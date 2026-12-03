@@ -1,4 +1,4 @@
-import { Flex } from "@phoenix/components";
+import { Flex } from "@tracer/components";
 
 import { JSONViewCopyButton } from "./JSONViewCopyButton";
 import { JSONViewExpandSelect } from "./JSONViewExpandSelect";

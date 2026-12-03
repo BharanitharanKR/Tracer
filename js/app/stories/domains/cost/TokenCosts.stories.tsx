@@ -6,9 +6,9 @@ import {
   Text,
   TooltipArrow,
   TooltipTrigger,
-} from "@phoenix/components";
-import { TokenCosts } from "@phoenix/components/trace/TokenCosts";
-import { TokenCostsDetails } from "@phoenix/components/trace/TokenCostsDetails";
+} from "@tracer/components";
+import { TokenCosts } from "@tracer/components/trace/TokenCosts";
+import { TokenCostsDetails } from "@tracer/components/trace/TokenCostsDetails";
 
 /**
  * TokenCosts displays a cost in dollars. Where a breakdown is available it is

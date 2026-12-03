@@ -25,16 +25,16 @@ from typing import Any, cast
 import pytest
 from sqlalchemy import text
 
-from phoenix.server.mcp.sql.allowlist import load_allowlist
-from phoenix.server.mcp.sql.errors import AnalyticsSqlError, ErrorCode
-from phoenix.server.mcp.sql.execute import (
+from tracer.server.mcp.sql.allowlist import load_allowlist
+from tracer.server.mcp.sql.errors import AnalyticsSqlError, ErrorCode
+from tracer.server.mcp.sql.execute import (
     ExecuteParams,
     _function_identifiers,
     _walk_plan,
     execute_analytics_sql,
     verify_postgres_plan,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 
 pytestmark = pytest.mark.postgres_only
 

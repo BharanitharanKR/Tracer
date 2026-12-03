@@ -4,33 +4,33 @@ import { useLocation, useNavigate } from "react-router";
 import {
   createCreateAnnotationConfigClientAction,
   createUpdateAnnotationConfigClientAction,
-} from "@phoenix/agent/tools/annotationConfig";
-import { createBatchSpanAnnotateClientAction } from "@phoenix/agent/tools/batchSpanAnnotate";
-import { createCreateDatasetClientAction } from "@phoenix/agent/tools/createDataset";
+} from "@tracer/agent/tools/annotationConfig";
+import { createBatchSpanAnnotateClientAction } from "@tracer/agent/tools/batchSpanAnnotate";
+import { createCreateDatasetClientAction } from "@tracer/agent/tools/createDataset";
 import {
   createDeleteDatasetClientAction,
   createPatchDatasetClientAction,
-} from "@phoenix/agent/tools/datasetEdit";
+} from "@tracer/agent/tools/datasetEdit";
 import {
   createAddDatasetExamplesClientAction,
   createDeleteDatasetExamplesClientAction,
   createPatchDatasetExamplesClientAction,
-} from "@phoenix/agent/tools/datasetExamples";
+} from "@tracer/agent/tools/datasetExamples";
 import {
   createCreateDatasetLabelClientAction,
   createDeleteDatasetLabelsClientAction,
   createSetDatasetLabelsClientAction,
-} from "@phoenix/agent/tools/datasetLabels";
+} from "@tracer/agent/tools/datasetLabels";
 import {
   createCreateDatasetSplitClientAction,
   createDeleteDatasetSplitsClientAction,
   createPatchDatasetSplitClientAction,
   createSetDatasetExampleSplitsClientAction,
-} from "@phoenix/agent/tools/datasetSplits";
-import { createNavigationGoToClientAction } from "@phoenix/agent/tools/navigation";
-import { createPatchExperimentClientAction } from "@phoenix/agent/tools/patchExperiment";
-import { createAddSpansToDatasetClientAction } from "@phoenix/agent/tools/spansToDataset";
-import { useAgentStore } from "@phoenix/contexts/AgentContext";
+} from "@tracer/agent/tools/datasetSplits";
+import { createNavigationGoToClientAction } from "@tracer/agent/tools/navigation";
+import { createPatchExperimentClientAction } from "@tracer/agent/tools/patchExperiment";
+import { createAddSpansToDatasetClientAction } from "@tracer/agent/tools/spansToDataset";
+import { useAgentStore } from "@tracer/contexts/AgentContext";
 
 import { registerUIOperations } from "./catalog";
 import {

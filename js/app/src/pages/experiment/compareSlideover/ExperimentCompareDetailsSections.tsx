@@ -1,12 +1,12 @@
 import { css } from "@emotion/react";
 import { Suspense, useRef, useState } from "react";
 
-import { Skeleton } from "@phoenix/components";
+import { Skeleton } from "@tracer/components";
 import {
   SectionNav,
   SectionNavSection,
-} from "@phoenix/components/core/sectionnav";
-import type { SelectedTraceDetails } from "@phoenix/pages/experiment/TraceDetailsDrawer";
+} from "@tracer/components/core/sectionnav";
+import type { SelectedTraceDetails } from "@tracer/pages/experiment/TraceDetailsDrawer";
 
 import { ExperimentCompareExampleRevisionCard } from "./ExperimentCompareExampleRevisionCard";
 import { ExperimentCompareLaneAnnotations } from "./ExperimentCompareLaneAnnotations";

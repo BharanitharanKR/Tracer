@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from harbor_verifiers import grading, judge_prompts
-from harbor_verifiers.phoenix_api import PHOENIX_URL
+from harbor_verifiers.tracer_api import TRACER_URL
 
 EXPECTED = grading.load_test_json("expected.json")
 GRADING_DATA = grading.load_test_json("grading_data.json")
@@ -48,12 +48,12 @@ def grade(check: str, labels: dict[str, dict[str, Any]]) -> None:
 def continue_sessions(spans: list[dict[str, Any]], after: datetime) -> None:
     """Logs new turns of existing sessions between `after` and now, so they're newer than
     every annotation the agent wrote before `after`."""
-    from phoenix.client import Client
+    from tracer.client import Client
 
     time.sleep(max(0.0, (after + CONTINUATION_WINDOW - datetime.now(timezone.utc)).total_seconds()))
     end = datetime.now(timezone.utc)
     shifted = grading.shift_to_now(spans, end=end, window=end - after - timedelta(seconds=2))
-    Client(base_url=PHOENIX_URL).spans.log_spans(project_identifier=PROJECT, spans=shifted)
+    Client(base_url=TRACER_URL).spans.log_spans(project_identifier=PROJECT, spans=shifted)
     wanted = {span["context"]["span_id"] for span in spans}
     deadline = time.monotonic() + 120
     while not wanted <= {span["context"]["span_id"] for span in grading.project_spans(PROJECT)}:

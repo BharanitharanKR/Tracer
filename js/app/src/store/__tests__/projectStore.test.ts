@@ -1,11 +1,11 @@
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
 
 import { createProjectStore } from "../projectStore";
 
 installTestStorage();
 
 const PROJECT_ID = "UHJvamVjdDox";
-const STORAGE_KEY = `arize-phoenix-project-${PROJECT_ID}`;
+const STORAGE_KEY = `tracer-project-${PROJECT_ID}`;
 
 describe("projectStore metricChartKeys", () => {
   beforeEach(() => {

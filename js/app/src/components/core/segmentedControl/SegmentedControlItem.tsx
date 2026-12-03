@@ -5,8 +5,8 @@ import {
   ToggleButton as AriaToggleButton,
 } from "react-aria-components";
 
-import { Text } from "@phoenix/components/core/content";
-import { classNames } from "@phoenix/utils/classNames";
+import { Text } from "@tracer/components/core/content";
+import { classNames } from "@tracer/utils/classNames";
 
 import {
   segmentedControlItemContentCSS,

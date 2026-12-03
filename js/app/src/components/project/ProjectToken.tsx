@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router";
 
-import type { TokenProps } from "@phoenix/components";
-import { Token } from "@phoenix/components";
+import type { TokenProps } from "@tracer/components";
+import { Token } from "@tracer/components";
 
 import { GradientCircle } from "./GradientCircle";
 

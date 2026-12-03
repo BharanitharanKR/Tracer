@@ -1,6 +1,6 @@
 """Unit tests for the PXI eval failure report builders.
 
-Synthetic ``RanExperiment`` fixtures only -- no Phoenix calls.
+Synthetic ``RanExperiment`` fixtures only -- no Tracer calls.
 
 Run directly:
 
@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from phoenix.client.resources.experiments.types import (
+from tracer.client.resources.experiments.types import (
     ExperimentEvaluation,
     ExperimentEvaluationRun,
     ExperimentRun,

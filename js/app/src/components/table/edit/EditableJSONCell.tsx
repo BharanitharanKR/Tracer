@@ -16,9 +16,9 @@ import {
   ValidationBadge,
   ValidationTooltip,
   VisuallyHidden,
-} from "@phoenix/components";
-import { JSONEditor } from "@phoenix/components/code/JSONEditor";
-import { JSONText } from "@phoenix/components/code/JSONText";
+} from "@tracer/components";
+import { JSONEditor } from "@tracer/components/code/JSONEditor";
+import { JSONText } from "@tracer/components/code/JSONText";
 import {
   DialogCloseButton,
   DialogContent,
@@ -26,11 +26,11 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
-import { truncateSingleCSS } from "@phoenix/components/core/utility/Truncate";
-import { useDebouncedChange } from "@phoenix/hooks/useDebouncedChange";
-import { useModifierKey } from "@phoenix/hooks/useModifierKey";
-import { isPlainObject, safelyParseJSON } from "@phoenix/utils/jsonUtils";
+} from "@tracer/components/core/dialog";
+import { truncateSingleCSS } from "@tracer/components/core/utility/Truncate";
+import { useDebouncedChange } from "@tracer/hooks/useDebouncedChange";
+import { useModifierKey } from "@tracer/hooks/useModifierKey";
+import { isPlainObject, safelyParseJSON } from "@tracer/utils/jsonUtils";
 
 import type { CellContext } from "../tableFeatures";
 import {

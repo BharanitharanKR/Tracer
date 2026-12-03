@@ -1,6 +1,6 @@
 # ts-span-generator
 
-Generates deterministic, realistic agent trace data and sends it to a Phoenix
+Generates deterministic, realistic agent trace data and sends it to a Tracer
 instance via OTLP. Useful for developing and testing UI features against
 message-heavy LLM spans without needing model credentials or a live agent.
 
@@ -25,20 +25,20 @@ always appears in recent time-range filters.
 
 ## Usage
 
-Prerequisites: Node.js >= 22.12 and a running Phoenix
+Prerequisites: Node.js >= 22.12 and a running Tracer
 (default `http://localhost:6006`).
 
 ```bash
 npm install
 npm start
 # or against a non-default endpoint:
-PHOENIX_COLLECTOR_ENDPOINT=http://localhost:6006 npm start
+TRACER_COLLECTOR_ENDPOINT=http://localhost:6006 npm start
 ```
 
-If your Phoenix has authentication enabled, also set `PHOENIX_API_KEY`.
+If your Tracer has authentication enabled, also set `TRACER_API_KEY`.
 
 The data lands in the **`incident-copilot`** project by default (override
-with `PHOENIX_PROJECT_NAME`): 19 spans per run (2 AGENT, 11 LLM, 6 TOOL).
+with `TRACER_PROJECT_NAME`): 19 spans per run (2 AGENT, 11 LLM, 6 TOOL).
 
 ## Verifying
 

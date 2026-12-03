@@ -19,12 +19,12 @@ agents:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
       OPENAI_API_KEY: ${OPENAI_API_KEY}
     skills:
-      - skills/phoenix-cli
-      - skills/phoenix-error-analysis
-      - skills/phoenix-evals
-      - skills/phoenix-experiments
-      - skills/phoenix-judge-alignment
-      - skills/phoenix-tracing
+      - skills/tracer-cli
+      - skills/tracer-error-analysis
+      - skills/tracer-evals
+      - skills/tracer-experiments
+      - skills/tracer-judge-alignment
+      - skills/tracer-tracing
   - name: codex-sol-no-skills
     import_path: evals.harbor.agents.coding_agents:CodexCliAgent
     model_name: openai/gpt-6.2-sol
@@ -42,12 +42,12 @@ agents:
     kwargs:
       web_search: disabled
     skills:
-      - skills/phoenix-cli
-      - skills/phoenix-error-analysis
-      - skills/phoenix-evals
-      - skills/phoenix-experiments
-      - skills/phoenix-judge-alignment
-      - skills/phoenix-tracing
+      - skills/tracer-cli
+      - skills/tracer-error-analysis
+      - skills/tracer-evals
+      - skills/tracer-experiments
+      - skills/tracer-judge-alignment
+      - skills/tracer-tracing
 environment:
   type: daytona
   kwargs:

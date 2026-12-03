@@ -1,12 +1,12 @@
 import { useLoaderData } from "react-router";
 import invariant from "tiny-invariant";
 
-import { PromptsTableProvider } from "@phoenix/contexts/PromptsTableContext";
-import { useOwnedPreloadedQuery } from "@phoenix/hooks";
-import type { promptsLoaderQuery } from "@phoenix/pages/prompts/__generated__/promptsLoaderQuery.graphql";
-import { PromptsFilterProvider } from "@phoenix/pages/prompts/PromptsFilterProvider";
-import type { PromptsLoaderType } from "@phoenix/pages/prompts/promptsLoader";
-import { promptsLoaderGql } from "@phoenix/pages/prompts/promptsLoader";
+import { PromptsTableProvider } from "@tracer/contexts/PromptsTableContext";
+import { useOwnedPreloadedQuery } from "@tracer/hooks";
+import type { promptsLoaderQuery } from "@tracer/pages/prompts/__generated__/promptsLoaderQuery.graphql";
+import { PromptsFilterProvider } from "@tracer/pages/prompts/PromptsFilterProvider";
+import type { PromptsLoaderType } from "@tracer/pages/prompts/promptsLoader";
+import { promptsLoaderGql } from "@tracer/pages/prompts/promptsLoader";
 
 import { PromptsTable } from "./PromptsTable";
 

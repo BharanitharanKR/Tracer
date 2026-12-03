@@ -1,6 +1,6 @@
 ---
 name: typescript-tooling-migration
-description: Migrate or upgrade TypeScript tooling in the Phoenix monorepo. Use when upgrading TypeScript versions, switching tools (ESLint to oxlint, Prettier to oxfmt), upgrading bundlers (Vite, esbuild), or making major dependency upgrades. Triggers on requests to migrate, upgrade, or replace TypeScript/JavaScript tooling.
+description: Migrate or upgrade TypeScript tooling in the Tracer monorepo. Use when upgrading TypeScript versions, switching tools (ESLint to oxlint, Prettier to oxfmt), upgrading bundlers (Vite, esbuild), or making major dependency upgrades. Triggers on requests to migrate, upgrade, or replace TypeScript/JavaScript tooling.
 license: Apache-2.0
 metadata:
   author: oss@arize.com
@@ -11,7 +11,7 @@ metadata:
 
 # TypeScript Tooling Migration
 
-Guide for migrating or upgrading TypeScript tooling in the Phoenix monorepo. This skill covers upgrading core dependencies (TypeScript, React), switching tools (linters, formatters, bundlers), and managing breaking changes across `js/app/` and `js/` directories.
+Guide for migrating or upgrading TypeScript tooling in the Tracer monorepo. This skill covers upgrading core dependencies (TypeScript, React), switching tools (linters, formatters, bundlers), and managing breaking changes across `js/app/` and `js/` directories.
 
 ## Monorepo Structure
 
@@ -19,8 +19,8 @@ All TypeScript code lives in a single pnpm workspace rooted at `js/`:
 
 | Directory | Purpose |
 |-----------|---------|
-| `js/app/` | React/TypeScript frontend (main Phoenix UI, workspace package `phoenix-ui`) |
-| `js/packages/*` | Publishable TypeScript packages (phoenix-client, phoenix-evals, etc.) |
+| `js/app/` | React/TypeScript frontend (main Tracer UI, workspace package `tracer-ui`) |
+| `js/packages/*` | Publishable TypeScript packages (tracer-client, tracer-evals, etc.) |
 | `js/` | Workspace root: single `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `.pnpmfile.cjs` |
 
 ### Shared Dependencies
@@ -124,10 +124,10 @@ cd js/app && pnpm update <package>@<version>
 
 #### For tool replacements - create new config:
 
-Phoenix uses **nested configs with inheritance** where possible:
+Tracer uses **nested configs with inheritance** where possible:
 
 ```
-phoenix/
+tracer/
 ├── .<tool>rc.json           # Shared base config
 ├── js/app/
 │   └── .<tool>rc.json       # Extends base, adds React-specific options

@@ -8,16 +8,16 @@ from typing import Any, Iterable, Mapping, Sequence
 
 import pandas as pd
 import pytest
-from phoenix.client import AsyncClient
-from phoenix.client import Client as SyncClient
-from phoenix.client.__generated__ import v1
-from phoenix.client.resources.datasets import Dataset
+from tracer.client import AsyncClient
+from tracer.client import Client as SyncClient
+from tracer.client.__generated__ import v1
+from tracer.client.resources.datasets import Dataset
 
 from .._helpers import _AppInfo, _await_or_return, _ExistingSpan, _gql
 
 
 class TestDatasetIntegration:
-    """Integration tests for dataset operations against a real Phoenix server."""
+    """Integration tests for dataset operations against a real Tracer server."""
 
     @pytest.mark.parametrize("is_async", [True, False])
     @pytest.mark.parametrize("as_generator", [False, True])
@@ -1514,7 +1514,7 @@ What is NLP?,Natural Language Processing,
         unique_name = f"test_span_links_df_{token_hex(4)}"
         df = pd.DataFrame(
             {
-                "input": ["What is Phoenix?", "What is OpenTelemetry?"],
+                "input": ["What is Tracer?", "What is OpenTelemetry?"],
                 "output": ["An observability platform", "A telemetry framework"],
                 "context.span_id": [span_id, None],
             }

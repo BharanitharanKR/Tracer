@@ -4,12 +4,12 @@ from typing import Any
 import pytest
 from strawberry.relay import GlobalID
 
-from phoenix.config import DEFAULT_PROJECT_NAME
-from phoenix.db import models
-from phoenix.db.types.annotation_configs import (
+from tracer.config import DEFAULT_PROJECT_NAME
+from tracer.db import models
+from tracer.db.types.annotation_configs import (
     AnnotationType,
 )
-from phoenix.server.types import DbSessionFactory
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 

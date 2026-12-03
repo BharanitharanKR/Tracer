@@ -1,5 +1,5 @@
-import { defineTool } from "@phoenix/agent/extensions/registry/defineTool";
-import type { AgentStore } from "@phoenix/store/agentStore";
+import { defineTool } from "@tracer/agent/extensions/registry/defineTool";
+import type { AgentStore } from "@tracer/store/agentStore";
 
 import { listUIOperationNames } from "./catalog";
 import { dispatchUIOperationCall } from "./dispatch";

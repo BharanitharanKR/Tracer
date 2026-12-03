@@ -2,8 +2,8 @@ import type { Chat } from "@ai-sdk/react";
 import type { PropsWithChildren } from "react";
 import { createContext, useContext, useState } from "react";
 
-import type { AgentUIMessage } from "@phoenix/agent/chat/types";
-import { useAgentStore } from "@phoenix/contexts/AgentContext";
+import type { AgentUIMessage } from "@tracer/agent/chat/types";
+import { useAgentStore } from "@tracer/contexts/AgentContext";
 
 type AgentChatRuntime = {
   /**

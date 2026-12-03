@@ -1,6 +1,6 @@
 import { DocumentAttributePostfixes } from "@arizeai/openinference-semantic-conventions";
 
-import type { TokenProps, ViewProps } from "@phoenix/components";
+import type { TokenProps, ViewProps } from "@tracer/components";
 import {
   Card,
   CopyToClipboardButton,
@@ -11,10 +11,10 @@ import {
   Icons,
   Token,
   View,
-} from "@phoenix/components";
-import { ConnectedMarkdownBlock } from "@phoenix/components/markdown";
-import type { AttributeDocument } from "@phoenix/openInference/tracing/types";
-import { numberFormatter } from "@phoenix/utils/numberFormatUtils";
+} from "@tracer/components";
+import { ConnectedMarkdownBlock } from "@tracer/components/markdown";
+import type { AttributeDocument } from "@tracer/openInference/tracing/types";
+import { numberFormatter } from "@tracer/utils/numberFormatUtils";
 
 import type { DocumentAnnotation } from "./DocumentAnnotationItem";
 import { DocumentAnnotationsSection } from "./DocumentAnnotationsSection";

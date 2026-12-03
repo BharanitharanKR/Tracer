@@ -7,27 +7,27 @@ import pytest
 from sqlalchemy import delete, insert
 from strawberry.relay import GlobalID
 
-from phoenix.db import models
-from phoenix.db.models import SandboxBackendType
-from phoenix.db.types.annotation_configs import (
+from tracer.db import models
+from tracer.db.models import SandboxBackendType
+from tracer.db.types.annotation_configs import (
     CategoricalAnnotationValue,
     CategoricalOutputConfig,
     OptimizationDirection,
 )
-from phoenix.db.types.evaluators import InputMapping
-from phoenix.db.types.identifier import Identifier
-from phoenix.db.types.model_provider import ModelProvider
-from phoenix.db.types.prompts import (
+from tracer.db.types.evaluators import InputMapping
+from tracer.db.types.identifier import Identifier
+from tracer.db.types.model_provider import ModelProvider
+from tracer.db.types.prompts import (
     PromptOpenAIInvocationParameters,
     PromptOpenAIInvocationParametersContent,
     PromptStringTemplate,
     PromptTemplateFormat,
     PromptTemplateType,
 )
-from phoenix.server.encryption import EncryptionService
-from phoenix.server.redaction import Redactor
-from phoenix.server.sandbox import SANDBOX_ADAPTER_METADATA
-from phoenix.server.types import DbSessionFactory
+from tracer.server.encryption import EncryptionService
+from tracer.server.redaction import Redactor
+from tracer.server.sandbox import SANDBOX_ADAPTER_METADATA
+from tracer.server.types import DbSessionFactory
 from tests.unit.graphql import AsyncGraphQLClient
 
 
@@ -481,11 +481,11 @@ async def test_agents_config_returns_env_values(
     gql_client: AsyncGraphQLClient,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("PHOENIX_AGENTS_COLLECTOR_ENDPOINT", "http://collector.example:4318")
-    monkeypatch.setenv("PHOENIX_AGENTS_ASSISTANT_PROJECT_NAME", "custom_assistant")
-    monkeypatch.setenv("PHOENIX_AGENTS_FORCE_TRACING", "true")
-    monkeypatch.setenv("PHOENIX_ALLOW_EXTERNAL_RESOURCES", "true")
-    monkeypatch.setenv("PHOENIX_AGENTS_DISABLE_WEB_ACCESS", "false")
+    monkeypatch.setenv("TRACER_AGENTS_COLLECTOR_ENDPOINT", "http://collector.example:4318")
+    monkeypatch.setenv("TRACER_AGENTS_ASSISTANT_PROJECT_NAME", "custom_assistant")
+    monkeypatch.setenv("TRACER_AGENTS_FORCE_TRACING", "true")
+    monkeypatch.setenv("TRACER_ALLOW_EXTERNAL_RESOURCES", "true")
+    monkeypatch.setenv("TRACER_AGENTS_DISABLE_WEB_ACCESS", "false")
     query = """
       query {
         agentsConfig {
@@ -515,11 +515,11 @@ async def test_agents_config_defaults_when_env_unset(
     gql_client: AsyncGraphQLClient,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.delenv("PHOENIX_AGENTS_COLLECTOR_ENDPOINT", raising=False)
-    monkeypatch.delenv("PHOENIX_AGENTS_ASSISTANT_PROJECT_NAME", raising=False)
-    monkeypatch.delenv("PHOENIX_AGENTS_FORCE_TRACING", raising=False)
-    monkeypatch.delenv("PHOENIX_AGENTS_DISABLE_WEB_ACCESS", raising=False)
-    monkeypatch.delenv("PHOENIX_ALLOW_EXTERNAL_RESOURCES", raising=False)
+    monkeypatch.delenv("TRACER_AGENTS_COLLECTOR_ENDPOINT", raising=False)
+    monkeypatch.delenv("TRACER_AGENTS_ASSISTANT_PROJECT_NAME", raising=False)
+    monkeypatch.delenv("TRACER_AGENTS_FORCE_TRACING", raising=False)
+    monkeypatch.delenv("TRACER_AGENTS_DISABLE_WEB_ACCESS", raising=False)
+    monkeypatch.delenv("TRACER_ALLOW_EXTERNAL_RESOURCES", raising=False)
     query = """
       query {
         agentsConfig {
@@ -556,8 +556,8 @@ async def test_agents_config_web_access_respects_env_flags(
     disable_web_access: str,
     expected: bool,
 ) -> None:
-    monkeypatch.setenv("PHOENIX_ALLOW_EXTERNAL_RESOURCES", allow_external_resources)
-    monkeypatch.setenv("PHOENIX_AGENTS_DISABLE_WEB_ACCESS", disable_web_access)
+    monkeypatch.setenv("TRACER_ALLOW_EXTERNAL_RESOURCES", allow_external_resources)
+    monkeypatch.setenv("TRACER_AGENTS_DISABLE_WEB_ACCESS", disable_web_access)
     query = """
       query {
         agentsConfig {
@@ -3084,11 +3084,11 @@ async def test_available_agent_skills_returns_the_whole_catalog(
     # that can narrow this list, because `load_skill` will load any of them from
     # any page.
     assert names == [
-        "phoenix-error-analysis",
+        "tracer-error-analysis",
         "datasets",
         "evaluators",
         "experiments",
-        "phoenix-graphql",
+        "tracer-graphql",
         "playground",
     ]
     # progressive-disclosure header is populated
@@ -3100,7 +3100,7 @@ async def test_available_agent_skills_matches_what_the_agent_is_advertised(
     gql_client: AsyncGraphQLClient,
 ) -> None:
     """The picker and the agent read the same catalog, so neither can drift."""
-    from phoenix.server.mcp.skills import PXI_SKILLS_ROOTS, load_skills
+    from tracer.server.mcp.skills import PXI_SKILLS_ROOTS, load_skills
 
     response = await gql_client.execute(query=_AVAILABLE_AGENT_SKILLS_QUERY)
     assert not response.errors

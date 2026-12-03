@@ -5,8 +5,8 @@ import {
   type LLMEvaluatorDraftSnapshot,
   parseEditLlmEvaluatorDraftInput,
   type PendingLlmEvaluatorEdit,
-} from "@phoenix/agent/tools/llmEvaluatorDraft";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
+} from "@tracer/agent/tools/llmEvaluatorDraft";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
 
 import { LazyDiffAcceptRejectToolDetails } from "./LazyDiffAcceptRejectToolDetails";
 import type { ToolInvocationPart, ToolStatus } from "./toolPartTypes";

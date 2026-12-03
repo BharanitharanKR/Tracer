@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 
-import { Heading } from "@phoenix/components/core/content";
-import { Flex } from "@phoenix/components/core/layout";
+import { Heading } from "@tracer/components/core/content";
+import { Flex } from "@tracer/components/core/layout";
 
 import { IDBadge } from "./IDBadge";
 

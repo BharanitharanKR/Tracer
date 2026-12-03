@@ -25,24 +25,24 @@ import {
   Text,
   TextField,
   View,
-} from "@phoenix/components";
-import { GenerativeProviderIcon } from "@phoenix/components/generative/GenerativeProviderIcon";
-import { RegexField } from "@phoenix/components/RegexField";
-import type { GenerativeModelType } from "@phoenix/constants/generativeConstants";
+} from "@tracer/components";
+import { GenerativeProviderIcon } from "@tracer/components/generative/GenerativeProviderIcon";
+import { RegexField } from "@tracer/components/RegexField";
+import type { GenerativeModelType } from "@tracer/constants/generativeConstants";
 import {
   DEFAULT_GENERATIVE_MODEL_TYPE,
   GENERATIVE_MODEL_TYPE_OPTIONS,
-} from "@phoenix/constants/generativeConstants";
-import { ModelTokenCostControlTable } from "@phoenix/pages/settings/ModelTokenCostControlTable";
-import type { ModelTokenKind } from "@phoenix/pages/settings/ModelTokenTypeComboBox";
+} from "@tracer/constants/generativeConstants";
+import { ModelTokenCostControlTable } from "@tracer/pages/settings/ModelTokenCostControlTable";
+import type { ModelTokenKind } from "@tracer/pages/settings/ModelTokenTypeComboBox";
 import {
   normalizeTokenType,
   TOKEN_TYPE_OPTIONS_BY_MODEL_TYPE,
-} from "@phoenix/pages/settings/ModelTokenTypeComboBox";
+} from "@tracer/pages/settings/ModelTokenTypeComboBox";
 import {
   getProviderName,
   getSemConvProvider,
-} from "@phoenix/utils/generativeUtils";
+} from "@tracer/utils/generativeUtils";
 
 export type TokenPrice = {
   kind: ModelTokenKind;

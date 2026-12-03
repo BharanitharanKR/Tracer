@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import { Suspense } from "react";
 
-import { APP_NOTIFICATION_Z_INDEX } from "@phoenix/components/core/zIndex";
+import { APP_NOTIFICATION_Z_INDEX } from "@tracer/components/core/zIndex";
 
 import { StorageAlert } from "./StorageAlert";
 

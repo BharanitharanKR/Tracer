@@ -12,12 +12,12 @@
 
 import { z } from "zod";
 
-import { DEFAULT_OPENAI_API_TYPE } from "@phoenix/constants/generativeConstants";
+import { DEFAULT_OPENAI_API_TYPE } from "@tracer/constants/generativeConstants";
 import {
   parseOpenAIReasoningEffort,
   toOpenAIReasoningEffortFormValue,
-} from "@phoenix/pages/playground/invocationParameterEnumOptions";
-import type { CanonicalResponseFormat } from "@phoenix/store/playground/types";
+} from "@tracer/pages/playground/invocationParameterEnumOptions";
+import type { CanonicalResponseFormat } from "@tracer/store/playground/types";
 
 import type { PromptInvocationParametersReadableFragment$data } from "../__generated__/PromptInvocationParametersReadableFragment.graphql";
 import type {

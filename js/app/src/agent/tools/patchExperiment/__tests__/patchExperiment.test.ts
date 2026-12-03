@@ -12,7 +12,7 @@ vi.mock("react-relay", () => ({
   graphql: relayMocks.graphql,
 }));
 
-vi.mock("@phoenix/RelayEnvironment", () => ({ default: {} }));
+vi.mock("@tracer/RelayEnvironment", () => ({ default: {} }));
 
 import {
   buildPatchExperimentProposal,
@@ -20,7 +20,7 @@ import {
   fetchExperimentSnapshot,
   parsePatchExperimentInput,
   type ExperimentSnapshot,
-} from "@phoenix/agent/tools/patchExperiment";
+} from "@tracer/agent/tools/patchExperiment";
 
 function experimentId(rowId: string): string {
   return globalThis.btoa(`Experiment:${rowId}`);

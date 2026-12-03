@@ -1,8 +1,8 @@
 from datetime import datetime, timedelta
 
-from phoenix.db.session_aggregates import root_span_io_value_by_session
-from phoenix.server.api.dataloaders.session_io import SessionIODataLoader
-from phoenix.server.types import DbSessionFactory
+from tracer.db.session_aggregates import root_span_io_value_by_session
+from tracer.server.api.dataloaders.session_io import SessionIODataLoader
+from tracer.server.types import DbSessionFactory
 
 from ...._helpers import _add_project, _add_project_session, _add_span, _add_trace
 

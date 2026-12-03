@@ -3,12 +3,12 @@ import type { ReactNode } from "react";
 import { useMemo } from "react";
 import { graphql, useFragment } from "react-relay";
 
-import { Flex, IDBadge, Text } from "@phoenix/components";
-import { dotSeparatedRowCSS } from "@phoenix/components/core/styles";
-import { SpanKindToken } from "@phoenix/components/trace/SpanKindToken";
-import { SpanMetrics } from "@phoenix/components/trace/SpanMetrics";
-import { SpanStatusIndicator } from "@phoenix/components/trace/SpanStatusIndicator";
-import { useTimeFormatters } from "@phoenix/hooks";
+import { Flex, IDBadge, Text } from "@tracer/components";
+import { dotSeparatedRowCSS } from "@tracer/components/core/styles";
+import { SpanKindToken } from "@tracer/components/trace/SpanKindToken";
+import { SpanMetrics } from "@tracer/components/trace/SpanMetrics";
+import { SpanStatusIndicator } from "@tracer/components/trace/SpanStatusIndicator";
+import { useTimeFormatters } from "@tracer/hooks";
 
 import type { SpanHeader_span$key } from "./__generated__/SpanHeader_span.graphql";
 

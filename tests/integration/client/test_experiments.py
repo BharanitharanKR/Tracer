@@ -9,10 +9,10 @@ from unittest.mock import patch
 import pytest
 from opentelemetry.sdk.trace import ReadableSpan
 from opentelemetry.sdk.trace.export import SpanExporter, SpanExportResult
-from phoenix.client import AsyncClient
-from phoenix.client import Client as SyncClient
-from phoenix.client.__generated__ import v1
-from phoenix.client.resources.datasets import Dataset
+from tracer.client import AsyncClient
+from tracer.client import Client as SyncClient
+from tracer.client.__generated__ import v1
+from tracer.client.resources.datasets import Dataset
 from strawberry.relay import GlobalID
 
 from .._helpers import (  # pyright: ignore[reportPrivateUsage]
@@ -423,8 +423,8 @@ class TestExperimentsIntegration:
     ) -> None:
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -487,8 +487,8 @@ class TestExperimentsIntegration:
         """Test that experiments create proper OpenTelemetry spans with correct attributes."""
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -546,7 +546,7 @@ class TestExperimentsIntegration:
             tracer_provider.add_span_processor(span_processor)
             return tracer_provider.get_tracer(__name__), resource
 
-        experiments_module = "phoenix.client.resources.experiments"
+        experiments_module = "tracer.client.resources.experiments"
 
         with patch(f"{experiments_module}._get_tracer", side_effect=mock_get_tracer):
             result = await _await_or_return(
@@ -615,8 +615,8 @@ class TestExperimentsIntegration:
     ) -> None:
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -713,8 +713,8 @@ class TestExperimentsIntegration:
     ) -> None:
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -767,8 +767,8 @@ class TestExperimentsIntegration:
     ) -> None:
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -826,8 +826,8 @@ class TestExperimentsIntegration:
     ) -> None:
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -871,9 +871,9 @@ class TestExperimentsIntegration:
     ) -> None:
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
-        from phoenix.client.resources.experiments.types import ExampleProxy
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
+        from tracer.client.resources.experiments.types import ExampleProxy
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -983,9 +983,9 @@ class TestExperimentsIntegration:
     ) -> None:
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
-        from phoenix.client.resources.experiments.types import ExampleProxy
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
+        from tracer.client.resources.experiments.types import ExampleProxy
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -1066,8 +1066,8 @@ class TestExperimentsIntegration:
     ) -> None:
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -1125,7 +1125,7 @@ class TestExperimentsIntegration:
 
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
+        from tracer.client import AsyncClient
 
         unique_name = f"test_async_task_{token_hex(4)}"
 
@@ -1161,8 +1161,8 @@ class TestExperimentsIntegration:
     ) -> None:
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -1199,8 +1199,8 @@ class TestExperimentsIntegration:
     ) -> None:
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -1245,8 +1245,8 @@ class TestExperimentsIntegration:
     ) -> None:
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -1419,8 +1419,8 @@ class TestExperimentsIntegration:
     ) -> None:
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -1472,8 +1472,8 @@ class TestExperimentsIntegration:
     ) -> None:
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -1945,8 +1945,8 @@ class TestExperimentsIntegration:
         """Test creating an experiment without running it."""
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         from .._helpers import _gql
 
@@ -2665,8 +2665,8 @@ class TestEvaluateExperiment:
         """Test running experiment without evaluators, then adding evaluations separately."""
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -2765,8 +2765,8 @@ class TestEvaluateExperiment:
         # Test is now enabled since evaluate_experiment is implemented
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -2842,8 +2842,8 @@ class TestEvaluateExperiment:
     ) -> None:
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -2981,8 +2981,8 @@ class TestEvaluateExperiment:
     ) -> None:
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         Client = AsyncClient if is_async else SyncClient
 
@@ -3052,8 +3052,8 @@ class TestEvaluateExperiment:
         """Test that experiments correctly record split_ids and populate the experiments_dataset_splits junction table."""
         api_key = _app.admin_secret
 
-        from phoenix.client import AsyncClient
-        from phoenix.client import Client as SyncClient
+        from tracer.client import AsyncClient
+        from tracer.client import Client as SyncClient
 
         from .._helpers import _gql
 

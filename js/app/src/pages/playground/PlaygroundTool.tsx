@@ -9,11 +9,11 @@ import {
   Icon,
   Icons,
   Text,
-} from "@phoenix/components";
-import { SpanKindIcon } from "@phoenix/components/trace";
-import { usePlaygroundContext } from "@phoenix/contexts/PlaygroundContext";
-import { JSONToolEditor } from "@phoenix/pages/playground/PlaygroundToolType/JSONToolEditor";
-import type { Tool } from "@phoenix/store";
+} from "@tracer/components";
+import { SpanKindIcon } from "@tracer/components/trace";
+import { usePlaygroundContext } from "@tracer/contexts/PlaygroundContext";
+import { JSONToolEditor } from "@tracer/pages/playground/PlaygroundToolType/JSONToolEditor";
+import type { Tool } from "@tracer/store";
 
 import {
   getToolDefinitionDisplay,

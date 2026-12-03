@@ -14,9 +14,9 @@ import {
   MenuTrigger,
   Text,
   VisuallyHidden,
-} from "@phoenix/components";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
-import type { AgentEditPermissionMode } from "@phoenix/store";
+} from "@tracer/components";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
+import type { AgentEditPermissionMode } from "@tracer/store";
 
 type EditPermissionModeMeta = {
   mode: AgentEditPermissionMode;

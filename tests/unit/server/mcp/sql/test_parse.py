@@ -25,10 +25,10 @@ from typing import cast
 import pytest
 from sqlglot import exp, parse, parse_one
 
-from phoenix.db.helpers import SupportedSQLDialectName
-from phoenix.server.mcp.sql.allowlist import load_allowlist
-from phoenix.server.mcp.sql.errors import AnalyticsSqlError, ErrorCode
-from phoenix.server.mcp.sql.parse import (
+from tracer.db.helpers import SupportedSQLDialectName
+from tracer.server.mcp.sql.allowlist import load_allowlist
+from tracer.server.mcp.sql.errors import AnalyticsSqlError, ErrorCode
+from tracer.server.mcp.sql.parse import (
     _ALLOWED_STRUCTURAL_CLASSES,
     MAX_TREE_DEPTH,
     AdmissionOutcome,
@@ -41,7 +41,7 @@ from phoenix.server.mcp.sql.parse import (
     render,
     try_parse_and_admit,
 )
-from phoenix.server.mcp.sql.rewrite import RewriteContext, rewrite
+from tracer.server.mcp.sql.rewrite import RewriteContext, rewrite
 from tests.unit.server.mcp.sql.admission_corpus import CASES, AdmissionCase
 from tests.unit.server.mcp.sql.admission_fixtures import minimal_admission_allowlist
 
@@ -1951,7 +1951,7 @@ class TestSessionIdentityIsRefusedWhateverTheStatementReads:
             "SELECT user FROM spans",
             "SELECT system_user FROM spans",
             # A reference anywhere, not only a projection.
-            "SELECT id FROM spans WHERE user = 'phoenix'",
+            "SELECT id FROM spans WHERE user = 'tracer'",
             "SELECT count(*) FROM spans GROUP BY user",
         ],
     )

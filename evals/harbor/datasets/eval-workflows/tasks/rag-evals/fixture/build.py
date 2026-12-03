@@ -872,7 +872,7 @@ def main() -> None:
         > production["ungrounded_after_hit"]
     )
     write_json(
-        HERE / "phoenix_seed.json",
+        HERE / "tracer_seed.json",
         {"projects": {PROJECT: [span for case in visible for span in case["spans"]]}},
     )
     write_json(

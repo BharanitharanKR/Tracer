@@ -1,4 +1,4 @@
-import { useViewer } from "@phoenix/contexts/ViewerContext";
+import { useViewer } from "@tracer/contexts/ViewerContext";
 
 import { ViewerProfileCard } from "./ViewerProfileCard";
 

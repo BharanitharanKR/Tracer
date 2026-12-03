@@ -2,19 +2,19 @@ import {
   editCodeEvaluatorDraftOperation,
   readCodeEvaluatorDraftOperation,
   testCodeEvaluatorDraftOperation,
-} from "@phoenix/agent/uiOperations/operations/codeEvaluatorDraft";
+} from "@tracer/agent/uiOperations/operations/codeEvaluatorDraft";
 import {
   editLlmEvaluatorDraftOperation,
   readLlmEvaluatorDraftOperation,
   testLlmEvaluatorDraftOperation,
-} from "@phoenix/agent/uiOperations/operations/llmEvaluatorDraft";
-import type { EvaluatorItem } from "@phoenix/components/evaluators/EvaluatorSelectMenuItem";
+} from "@tracer/agent/uiOperations/operations/llmEvaluatorDraft";
+import type { EvaluatorItem } from "@tracer/components/evaluators/EvaluatorSelectMenuItem";
 import type {
   AgentClientActionResult,
   AgentStore,
-} from "@phoenix/store/agentStore";
-import { waitForRegisteredClientActions } from "@phoenix/store/agentStore";
-import type { EvaluatorKind } from "@phoenix/types";
+} from "@tracer/store/agentStore";
+import { waitForRegisteredClientActions } from "@tracer/store/agentStore";
+import type { EvaluatorKind } from "@tracer/types";
 
 import { parseOpenDatasetEvaluatorForEditInput } from "./parsers";
 

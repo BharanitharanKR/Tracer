@@ -1,6 +1,6 @@
 import type { ColumnSort, RowData } from "@tanstack/react-table";
 
-import type { ColumnDef } from "@phoenix/components/table/tableFeatures";
+import type { ColumnDef } from "@tracer/components/table/tableFeatures";
 
 import type {
   ProjectSessionSort,

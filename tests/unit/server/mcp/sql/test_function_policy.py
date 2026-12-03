@@ -20,13 +20,13 @@ import inspect
 import pytest
 from sqlglot import exp
 
-from phoenix.db.helpers import SupportedSQLDialectName
-from phoenix.server.mcp.sql.allowlist import (
+from tracer.db.helpers import SupportedSQLDialectName
+from tracer.server.mcp.sql.allowlist import (
     ALLOWED_FUNC_CLASSES,
     EXCLUDED_FUNC_CLASSES,
     allowed_func_classes,
 )
-from phoenix.server.mcp.sql.parse import AdmissionOutcome, _check_functions
+from tracer.server.mcp.sql.parse import AdmissionOutcome, _check_functions
 from tests.unit.server.mcp.sql.admission_fixtures import minimal_admission_allowlist
 
 

@@ -2,13 +2,13 @@
 
 # docs:start main
 from openai import OpenAI
-from phoenix.client import Client
-from phoenix.evals import LLM, bind_evaluator, create_classifier
+from tracer.client import Client
+from tracer.evals import LLM, bind_evaluator, create_classifier
 
-phoenix = Client()  # reads PHOENIX_ENDPOINT, default http://localhost:6006
+tracer = Client()  # reads TRACER_ENDPOINT, default http://localhost:6006
 openai = OpenAI()
 
-dataset = phoenix.datasets.create_dataset(
+dataset = tracer.datasets.create_dataset(
     name="travel-support",
     examples=[
         {
@@ -60,7 +60,7 @@ def run(prompt, name):
         )
         return response.choices[0].message.content
 
-    return phoenix.experiments.run_experiment(
+    return tracer.experiments.run_experiment(
         dataset=dataset, task=task, evaluators=[correctness], experiment_name=name
     )
 

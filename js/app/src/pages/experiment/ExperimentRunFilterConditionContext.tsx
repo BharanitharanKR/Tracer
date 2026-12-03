@@ -7,7 +7,7 @@ import {
   useState,
 } from "react";
 
-import { joinFilterConditions } from "@phoenix/utils/filterConditionUtils";
+import { joinFilterConditions } from "@tracer/utils/filterConditionUtils";
 
 export type ExperimentRunFilterConditionContextType = {
   filterCondition: string;

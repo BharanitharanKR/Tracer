@@ -2,7 +2,7 @@ import { act, type PointerEvent as ReactPointerEvent } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { AgentFabPlacement } from "@phoenix/store/agentStore";
+import type { AgentFabPlacement } from "@tracer/store/agentStore";
 
 import { AgentFabPositioner } from "../AgentFabPositioner";
 

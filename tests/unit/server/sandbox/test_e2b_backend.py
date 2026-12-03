@@ -7,8 +7,8 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 from pydantic import SecretStr
 
-from phoenix.server.sandbox.e2b_backend import E2BAdapter, E2BSandboxBackend
-from phoenix.server.sandbox.types import E2BConfig, E2BCredentials, E2BDeployment
+from tracer.server.sandbox.e2b_backend import E2BAdapter, E2BSandboxBackend
+from tracer.server.sandbox.types import E2BConfig, E2BCredentials, E2BDeployment
 
 
 class _StubSandboxQuery:

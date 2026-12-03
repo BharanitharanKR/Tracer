@@ -34,7 +34,7 @@ build.write_app_files()
 app = load("improve_app_support_app", HERE.parent / "workdir" / "support_app.py")
 checks = load("improve_app_checks", HERE.parent / "tests" / "support_checks.py")
 
-from phoenix.client.types.prompts import PromptVersion  # noqa: E402
+from tracer.client.types.prompts import PromptVersion  # noqa: E402
 
 STARTING = PromptVersion(build.STARTING_MESSAGES, model_name=build.MODEL, template_format="NONE")
 

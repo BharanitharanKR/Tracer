@@ -1,7 +1,7 @@
 import { KeyboardSensor, PointerSensor } from "@dnd-kit/react";
 import type { ReactNode } from "react";
 
-import { ReorderProvider } from "@phoenix/components/dnd";
+import { ReorderProvider } from "@tracer/components/dnd";
 
 /**
  * Elements inside a sortable header that own their own pointer interactions

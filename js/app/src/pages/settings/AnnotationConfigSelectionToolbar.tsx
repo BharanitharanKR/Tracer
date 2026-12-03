@@ -23,11 +23,11 @@ import {
   Tooltip,
   TooltipTrigger,
   View,
-} from "@phoenix/components";
-import { AnnotationConfigDialog } from "@phoenix/components/annotation/AnnotationConfigDialog";
-import { FloatingToolbarContainer } from "@phoenix/components/core/toolbar/FloatingToolbarContainer";
-import { useNotifySuccess } from "@phoenix/contexts";
-import type { AnnotationConfig } from "@phoenix/pages/settings/types";
+} from "@tracer/components";
+import { AnnotationConfigDialog } from "@tracer/components/annotation/AnnotationConfigDialog";
+import { FloatingToolbarContainer } from "@tracer/components/core/toolbar/FloatingToolbarContainer";
+import { useNotifySuccess } from "@tracer/contexts";
+import type { AnnotationConfig } from "@tracer/pages/settings/types";
 
 type PersistedAnnotationConfig = AnnotationConfig & { id: string };
 

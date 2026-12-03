@@ -11,8 +11,8 @@ import {
 } from "recharts";
 import { expect, within } from "storybook/test";
 
-import { Card, Flex, Text, View } from "@phoenix/components";
-import type { SequentialChartColors } from "@phoenix/components/chart";
+import { Card, Flex, Text, View } from "@tracer/components";
+import type { SequentialChartColors } from "@tracer/components/chart";
 import {
   ChartTooltip,
   ChartTooltipItem,
@@ -26,11 +26,11 @@ import {
   useInteractiveLegend,
   useSequentialChartColors,
   useTimeTickFormatter,
-} from "@phoenix/components/chart";
-import { PreferencesProvider } from "@phoenix/contexts";
-import { useTimeFormatters } from "@phoenix/hooks/useTimeFormatters";
-import { ViewerPreferences } from "@phoenix/pages/profile/ViewerPreferences";
-import { calculateGranularity } from "@phoenix/utils/timeSeriesUtils";
+} from "@tracer/components/chart";
+import { PreferencesProvider } from "@tracer/contexts";
+import { useTimeFormatters } from "@tracer/hooks/useTimeFormatters";
+import { ViewerPreferences } from "@tracer/pages/profile/ViewerPreferences";
+import { calculateGranularity } from "@tracer/utils/timeSeriesUtils";
 
 const numberFormatter = new Intl.NumberFormat([], {
   maximumFractionDigits: 2,

@@ -1,6 +1,6 @@
-arize-phoenix
-arize-phoenix-evals
-arize-phoenix-otel
+tracer
+tracer-evals
+tracer-otel
 beautifulsoup4==4.12.3
 duckduckgo_search==7.2.1
 langchain>=1.0.0

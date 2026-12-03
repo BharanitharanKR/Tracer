@@ -28,11 +28,11 @@ Before completing any TypeScript package changes, ALWAYS run these checks from t
 
 Located in `js/packages/`:
 
-- `phoenix-otel` - OpenTelemetry instrumentation
-- `phoenix-client` - TypeScript client for Phoenix API
-- `phoenix-evals` - Evaluation framework
-- `phoenix-cli` - Command-line interface
-- `phoenix-config` - Configuration utilities
+- `tracer-otel` - OpenTelemetry instrumentation
+- `tracer-client` - TypeScript client for Tracer API
+- `tracer-evals` - Evaluation framework
+- `tracer-cli` - Command-line interface
+- `tracer-config` - Configuration utilities
 
 ## Code Style
 

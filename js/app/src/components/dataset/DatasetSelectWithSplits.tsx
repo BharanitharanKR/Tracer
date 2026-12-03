@@ -25,11 +25,11 @@ import {
   SelectChevronUpDownIcon,
   Text,
   Token,
-} from "@phoenix/components";
-import { CompactEmptyState } from "@phoenix/components/core/empty";
-import { SearchIcon } from "@phoenix/components/core/field";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { useAgentDataChangeFetchKey } from "@phoenix/hooks";
+} from "@tracer/components";
+import { CompactEmptyState } from "@tracer/components/core/empty";
+import { SearchIcon } from "@tracer/components/core/field";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { useAgentDataChangeFetchKey } from "@tracer/hooks";
 
 import type { DatasetSelectWithSplitsQuery } from "./__generated__/DatasetSelectWithSplitsQuery.graphql";
 

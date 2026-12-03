@@ -1,7 +1,7 @@
-import { Card, Flex } from "@phoenix/components";
-import { CodeLanguageRadioGroup } from "@phoenix/components/code";
-import { CodeBlock } from "@phoenix/components/CodeBlock";
-import { usePreferencesContext } from "@phoenix/contexts";
+import { Card, Flex } from "@tracer/components";
+import { CodeLanguageRadioGroup } from "@tracer/components/code";
+import { CodeBlock } from "@tracer/components/CodeBlock";
+import { usePreferencesContext } from "@tracer/contexts";
 
 const PYTHON_CODE = `
 def contains(

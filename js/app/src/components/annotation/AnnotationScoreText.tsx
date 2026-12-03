@@ -2,8 +2,8 @@ import type { SerializedStyles } from "@emotion/react";
 import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 
-import type { TextProps } from "@phoenix/components";
-import { Text, VisuallyHidden } from "@phoenix/components";
+import type { TextProps } from "@tracer/components";
+import { Text, VisuallyHidden } from "@tracer/components";
 
 type AnnotationScoreTextProps = Omit<TextProps, "children" | "color"> & {
   /**

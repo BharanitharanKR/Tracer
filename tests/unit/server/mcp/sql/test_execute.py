@@ -14,9 +14,9 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlglot import exp, parse_one
 
-from phoenix.server.mcp.sql.allowlist import load_allowlist
-from phoenix.server.mcp.sql.errors import AnalyticsSqlError, ErrorCode
-from phoenix.server.mcp.sql.execute import (
+from tracer.server.mcp.sql.allowlist import load_allowlist
+from tracer.server.mcp.sql.errors import AnalyticsSqlError, ErrorCode
+from tracer.server.mcp.sql.execute import (
     MAX_RESPONSE_BYTES,
     MAX_SQL_BYTES,
     ExecuteParams,
@@ -31,12 +31,12 @@ from phoenix.server.mcp.sql.execute import (
     resolve_sqlite_db_path,
     verify_postgres_plan,
 )
-from phoenix.server.mcp.sql.normalize import (
+from tracer.server.mcp.sql.normalize import (
     LOSSY_CONVERSION_NOTES,
     normalize_row_values,
 )
-from phoenix.server.mcp.sql.rewrite import RewriteContext, rewrite
-from phoenix.server.types import DbSessionFactory
+from tracer.server.mcp.sql.rewrite import RewriteContext, rewrite
+from tracer.server.types import DbSessionFactory
 
 
 async def test_select_count_projects_sqlite(
@@ -144,7 +144,7 @@ async def test_path_is_resolved_from_db_factory_when_caller_omits_it(
     the environment. A configuration lookup would silently read the wrong file.
     """
     db, _ = analytics_sqlite_db
-    monkeypatch.setenv("PHOENIX_SQL_DATABASE_URL", "sqlite:///:memory:")
+    monkeypatch.setenv("TRACER_SQL_DATABASE_URL", "sqlite:///:memory:")
 
     result = await execute_analytics_sql(
         db,
@@ -155,7 +155,7 @@ async def test_path_is_resolved_from_db_factory_when_caller_omits_it(
 
 async def test_sqlite_path_discovery_is_cached_per_factory() -> None:
     """Repeated analytics queries must not reopen a session for stable metadata."""
-    from phoenix.server.mcp.sql import execute as execute_module
+    from tracer.server.mcp.sql import execute as execute_module
 
     calls = 0
 
@@ -163,7 +163,7 @@ async def test_sqlite_path_discovery_is_cached_per_factory() -> None:
         async def execute(self, _: object) -> list[tuple[int, str, str]]:
             nonlocal calls
             calls += 1
-            return [(0, "main", "/tmp/phoenix.db")]
+            return [(0, "main", "/tmp/tracer.db")]
 
     class Db:
         @asynccontextmanager
@@ -173,8 +173,8 @@ async def test_sqlite_path_discovery_is_cached_per_factory() -> None:
     db = cast(DbSessionFactory, Db())
     execute_module._SQLITE_DB_PATH_CACHE.clear()
     try:
-        assert await resolve_sqlite_db_path(db) == "/tmp/phoenix.db"
-        assert await resolve_sqlite_db_path(db) == "/tmp/phoenix.db"
+        assert await resolve_sqlite_db_path(db) == "/tmp/tracer.db"
+        assert await resolve_sqlite_db_path(db) == "/tmp/tracer.db"
         assert calls == 1
     finally:
         execute_module._SQLITE_DB_PATH_CACHE.clear()
@@ -185,7 +185,7 @@ async def test_missing_sqlite_path_is_refused_and_says_so_accurately(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """The refusal must name the real cause, since it is the only clue a caller gets."""
-    from phoenix.server.mcp.sql import execute as execute_module
+    from tracer.server.mcp.sql import execute as execute_module
 
     db, _ = analytics_sqlite_db
 
@@ -205,7 +205,7 @@ def test_sqlite_read_uri_escapes_filename_delimiters() -> None:
 
 
 async def test_sqlite_path_discovery_returns_an_analytics_error_when_it_cannot_connect() -> None:
-    from phoenix.server.mcp.sql import execute as execute_module
+    from tracer.server.mcp.sql import execute as execute_module
 
     class FailingDb:
         @asynccontextmanager
@@ -460,7 +460,7 @@ async def test_the_first_and_last_utc_instants_are_still_comparable(
 async def test_the_schema_is_resolved_not_assumed(
     db: DbSessionFactory, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Both tools must name the schema Phoenix's ORM actually reads.
+    """Both tools must name the schema Tracer's ORM actually reads.
 
     `load_allowlist("sqlite")` returns "public", so a tool that does not override
     it publishes indexes belonging to whatever sits in `public` while the
@@ -478,13 +478,13 @@ async def test_the_schema_is_resolved_not_assumed(
     not `current_schema()`, which reports where a CREATE would land rather than
     where the table is.
     """
-    import phoenix.server.mcp.sql.catalog as catalog
+    import tracer.server.mcp.sql.catalog as catalog
 
     monkeypatch.setattr(catalog, "get_env_database_schema", lambda: "configured_elsewhere")
     assert await catalog.resolve_pg_schema(db) == "configured_elsewhere"
 
-    monkeypatch.setattr(catalog, "get_env_database_schema", lambda: "Phoenix")
-    assert await catalog.resolve_pg_schema(db) == "phoenix"
+    monkeypatch.setattr(catalog, "get_env_database_schema", lambda: "Tracer")
+    assert await catalog.resolve_pg_schema(db) == "tracer"
 
     # Unset, it must ask the connection rather than assume.
     monkeypatch.setattr(catalog, "get_env_database_schema", lambda: None)
@@ -503,7 +503,7 @@ async def test_the_schema_is_resolved_not_assumed(
 async def test_a_failed_schema_probe_does_not_cache_the_public_fallback(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    import phoenix.server.mcp.sql.catalog as catalog
+    import tracer.server.mcp.sql.catalog as catalog
 
     class FailingDb:
         dialect = type("Dialect", (), {"value": "postgresql"})()
@@ -520,7 +520,7 @@ async def test_a_failed_schema_probe_does_not_cache_the_public_fallback(
 async def test_schema_resolution_does_not_cross_database_contexts(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    import phoenix.server.mcp.sql.catalog as catalog
+    import tracer.server.mcp.sql.catalog as catalog
 
     class Session:
         def __init__(self, schema: str) -> None:
@@ -553,7 +553,7 @@ async def test_schema_resolution_does_not_cross_database_contexts(
 async def test_a_failed_index_reflection_does_not_disable_future_index_rewrites(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    import phoenix.server.mcp.sql.catalog as catalog
+    import tracer.server.mcp.sql.catalog as catalog
 
     class Db:
         dialect = SimpleNamespace(value="sqlite")
@@ -603,7 +603,7 @@ async def test_indexed_accessors_are_cached_per_factory(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Different SQLite factories must not share catalog metadata."""
-    import phoenix.server.mcp.sql.catalog as catalog
+    import tracer.server.mcp.sql.catalog as catalog
 
     class Db:
         dialect = SimpleNamespace(value="sqlite")
@@ -805,12 +805,12 @@ class TestRewriteAttribution:
 
 def test_plan_gate_folds_unquoted_schema_names() -> None:
     """EXPLAIN Schema is nspname; an unquoted CREATE SCHEMA stores it folded."""
-    plan = [{"Plan": {"Node Type": "Seq Scan", "Relation Name": "spans", "Schema": "phoenix"}}]
-    verify_postgres_plan(plan, allowlist=load_allowlist("postgresql"), schema="Phoenix")
+    plan = [{"Plan": {"Node Type": "Seq Scan", "Relation Name": "spans", "Schema": "tracer"}}]
+    verify_postgres_plan(plan, allowlist=load_allowlist("postgresql"), schema="Tracer")
 
 
-class TestDeclaredRelationsShadowingPhoenixTables:
-    """A caller CTE named after a Phoenix table is a query, not an incident.
+class TestDeclaredRelationsShadowingTracerTables:
+    """A caller CTE named after a Tracer table is a query, not an incident.
 
     SQLite authorizer events distinguish a physical table read from a
     statement-local relation. Both a projected column and an aggregate-only
@@ -1089,7 +1089,7 @@ async def test_admission_does_not_run_on_the_event_loop(
     share one, rewrite and render the other -- since either left on the loop
     reintroduces the stall.
     """
-    from phoenix.server.mcp.sql import execute as execute_module
+    from tracer.server.mcp.sql import execute as execute_module
 
     db, db_path = analytics_sqlite_db
     loop_thread = threading.current_thread()
@@ -1126,8 +1126,8 @@ async def test_a_cancelled_call_keeps_its_permit_until_the_parse_thread_exits(
     the next statement beside work that is still running, and repeated
     cancellations put more of it in flight than the width allows.
     """
-    from phoenix.server.mcp.sql import execute as execute_module
-    from phoenix.server.mcp.sql.parse import parse_sql
+    from tracer.server.mcp.sql import execute as execute_module
+    from tracer.server.mcp.sql.parse import parse_sql
 
     db, db_path = analytics_sqlite_db
     entered = threading.Event()
@@ -1182,8 +1182,8 @@ async def test_a_call_cancelled_before_its_thread_starts_returns_its_permit_at_o
     until the queue drains would refuse live callers on behalf of work that is
     never going to run.
     """
-    from phoenix.server.mcp.sql import execute as execute_module
-    from phoenix.server.mcp.sql.parse import parse_sql
+    from tracer.server.mcp.sql import execute as execute_module
+    from tracer.server.mcp.sql.parse import parse_sql
 
     db, db_path = analytics_sqlite_db
     parsed: list[str] = []

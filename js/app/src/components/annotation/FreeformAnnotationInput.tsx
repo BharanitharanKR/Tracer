@@ -1,9 +1,9 @@
 import type { Ref } from "react";
 import { TextArea } from "react-aria-components";
 
-import type { TextFieldProps } from "@phoenix/components";
-import { Flex, Text, TextField } from "@phoenix/components";
-import { AnnotationInputLabel } from "@phoenix/components/annotation/AnnotationInputLabel";
+import type { TextFieldProps } from "@tracer/components";
+import { Flex, Text, TextField } from "@tracer/components";
+import { AnnotationInputLabel } from "@tracer/components/annotation/AnnotationInputLabel";
 
 import type {
   AnnotationConfigFreeform,

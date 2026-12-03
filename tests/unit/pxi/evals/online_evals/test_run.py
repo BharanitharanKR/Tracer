@@ -9,8 +9,8 @@ from typing import Any
 from unittest import mock
 
 import pytest
-from phoenix.client.__generated__ import v1
-from phoenix.evals.evaluators import Score
+from tracer.client.__generated__ import v1
+from tracer.evals.evaluators import Score
 
 from evals.pxi.online_evals import run as run_module
 from evals.pxi.online_evals.evaluators.suggestion_accepted import (
@@ -437,8 +437,8 @@ def test_llm_identifier_embeds_the_shared_judge_provider_and_model() -> None:
     with mock.patch.dict(
         "os.environ",
         {
-            "PHOENIX_AGENTS_EVALS_PROVIDER": "anthropic",
-            "PHOENIX_AGENTS_EVALS_MODEL": "claude-test",
+            "TRACER_AGENTS_EVALS_PROVIDER": "anthropic",
+            "TRACER_AGENTS_EVALS_MODEL": "claude-test",
             "ANTHROPIC_API_KEY": "test-key",
         },
     ):
@@ -631,11 +631,11 @@ def test_unknown_judge_provider_fails_before_discovery() -> None:
     spec = replace(TOOL_COUNT_PER_TURN, annotator_kind="LLM")
 
     with (
-        mock.patch.dict("os.environ", {"PHOENIX_AGENTS_EVALS_PROVIDER": "opneai"}, clear=True),
+        mock.patch.dict("os.environ", {"TRACER_AGENTS_EVALS_PROVIDER": "opneai"}, clear=True),
         pytest.raises(
             ValueError,
             match=(
-                "unsupported PHOENIX_AGENTS_EVALS_PROVIDER 'opneai'; expected one of: "
+                "unsupported TRACER_AGENTS_EVALS_PROVIDER 'opneai'; expected one of: "
                 "anthropic, google, openai"
             ),
         ),
@@ -760,7 +760,7 @@ def test_project_is_required_without_project_environment(
     assert "--project" in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("variable", ["PHOENIX_PROJECT", "PHOENIX_PROJECT_NAME"])
+@pytest.mark.parametrize("variable", ["TRACER_PROJECT", "TRACER_PROJECT_NAME"])
 def test_project_defaults_from_environment(variable: str) -> None:
     with mock.patch.dict("os.environ", {variable: "configured-project"}, clear=True):
         args = run_module.build_arg_parser().parse_args([])

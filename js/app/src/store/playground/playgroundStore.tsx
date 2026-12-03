@@ -2,20 +2,20 @@ import type { StateCreator } from "zustand";
 import { create } from "zustand";
 import { devtools, persist } from "zustand/middleware";
 
-import { TemplateFormats } from "@phoenix/components/templateEditor/constants";
-import type { TemplateFormat } from "@phoenix/components/templateEditor/types";
+import { TemplateFormats } from "@tracer/components/templateEditor/constants";
+import type { TemplateFormat } from "@tracer/components/templateEditor/types";
 import {
   DEFAULT_CHAT_ROLE,
   DEFAULT_MODEL_NAME,
   DEFAULT_MODEL_PROVIDER,
-} from "@phoenix/constants/generativeConstants";
-import { PLAYGROUND_STORAGE_KEY } from "@phoenix/constants/storageConstants";
-import type { PartialOutputToolCall } from "@phoenix/pages/playground/PlaygroundToolCall";
+} from "@tracer/constants/generativeConstants";
+import { PLAYGROUND_STORAGE_KEY } from "@tracer/constants/storageConstants";
+import type { PartialOutputToolCall } from "@tracer/pages/playground/PlaygroundToolCall";
 import {
   getDefaultInvocationConfig,
   parseInvocationConfig,
   writeInvocationConfigField,
-} from "@phoenix/pages/playground/providerAdapters";
+} from "@tracer/pages/playground/providerAdapters";
 
 import { convertMessageToolCallsToProvider } from "./playgroundStoreUtils";
 import {

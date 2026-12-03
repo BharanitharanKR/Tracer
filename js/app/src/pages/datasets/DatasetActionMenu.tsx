@@ -14,9 +14,9 @@ import {
   Popover,
   PopoverArrow,
   Text,
-} from "@phoenix/components";
-import { DatasetLabelSelectionContent } from "@phoenix/components/dataset/DatasetLabelConfigButton";
-import { StopPropagation } from "@phoenix/components/StopPropagation";
+} from "@tracer/components";
+import { DatasetLabelSelectionContent } from "@tracer/components/dataset/DatasetLabelConfigButton";
+import { StopPropagation } from "@tracer/components/StopPropagation";
 
 import { DeleteDatasetDialog } from "./DeleteDatasetDialog";
 import { EditDatasetDialog } from "./EditDatasetDialog";

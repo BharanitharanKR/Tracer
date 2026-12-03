@@ -5,12 +5,12 @@ import httpx2
 import pytest
 from fastapi import FastAPI
 
-from phoenix.server import app as app_module
-from phoenix.server.api.routers.v1 import utils
-from phoenix.server.api.routers.v1.spans import router as spans_router
-from phoenix.server.api.routers.v1.traces import router as traces_router
-from phoenix.server.app import CapacityInterceptor
-from phoenix.server.authorization import is_not_locked
+from tracer.server import app as app_module
+from tracer.server.api.routers.v1 import utils
+from tracer.server.api.routers.v1.spans import router as spans_router
+from tracer.server.api.routers.v1.traces import router as traces_router
+from tracer.server.app import CapacityInterceptor
+from tracer.server.authorization import is_not_locked
 
 
 @pytest.mark.parametrize("path", ["/v1/projects/project/spans", "/v1/traces"])

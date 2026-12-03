@@ -645,7 +645,7 @@ def test_decision_out_writes_structured_summary(tmp_path: Path) -> None:
     assert summary["counts"]["breached_cells"] == 1
 
 
-def test_digest_includes_evaluator_details_and_both_phoenix_links() -> None:
+def test_digest_includes_evaluator_details_and_both_tracer_links() -> None:
     first = _artifact(
         [_row("broken", passed=False, explanation="missing get_spans")],
         recording={

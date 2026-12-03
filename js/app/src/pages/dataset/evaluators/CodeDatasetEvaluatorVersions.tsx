@@ -18,16 +18,16 @@ import {
   Text,
   Token,
   View,
-} from "@phoenix/components";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { CodeEvaluatorSourceCodeBlock } from "@phoenix/components/evaluators/CodeEvaluatorSourceCodeBlock";
-import { UserPicture } from "@phoenix/components/user/UserPicture";
-import { useTheme } from "@phoenix/contexts";
-import { useCurrentTime } from "@phoenix/hooks";
+} from "@tracer/components";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { CodeEvaluatorSourceCodeBlock } from "@tracer/components/evaluators/CodeEvaluatorSourceCodeBlock";
+import { UserPicture } from "@tracer/components/user/UserPicture";
+import { useTheme } from "@tracer/contexts";
+import { useCurrentTime } from "@tracer/hooks";
 import type {
   CodeDatasetEvaluatorVersionsQuery,
   CodeDatasetEvaluatorVersionsQuery$data,
-} from "@phoenix/pages/dataset/evaluators/__generated__/CodeDatasetEvaluatorVersionsQuery.graphql";
+} from "@tracer/pages/dataset/evaluators/__generated__/CodeDatasetEvaluatorVersionsQuery.graphql";
 
 type CodeEvaluator = Extract<
   Extract<

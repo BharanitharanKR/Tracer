@@ -1,8 +1,8 @@
-import type { AgentClientActionResult } from "@phoenix/store/agentStore";
+import type { AgentClientActionResult } from "@tracer/store/agentStore";
 import type {
   ExperimentScaffold,
   PlaygroundStore,
-} from "@phoenix/store/playground";
+} from "@tracer/store/playground";
 
 import { parseSetPlaygroundExperimentRecordingInput } from "./parsers";
 import type { SetPlaygroundExperimentRecordingInput } from "./types";

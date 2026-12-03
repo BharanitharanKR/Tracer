@@ -7,16 +7,16 @@
 **Solution:** Route everything through Traefik on port 18273
 - Vite container: `expose: ["5173"]` (internal only, no `ports:` mapping)
 - Traefik label: `traefik.http.services.vite-dev.loadbalancer.server.port=5173`
-- Client connects to: `http://localhost:18273/phoenix/vite/...`
+- Client connects to: `http://localhost:18273/tracer/vite/...`
 
 ### 2. Path Prefixing
-**Problem:** Vite expects to serve from `/`, but we need `/phoenix/vite/`  
+**Problem:** Vite expects to serve from `/`, but we need `/tracer/vite/`  
 **Solution:** 
-- **Vite CLI:** `vite --base /phoenix/vite/` in Dockerfile CMD
-- **Phoenix template transformation:** `scripts/docker/devops/Dockerfile.vite:34`
+- **Vite CLI:** `vite --base /tracer/vite/` in Dockerfile CMD
+- **Tracer template transformation:** `scripts/docker/devops/Dockerfile.vite:34`
   ```dockerfile
-  RUN sed -i "s|http://localhost:5173|/phoenix/vite|g" \
-      /phoenix/env/phoenix/server/templates/index.html
+  RUN sed -i "s|http://localhost:5173|/tracer/vite|g" \
+      /tracer/env/tracer/server/templates/index.html
   ```
   Transforms:
   ```html
@@ -24,7 +24,7 @@
   ```
   Into:
   ```html
-  <script src="/phoenix/vite/@vite/client"></script>
+  <script src="/tracer/vite/@vite/client"></script>
   ```
 
 ### 3. HMR WebSocket Routing
@@ -39,7 +39,7 @@
       : true  // Default behavior for local dev
   }
   ```
-- Browser connects: `ws://localhost:18273/phoenix/vite/@vite/hmr`
+- Browser connects: `ws://localhost:18273/tracer/vite/@vite/hmr`
 - Traefik routes to: `vite-dev:5173` container
 
 ### 4. Vite Host Validation
@@ -56,21 +56,21 @@ Error: `Blocked request. This host ("vite-dev") is not allowed.`
 - **Vite CLI:** `--host 0.0.0.0` (listen on all interfaces)
 
 ### 5. Traefik Routing
-**Problem:** Route Vite assets without breaking Phoenix API/GraphQL routes  
+**Problem:** Route Vite assets without breaking Tracer API/GraphQL routes  
 **Solution:** Namespace separation with priority routing
 - **Vite routes (priority 100):**
   ```yaml
-  traefik.http.routers.vite-dev.rule: Host(`localhost`) && PathPrefix(`/phoenix/vite`)
+  traefik.http.routers.vite-dev.rule: Host(`localhost`) && PathPrefix(`/tracer/vite`)
   traefik.http.routers.vite-dev.priority: 100
   ```
-- **Phoenix routes (default priority):**
+- **Tracer routes (default priority):**
   ```yaml
-  traefik.http.routers.phoenix.rule: Host(`localhost`) && PathPrefix(`/phoenix`)
+  traefik.http.routers.tracer.rule: Host(`localhost`) && PathPrefix(`/tracer`)
   ```
 - Result:
-  - `/phoenix/vite/*` → Vite (matches first, higher priority)
-  - `/phoenix/openapi.json` → Phoenix
-  - `/phoenix/graphql` → Phoenix
+  - `/tracer/vite/*` → Vite (matches first, higher priority)
+  - `/tracer/openapi.json` → Tracer
+  - `/tracer/graphql` → Tracer
 
 ### 6. Source Code Isolation
 **Problem:** Don't want Docker-specific config polluting version control  
@@ -96,8 +96,8 @@ server: {
 **Solution:** Anonymous volume overlay
 ```yaml
 volumes:
-  - ../../../js/app:/phoenix/js/app:cached  # Mount source code
-  - /phoenix/js/app/node_modules            # Prevent host from overwriting
+  - ../../../js/app:/tracer/js/app:cached  # Mount source code
+  - /tracer/js/app/node_modules            # Prevent host from overwriting
 ```
 Container's `node_modules` takes precedence over host's.
 
@@ -107,22 +107,22 @@ Container's `node_modules` takes precedence over host's.
 Browser (localhost:18273)
     ↓
 Traefik (reverse proxy)
-    ├─ /phoenix/vite/*  [priority:100] → vite-dev:5173
+    ├─ /tracer/vite/*  [priority:100] → vite-dev:5173
     │                                     ├─ Vite dev server
     │                                     ├─ HMR WebSocket
     │                                     └─ ESM transformation
     │
-    └─ /phoenix/*       [default]      → phoenix:6006
+    └─ /tracer/*       [default]      → tracer:6006
                                           ├─ FastAPI backend
                                           ├─ GraphQL API
                                           └─ Serves index.html (--dev mode)
 ```
 
 **Request flow example:**
-1. `GET /phoenix/` → Phoenix → Returns HTML with `<script src="/phoenix/vite/@vite/client">`
-2. `GET /phoenix/vite/@vite/client` → Traefik → Vite → JS bundle
-3. `GET /phoenix/vite/src/index.tsx` → Traefik → Vite → Transformed module
-4. `WS /phoenix/vite/@vite/hmr` → Traefik → Vite → HMR updates
+1. `GET /tracer/` → Tracer → Returns HTML with `<script src="/tracer/vite/@vite/client">`
+2. `GET /tracer/vite/@vite/client` → Traefik → Vite → JS bundle
+3. `GET /tracer/vite/src/index.tsx` → Traefik → Vite → Transformed module
+4. `WS /tracer/vite/@vite/hmr` → Traefik → Vite → HMR updates
 
 ## Usage
 
@@ -137,7 +137,7 @@ cd scripts/docker/devops
 ./dev.sh up --profile no-vite
 ```
 
-**Access:** http://localhost:18273/phoenix/
+**Access:** http://localhost:18273/tracer/
 
 ## Performance Tuning
 
@@ -166,7 +166,7 @@ docker-compose logs vite-dev | tail -20
 
 **Test Vite directly:**
 ```bash
-curl http://localhost:18273/phoenix/vite/@vite/client | head -5
+curl http://localhost:18273/tracer/vite/@vite/client | head -5
 # Should return JavaScript (not HTML/404)
 ```
 
@@ -178,4 +178,4 @@ docker-compose logs traefik | grep vite-dev
 
 **Verify HMR WebSocket:**
 - Browser DevTools → Network → WS tab
-- Should see: `ws://localhost:18273/phoenix/vite/@vite/hmr` with status 101
+- Should see: `ws://localhost:18273/tracer/vite/@vite/hmr` with status 101

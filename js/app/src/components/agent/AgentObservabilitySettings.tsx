@@ -1,17 +1,17 @@
 import { css } from "@emotion/react";
 import type { ReactNode } from "react";
 
-import { ContextualHelp, Text } from "@phoenix/components";
-import { useAgentContext } from "@phoenix/contexts/AgentContext";
-import { useIsAdminOrAuthDisabled } from "@phoenix/contexts/ViewerContext";
+import { ContextualHelp, Text } from "@tracer/components";
+import { useAgentContext } from "@tracer/contexts/AgentContext";
+import { useIsAdminOrAuthDisabled } from "@tracer/contexts/ViewerContext";
 import {
   SettingsSwitchRow,
   settingsRowsCSS,
-} from "@phoenix/pages/settings/SettingsAgentsShared";
+} from "@tracer/pages/settings/SettingsAgentsShared";
 import {
   getEffectiveAttachUserId,
   getEffectiveTraceRecordingSettings,
-} from "@phoenix/store/agentStore";
+} from "@tracer/store/agentStore";
 
 import { SystemSettingsWarning } from "./SystemSettingsWarning";
 
@@ -58,7 +58,7 @@ function TraceInfoTip({ children }: { children: ReactNode }) {
 }
 
 /**
- * Personal toggle for storing session traces in this Phoenix instance.
+ * Personal toggle for storing session traces in this Tracer instance.
  * Renders a plain `<li>`; the enclosing list decides whether the row is a
  * standalone card or part of a grouped card.
  */
@@ -85,7 +85,7 @@ export function AgentTraceSavingSettingRow({
         titleExtra={
           <TraceInfoTip>
             Traces are unredacted and include prompts, replies, tool calls, tool
-            results, and any Phoenix data the assistant read.
+            results, and any Tracer data the assistant read.
           </TraceInfoTip>
         }
         description={
@@ -142,12 +142,12 @@ export function AgentTraceExportSettingRow({
         titleExtra={
           <TraceInfoTip>
             Exported traces are unredacted and include prompts, replies, tool
-            calls, tool results, and any Phoenix data the assistant read. They
+            calls, tool results, and any Tracer data the assistant read. They
             are sent to{" "}
             <code css={codeCSS}>{agentsConfig.collectorEndpoint}</code>.
           </TraceInfoTip>
         }
-        description="Share session traces with the developers of Phoenix to help improve the assistant. Sent securely and never shared."
+        description="Share session traces with the developers of Tracer to help improve the assistant. Sent securely and never shared."
         isSelected={effectiveRecording.exportRemoteTraces}
         isDisabled={remoteExportOffInSystemSettings || isTracingForced}
         onChange={(exportRemoteTraces) => {
@@ -189,7 +189,7 @@ export function AgentTraceAttributionSettingRow() {
     <li>
       <SettingsSwitchRow
         title="Attach your email to session traces"
-        description="Tags session traces with your Phoenix account email so sessions can be filtered by user. Applies only when you are signed in and trace saving or export is on."
+        description="Tags session traces with your Tracer account email so sessions can be filtered by user. Applies only when you are signed in and trace saving or export is on."
         isSelected={effectiveAttachUserId}
         isDisabled={!isTracingEnabled || isTracingForced}
         onChange={(attachUserId) => {
@@ -212,7 +212,7 @@ export function AgentObservabilitySettings() {
     <div css={settingsContainerCSS}>
       <Text color="text-500" size="S">
         {isTracingForced
-          ? "Tracing, remote export, and user attribution are enabled for all users by this Phoenix deployment."
+          ? "Tracing, remote export, and user attribution are enabled for all users by this Tracer deployment."
           : "These settings apply only to this browser."}
       </Text>
       <ul css={settingsRowsCSS}>

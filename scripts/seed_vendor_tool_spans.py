@@ -1,5 +1,5 @@
 """
-Seed vendor tool test spans into a Phoenix database.
+Seed vendor tool test spans into a Tracer database.
 
 Inserts one trace per vendor tool example covering vendor-specific tools across providers:
   - OpenAI Responses API: namespace + tool_search (deferred function tools)
@@ -9,7 +9,7 @@ Inserts one trace per vendor tool example covering vendor-specific tools across 
   - Anthropic client tools: bash, text_editor, memory
 
 Usage:
-    PHOENIX_SQL_DATABASE_URL=postgresql+asyncpg://postgres:phoenix@localhost:5432/postgres \
+    TRACER_SQL_DATABASE_URL=postgresql+asyncpg://postgres:tracer@localhost:5432/postgres \
         python scripts/seed_vendor_tool_spans.py
 """
 
@@ -21,9 +21,9 @@ from typing import Any, TypedDict
 
 from sqlalchemy import insert, select
 
-from phoenix.config import get_env_database_connection_str
-from phoenix.db.engines import create_engine
-from phoenix.db.models import Project, Span, Trace
+from tracer.config import get_env_database_connection_str
+from tracer.db.engines import create_engine
+from tracer.db.models import Project, Span, Trace
 
 
 class SpanData(TypedDict):
@@ -42,7 +42,7 @@ class SpanData(TypedDict):
 
 
 def _tool(schema: dict[str, Any]) -> dict[str, Any]:
-    """Wrap a vendor tool JSON schema in Phoenix's tool envelope."""
+    """Wrap a vendor tool JSON schema in Tracer's tool envelope."""
     return {"tool": {"json_schema": json.dumps(schema)}}
 
 

@@ -1,5 +1,5 @@
-import { EmptyState, EmptyStateGraphic } from "@phoenix/components/core/empty";
-import { TableEmptyWrap } from "@phoenix/components/table/TableEmptyWrap";
+import { EmptyState, EmptyStateGraphic } from "@tracer/components/core/empty";
+import { TableEmptyWrap } from "@tracer/components/table/TableEmptyWrap";
 
 export function ProjectTableEmpty() {
   return (

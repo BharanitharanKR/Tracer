@@ -9,13 +9,13 @@ import {
   Skeleton,
   Text,
   TextSkeleton,
-} from "@phoenix/components";
+} from "@tracer/components";
 import type {
   BorderRadiusValue,
   ComponentSize,
   TextSize,
-} from "@phoenix/components/core/types";
-import { ExampleDetailsDialogSkeleton } from "@phoenix/pages/example/ExampleDetailsDialog";
+} from "@tracer/components/core/types";
+import { ExampleDetailsDialogSkeleton } from "@tracer/pages/example/ExampleDetailsDialog";
 
 import { OptionGrid } from "../../utils/OptionGrid";
 

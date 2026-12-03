@@ -2,16 +2,16 @@ import pytest
 import strawberry
 from strawberry.types.execution import ExecutionResult
 
-from phoenix.config import ENV_PHOENIX_MASK_INTERNAL_SERVER_ERRORS
-from phoenix.server.api.exceptions import (
+from tracer.config import ENV_TRACER_MASK_INTERNAL_SERVER_ERRORS
+from tracer.server.api.exceptions import (
     _GENERIC_MASK_MESSAGE,
     BadRequest,
-    PhoenixErrorMasker,
+    TracerErrorMasker,
 )
-from phoenix.server.api.helpers.experiment_run_filters import (
+from tracer.server.api.helpers.experiment_run_filters import (
     ExperimentRunFilterConditionSyntaxError,
 )
-from phoenix.trace.dsl import SpanFilterError
+from tracer.trace.dsl import SpanFilterError
 
 
 @strawberry.type
@@ -39,17 +39,17 @@ class Query:
 
 @pytest.fixture
 def schema() -> strawberry.Schema:
-    return strawberry.Schema(query=Query, extensions=[PhoenixErrorMasker])
+    return strawberry.Schema(query=Query, extensions=[TracerErrorMasker])
 
 
-class TestPhoenixErrorMasker:
+class TestTracerErrorMasker:
     def test_initial_incremental_execution_errors_are_masked(
         self, schema: strawberry.Schema, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         from graphql import GraphQLError, InitialIncrementalExecutionResult
         from strawberry.types.execution import ExecutionContext
 
-        monkeypatch.setenv(ENV_PHOENIX_MASK_INTERNAL_SERVER_ERRORS, "true")
+        monkeypatch.setenv(ENV_TRACER_MASK_INTERNAL_SERVER_ERRORS, "true")
         result = InitialIncrementalExecutionResult(
             data={"boom": None},
             errors=[
@@ -61,7 +61,7 @@ class TestPhoenixErrorMasker:
             ],
         )
         context = ExecutionContext(query=None, schema=schema, allowed_operations=(), result=result)
-        extension = PhoenixErrorMasker()
+        extension = TracerErrorMasker()
         extension.execution_context = context
         list(extension.on_operation())
         assert result.errors is not None
@@ -71,7 +71,7 @@ class TestPhoenixErrorMasker:
     def test_uncaught_resolver_exception_is_masked_when_enabled(
         self, schema: strawberry.Schema, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv(ENV_PHOENIX_MASK_INTERNAL_SERVER_ERRORS, "true")
+        monkeypatch.setenv(ENV_TRACER_MASK_INTERNAL_SERVER_ERRORS, "true")
         result = schema.execute_sync("{ boom }")
         assert isinstance(result, ExecutionResult)
         assert result.errors is not None
@@ -82,7 +82,7 @@ class TestPhoenixErrorMasker:
     def test_uncaught_resolver_exception_is_not_masked_when_disabled(
         self, schema: strawberry.Schema, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv(ENV_PHOENIX_MASK_INTERNAL_SERVER_ERRORS, "false")
+        monkeypatch.setenv(ENV_TRACER_MASK_INTERNAL_SERVER_ERRORS, "false")
         result = schema.execute_sync("{ boom }")
         assert isinstance(result, ExecutionResult)
         assert result.errors is not None
@@ -92,7 +92,7 @@ class TestPhoenixErrorMasker:
     def test_custom_graphql_error_message_is_surfaced(
         self, schema: strawberry.Schema, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv(ENV_PHOENIX_MASK_INTERNAL_SERVER_ERRORS, "true")
+        monkeypatch.setenv(ENV_TRACER_MASK_INTERNAL_SERVER_ERRORS, "true")
         result = schema.execute_sync("{ badRequest }")
         assert isinstance(result, ExecutionResult)
         assert result.errors is not None
@@ -117,7 +117,7 @@ class TestPhoenixErrorMasker:
         boundary, so a filter error reaching a resolver without a local catch
         (e.g. `compareExperiments`) must surface its message rather than be
         masked to the generic one."""
-        monkeypatch.setenv(ENV_PHOENIX_MASK_INTERNAL_SERVER_ERRORS, "true")
+        monkeypatch.setenv(ENV_TRACER_MASK_INTERNAL_SERVER_ERRORS, "true")
         result = schema.execute_sync("{ %s }" % field)
         assert isinstance(result, ExecutionResult)
         assert result.errors is not None
@@ -127,7 +127,7 @@ class TestPhoenixErrorMasker:
     def test_unknown_field_validation_error_passes_through_unmasked(
         self, schema: strawberry.Schema, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv(ENV_PHOENIX_MASK_INTERNAL_SERVER_ERRORS, "true")
+        monkeypatch.setenv(ENV_TRACER_MASK_INTERNAL_SERVER_ERRORS, "true")
         result = schema.execute_sync("{ doesNotExist }")
         assert isinstance(result, ExecutionResult)
         assert result.errors is not None
@@ -139,7 +139,7 @@ class TestPhoenixErrorMasker:
     def test_malformed_query_syntax_error_passes_through_unmasked(
         self, schema: strawberry.Schema, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv(ENV_PHOENIX_MASK_INTERNAL_SERVER_ERRORS, "true")
+        monkeypatch.setenv(ENV_TRACER_MASK_INTERNAL_SERVER_ERRORS, "true")
         result = schema.execute_sync("{ ok ")
         assert isinstance(result, ExecutionResult)
         assert result.errors is not None

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { Alert, Text, View } from "@phoenix/components";
+import { Alert, Text, View } from "@tracer/components";
 
 /** Database errors embed the generated SQL and can run to thousands of characters. */
 const MAX_SURFACED_ERROR = 200;

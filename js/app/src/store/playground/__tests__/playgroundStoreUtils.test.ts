@@ -1,7 +1,7 @@
 import {
   getTestAnthropicToolCall,
   getTestOpenAIToolCall,
-} from "@phoenix/schemas/__tests__/fixtures";
+} from "@tracer/schemas/__tests__/fixtures";
 
 import { convertMessageToolCallsToProvider } from "../playgroundStoreUtils";
 import type { ChatMessage } from "../types";

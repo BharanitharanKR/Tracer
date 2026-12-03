@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-LDAP Integration Tests for Phoenix
+LDAP Integration Tests for Tracer
 
 Tests authentication across multiple LDAP configurations:
 - No-email mode (null email markers via entryUUID)
@@ -57,7 +57,7 @@ def login(base_url: str, username: str, password: str) -> tuple[int, str | None]
     url = f"{base_url.rstrip('/')}/auth/ldap/login"
     try:
         resp = requests.post(url, json={"username": username, "password": password}, timeout=30)
-        token = resp.cookies.get("phoenix-access-token")
+        token = resp.cookies.get("tracer-access-token")
         return resp.status_code, token
     except requests.RequestException as e:
         print(f"    Network error: {e}")
@@ -65,7 +65,7 @@ def login(base_url: str, username: str, password: str) -> tuple[int, str | None]
 
 
 def wait_for_service(base_url: str, name: str, timeout: int = 60) -> bool:
-    """Wait for Phoenix health endpoint."""
+    """Wait for Tracer health endpoint."""
     url = f"{base_url.rstrip('/')}/healthz"
     print(f"⏳ Waiting for {name}...", end="", flush=True)
     start = time.time()
@@ -136,7 +136,7 @@ def test_case_sensitivity(base_url: str) -> bool:
 #
 # Format: (ldap_uid, display_name, expected_role)
 # - ldap_uid: Used for login (LDAP authentication)
-# - display_name: Used as username in Phoenix API response
+# - display_name: Used as username in Tracer API response
 # - expected_role: The role that should be assigned based on group membership
 EXPECTED_USER_ROLES: list[tuple[str, str, str]] = [
     ("admin", "Admin User", "ADMIN"),  # in admins
@@ -155,7 +155,7 @@ def verify_user_roles(base_url: str, is_posix: bool = False) -> tuple[int, int]:
     """
     Verify that users have correct roles assigned after LDAP authentication.
 
-    First logs in as each expected user to ensure they exist in Phoenix's database
+    First logs in as each expected user to ensure they exist in Tracer's database
     (just-in-time provisioning), then fetches all users from /v1/users using the
     admin API key and verifies each user's role matches expectations.
 
@@ -164,9 +164,9 @@ def verify_user_roles(base_url: str, is_posix: bool = False) -> tuple[int, int]:
     print("\n  📋 Role Verification:")
 
     # Get admin API key from environment
-    admin_secret = os.environ.get("PHOENIX_ADMIN_SECRET", "")
+    admin_secret = os.environ.get("TRACER_ADMIN_SECRET", "")
     if not admin_secret:
-        print("    ✗ PHOENIX_ADMIN_SECRET not set, skipping role verification")
+        print("    ✗ TRACER_ADMIN_SECRET not set, skipping role verification")
         return 0, 1
 
     # Determine which users to check based on mode
@@ -177,7 +177,7 @@ def verify_user_roles(base_url: str, is_posix: bool = False) -> tuple[int, int]:
         if not is_posix or uid not in ("special(user)", "josé")
     ]
 
-    # First, login as each user to ensure they exist in Phoenix (JIT provisioning)
+    # First, login as each user to ensure they exist in Tracer (JIT provisioning)
     print("    Provisioning users via login...")
     for ldap_uid, _, _ in users_to_check:
         status, _ = login(base_url, ldap_uid, "password123")
@@ -200,7 +200,7 @@ def verify_user_roles(base_url: str, is_posix: bool = False) -> tuple[int, int]:
         return 0, 1
 
     # Build display_name -> role mapping from API response
-    # Phoenix uses displayName as username in the API
+    # Tracer uses displayName as username in the API
     user_roles: dict[str, str] = {}
     for user in users:
         username = user.get("username")
@@ -230,7 +230,7 @@ def run_suite(
     verify_roles: bool = False,
     is_posix: bool = False,
 ) -> bool:
-    """Run a complete test suite for one Phoenix instance."""
+    """Run a complete test suite for one Tracer instance."""
     print(f"\n{'=' * 60}")
     print(f"🧪 {name}")
     print("=" * 60)
@@ -263,10 +263,10 @@ def run_suite(
 
 
 def main() -> int:
-    phoenix_url = os.environ.get("PHOENIX_URL", "http://localhost:18273")
-    anon_ldaps_url = os.environ.get("PHOENIX_ANONYMOUS_LDAPS_URL", "")
-    anon_starttls_url = os.environ.get("PHOENIX_ANONYMOUS_STARTTLS_URL", "")
-    posix_url = os.environ.get("PHOENIX_POSIX_URL", "")
+    tracer_url = os.environ.get("TRACER_URL", "http://localhost:18273")
+    anon_ldaps_url = os.environ.get("TRACER_ANONYMOUS_LDAPS_URL", "")
+    anon_starttls_url = os.environ.get("TRACER_ANONYMOUS_STARTTLS_URL", "")
+    posix_url = os.environ.get("TRACER_POSIX_URL", "")
 
     all_passed = True
 
@@ -274,7 +274,7 @@ def main() -> int:
     standard_tests = COMMON_TESTS + SPECIAL_CHAR_TESTS
 
     # Main suite (no-email mode with memberOf groups) - full role verification
-    all_passed &= run_suite(phoenix_url, "Phoenix No-Email Mode", standard_tests, verify_roles=True)
+    all_passed &= run_suite(tracer_url, "Tracer No-Email Mode", standard_tests, verify_roles=True)
 
     # Anonymous bind suites (subset of tests - just verify auth works)
     anon_tests = [

@@ -9,12 +9,12 @@ import {
   Loading,
   Popover,
   PopoverArrow,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   ProjectSelectionMenu,
   useAllProjects,
-} from "@phoenix/components/project";
-import type { TransferTracesButtonTransferMutation } from "@phoenix/pages/project/__generated__/TransferTracesButtonTransferMutation.graphql";
+} from "@tracer/components/project";
+import type { TransferTracesButtonTransferMutation } from "@tracer/pages/project/__generated__/TransferTracesButtonTransferMutation.graphql";
 
 export function TransferTracesButton({
   traceIds,

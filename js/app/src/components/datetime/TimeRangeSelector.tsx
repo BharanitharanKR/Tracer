@@ -5,13 +5,13 @@ import { useFilter, useFocusVisible, useInteractOutside } from "react-aria";
 import { Autocomplete, Input } from "react-aria-components";
 import { useHotkeys } from "react-hotkeys-hook";
 
-import { usePreferencesContext } from "@phoenix/contexts";
-import { useDimensions } from "@phoenix/hooks";
+import { usePreferencesContext } from "@tracer/contexts";
+import { useDimensions } from "@tracer/hooks";
 import {
   createTimeRangeFormatter,
   getTimeZoneShortName,
-} from "@phoenix/utils/timeFormatUtils";
-import { getLocale, getTimeZone } from "@phoenix/utils/timeUtils";
+} from "@tracer/utils/timeFormatUtils";
+import { getLocale, getTimeZone } from "@tracer/utils/timeUtils";
 
 import { Badge } from "../core/badge";
 import { Button } from "../core/button";

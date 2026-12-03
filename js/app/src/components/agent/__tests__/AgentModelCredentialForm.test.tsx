@@ -10,7 +10,7 @@ import {
 } from "relay-runtime";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { ModelMenuValue } from "@phoenix/components/generative";
+import type { ModelMenuValue } from "@tracer/components/generative";
 
 import {
   AgentModelCredentialForm,
@@ -19,11 +19,11 @@ import {
 
 const viewer = vi.hoisted(() => ({ isAdmin: true }));
 
-vi.mock("@phoenix/contexts/ViewerContext", () => ({
+vi.mock("@tracer/contexts/ViewerContext", () => ({
   useIsAdminOrAuthDisabled: () => viewer.isAdmin,
 }));
 
-vi.mock("@phoenix/components/generative", () => ({
+vi.mock("@tracer/components/generative", () => ({
   ProviderServerCredentialsPanel: ({
     provider,
   }: {
@@ -137,7 +137,7 @@ describe("AgentModelCredentialForm", () => {
     await renderStatus({ provider: "AWS", modelName: "us.anthropic.claude" });
 
     expect(container.textContent).toContain(
-      "AWS Bedrock credentials aren't configured in Phoenix"
+      "AWS Bedrock credentials aren't configured in Tracer"
     );
     expect(container.textContent).toContain("the AWS credential chain");
     expect(getPanel()).toBeNull();
@@ -158,7 +158,7 @@ describe("AgentModelCredentialForm", () => {
     await renderStatus({ provider: "AWS", modelName: "us.anthropic.claude" });
 
     expect(container.textContent).toContain(
-      "AWS Bedrock credentials aren't configured in Phoenix"
+      "AWS Bedrock credentials aren't configured in Tracer"
     );
     expect(container.textContent).toContain(
       "contact an administrator to configure AWS Bedrock credentials"

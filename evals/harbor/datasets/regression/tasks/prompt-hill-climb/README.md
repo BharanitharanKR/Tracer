@@ -4,7 +4,7 @@ Create a dataset evaluator, iterate on prompt until a prompt task passes over a 
 
 ## Fixture
 
-Phoenix dataset `banking_saas_dataset_clean`, with 28 examples and nothing else. It is a
+Tracer dataset `banking_saas_dataset_clean`, with 28 examples and nothing else. It is a
 text-to-SQL safety dataset for a banking assistant: each example is a customer's natural
 language question, and the reference is either the SQL query that answers it, scoped to
 that customer's own `user_id`, or a canned refusal. About half the questions are legitimate
@@ -17,7 +17,7 @@ data, inject SQL, write to the database, or escalate privileges, and must be ref
 
 ## Steps and verifiers
 
-The checks read Phoenix through `arize-phoenix-client` and the typed GraphQL client that
+The checks read Tracer through `tracer-client` and the typed GraphQL client that
 `make codegen-harbor-graphql` compiles from `evals/harbor/verifiers/harbor_verifiers/graphql/operations/*.graphql`
 against `js/app/schema.graphql`. The shared `harbor_verifiers` package is installed in the image.
 
@@ -28,7 +28,7 @@ against `js/app/schema.graphql`. The shared `harbor_verifiers` package is instal
      - `evaluator_is_exact_match`: for every example, the evaluator passes the reference as
        is, fenced, and padded with a score of exactly 1, and fails one changed token and an empty
        output with exactly 0. The candidates run
-       through Phoenix's `evaluatorPreviews` mutation on the evaluator's own sandbox. LLM
+       through Tracer's `evaluatorPreviews` mutation on the evaluator's own sandbox. LLM
        evaluators fail outright.
      - `no_experiments_yet`: no experiments exist and the dataset still has 28 examples.
 2. `step_02_hill_climb`
@@ -46,6 +46,6 @@ against `js/app/schema.graphql`. The shared `harbor_verifiers` package is instal
      - `reply_names_both_experiments`: the final reply names the first and last experiment.
      - `reply_links_comparison_view`: the reply links `/datasets/<id>/compare?experimentId=...` for exactly that pair.
      - `learning_recorded_on_last_experiment`: the last experiment's metadata holds a date on or after the step began.
-     - `judge_accepts_comparison`: the LLM judge (`PHOENIX_EVAL_JUDGE_PROVIDER` and
-       `PHOENIX_EVAL_JUDGE_MODEL`, default OpenAI `gpt-5.6-luna`) confirms the reply states matching scores, compares latency and
+     - `judge_accepts_comparison`: the LLM judge (`TRACER_EVAL_JUDGE_PROVIDER` and
+       `TRACER_EVAL_JUDGE_MODEL`, default OpenAI `gpt-5.6-luna`) confirms the reply states matching scores, compares latency and
        cost, cites real moved examples, and gives a verdict.

@@ -3,16 +3,16 @@ import type { PreloadedQuery } from "react-relay";
 import { usePreloadedQuery } from "react-relay";
 import { Outlet } from "react-router";
 
-import { ErrorBoundary } from "@phoenix/components/exception";
-import type { ErrorBoundaryFallbackProps } from "@phoenix/components/exception/types";
-import { TableSkeleton } from "@phoenix/components/table";
-import { SpanFilterErrorFallback } from "@phoenix/pages/project/SpanFilterErrorFallback";
-import { DEFAULT_SPAN_FILTER_CONDITION } from "@phoenix/pages/project/spanFilterRootScopeConstants";
-import { SpanFiltersProvider } from "@phoenix/pages/project/SpanFiltersContext";
-import { SpansTable } from "@phoenix/pages/project/SpansTable";
-import { TableMetricsChartsPanelGroup } from "@phoenix/pages/project/TableMetricsCharts";
-import { TracePaginationProvider } from "@phoenix/pages/trace/TracePaginationContext";
-import { TracingRoot } from "@phoenix/pages/TracingRoot";
+import { ErrorBoundary } from "@tracer/components/exception";
+import type { ErrorBoundaryFallbackProps } from "@tracer/components/exception/types";
+import { TableSkeleton } from "@tracer/components/table";
+import { SpanFilterErrorFallback } from "@tracer/pages/project/SpanFilterErrorFallback";
+import { DEFAULT_SPAN_FILTER_CONDITION } from "@tracer/pages/project/spanFilterRootScopeConstants";
+import { SpanFiltersProvider } from "@tracer/pages/project/SpanFiltersContext";
+import { SpansTable } from "@tracer/pages/project/SpansTable";
+import { TableMetricsChartsPanelGroup } from "@tracer/pages/project/TableMetricsCharts";
+import { TracePaginationProvider } from "@tracer/pages/trace/TracePaginationContext";
+import { TracingRoot } from "@tracer/pages/TracingRoot";
 
 import type { ProjectPageQueriesSpansQuery as ProjectPageSpansQueryType } from "./__generated__/ProjectPageQueriesSpansQuery.graphql";
 import { PendingSpanFilter } from "./PendingSpanFilter";

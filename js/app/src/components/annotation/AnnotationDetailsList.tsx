@@ -1,15 +1,15 @@
 import { css } from "@emotion/react";
 import { type ReactNode, useId } from "react";
 
-import { Flex, Text, View } from "@phoenix/components";
-import { AnnotationScoreText } from "@phoenix/components/annotation/AnnotationScoreText";
-import { AnnotationTargetTypeToken } from "@phoenix/components/annotation/AnnotationTargetTypeToken";
-import { MeanScore } from "@phoenix/components/annotation/MeanScore";
-import { Truncate } from "@phoenix/components/core/utility/Truncate";
-import { AnnotatorKindToken } from "@phoenix/components/trace/AnnotatorKindToken";
-import { UserDisplay } from "@phoenix/components/user/UserDisplay";
-import { isAnnotatorKind } from "@phoenix/constants";
-import { floatFormatter } from "@phoenix/utils/numberFormatUtils";
+import { Flex, Text, View } from "@tracer/components";
+import { AnnotationScoreText } from "@tracer/components/annotation/AnnotationScoreText";
+import { AnnotationTargetTypeToken } from "@tracer/components/annotation/AnnotationTargetTypeToken";
+import { MeanScore } from "@tracer/components/annotation/MeanScore";
+import { Truncate } from "@tracer/components/core/utility/Truncate";
+import { AnnotatorKindToken } from "@tracer/components/trace/AnnotatorKindToken";
+import { UserDisplay } from "@tracer/components/user/UserDisplay";
+import { isAnnotatorKind } from "@tracer/constants";
+import { floatFormatter } from "@tracer/utils/numberFormatUtils";
 
 import { hasAnnotationValue } from "./annotationUtils";
 import {

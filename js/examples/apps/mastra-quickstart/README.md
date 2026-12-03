@@ -1,6 +1,6 @@
-# Mastra + Phoenix TypeScript Quickstart
+# Mastra + Tracer TypeScript Quickstart
 
-A quickstart that combines [Mastra](https://mastra.ai) (multi-agent framework) with [Phoenix](https://docs.arize.com/phoenix/) for tracing, evals, and experiments on a financial analysis agent system.
+A quickstart that combines [Mastra](https://mastra.ai) (multi-agent framework) with [Tracer](https://docs.arize.com/phoenix/) for tracing, evals, and experiments on a financial analysis agent system.
 
 ## What's in this quickstart
 
@@ -8,13 +8,13 @@ A quickstart that combines [Mastra](https://mastra.ai) (multi-agent framework) w
 - **Tools**: `financialSearchTool` (financial data lookup), `financialAnalysisTool` (runs researcher → writer pipeline).
 - **Tracing**: Mastra observability exports traces to Phoenix via Arize exporter.
 - **Evals**: Span-level completeness eval on orchestrator outputs (from `evals/evals.ts`).
-- **Experiments**: Run the orchestrator on a Phoenix dataset and evaluate with a completeness classifier.
+- **Experiments**: Run the orchestrator on a Tracer dataset and evaluate with a completeness classifier.
 
 ## Prerequisites
 
 - **Node.js** >= 22.13.0
 - **pnpm** (or npm)
-- **Phoenix** server (local or hosted) for traces and experiments
+- **Tracer** server (local or hosted) for traces and experiments
 - **OpenAI API key** for agents and evals
 
 ## Setup
@@ -28,14 +28,14 @@ A quickstart that combines [Mastra](https://mastra.ai) (multi-agent framework) w
 2. **Environment variables**
 
    Create a `.env` in the project root with:
-   - `OPENAI_API_KEY` – used by Mastra agents and phoenix-evals
-   - `PHOENIX_COLLECTOR_ENDPOINT` – exact URL traces are sent to (e.g. `http://localhost:6006/v1/traces`)
-   - `PHOENIX_ENDPOINT` – Phoenix server base URL the API clients read (e.g. `http://localhost:6006`)
-   - `PHOENIX_API_KEY` – (optional) if your Phoenix instance requires it
-   - `PHOENIX_PROJECT_NAME` – (optional) project name for traces; default is `mastra-tracing-quickstart`
+   - `OPENAI_API_KEY` – used by Mastra agents and tracer-evals
+   - `TRACER_COLLECTOR_ENDPOINT` – exact URL traces are sent to (e.g. `http://localhost:6006/v1/traces`)
+   - `TRACER_ENDPOINT` – Tracer server base URL the API clients read (e.g. `http://localhost:6006`)
+   - `TRACER_API_KEY` – (optional) if your Tracer instance requires it
+   - `TRACER_PROJECT_NAME` – (optional) project name for traces; default is `mastra-tracing-quickstart`
 
-   The eval and experiment scripts call the Phoenix API on `PHOENIX_ENDPOINT`, the server's
-   base URL. `PHOENIX_COLLECTOR_ENDPOINT` is the exact URL traces are sent to — Mastra's
+   The eval and experiment scripts call the Tracer API on `TRACER_ENDPOINT`, the server's
+   base URL. `TRACER_COLLECTOR_ENDPOINT` is the exact URL traces are sent to — Mastra's
    `ArizeExporter` POSTs to it verbatim, so it carries the OTLP `/v1/traces` path and
    `src/mastra/index.ts` passes it straight through.
 
@@ -46,16 +46,16 @@ A quickstart that combines [Mastra](https://mastra.ai) (multi-agent framework) w
 | `pnpm dev`         | Start Mastra dev server (agents + tools). Default API: `http://localhost:4111`.                                                                   |
 | `pnpm build`       | Build the Mastra app.                                                                                                                             |
 | `pnpm start`       | Run the built Mastra server.                                                                                                                      |
-| `pnpm add_traces`  | Call the orchestrator with sample questions and send traces to Phoenix. **Requires Mastra server running** (e.g. `pnpm dev` in another terminal). |
-| `pnpm evals`       | Fetch orchestrator spans from Phoenix, run completeness eval, and log annotations back to Phoenix.                                                |
-| `pnpm experiments` | Run a Phoenix experiment: load dataset, run the orchestrator task on each example, evaluate with the completeness evaluator.                      |
+| `pnpm add_traces`  | Call the orchestrator with sample questions and send traces to Tracer. **Requires Mastra server running** (e.g. `pnpm dev` in another terminal). |
+| `pnpm evals`       | Fetch orchestrator spans from Tracer, run completeness eval, and log annotations back to Tracer.                                                |
+| `pnpm experiments` | Run a Tracer experiment: load dataset, run the orchestrator task on each example, evaluate with the completeness evaluator.                      |
 
 ## Typical workflow
 
-1. **Start Phoenix** (if local).
+1. **Start Tracer** (if local).
 2. **Start Mastra**: `pnpm dev`.
 3. **Generate traces**: in another terminal, `pnpm add_traces` (or call the Mastra API with your own inputs).
-4. **Run evals**: `pnpm evals` to score orchestrator spans and attach completeness annotations in Phoenix.
+4. **Run evals**: `pnpm evals` to score orchestrator spans and attach completeness annotations in Tracer.
 5. **Run experiments**: ensure you have a dataset (e.g. `"ts quickstart fails"`) with examples whose `input` is a messages array; then `pnpm experiments`.
 
 ## Project structure
@@ -71,15 +71,15 @@ src/mastra/
 │   ├── financial-search-tool.ts
 │   └── financial-analysis-tool.ts
 ├── evals/
-│   ├── add_traces.ts     # Sample questions → orchestrator → traces to Phoenix
-│   └── evals.ts          # Completeness eval on spans, log annotations to Phoenix
+│   ├── add_traces.ts     # Sample questions → orchestrator → traces to Tracer
+│   └── evals.ts          # Completeness eval on spans, log annotations to Tracer
 └── experiments/
     └── experiment.ts     # runExperiment with dataset, task, completeness evaluator
 ```
 
 ## Dataset for experiments
 
-The experiments script expects a Phoenix dataset (e.g. name `"ts quickstart fails"`) whose examples have an `input` field that is either:
+The experiments script expects a Tracer dataset (e.g. name `"ts quickstart fails"`) whose examples have an `input` field that is either:
 
 - A messages array: `[{ "role": "user", "content": "Research AAPL, MSFT with focus on valuation" }]`, or
 - An object with an `input` key that holds that array.

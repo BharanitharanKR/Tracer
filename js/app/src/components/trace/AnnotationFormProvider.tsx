@@ -7,7 +7,7 @@ import invariant from "tiny-invariant";
 import type {
   Annotation,
   AnnotationConfig,
-} from "@phoenix/components/annotation";
+} from "@tracer/components/annotation";
 
 export type AnnotationFormMutationResult =
   | {

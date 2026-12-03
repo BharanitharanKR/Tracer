@@ -1,5 +1,5 @@
-import { DEFAULT_MODEL_NAME } from "@phoenix/constants/generativeConstants";
-import type { PlaygroundInstance } from "@phoenix/store/playground";
+import { DEFAULT_MODEL_NAME } from "@tracer/constants/generativeConstants";
+import type { PlaygroundInstance } from "@tracer/store/playground";
 
 import { instanceToPromptVersion } from "../fetchPlaygroundPrompt";
 import { getDefaultInvocationConfig } from "../providerAdapters";

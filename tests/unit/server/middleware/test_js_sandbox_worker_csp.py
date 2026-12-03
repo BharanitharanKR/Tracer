@@ -16,7 +16,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from phoenix.server.middleware.js_sandbox_worker_csp import (
+from tracer.server.middleware.js_sandbox_worker_csp import (
     SANDBOX_CSP,
     JSSandboxWorkerCSPMiddleware,
 )
@@ -67,9 +67,9 @@ async def test_worker_asset_response_gets_sandbox_csp() -> None:
 
 
 async def test_worker_asset_matched_under_host_root_path() -> None:
-    # Behind PHOENIX_HOST_ROOT_PATH the scope path carries the prefix; the
+    # Behind TRACER_HOST_ROOT_PATH the scope path carries the prefix; the
     # middleware must still recognize the asset.
-    messages = await _run(_scope("/phoenix/assets/jsSandboxWorker-a1b2c3.js", "/phoenix"))
+    messages = await _run(_scope("/tracer/assets/jsSandboxWorker-a1b2c3.js", "/tracer"))
     headers = dict(messages[0]["headers"])
     assert headers.get(b"content-security-policy") is not None
 

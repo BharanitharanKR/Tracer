@@ -9,8 +9,8 @@ from fastapi._compat import v2 as fastapi_v2
 from fastapi.routing import _IncludedRouter
 from pydantic.fields import FieldInfo
 
-from phoenix.server.app import create_app
-from phoenix.server.types import DbSessionFactory
+from tracer.server.app import create_app
+from tracer.server.types import DbSessionFactory
 from tests.unit.conftest import TestBulkInserter, patch_dml_event_handler, patch_grpc_server
 
 

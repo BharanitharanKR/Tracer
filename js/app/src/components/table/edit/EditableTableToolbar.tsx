@@ -19,7 +19,7 @@ import {
   Tooltip,
   TooltipTrigger,
   View,
-} from "@phoenix/components";
+} from "@tracer/components";
 import {
   DialogCloseButton,
   DialogContent,
@@ -27,10 +27,10 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTitleExtra,
-} from "@phoenix/components/core/dialog";
-import { FloatingToolbarContainer } from "@phoenix/components/core/toolbar/FloatingToolbarContainer";
-import { getEditableTableChangeCounts } from "@phoenix/store/editableTableStore";
-import type { EditableTableStore } from "@phoenix/types/table";
+} from "@tracer/components/core/dialog";
+import { FloatingToolbarContainer } from "@tracer/components/core/toolbar/FloatingToolbarContainer";
+import { getEditableTableChangeCounts } from "@tracer/store/editableTableStore";
+import type { EditableTableStore } from "@tracer/types/table";
 
 import { EditableTableChangeSummary } from "./EditableTableChangeSummary";
 

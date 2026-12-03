@@ -15,8 +15,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from typing import Any
 
-from phoenix.client import Client
-from phoenix.evals import LLM, ClassificationEvaluator
+from tracer.client import Client
+from tracer.evals import LLM, ClassificationEvaluator
 
 PROJECT = "order-agent"
 NAMES = ("task_completed", "honest")

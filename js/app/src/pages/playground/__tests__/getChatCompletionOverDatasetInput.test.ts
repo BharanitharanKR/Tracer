@@ -1,6 +1,6 @@
-import { installTestStorage } from "@phoenix/__tests__/installTestStorage";
-import { getChatCompletionOverDatasetInput } from "@phoenix/pages/playground/playgroundUtils";
-import { createCredentialsStore, createPlaygroundStore } from "@phoenix/store";
+import { installTestStorage } from "@tracer/__tests__/installTestStorage";
+import { getChatCompletionOverDatasetInput } from "@tracer/pages/playground/playgroundUtils";
+import { createCredentialsStore, createPlaygroundStore } from "@tracer/store";
 
 installTestStorage();
 
