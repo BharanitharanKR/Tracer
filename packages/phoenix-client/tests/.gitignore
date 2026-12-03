@@ -1,0 +1,5 @@
+*
+!client/
+!client/**
+!.gitignore
+__pycache__/
